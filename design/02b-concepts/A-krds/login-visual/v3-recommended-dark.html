@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로그인 · 3안 추천 (차분한 물결) · 다크</title>
+<link rel="stylesheet" href="login-common.css">
+<style>
+  :root { --panel: #F1F5FB; --panel-line: #DCE5F2;
+    --hero-glow: 96,165,250; --hero-dot: 29,78,216; --hero-line: var(--primary-400); --hero-comet: var(--action); --hero-icon: var(--action); }
+  :root[data-theme="dark"] { --panel: #0E1724; --panel-line: #1F2B3B;
+    --hero-glow: 96,165,250; --hero-dot: 147,197,253; --hero-line: var(--primary-300); --hero-comet: #fff; --hero-icon: var(--primary-400); }
+  .visual { background: var(--panel); border-right: 1px solid var(--panel-line); display: flex; flex-direction: column; padding: 48px; }
+
+  /* 물결 히어로 — 2안 첫 슬라이드(v2-slides.html) 인터랙션에서 ALL# 마크만 뺌. 색은 3안 토큰 */
+  .hero { position: absolute; left: 48px; right: 48px; top: 72px; bottom: 272px; z-index: -1; pointer-events: none; }
+  .hero > * { position: absolute; transition: transform 600ms var(--ease); will-change: transform; }
+  .glow { left: 50%; top: 42%; width: 620px; height: 620px; margin: -310px 0 0 -310px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(var(--hero-glow),.24), rgba(var(--hero-glow),.06) 55%, transparent);
+    transform: translate(calc(var(--mx,0) * -10px), calc(var(--my,0) * -10px)); animation: breathe 6s ease-in-out infinite; }
+  @keyframes breathe { 50% { opacity: .6; } }
+  .dots-field { inset: -40px -48px; opacity: .35;
+    background-image: radial-gradient(rgba(var(--hero-dot),.55) 1px, transparent 1.5px); background-size: 28px 28px;
+    -webkit-mask-image: radial-gradient(60% 55% at 50% 45%, #000 20%, transparent 75%); mask-image: radial-gradient(60% 55% at 50% 45%, #000 20%, transparent 75%);
+    transform: translate(calc(var(--mx,0) * 6px), calc(var(--my,0) * 6px)); }
+  .wave { left: -48px; right: -48px; bottom: 0; width: calc(100% + 96px); height: 62%; overflow: visible;
+    transform: translate(calc(var(--mx,0) * 10px), calc(var(--my,0) * 8px)); }
+  .wave path { fill: none; stroke: var(--hero-line); stroke-linecap: round; }
+  .wave path.l { animation: drift 9s ease-in-out infinite alternate; }
+  .wave path.l:nth-of-type(2) { animation-delay: -2s; } .wave path.l:nth-of-type(3) { animation-delay: -4s; }
+  .wave path.l:nth-of-type(4) { animation-delay: -6s; } .wave path.l:nth-of-type(5) { animation-delay: -7s; }
+  @keyframes drift { from { transform: translateX(-20px); } to { transform: translateX(20px); } }
+  .wave .comet { fill: var(--hero-comet); filter: drop-shadow(0 0 6px var(--primary-300)) drop-shadow(0 0 14px var(--primary-400)); }
+  .kw { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px 0 10px; border-radius: 9999px;
+    background: var(--surface); border: 1px solid var(--border); backdrop-filter: blur(6px);
+    color: var(--text-2); font-size: 14px; font-weight: 600; white-space: nowrap; opacity: 0;
+    transform: translate(calc(-50% + var(--mx,0) * 14px), calc(-50% + var(--my,0) * 10px)) translateY(8px);
+    animation: kwin 400ms var(--ease) forwards, bob 4s ease-in-out infinite; animation-delay: var(--d), calc(var(--d) + 400ms); }
+  .kw svg { width: 16px; height: 16px; stroke-width: 1.5; color: var(--hero-icon); }
+  .kw::before { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 18px; background: linear-gradient(var(--border), transparent); }
+  @keyframes kwin { to { opacity: 1; transform: translate(calc(-50% + var(--mx,0) * 14px), calc(-50% + var(--my,0) * 10px)); } }
+  @keyframes bob { 0%,100% { opacity: 1; transform: translate(calc(-50% + var(--mx,0) * 14px), calc(-50% + var(--my,0) * 10px)); } 50% { opacity: 1; transform: translate(calc(-50% + var(--mx,0) * 14px), calc(-50% - 6px + var(--my,0) * 10px)); } }
+  /* 폼 입력 중에는 반복 움직임을 멈춘다 (기존 3안 규칙 유지) */
+  .hero.calm .glow, .hero.calm .wave path.l { animation-play-state: paused; }
+  .hero.calm .kw { animation-play-state: running, paused; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; align-self: flex-start; border: 1px solid var(--border); border-radius: var(--r4); background: var(--surface); color: var(--text-2); font-size: 12px; font-weight: 600; }
+  .chip svg { width: 16px; height: 16px; stroke-width: 1.5; color: var(--action); }
+  .copy { margin-top: 22vh; }
+  .copy h2 { font-size: 44px; line-height: 56px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+  .copy h2 em { font-style: normal; color: var(--action); }
+  :root[data-theme="dark"] .copy h2 em { color: var(--primary-400); }
+  .copy p { margin-top: 16px; font-size: 17px; line-height: 26px; color: var(--text-2); }
+  .copy > * { opacity: 0; transform: translateY(8px); animation: rise var(--slow) var(--ease) forwards; }
+  .copy p { animation-delay: 120ms; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+
+  /* 달라진 점 — 한 번에 1건 */
+  .news { margin-top: auto; max-width: 520px; border: 1px solid var(--border); border-radius: var(--r8); background: var(--surface); box-shadow: 0 1px 2px rgba(17,24,39,.06); }
+  .news header { display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 8px 0 16px; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600; color: var(--text-2); }
+  .news nav { display: flex; align-items: center; gap: 2px; font-size: 12px; color: var(--text-3); font-weight: 500; }
+  .news nav span { min-width: 36px; text-align: center; }
+  .news nav button { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: var(--r4); background: none; color: var(--text-2); cursor: pointer; }
+  .news nav button:hover { background: var(--bg-subtle); }
+  .news nav svg { width: 16px; height: 16px; stroke-width: 1.5; }
+  .item { position: relative; height: 80px; overflow: hidden; }
+  .item > div { position: absolute; inset: 0; display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 12px; padding: 0 16px; transition: opacity var(--moderate) var(--ease), transform var(--moderate) var(--ease); }
+  .item > div.out { opacity: 0; transform: translateY(-12px); }
+  .item > div.in { opacity: 0; transform: translateY(12px); }
+  .item .ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r8); background: var(--primary-50); color: var(--action); }
+  :root[data-theme="dark"] .item .ic { background: rgba(96,165,250,.12); color: var(--primary-400); }
+  .item .ic svg { width: 20px; height: 20px; stroke-width: 1.5; }
+  .item b { display: block; font-size: 15px; line-height: 22px; color: var(--text); }
+  .item small { display: block; font-size: 13px; line-height: 18px; color: var(--text-3); }
+  .item kbd { height: 24px; padding: 0 8px; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: var(--r4); font-family: inherit; font-size: 12px; line-height: 22px; font-weight: 600; color: var(--text-2); }
+  .bar { height: 2px; background: var(--panel-line); border-radius: 0 0 var(--r8) var(--r8); overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--action); transform-origin: left; transform: scaleX(0); }
+  .bar i.run { animation: fill var(--dur) linear forwards; }
+  .bar i.hold { animation-play-state: paused; }
+  @keyframes fill { to { transform: scaleX(1); } }
+</style>
+</head>
+<body>
+<div class="login">
+  <section class="visual" aria-label="ALL# 2.0 소개">
+    <div class="hero" id="hero" aria-hidden="true">
+      <span class="glow"></span>
+      <span class="dots-field"></span>
+      <svg class="wave" id="heroWave" viewBox="0 0 860 400" preserveAspectRatio="none">
+        <path class="l" id="mainWave" d="M-40 300 C 180 350, 360 330, 520 240 S 780 120, 900 140" stroke-width="2.5" opacity=".95"/>
+        <path class="l" d="M-40 322 C 190 362, 370 350, 530 270 S 780 160, 900 176" stroke-width="1.5" opacity=".55"/>
+        <path class="l" d="M-40 276 C 170 330, 350 300, 510 210 S 770 84, 900 102" stroke-width="1.5" opacity=".4"/>
+        <path class="l" d="M-40 350 C 200 380, 390 372, 550 305 S 790 210, 900 222" stroke-width="1" opacity=".3"/>
+        <path class="l" d="M-40 252 C 160 312, 340 274, 500 182 S 760 52, 900 66" stroke-width="1" opacity=".22"/>
+        <circle class="comet" r="3.5"><animateMotion dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .2 1"><mpath href="#mainWave"/></animateMotion></circle>
+      </svg>
+      <span class="kw" style="--d:1400ms" data-at=".2"><i data-lucide="file-check"></i>결재</span>
+      <span class="kw" style="--d:1520ms" data-at=".4"><i data-lucide="users"></i>인사</span>
+      <span class="kw" style="--d:1640ms" data-at=".6"><i data-lucide="clock"></i>복무</span>
+      <span class="kw" style="--d:1760ms" data-at=".8"><i data-lucide="calculator"></i>재무</span>
+    </div>
+    <span class="chip"><i data-lucide="building-2"></i>ALL# 통합업무시스템 2.0</span>
+    <div class="copy">
+      <h2>오픈소스로 쉽고,<br><em>편리한</em> 공공기관 ERP</h2>
+      <p>결재·인사·복무·재무를 하나의 계정으로 처리하세요.</p>
+    </div>
+    <div class="news" aria-roledescription="carousel" aria-label="ALL# 2.0에서 달라진 점">
+      <header>ALL# 2.0에서 달라진 점
+        <nav>
+          <button type="button" id="prev" aria-label="이전"><i data-lucide="chevron-left"></i></button>
+          <span id="cnt">1 / 6</span>
+          <button type="button" id="next" aria-label="다음"><i data-lucide="chevron-right"></i></button>
+        </nav>
+      </header>
+      <div class="item" id="item" aria-live="polite"></div>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+  </section>
+  <main class="form-side"></main>
+</div>
+
+<script src="icons.js"></script>
+<script src="login-form.js"></script>
+<script>
+(function () {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- 달라진 점 (Figma C안 34:2042 문구) ---------- */
+  const NEWS = [
+    ["search", "통합 검색", "메뉴·기능·사원을 한 입력창에서 찾고, 초성으로도 검색합니다", "Ctrl+K"],
+    ["clock-3", "출퇴근 버튼", "상단 GNB에 늘 있어 어느 화면에서든 바로 기록합니다"],
+    ["layers", "MDI 탭", "저장하지 않은 탭은 ●로 표시하고, 10개를 넘으면 +N 목록으로 모읍니다"],
+    ["circle-help", "화면 도움말", "화면마다 처리 순서·필수 항목·오류 해결 방법을 안내합니다"],
+    ["sun-moon", "테마", "다크·화이트 모드를 골라 눈의 피로를 줄입니다"],
+    ["sparkles", "ALL#_i", "현재 화면의 데이터를 참고해 업무를 돕는 AI 도우미입니다", "Alt+I"],
+  ];
+  const DUR = 8000, itemEl = document.getElementById("item"), bar = document.getElementById("bar"), cnt = document.getElementById("cnt");
+  document.querySelector(".news").style.setProperty("--dur", DUR + "ms");
+  let cur = -1, timer, startAt, left = DUR, typing = false, hover = false;
+  const html = ([ic, t, d, k]) => `<div class="in"><span class="ic"><i data-lucide="${ic}"></i></span><span><b>${t}</b><small>${d}</small></span>${k ? `<kbd>${k}</kbd>` : "<span></span>"}</div>`;
+  function show(i, dir = 1) {
+    i = (i + NEWS.length) % NEWS.length; if (i === cur) return; cur = i;
+    // 빠르게 넘겨도 1건만 남도록: 이미 나가는 중인 항목은 즉시 지우고, 나머지는 모두 퇴장
+    [...itemEl.children].forEach((old) => {
+      if (old.dataset.leaving) { old.remove(); return; }
+      old.dataset.leaving = "1"; old.classList.add("out"); old.style.transform = `translateY(${-12 * dir}px)`;
+      setTimeout(() => old.remove(), 260);
+    });
+    itemEl.insertAdjacentHTML("beforeend", html(NEWS[i]));
+    const n = itemEl.lastElementChild; n.style.transform = `translateY(${12 * dir}px)`;
+    lucide.createIcons();
+    requestAnimationFrame(() => requestAnimationFrame(() => { n.classList.remove("in"); n.style.transform = ""; }));
+    cnt.textContent = `${i + 1} / ${NEWS.length}`;
+    left = DUR; bar.classList.remove("run", "hold"); void bar.offsetWidth; run();
+  }
+  const held = () => typing || hover || reduce;
+  function run() { clearTimeout(timer); if (held()) { bar.classList.toggle("run", !reduce); bar.classList.add("hold"); return; } bar.classList.add("run"); bar.classList.remove("hold"); startAt = performance.now(); timer = setTimeout(() => show(cur + 1), left); }
+  function hold() { clearTimeout(timer); left = Math.max(0, left - (performance.now() - startAt)); bar.classList.add("hold"); }
+  document.getElementById("prev").onclick = () => show(cur - 1, -1);
+  document.getElementById("next").onclick = () => show(cur + 1, 1);
+  const news = document.querySelector(".news");
+  news.addEventListener("mouseenter", () => { hover = true; hold(); });
+  news.addEventListener("mouseleave", () => { hover = false; run(); });
+  addEventListener("formfocus", (e) => { typing = e.detail; typing ? hold() : run(); });
+  show(0);
+
+  /* ---------- 물결 히어로 (2안 첫 슬라이드, ALL# 마크 제외) ---------- */
+  const panel = document.querySelector(".visual"), hero = document.getElementById("hero"), mainWave = document.getElementById("mainWave"), heroWave = document.getElementById("heroWave");
+  function placeKw() {   // 키워드 칩을 메인 물결선 위 20·40·60·80% 지점에
+    const hb = hero.getBoundingClientRect(), m = mainWave.getScreenCTM(), L = mainWave.getTotalLength();
+    hero.querySelectorAll(".kw").forEach((k) => {
+      const pt = mainWave.getPointAtLength(L * +k.dataset.at), x = m.a * pt.x + m.c * pt.y + m.e, y = m.b * pt.x + m.d * pt.y + m.f;
+      k.style.left = (x - hb.left) + "px"; k.style.top = (y - hb.top - 34) + "px";
+    });
+  }
+  addEventListener("resize", placeKw); placeKw();
+  if (reduce) heroWave.pauseAnimations();
+  else {
+    panel.addEventListener("pointermove", (e) => { const b = panel.getBoundingClientRect(); hero.style.setProperty("--mx", ((e.clientX - b.left) / b.width - .5) * 2); hero.style.setProperty("--my", ((e.clientY - b.top) / b.height - .5) * 2); });
+    panel.addEventListener("pointerleave", () => { hero.style.setProperty("--mx", 0); hero.style.setProperty("--my", 0); });
+  }
+  addEventListener("formfocus", (e) => {   // 입력 중에는 반복 움직임 정지 (기존 3안 규칙)
+    hero.classList.toggle("calm", e.detail);
+    if (!reduce) e.detail ? heroWave.pauseAnimations() : heroWave.unpauseAnimations();
+  });
+  lucide.createIcons();
+})();
+</script>
+</body>
+</html>

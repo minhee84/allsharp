@@ -1,0 +1,110 @@
+<!-- ===== 공통 오버레이 (모든 화면 같은 마크업) ===== -->
+<div class="toast-region" id="toastRegion" data-ds="toastRegion" aria-live="polite" aria-atomic="false"></div>
+<template id="tpl-toast">
+  <div class="toast" data-ds="toast" role="status">
+    <span class="toast-icon"></span>
+    <div class="toast-body"><b class="toast-title"></b><p class="toast-desc"></p></div>
+    <button type="button" class="toast-close icon-btn icon-btn-sm" aria-label="알림 닫기"><i data-lucide="x"></i></button>
+  </div>
+</template>
+
+<!-- LNB 플라이아웃: 메뉴 경로는 화면 브레드크럼(Figma) 기준 -->
+<div class="flyout" id="fly-hr" data-ds="lnbFlyout" role="menu" aria-label="인사관리" hidden>
+  <p class="flyout-group">인사현황/통계관리</p>
+  <a class="flyout-item" role="menuitem" href="hr-status.html" data-nav="hr-status">인사현황(재직기준일)</a>
+</div>
+<div class="flyout" id="fly-work" data-ds="lnbFlyout" role="menu" aria-label="복무관리" hidden>
+  <p class="flyout-group">복무관리</p>
+  <a class="flyout-item" role="menuitem" href="work-standard.html" data-nav="work-standard">근무기준설정</a>
+</div>
+
+<!-- 사용자 메뉴 — Figma Shell/사용자 메뉴 (625:766) -->
+<div class="dropdown usermenu" id="usermenu" data-ds="userMenu" role="menu" aria-label="사용자 메뉴" hidden>
+  <dl class="usermenu-info">
+    <div><dt>직급</dt><dd>주무관</dd></div>
+    <div><dt>사번</dt><dd class="num">20190312</dd></div>
+    <div><dt>최근 접속</dt><dd class="num">2026-11-24(화) 18:10</dd></div>
+    <div><dt>접속 IP</dt><dd class="num">192.168.10.24</dd></div>
+  </dl>
+  <hr class="divider">
+  <div class="usermenu-list">
+    <button type="button" class="menu-item" role="menuitem" data-ds="menuItem"><i data-lucide="user"></i>내 정보</button>
+    <button type="button" class="menu-item" role="menuitem" data-ds="menuItem"><i data-lucide="lock"></i>비밀번호 변경</button>
+  </div>
+</div>
+
+<!-- 화면 설정 — Figma 01 홈 · 화면 설정 열림 (210:12982) -->
+<div class="dropdown settings" id="settings" data-ds="settingsPanel" role="dialog" aria-modal="false" aria-labelledby="settingsTitle" hidden>
+  <div class="settings-head"><h2 id="settingsTitle">화면 설정</h2><button type="button" class="icon-btn" data-close aria-label="화면 설정 닫기"><i data-lucide="x"></i></button></div>
+  <fieldset class="settings-group">
+    <legend>테마 컬러</legend>
+    <label class="theme-card" data-ds="themeOption"><span class="swatch swatch-trust-blue"></span><span class="theme-text"><b>A. Trust Blue</b><small>표준형 — 회계 · 재무</small><small>대비 6.7 : 1 · WCAG AA</small></span><input type="radio" name="theme" value="trust-blue" checked></label>
+    <label class="theme-card" data-ds="themeOption"><span class="swatch swatch-calm-teal"></span><span class="theme-text"><b>B. Calm Teal</b><small>장시간형 — 시각 피로 감소</small><small>대비 5.5 : 1 · WCAG AA</small></span><input type="radio" name="theme" value="calm-teal"></label>
+    <label class="theme-card" data-ds="themeOption"><span class="swatch swatch-graphite-indigo"></span><span class="theme-text"><b>C. Graphite Indigo</b><small>고대비형 — 관리자 화면</small><small>대비 7.9 : 1 · WCAG AA</small></span><input type="radio" name="theme" value="graphite-indigo"></label>
+  </fieldset>
+  <fieldset class="settings-group">
+    <legend>화면 모드</legend>
+    <div class="option-row">
+      <label class="option-card" data-ds="modeOption"><input type="radio" name="mode" value="light" checked><span class="mode-thumb mode-light" aria-hidden="true"><i></i><i></i></span><span>밝게</span></label>
+      <label class="option-card" data-ds="modeOption"><input type="radio" name="mode" value="dark"><span class="mode-thumb mode-dark" aria-hidden="true"><i></i><i></i></span><span>어둡게</span></label>
+      <label class="option-card" data-ds="modeOption"><input type="radio" name="mode" value="system"><span class="mode-thumb mode-system" aria-hidden="true"><i></i><i></i></span><span>시스템 설정</span></label>
+    </div>
+  </fieldset>
+  <fieldset class="settings-group">
+    <legend>글자 크기</legend>
+    <div class="option-row">
+      <label class="option-card font-opt" data-ds="modeOption"><input type="radio" name="scale" value="100" checked><b class="fs-100">가</b><small>보통</small><small>100%</small></label>
+      <label class="option-card font-opt" data-ds="modeOption"><input type="radio" name="scale" value="110"><b class="fs-110">가</b><small>크게</small><small>110%</small></label>
+      <label class="option-card font-opt" data-ds="modeOption"><input type="radio" name="scale" value="125"><b class="fs-125">가</b><small>가장 크게</small><small>125%</small></label>
+    </div>
+  </fieldset>
+  <div class="settings-foot">
+    <button type="button" class="btn btn-secondary" data-ds="button" data-ds-variant="secondary" data-settings="reset">초기화</button>
+    <button type="button" class="btn btn-primary" data-ds="button" data-ds-variant="primary" data-settings="apply">적용</button>
+  </div>
+</div>
+
+<!-- 통합 검색 (Ctrl+K) — 마이크로인터랙션 12-C 단축키 호출 · 12-D 최근 검색어 · 12-B 지우기·결과 수 -->
+<div class="modal-backdrop" id="palette" data-ds="commandPalette" hidden>
+  <div class="palette" role="dialog" aria-modal="true" aria-label="통합 검색">
+    <div class="palette-input">
+      <i data-lucide="search"></i>
+      <input type="search" id="paletteInput" placeholder="메뉴·기능·직원 검색 (초성 가능, 예: ㅇㅅㅎㅎ)" autocomplete="off" aria-controls="paletteList">
+      <span class="palette-busy" aria-hidden="true"><i data-lucide="loader-circle"></i></span>
+      <button type="button" class="icon-btn icon-btn-sm palette-clear" aria-label="검색어 지우기" hidden><i data-lucide="x"></i></button>
+      <kbd class="kbd">Esc</kbd>
+    </div>
+    <p class="palette-meta" id="paletteMeta"></p>
+    <ul class="palette-list" id="paletteList" role="listbox"></ul>
+  </div>
+</div>
+
+<!-- 오른쪽 패널 (360) — ALL#_i · 화면 도움말 -->
+<aside class="side-panel" id="alli" data-ds="sidePanel" data-ds-variant="alli" role="dialog" aria-modal="false" aria-labelledby="alliTitle" hidden>
+  <div class="side-head"><span class="alli-mark"><i data-lucide="sparkles"></i></span><h2 id="alliTitle">ALL#_i</h2><kbd class="kbd">Alt+I</kbd><button type="button" class="icon-btn" data-close aria-label="ALL#_i 닫기"><i data-lucide="x"></i></button></div>
+  <div class="side-body">
+    <p class="side-label">현재 화면 데이터 참조</p>
+    <div class="ref-chips" id="alliRefs"></div>
+    <div class="alli-log" id="alliLog" aria-live="polite"></div>
+  </div>
+  <form class="alli-input" id="alliForm">
+    <input type="text" id="alliText" placeholder="ALL#_i 물어보기" aria-label="ALL#_i 에게 질문">
+    <button type="submit" class="icon-btn" aria-label="보내기"><i data-lucide="send"></i></button>
+  </form>
+</aside>
+<aside class="side-panel" id="help" data-ds="sidePanel" data-ds-variant="help" role="dialog" aria-modal="false" aria-labelledby="helpTitle" hidden>
+  <div class="side-head"><i data-lucide="circle-help"></i><h2 id="helpTitle">화면 도움말</h2><button type="button" class="icon-btn" data-close aria-label="화면 도움말 닫기"><i data-lucide="x"></i></button></div>
+  <div class="side-body" id="helpBody"></div>
+</aside>
+
+<!-- 확인창 — 미저장 이탈 -->
+<div class="modal-backdrop" id="confirm" data-ds="dialog" hidden>
+  <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmDesc">
+    <h2 id="confirmTitle">저장하지 않은 변경 사항이 있습니다</h2>
+    <p id="confirmDesc"></p>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-secondary" data-ds="button" data-ds-variant="secondary" data-confirm="stay">계속 편집</button>
+      <button type="button" class="btn btn-danger" data-ds="button" data-ds-variant="danger" data-confirm="leave">저장하지 않고 이동</button>
+    </div>
+  </div>
+</div>

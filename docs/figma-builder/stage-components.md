@@ -89,6 +89,10 @@
 ### 절차
 
 - 컴포넌트 1개당 use_figma 호출 1회 (큰 프레임 한 번에 금지)
+- **상태 케이스는 전부 만든다.** 위 목록의 states 와 design-rules.md 에 적힌 상태를 하나도 빼지 않는다
+- **각 상태 케이스에 상태명 텍스트 라벨을 붙인다** (예: `Default` · `Hover` · `Disabled`)
+  - 라벨은 컴포넌트 세트 바깥, 해당 케이스 위(또는 행 머리)에 둔다 — 세트 안에 넣으면 인스턴스에 따라간다
+  - 라벨 텍스트는 텍스트 스타일 ID 로 적용, 레이어 이름은 `Label/State={상태명}`
 - 레이어 이름: `Component/Variant=...` semantic 네이밍
 - 색·간격·radius·텍스트: setBoundVariable / setTextStyleIdAsync로만
 - setBoundVariable 에 넘기는 변수는 **반드시 `semantic` 컬렉션에서** 찾는다

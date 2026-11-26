@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko" data-dhx-theme="trust-blue" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인사현황(재직기준일) · ALL# 2.0 프로토타입 (1안 KRDS · Trust Blue)</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/components.css">
+<link rel="stylesheet" href="assets/svg.css">
+<link rel="stylesheet" href="assets/concept.css">
+<link rel="stylesheet" href="proto.css">
+</head>
+<body data-screen="hr-status">
+{{shell}}
+<!--page-->
+<div class="title-bar title-bar-crumb" data-ds="titleBar">
+  <nav class="crumb" aria-label="현재 위치"><a href="home.html" data-nav="home" aria-label="홈"><i data-lucide="house"></i></a><i data-lucide="chevron-right"></i><span>인사관리</span><i data-lucide="chevron-right"></i><span>인사현황/통계관리</span><i data-lucide="chevron-right"></i><span>인사현황(재직기준일)</span></nav>
+  <div class="title-main">
+    <h1 class="page-title">인사현황(재직기준일)</h1>
+    <span class="title-fav" data-fav-for="hr-status" role="img" aria-label="즐겨찾기 미등록"><i data-lucide="star"></i></span>
+  </div>
+  <span class="spacer"></span>
+  <button type="button" class="btn btn-ghost" data-ds="button" data-ds-variant="ghost" data-ds-icon="circle-help" data-open="help"><i data-lucide="circle-help"></i>화면 도움말</button>
+</div>
+
+<section class="card search" data-ds="searchSection" aria-label="조회 조건">
+  <form class="search-row" id="searchForm" autocomplete="off" novalidate>
+    <div class="field field-inline" data-ds="field" data-ds-label="재직기준일" data-ds-required="true" data-ix="hr-status-1">
+      <label for="f-date">재직기준일 <em class="req" aria-label="필수">*</em></label>
+      <div class="input-wrap date-input">
+        <input id="f-date" class="input input-date" inputmode="numeric" value="2026-11-17" aria-describedby="f-date-msg" data-cond="재직기준일" required>
+        <span class="date-weekday" id="f-date-wd">(화)</span>
+        <i data-lucide="calendar" class="suffix"></i>
+      </div>
+      <div class="chip-group" role="radiogroup" aria-label="기간 프리셋">
+        <button type="button" class="chip is-selected" data-ds="chip" data-preset="today" aria-pressed="true">오늘</button>
+        <button type="button" class="chip" data-ds="chip" data-preset="month" aria-pressed="false">월말</button>
+        <button type="button" class="chip" data-ds="chip" data-preset="year" aria-pressed="false">연말</button>
+      </div>
+      <p class="field-msg" id="f-date-msg" role="alert"></p>
+    </div>
+    <div class="field field-inline" data-ds="field" data-ds-label="사업장">
+      <label for="f-site">사업장</label>
+      <div class="select-wrap"><select id="f-site" class="select w-180" data-cond="사업장"><option>충남도립대학교</option><option>평생교육원</option></select><i data-lucide="chevron-down" class="suffix"></i></div>
+    </div>
+    <div class="field field-inline" data-ds="field" data-ds-label="부서">
+      <label for="f-dept">부서</label>
+      <div class="input-wrap"><input id="f-dept" class="input w-180" placeholder="전체 (하위 포함)" readonly data-cond="부서"><button type="button" class="suffix-btn" aria-label="부서 선택" data-toggle="detail"><i data-lucide="network"></i></button></div>
+    </div>
+    <div class="field field-inline" data-ds="field" data-ds-label="사원명/사번">
+      <label for="f-name">사원명/사번</label>
+      <div class="input-wrap"><input id="f-name" class="input w-180" placeholder="이름 또는 사번"><i data-lucide="search" class="suffix"></i></div>
+    </div>
+    <span class="spacer"></span>
+    <button type="button" class="btn btn-link btn-detail" data-ds="button" data-ds-variant="link" data-toggle="detail" aria-expanded="false" aria-controls="detailRow"><i data-lucide="sliders-horizontal"></i>상세 조건 <span class="count-badge">2</span><i data-lucide="chevron-down" class="chev"></i></button>
+    <button type="button" class="btn btn-ghost" data-ds="button" data-ds-variant="ghost" data-ds-icon="rotate-ccw" id="resetBtn"><i data-lucide="rotate-ccw"></i>초기화</button>
+    <button type="submit" class="btn btn-primary" data-ds="button" data-ds-variant="primary" data-ds-icon="search" data-action="query" id="queryBtn" data-ix="hr-status-3"><i data-lucide="search"></i><span class="btn-label">조회</span></button>
+  </form>
+  <div class="search-detail" id="detailRow" hidden data-ix="hr-status-2">
+    <div class="field field-inline" data-ds="field" data-ds-label="직급">
+      <span class="label">직급</span>
+      <div class="multi" data-multi="직급" role="group" aria-label="직급 다중 선택">
+        <button type="button" class="chip" data-ds="chip" aria-pressed="false">3급</button><button type="button" class="chip" data-ds="chip" aria-pressed="false">4급</button><button type="button" class="chip" data-ds="chip" aria-pressed="false">5급</button><button type="button" class="chip" data-ds="chip" aria-pressed="false">6급</button><button type="button" class="chip" data-ds="chip" aria-pressed="false">7급</button>
+      </div>
+    </div>
+    <div class="field field-inline" data-ds="field" data-ds-label="직종">
+      <span class="label">직종</span>
+      <div class="multi" data-multi="직종" role="group" aria-label="직종 다중 선택">
+        <button type="button" class="chip is-selected" data-ds="chip" aria-pressed="true">일반직</button><button type="button" class="chip is-selected" data-ds="chip" aria-pressed="true">공무직</button><button type="button" class="chip" data-ds="chip" aria-pressed="false">계약직</button>
+      </div>
+    </div>
+  </div>
+  <div class="applied" data-ds="appliedFilters">
+    <span class="applied-label">적용 조건</span>
+    <div class="applied-chips" id="appliedChips"></div>
+    <span class="spacer"></span>
+    <button type="button" class="btn btn-secondary btn-sm" data-ds="button" data-ds-variant="secondary" data-ds-size="small" data-ds-icon="filter-x" id="clearAll"><i data-lucide="filter-x"></i>모두 해제</button>
+  </div>
+</section>
+
+<div class="status-filter" role="radiogroup" aria-label="재직구분">
+  <span class="label">재직구분</span>
+  <button type="button" class="chip chip-count is-selected" data-ds="chip" data-status="전체" aria-pressed="true">전체 <b>266</b></button>
+  <button type="button" class="chip chip-count" data-ds="chip" data-status="재직" aria-pressed="false">재직 <b>248</b></button>
+  <button type="button" class="chip chip-count" data-ds="chip" data-status="휴직" aria-pressed="false">휴직 <b>12</b></button>
+  <button type="button" class="chip chip-count" data-ds="chip" data-status="파견" aria-pressed="false">파견 <b>6</b></button>
+  <button type="button" class="chip chip-count" data-ds="chip" data-status="퇴직 예정" aria-pressed="false">퇴직 예정 <b>3</b></button>
+</div>
+
+<section class="card grid-card" data-ds="dataGrid" aria-label="인사현황 목록">
+  <div class="grid-toolbar">
+    <div class="tabs" role="tablist" data-ds="tabs" aria-label="정보 구분">
+      <button type="button" class="tab" role="tab" aria-selected="true">기본</button><button type="button" class="tab" role="tab" aria-selected="false" aria-disabled="true" title="시안 범위 밖 — 기본 탭만 그려져 있습니다">가족</button><button type="button" class="tab" role="tab" aria-selected="false" aria-disabled="true" title="시안 범위 밖 — 기본 탭만 그려져 있습니다">상벌</button><button type="button" class="tab" role="tab" aria-selected="false" aria-disabled="true" title="시안 범위 밖 — 기본 탭만 그려져 있습니다">병역</button><button type="button" class="tab" role="tab" aria-selected="false" aria-disabled="true" title="시안 범위 밖 — 기본 탭만 그려져 있습니다">보훈</button><button type="button" class="tab" role="tab" aria-selected="false" aria-disabled="true" title="시안 범위 밖 — 기본 탭만 그려져 있습니다">장애</button><button type="button" class="tab" role="tab" aria-selected="false" aria-disabled="true" title="시안 범위 밖 — 기본 탭만 그려져 있습니다">휴직</button>
+    </div>
+    <span class="grid-total">총 <b id="gridTotal">266</b> 명</span>
+    <span class="grid-hint"><i data-lucide="info"></i>헤더 우클릭: 정렬·틀 고정·숨기기</span>
+    <span class="spacer"></span>
+    <label class="toggle" data-ds="toggle"><input type="checkbox" id="rrnToggle" role="switch"><span class="toggle-track"></span><i data-lucide="lock"></i>주민등록번호 표시</label>
+    <button type="button" class="btn btn-secondary btn-sm" data-ds="button" data-ds-variant="secondary" data-ds-size="small" data-ds-icon="columns-3" id="colBtn" aria-haspopup="menu" aria-expanded="false" data-ix="hr-status-5"><i data-lucide="columns-3"></i>컬럼 설정</button>
+    <span class="count-chip" id="hiddenCount">숨김 2</span>
+    <button type="button" class="btn btn-secondary btn-sm" data-ds="button" data-ds-variant="secondary" data-ds-size="small" data-ds-icon="download" id="excelBtn" data-ix="hr-status-6"><i data-lucide="download"></i><span class="btn-label">엑셀 다운로드</span></button>
+  </div>
+  <div class="bulk-bar" id="bulkBar" data-ds="bulkBar" hidden>
+    <i data-lucide="check"></i><b id="bulkCount">0명 선택됨</b>
+    <span class="spacer"></span><small>Shift+클릭 범위 선택</small>
+    <button type="button" class="text-btn" id="bulkClear">선택 해제</button>
+  </div>
+  <div class="grid-scroll" id="gridScroll">
+    <table class="grid" id="grid" data-ds="grid" data-ix="hr-status-4">
+      <colgroup id="gridCols"></colgroup>
+      <thead><tr id="gridHead"></tr></thead>
+      <tbody id="gridBody"></tbody>
+    </table>
+    <div class="grid-loading" id="gridLoading" hidden><div class="loading-card" data-ds="loadingOverlay"><i data-lucide="loader-circle" class="spin"></i><span>조회 중입니다…</span></div></div>
+  </div>
+  <footer class="grid-foot">
+    <span id="rangeText">1–50 / 266건</span>
+    <button type="button" class="btn btn-secondary btn-sm" data-ds="button" data-ds-variant="secondary" data-ds-size="small"><i data-lucide="chevron-down"></i>50건씩 보기</button>
+    <span class="spacer"></span>
+    <nav class="pagination" data-ds="pagination" id="pager" aria-label="페이지"></nav>
+  </footer>
+</section>
+
+<div class="menu-pop" id="colMenu" role="menu" hidden data-ds="contextMenu"></div>
+<!--/page-->
+{{overlays}}
+<script src="assets/data.js"></script>
+<script src="assets/screens.js"></script>
+<script src="proto.js"></script>
+</body>
+</html>

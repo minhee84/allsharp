@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko" data-dhx-theme="trust-blue" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대시보드 · ALL# 2.0 프로토타입 (1안 KRDS · Trust Blue)</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/components.css">
+<link rel="stylesheet" href="assets/svg.css">
+<link rel="stylesheet" href="assets/concept.css">
+<link rel="stylesheet" href="proto.css">
+</head>
+<body data-screen="home">
+{{shell}}
+<!--page-->
+<div class="title-bar" data-ds="titleBar">
+  <div class="title-main">
+    <h1 class="page-title">대시보드</h1>
+    <span class="title-meta">2026년 11월 17일 (화)</span>
+    <span class="title-asof">기준 <span id="asof">09:00</span>
+      <button type="button" class="icon-btn icon-btn-xs" id="refreshAll" data-ix="home-3" aria-label="위젯 새로고침"><i data-lucide="refresh-cw"></i></button>
+    </span>
+  </div>
+  <span class="spacer"></span>
+  <button type="button" class="btn btn-ghost" data-ds="button" data-ds-variant="ghost" data-ds-icon="circle-help" data-open="help"><i data-lucide="circle-help"></i>화면 도움말</button>
+  <button type="button" class="btn btn-secondary" data-ds="button" data-ds-variant="secondary" data-ds-icon="sliders-horizontal"><i data-lucide="sliders-horizontal"></i>위젯 설정</button>
+</div>
+
+<div class="home-grid">
+  <div class="home-col8">
+    <!-- 오늘 처리할 일 -->
+    <section class="card widget-todo" data-ds="widget" aria-labelledby="w-todo">
+      <header class="card-head">
+        <h2 id="w-todo" class="card-title">오늘 처리할 일</h2><span class="card-sub">기한·지연 순</span>
+        <span class="spacer"></span>
+        <span class="badge" data-ds="badge" data-ds-variant="warning"><i data-lucide="triangle-alert"></i>지연 5건</span>
+        <button type="button" class="btn btn-primary btn-sm" data-ds="button" data-ds-variant="primary" data-ds-size="small" data-ds-icon="inbox"><i data-lucide="inbox"></i>결재함으로 이동</button>
+      </header>
+      <div class="todo-body">
+        <ul class="todo-rail" role="tablist" aria-label="처리할 일 종류" data-ix="home-2">
+          <li><button type="button" class="rail-item is-active" role="tab" aria-selected="true" data-ds="railItem" data-kind="결재 대기">
+            <i data-lucide="inbox"></i><span class="rail-text"><b>결재 대기</b><small>전주 대비 +12</small></span><span class="rail-num"><b data-count="pending">96</b><small>건</small></span><span class="rail-hint">목록 보기 <i data-lucide="chevron-right"></i></span></button></li>
+          <li><button type="button" class="rail-item" role="tab" aria-selected="false" data-ds="railItem" data-ds-variant="danger" data-kind="결재 반려">
+            <i data-lucide="undo-2"></i><span class="rail-text"><b>결재 반려</b><small class="is-danger"><span class="dot"></span>재기안 필요</small></span><span class="rail-num is-danger"><b>5</b><small>건</small></span><span class="rail-hint">목록 보기 <i data-lucide="chevron-right"></i></span></button></li>
+          <li><button type="button" class="rail-item" role="tab" aria-selected="false" data-ds="railItem" data-kind="결재 요청">
+            <i data-lucide="send"></i><span class="rail-text"><b>결재 요청</b><small>진행 중 내 기안</small></span><span class="rail-num"><b>23</b><small>건</small></span><span class="rail-hint">목록 보기 <i data-lucide="chevron-right"></i></span></button></li>
+          <li><button type="button" class="rail-item" role="tab" aria-selected="false" data-ds="railItem" data-kind="지출진행 대기">
+            <i data-lucide="wallet"></i><span class="rail-text"><b>지출진행 대기</b><small class="is-warning"><span class="dot"></span>지연 3건</small></span><span class="rail-num"><b>59</b><small>건</small></span><span class="rail-hint">목록 보기 <i data-lucide="chevron-right"></i></span></button></li>
+          <li><button type="button" class="rail-item" role="tab" aria-selected="false" data-ds="railItem" data-ds-variant="warning" data-kind="초과근무 승인">
+            <i data-lucide="clock-3"></i><span class="rail-text"><b>초과근무 승인</b><small class="is-warning"><span class="dot"></span>오늘 18:00 마감</small></span><span class="rail-num is-warning"><b>4</b><small>건</small></span><span class="rail-hint">목록 보기 <i data-lucide="chevron-right"></i></span></button></li>
+        </ul>
+        <div class="todo-list">
+          <table class="table table-todo" data-ds="dataTable">
+            <colgroup><col class="c-check"><col class="c-kind"><col><col class="c-dept"><col class="c-date"><col class="c-elapsed"><col class="c-status"></colgroup>
+            <thead><tr><th class="col-check"><input type="checkbox" class="checkbox" data-ds="checkbox" aria-label="전체 선택"></th><th>구분</th><th>문서 제목</th><th>기안 부서 · 기안자</th><th class="num">기안일</th><th class="num">경과</th><th>상태</th></tr></thead>
+            <tbody>
+              <tr><td class="col-check"><input type="checkbox" class="checkbox" data-ds="checkbox" aria-label="선택"></td><td class="muted">지출결의</td><td class="doc-title"><span class="ellipsis">정보시스템 유지보수 11월분 지출결의</span><button type="button" class="btn btn-subtle btn-sm" data-ds="button" data-ds-variant="subtle" data-ds-size="small">바로 결재</button></td><td class="muted">정보화지원팀 · 김서연</td><td class="num muted">11.08</td><td class="num elapsed is-warning">9일</td><td><span class="badge" data-ds="badge" data-ds-variant="warning"><i data-lucide="triangle-alert"></i>지연</span></td></tr>
+              <tr><td class="col-check"><input type="checkbox" class="checkbox" data-ds="checkbox" aria-label="선택"></td><td class="muted">지출결의</td><td class="doc-title"><span class="ellipsis">청사 시설관리 용역 대가 지급</span></td><td class="muted">경영지원실 · 이민준</td><td class="num muted">11.09</td><td class="num elapsed is-warning">8일</td><td><span class="badge" data-ds="badge" data-ds-variant="warning"><i data-lucide="triangle-alert"></i>지연</span></td></tr>
+              <tr><td class="col-check"><input type="checkbox" class="checkbox" data-ds="checkbox" aria-label="선택"></td><td class="muted">품의</td><td class="doc-title"><span class="ellipsis">2027 홈페이지 고도화 사전품의</span></td><td class="muted">대외협력팀 · 박지우</td><td class="num muted">11.16</td><td class="num elapsed">1일</td><td><span class="badge" data-ds="badge" data-ds-variant="neutral"><i data-lucide="circle-dot"></i>대기</span></td></tr>
+              <tr><td class="col-check"><input type="checkbox" class="checkbox" data-ds="checkbox" aria-label="선택"></td><td class="muted">휴가</td><td class="doc-title"><span class="ellipsis">연차 · 11.20(금) 1일</span></td><td class="muted">사업운영본부 · 최도윤</td><td class="num muted">11.16</td><td class="num elapsed">1일</td><td><span class="badge" data-ds="badge" data-ds-variant="neutral"><i data-lucide="circle-dot"></i>대기</span></td></tr>
+              <tr><td class="col-check"><input type="checkbox" class="checkbox" data-ds="checkbox" aria-label="선택"></td><td class="muted">출장</td><td class="doc-title"><span class="ellipsis">세종 정부청사 협의 출장</span></td><td class="muted">기획조정실 · 정하은</td><td class="num muted">11.17</td><td class="num elapsed">오늘</td><td><span class="badge" data-ds="badge" data-ds-variant="info"><i data-lucide="info"></i>신규</span></td></tr>
+              <tr><td class="col-check"><input type="checkbox" class="checkbox" data-ds="checkbox" aria-label="선택"></td><td class="muted">초과근무</td><td class="doc-title"><span class="ellipsis">11월 3주차 초과근무 (3명)</span></td><td class="muted">총무팀 · 강서준</td><td class="num muted">11.17</td><td class="num elapsed">오늘</td><td><span class="badge" data-ds="badge" data-ds-variant="info"><i data-lucide="info"></i>신규</span></td></tr>
+            </tbody>
+          </table>
+          <footer class="list-foot"><span id="todoFoot">결재 대기 96건 중 6건 · 지연 우선 정렬</span><span class="spacer"></span><a class="link link-strong" href="#">전체 보기 <i data-lucide="chevron-right"></i></a></footer>
+        </div>
+      </div>
+    </section>
+
+    <!-- 업무 현황 (주제 탭) -->
+    <section class="card widget-work" data-ds="widget" aria-labelledby="w-work">
+      <header class="card-head card-head-tabs">
+        <h2 id="w-work" class="card-title">업무 현황</h2>
+        <div class="tabs" role="tablist" data-ds="tabs" aria-label="업무 주제">
+          <button type="button" class="tab" role="tab" aria-selected="false">결재 <small>124</small></button>
+          <button type="button" class="tab" role="tab" aria-selected="true">재무회계</button>
+          <button type="button" class="tab" role="tab" aria-selected="false">근태</button>
+          <button type="button" class="tab" role="tab" aria-selected="false">개인신청 <small>3</small></button>
+          <button type="button" class="tab" role="tab" aria-selected="false">인사·조직</button>
+        </div>
+        <span class="spacer"></span>
+        <span class="card-sub">기준 2026.11.17 09:00</span><button type="button" class="icon-btn icon-btn-xs" aria-label="업무 현황 새로고침" data-refresh><i data-lucide="refresh-cw"></i></button>
+      </header>
+      <div class="work-body" id="workFinance">
+        <article class="subcard" data-ds="subCard">
+          <header class="subcard-head"><h3>지출진행 대기현황</h3><small>총 59건</small><span class="spacer"></span><a class="link" href="#">지출관리 <i data-lucide="chevron-right"></i></a></header>
+          <ol class="steps" data-ds="stepFlow">
+            <li><span class="step-label">1. 품의</span><span class="step-value"><b>12</b><small>건</small></span></li>
+            <li><span class="step-label">2. 원인행위</span><span class="step-value"><b>17</b><small>건</small></span></li>
+            <li class="is-warning"><span class="step-label">3. 지출결의 <i data-lucide="triangle-alert" aria-label="지연 있음"></i></span><span class="step-value"><b>20</b><small>건</small><em>· 지연 3</em></span></li>
+            <li><span class="step-label">4. 지급명령</span><span class="step-value"><b>10</b><small>건</small></span></li>
+          </ol>
+        </article>
+        <article class="subcard" data-ds="subCard">
+          <header class="subcard-head"><h3>현금 수입·지출 누계</h3><small>단위 천원</small></header>
+          <div class="cash">
+            <div><small>수입</small><b>1,045,000</b></div>
+            <div><small>지출</small><b>786,400</b></div>
+            <div><small>잔액</small><b class="is-link">258,600</b></div>
+          </div>
+          <div class="progress" data-ds="progress" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="수입 대비 지출"><i class="w-75"></i></div>
+          <p class="caption">수입 대비 지출 75.3%</p>
+        </article>
+        <article class="subcard" data-ds="subCard">
+          <header class="subcard-head"><h3>월별 지출현황</h3><small>단위 백만원 · 2026 누계 786.4</small><span class="spacer"></span>
+            <span class="legend"><span class="legend-item"><span class="lg lg-cur"></span>2026</span><span class="legend-item"><span class="lg lg-prev"></span>2025</span><span class="legend-item"><span class="lg lg-prog"></span>진행 중</span></span></header>
+          <div class="bar-chart" id="monthChart" data-ds="barChart" role="img" aria-label="월별 지출현황 2026 대 2025"></div>
+          <p class="caption">11월 진행 중 (11.17 기준) · 12월 집계 전</p>
+        </article>
+        <article class="subcard" data-ds="subCard">
+          <header class="subcard-head"><h3>예산 대비 지출</h3><small>비목별 집행률</small><span class="spacer"></span><span class="legend-mark">경과율 88%</span></header>
+          <ul class="bullet-list" data-ds="bulletChart">
+            <li><span>인건비</span><span class="bullet"><i class="b-79"></i><em class="mark-88"></em></span><b>78.9%</b><small>-9.1%p</small></li>
+            <li><span>운영비</span><span class="bullet"><i class="b-57"></i><em class="mark-88"></em></span><b>56.5%</b><small class="is-warning"><i data-lucide="triangle-alert"></i>-31.5%p</small></li>
+            <li><span>사업비</span><span class="bullet"><i class="b-47"></i><em class="mark-88"></em></span><b>47.3%</b><small class="is-warning"><i data-lucide="triangle-alert"></i>-40.7%p</small></li>
+            <li><span>여비</span><span class="bullet"><i class="b-40"></i><em class="mark-88"></em></span><b>39.6%</b><small class="is-warning"><i data-lucide="triangle-alert"></i>-48.4%p</small></li>
+            <li class="is-total"><span>합계</span><span class="bullet"><i class="b-63"></i><em class="mark-88"></em></span><b>62.9%</b><small class="is-warning"><i data-lucide="triangle-alert"></i>-25.1%p</small></li>
+          </ul>
+          <p class="caption">집행 786,400 / 예산 1,250,000 (천원)</p>
+        </article>
+      </div>
+      <div class="work-body work-empty" id="workOther" hidden><p>시안 범위 밖 — Figma 에는 '재무회계' 탭 내용만 그려져 있습니다.</p></div>
+    </section>
+  </div>
+
+  <div class="home-col4">
+    <!-- 오늘 근태 — Figma 근태 / 오늘 근태 위젯 (617:1135, 상태=근무중 · 폭=기본) -->
+    <section class="card widget-att" data-ds="widget" aria-labelledby="w-att" id="attWidget" data-state="working">
+      <header class="card-head card-head-att">
+        <h2 id="w-att" class="card-title">오늘 근태</h2>
+        <span class="badge" data-ds="badge" data-ds-variant="success" id="attBadge">근무중</span>
+        <span class="card-sub">11.17 (화) · 08시 출근조</span>
+        <span class="spacer"></span><a class="link link-strong" href="#">근태현황 <i data-lucide="chevron-right"></i></a>
+      </header>
+      <div class="att-body">
+        <div class="att-tiles">
+          <div class="att-tile"><small>출근 <i data-lucide="circle-check" class="is-success" id="attInCheck"></i></small><b id="attIn">08:52</b></div>
+          <div class="att-tile"><small><span id="attOutLabel">퇴근 예정</span> <i data-lucide="circle-check" class="is-success" id="attOutCheck"></i></small><b id="attOut" class="is-expected">17:52</b></div>
+          <div class="att-tile"><small>오늘 근무</small><b id="attWork">0:08</b></div>
+        </div>
+        <div class="timeline" aria-hidden="true">
+          <span class="tl-track"><i class="tl-break"></i><i class="tl-plan"></i></span>
+          <span class="tl-labels"><small>08:00</small><small>12:00 휴게</small><small>18:00</small></span>
+        </div>
+        <div class="att-actions" data-ix="home-1">
+          <button type="button" class="att-btn" data-ds="attendanceButton" data-att="in"><i data-lucide="log-in"></i><span>출근</span></button>
+          <button type="button" class="att-btn" data-ds="attendanceButton" data-att="out"><i data-lucide="log-out"></i><span>퇴근</span></button>
+          <button type="button" class="att-btn" data-ds="attendanceButton" data-att="next"><i data-lucide="moon"></i><span>익일퇴근</span></button>
+          <button type="button" class="att-btn" data-ds="attendanceButton" data-att="away"><i data-lucide="coffee"></i><span>외출</span></button>
+          <button type="button" class="att-btn" data-ds="attendanceButton" data-att="back"><i data-lucide="undo-2"></i><span>복귀</span></button>
+          <button type="button" class="att-btn is-reset" data-ds="attendanceButton" data-att="reset" aria-label="근태 기록 초기화"><i data-lucide="rotate-ccw"></i><span>초기화</span></button>
+        </div>
+        <p class="att-warn" id="attWarn" role="status" hidden>출퇴근 허용 IP가 아닙니다. 기록 버튼을 사용할 수 없습니다.</p>
+        <div class="att-meters">
+          <div class="meter"><span>이번 달 초과근무</span><span class="spacer"></span><b>6시간 30분</b><small>/ 한도 48시간</small></div>
+          <div class="progress progress-thin" data-ds="progress" role="progressbar" aria-valuenow="14" aria-valuemin="0" aria-valuemax="100" aria-label="초과근무 한도 사용"><i class="w-14"></i></div>
+          <div class="meter"><span>잔여 연차</span><span class="spacer"></span><b>9.5일</b><small>/ 15일 (사용 5.5)</small></div>
+          <div class="progress progress-thin progress-success" data-ds="progress" role="progressbar" aria-valuenow="37" aria-valuemin="0" aria-valuemax="100" aria-label="연차 사용 5.5일 / 15일"><i class="w-37"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 개인복무 캘린더 -->
+    <section class="card widget-cal" data-ds="widget" aria-labelledby="w-cal">
+      <header class="card-head">
+        <h2 id="w-cal" class="card-title">개인복무</h2><span class="spacer"></span>
+        <span class="legend"><span class="dot dot-leave"></span>휴가 <span class="dot dot-trip"></span>출장 <span class="dot dot-edu"></span>교육</span>
+      </header>
+      <div class="cal-body" data-ds="calendar">
+        <div class="cal-nav">
+          <button type="button" class="icon-btn icon-btn-sm" id="calPrev" aria-label="이전 달"><i data-lucide="chevron-left"></i></button>
+          <b id="calTitle">2026년 11월</b>
+          <button type="button" class="icon-btn icon-btn-sm" id="calNext" aria-label="다음 달"><i data-lucide="chevron-right"></i></button>
+          <span class="spacer"></span>
+          <button type="button" class="btn btn-secondary btn-sm" data-ds="button" data-ds-variant="secondary" data-ds-size="small" id="calToday">오늘</button>
+        </div>
+        <div class="cal-grid" id="calGrid" role="grid" aria-labelledby="calTitle"></div>
+        <div class="upcoming">
+          <p class="upcoming-title">다가오는 일정</p>
+          <ul>
+            <li><span class="num">11.20 (금)</span><span class="tag tag-leave">휴가</span><span>연차 1일 · 결재 완료</span></li>
+            <li><span class="num">11.26 (목)</span><span class="tag tag-trip">출장</span><span>세종 정부청사 협의</span></li>
+            <li><span class="num">11.27 (금)</span><span class="tag tag-edu">교육</span><span>개인정보보호 법정교육</span><span class="spacer"></span><small class="is-warning">8시간 남음</small></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<!--/page-->
+{{overlays}}
+<script src="assets/data.js"></script>
+<script src="assets/screens.js"></script>
+<script src="proto.js"></script>
+</body>
+</html>

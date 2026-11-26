@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ko" data-dhx-theme="trust-blue" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>근무기준설정 · ALL# 2.0 프로토타입 (1안 KRDS · Trust Blue)</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/components.css">
+<link rel="stylesheet" href="assets/svg.css">
+<link rel="stylesheet" href="assets/concept.css">
+<link rel="stylesheet" href="proto.css">
+</head>
+<body data-screen="work-standard">
+{{shell}}
+<!--page-->
+<div class="title-bar title-bar-crumb" data-ds="titleBar">
+  <nav class="crumb" aria-label="현재 위치"><a href="home.html" data-nav="home" aria-label="홈"><i data-lucide="house"></i></a><i data-lucide="chevron-right"></i><span>복무관리</span><i data-lucide="chevron-right"></i><span>복무관리</span><i data-lucide="chevron-right"></i><span>근무기준설정</span></nav>
+  <div class="title-main">
+    <h1 class="page-title">근무기준설정</h1>
+    <span class="title-fav" data-fav-for="work-standard" role="img" aria-label="즐겨찾기 등록됨"><i data-lucide="star"></i></span>
+    <span class="title-desc">사원별 근무조·연차 기준·초과근무 한도를 설정합니다.</span>
+  </div>
+  <span class="spacer"></span>
+  <button type="button" class="btn btn-ghost" data-ds="button" data-ds-variant="ghost" data-ds-icon="circle-help" data-open="help"><i data-lucide="circle-help"></i>화면 도움말</button>
+  <button type="button" class="btn btn-secondary" data-ds="button" data-ds-variant="secondary" data-ds-icon="ellipsis-vertical"><i data-lucide="ellipsis-vertical"></i>더보기</button>
+</div>
+
+<section class="card search" data-ds="searchSection" aria-label="조회 조건">
+  <form class="search-row" id="searchForm" autocomplete="off" novalidate>
+    <div class="field field-inline" data-ds="field" data-ds-label="사업장">
+      <label for="w-site">사업장</label>
+      <div class="select-wrap"><select id="w-site" class="select w-168" data-cond="사업장"><option>충남도립대학교</option><option>평생교육원</option></select><i data-lucide="chevron-down" class="suffix"></i></div>
+    </div>
+    <div class="field field-inline" data-ds="field" data-ds-label="부서">
+      <label for="w-dept">부서</label>
+      <div class="input-wrap"><input id="w-dept" class="input w-180" placeholder="전체 (하위 포함)" readonly><span class="suffix-btn" aria-hidden="true"><i data-lucide="network"></i></span></div>
+    </div>
+    <div class="field field-inline" data-ds="field" data-ds-label="근무조">
+      <label for="w-shift">근무조</label>
+      <div class="select-wrap"><select id="w-shift" class="select w-132" data-cond="근무조"><option>전체</option><option>08시 출근조</option><option>09시 출근조</option><option>자율출퇴근조</option><option>지하상가조</option></select><i data-lucide="chevron-down" class="suffix"></i></div>
+    </div>
+    <div class="field field-inline" data-ds="field" data-ds-label="사원명/사번">
+      <label for="w-name">사원명/사번</label>
+      <div class="input-wrap"><input id="w-name" class="input w-160" placeholder="이름 또는 사번"><i data-lucide="search" class="suffix"></i></div>
+    </div>
+    <span class="spacer"></span>
+    <button type="button" class="btn btn-ghost" data-ds="button" data-ds-variant="ghost" data-ds-icon="rotate-ccw"><i data-lucide="rotate-ccw"></i>초기화</button>
+    <button type="submit" class="btn btn-secondary" data-ds="button" data-ds-variant="secondary" data-ds-icon="search" data-action="query" id="queryBtn"><i data-lucide="search"></i><span class="btn-label">조회</span></button>
+  </form>
+</section>
+
+<div class="ws-split">
+  <section class="card ws-list" data-ds="dataGrid" aria-label="사원 목록">
+    <div class="ws-list-head">
+      <span class="grid-total">사원 <b>267</b> 명</span>
+      <button type="button" class="chip chip-count is-selected" data-ds="chip" aria-pressed="true">전체 <b>267</b></button>
+      <button type="button" class="chip chip-count" data-ds="chip" aria-pressed="false">수정됨 <b id="modCount">1</b></button>
+      <button type="button" class="chip chip-count" data-ds="chip" aria-pressed="false">초과근무 미사용 <b>2</b></button>
+      <span class="spacer"></span>
+      <button type="button" class="btn btn-secondary btn-sm" data-ds="button" data-ds-variant="secondary" data-ds-size="small" data-ds-icon="copy"><i data-lucide="copy"></i>선택 사원에 일괄 적용</button>
+    </div>
+    <div class="grid-scroll">
+      <table class="grid grid-ws" data-ds="grid">
+        <colgroup><col class="wc-check"><col class="wc-code"><col class="wc-name"><col><col class="wc-grade"><col class="wc-shift"><col class="wc-basis"><col class="wc-ot"></colgroup>
+        <thead><tr><th class="col-check"><input type="checkbox" class="checkbox" data-ds="checkbox" aria-label="전체 선택" id="wsAll"></th><th>사원코드</th><th>사원명</th><th>부서</th><th class="center">직급</th><th>근무조</th><th class="center">연차기준</th><th class="center">초과근무</th></tr></thead>
+        <tbody id="wsBody"></tbody>
+      </table>
+    </div>
+    <footer class="grid-foot"><span id="wsRange">1–60 / 267명 · 2명 선택</span><span class="spacer"></span><nav class="pagination" data-ds="pagination" aria-label="페이지"><button type="button" class="pg-arrow" aria-label="이전 페이지" disabled><i data-lucide="chevron-left"></i></button><button type="button" class="pg is-current" aria-current="page">1</button><button type="button" class="pg">2</button><button type="button" class="pg">3</button><button type="button" class="pg">4</button><button type="button" class="pg">5</button><button type="button" class="pg-arrow" aria-label="다음 페이지"><i data-lucide="chevron-right"></i></button></nav></footer>
+  </section>
+
+  <section class="card ws-detail" data-ds="detailForm" aria-labelledby="empName">
+    <header class="ws-person"><span class="avatar avatar-lg">이</span><div><h2 id="empName">이정엽</h2><small>0000 · 산학협력단 · 대표이사</small></div><span class="spacer"></span><span class="badge" data-ds="badge" data-ds-variant="modified" id="modBadgeHead" hidden>수정됨 <b id="modCountHead">0</b></span></header>
+    <div class="ws-detail-body">
+      <nav class="toc" data-ds="sectionNav" aria-label="이 화면의 섹션">
+        <p class="toc-title">이 화면의 섹션</p>
+        <a href="#sec-basic" class="toc-item is-current" data-sec="basic">기본 정보<span class="mod-dot" aria-label="수정됨"></span></a>
+        <a href="#sec-annual" class="toc-item" data-sec="annual">연차 기준<span class="mod-dot" aria-label="수정됨"></span></a>
+        <a href="#sec-shift" class="toc-item" data-sec="shift">교대 지원조<span class="mod-dot" aria-label="수정됨"></span></a>
+        <a href="#sec-ot" class="toc-item" data-sec="ot">초과근무<span class="mod-dot" aria-label="수정됨"></span><i data-lucide="circle-x" class="toc-err" aria-label="오류"></i></a>
+      </nav>
+      <form class="ws-form" id="wsForm" novalidate data-ix="work-standard-3">
+        <fieldset class="form-section" id="sec-basic" data-sec="basic">
+          <legend class="section-title">기본 정보</legend>
+          <div class="form-grid cols-3">
+            <div class="field" data-ds="field" data-ds-label="사업장" data-ds-required="true"><label for="d-site">사업장 <em class="req">*</em></label><div class="select-wrap"><select id="d-site" class="select"><option>충남도립대학교</option><option>평생교육원</option></select><i data-lucide="chevron-down" class="suffix"></i></div></div>
+            <div class="field" data-ds="field" data-ds-label="근무조" data-ds-required="true"><label for="d-shift">근무조 <em class="req">*</em></label><div class="select-wrap"><select id="d-shift" class="select"><option>08시 출근조</option><option>09시 출근조</option><option>자율출퇴근조</option><option>지하상가조</option></select><i data-lucide="chevron-down" class="suffix"></i></div></div>
+            <div class="field" data-ds="field" data-ds-label="근무시간"><label for="d-hours">근무시간</label><input id="d-hours" class="input" readonly value="08:00 ~ 17:00 · 휴게 12:00 ~ 13:00"></div>
+          </div>
+        </fieldset>
+        <fieldset class="form-section" id="sec-annual" data-sec="annual">
+          <legend class="section-title">연차 기준</legend>
+          <div class="form-grid cols-4">
+            <div class="field" data-ds="field" data-ds-label="연차산정기준" data-ds-required="true"><label for="d-basis">연차산정기준 <em class="req">*</em></label><div class="select-wrap"><select id="d-basis" class="select"><option>회계연도</option><option>입사일</option></select><i data-lucide="chevron-down" class="suffix"></i></div></div>
+            <div class="field" data-ds="field" data-ds-label="연차산정기준일" data-ds-required="true"><label for="d-basedate">연차산정기준일 <em class="req">*</em></label><div class="input-wrap"><input id="d-basedate" class="input" value="2020-01-04" inputmode="numeric"><i data-lucide="calendar" class="suffix"></i></div></div>
+            <div class="field" data-ds="field" data-ds-label="휴가구분" data-ds-required="true"><label for="d-leave">휴가구분 <em class="req">*</em></label><div class="select-wrap"><select id="d-leave" class="select"><option>연차</option></select><i data-lucide="chevron-down" class="suffix"></i></div></div>
+            <div class="field" data-ds="field" data-ds-label="주 시작 요일"><label for="d-week">주 시작 요일</label><div class="select-wrap"><select id="d-week" class="select"><option>기본설정 (월요일)</option></select><i data-lucide="chevron-down" class="suffix"></i></div></div>
+          </div>
+        </fieldset>
+        <fieldset class="form-section" id="sec-shift" data-sec="shift">
+          <legend class="section-title">교대 지원조</legend>
+          <div class="form-grid cols-3">
+            <div class="field" data-ds="field" data-ds-label="평일 교대지원조" data-ds-required="true"><label for="d-wk">평일 교대지원조 <em class="req">*</em></label><div class="select-wrap"><select id="d-wk" class="select"><option>감독자</option><option>사무직</option></select><i data-lucide="chevron-down" class="suffix"></i></div></div>
+            <div class="field" data-ds="field" data-ds-label="휴일 교대지원조" data-ds-required="true"><label for="d-hd">휴일 교대지원조 <em class="req">*</em></label><div class="select-wrap"><select id="d-hd" class="select"><option>사무직</option><option>감독자</option></select><i data-lucide="chevron-down" class="suffix"></i></div></div>
+          </div>
+        </fieldset>
+        <fieldset class="form-section" id="sec-ot" data-sec="ot">
+          <legend class="section-title">초과근무<span class="spacer"></span>
+            <label class="toggle toggle-end" data-ds="toggle" data-ix="work-standard-2">사용<input type="checkbox" id="otUse" role="switch" checked aria-controls="otFields"><span class="toggle-track"></span></label>
+          </legend>
+          <div class="ot-fields" id="otFields" data-ix="work-standard-1">
+            <div class="ot-row">
+              <span class="ot-label">주 한도</span>
+              <input class="input input-num" data-time="h" value="52" aria-label="주 한도 시간"><span class="unit">시간</span>
+              <input class="input input-num input-min" data-time="m" value="00" aria-label="주 한도 분"><span class="unit">분</span>
+              <label class="check" data-ds="checkbox"><input type="checkbox" class="checkbox">제한 없음</label>
+            </div>
+            <div class="ot-row ot-sub"><label class="check" data-ds="checkbox"><input type="checkbox" class="checkbox">주 근무시간에 초과근무 포함</label></div>
+            <div class="ot-row">
+              <span class="ot-label">월 한도</span>
+              <input class="input input-num" data-time="h" value="60" aria-label="월 한도 시간"><span class="unit">시간</span>
+              <input class="input input-num input-min" data-time="m" value="75" aria-label="월 한도 분"><span class="unit">분</span>
+              <label class="check" data-ds="checkbox"><input type="checkbox" class="checkbox">제한 없음</label>
+              <p class="field-msg inline-msg" role="alert"></p>
+            </div>
+            <div class="ot-row">
+              <span class="ot-label">연 한도</span>
+              <input class="input input-num" data-time="h" value="140" aria-label="연 한도 시간"><span class="unit">시간</span>
+              <input class="input input-num input-min" data-time="m" value="00" aria-label="연 한도 분"><span class="unit">분</span>
+              <label class="check" data-ds="checkbox"><input type="checkbox" class="checkbox">제한 없음</label>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+    </div>
+    <footer class="save-bar" data-ds="saveBar" data-ix="work-standard-4">
+      <span class="badge" data-ds="badge" data-ds-variant="danger" id="errBadge"><i data-lucide="circle-x"></i>오류 <b id="errCount">1</b>건</span>
+      <span class="badge" data-ds="badge" data-ds-variant="modified" id="modBadge" hidden>변경 <b id="chgCount">0</b>건</span>
+      <small id="saveHint">오류를 고친 뒤 저장할 수 있습니다.</small>
+      <span class="spacer"></span>
+      <button type="button" class="btn btn-ghost" data-ds="button" data-ds-variant="ghost" data-ds-icon="undo-2" id="revertBtn"><i data-lucide="undo-2"></i>변경 취소</button>
+      <button type="button" class="btn btn-primary" data-ds="button" data-ds-variant="primary" data-ds-icon="save" id="saveBtn"><i data-lucide="save"></i><span class="btn-label">저장</span></button>
+    </footer>
+  </section>
+</div>
+<!--/page-->
+{{overlays}}
+<script src="assets/data.js"></script>
+<script src="assets/screens.js"></script>
+<script src="proto.js"></script>
+</body>
+</html>

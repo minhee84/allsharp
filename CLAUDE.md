@@ -116,6 +116,7 @@ design/
 ├── 02b-concepts/          ← Phase 2b
 │   ├── shared/            (tokens.base.css · data.js — 세 안 공통)
 │   ├── A/ B/ C/           (concept.css + 4화면 HTML + index.html)
+│   ├── A-krds/ C-global-erp/   (게이트 밖 탐색 시안 · A-krds/figma-captures 는 1안 Figma 캡처 · 사용자가 만든 시안은 레퍼런스 폴더가 아니라 여기)
 │   ├── compare.html · concept-review.md
 │   └── concept-selection.md  (사용자 선택 후 · 게이트 2b)
 │
@@ -137,10 +138,15 @@ design/
 │   ├── fix-list.md             (audit FAIL 시만 생성)
 │   └── screenshots/            (이미지까지 채워진 완성본)
 │
-├── 05-prototype/          ← 요청 시 (html/{안}/ · figma/prototype-map.md)
+├── 05-prototype/          ← 요청 시 (figma/prototype-map.md)
 │
 └── assets/                ← 이미지 라이브러리 (사람이 채운다 · 에이전트 생성 금지)
     └── characters/        (§I 표의 `파일` 열이 가리키는 곳 · check-assets.mjs 가 대조)
+
+prototype/                 ← HTML 프로토타입 (요청 시 · 저장소 최상위)
+└── {안 소문자}/           (4화면 + proto.js · proto.css · assets/ · ds/ · README.txt · manifest.json)
+                           폴더 하나로 독립 실행 → 사용자가 폴더째 압축해 공유
+                           ds/ (tokens.json · components.json) = 디자인시스템 · 스토리북 입력
 ```
 
 ---
@@ -153,6 +159,10 @@ design/
 - **Phase 순서 건너뛰기 금지** (1 → 2 → 2b → 3 → 4 순차)
 - **concept-selection.md (`status: selected`) 없이 Phase 3 진입 금지 · 사용자 선택 없이 이 파일 작성 금지**
 - **프로토타입은 사용자가 요청할 때만 만든다**
+- **HTML 프로토타입은 `prototype/{안}/` 에만 두고, 그 폴더만 압축해도 열리게 만든다** (폴더 밖 경로 · CDN 등 외부 요청 금지 · `file://` 로 동작)
+- **HTML 프로토타입 글꼴은 Pretendard GOV 굵기별 정적 subset(400·500·600·700)을 먼저, 가변 폰트는 대체용으로만** — 순서는 `ds/tokens.json` 의 `base.font.family` 에서 정한다 (작은 글자 선명도)
+- **HTML 프로토타입의 SVG 는 파일이 아니라 CSS 코드로 쓴다** — URL 인코딩한 `url("data:image/svg+xml,…")` 를 `assets/svg.css` 에 (단색 아이콘은 mask-image + currentColor). `.svg` 파일 · `<img src="*.svg">` · JS 주입 금지
+- **HTML 프로토타입은 디자인시스템 · 스토리북의 원재료로 만든다** — 토큰은 `--ds-*` (base + theme 세트, `ds/tokens.json` 원본), 반복 패턴은 `data-ds` 경계 + `ds/components.json`, tokens.css 밖 색 리터럴 · 인라인 style 금지 (근거: allsharp-v2 디자인시스템 자동화 워크플로우 슬라이드)
 - **게이트 실패 시 다음 Phase 진입 금지**
 - **design/03-design-rules/design-rules.md 는 유일한 규칙 SSOT**
 - **Figma 파일은 사용자가 만든 것만 사용한다** (에이전트가 새 파일 생성 금지)
@@ -172,10 +182,20 @@ design/
   - 더 나은 UX로 보여도 임의로 넣지 않고, 결과 보고에 '제안' 목록으로만 적는다
   - 문구도 같다: 새 카피·설명문을 지어내지 않고 출처의 표현을 쓴다
 - **Figma 노드 생성·수정은 docs/figma-layout-safety.md 를 따른다** (인스턴스 rescale 금지 → Size 변형 · strokesIncludedInLayout=false · 레이아웃 래퍼 clip 금지 · 반투명은 alpha 변수 · 끝내기 전 구조 검사 4종 · 재설계 시 기존 노드 이동·복제 대신 새로 생성 · 앱에서만 깨지면 같은 노드 반복 패치 금지 → 재생성. 서버 스크린샷만으로 판단 금지)
+- **컴포넌트를 만들 때는 상태 케이스를 모두 만들고, 각 케이스에 상태명을 텍스트로 적는다**
+  - 그 컴포넌트에 해당하는 상태를 빠짐없이 만든다 (예: Default · Hover · Focus · Pressed · Selected · Disabled · Error · Loading)
+  - 상태명은 각 케이스 옆(위)에 텍스트 라벨로 적는다. Figma 는 variant 속성(`State=Hover`)과 별개로 라벨 텍스트를 둔다
+  - 라벨은 컴포넌트 세트 **바깥**에 둔다 (인스턴스에 라벨이 따라가지 않게) · 텍스트 스타일로 적용
+  - HTML 시안·preview.html 의 컴포넌트 목록도 같다 (상태별 케이스 + 상태명 캡션)
 - **일반 컨테이너는 내용을 감싼다 (세로 HUG).** 고정 높이는 선언된 컴포넌트와 실제 클리핑·스크롤이 설정된 viewport만 허용 (check-layout.mjs 검사)
 - **화면 이미지는 design-rules.md §I 표가 가리키는 `design/assets/characters/` 파일만 쓴다** (이미지 생성·외부 URL 금지)
 - **아이콘은 lucide 이름으로 적고 CDN 에서 받는다** (손으로 그리지 않는다 · 버전 고정)
 - **이미지 슬롯을 빈 채로 두고 Phase 4 를 끝내지 않는다** (게이트 4에서 FAIL)
+- **디자인에 쓰는 모든 요소는 상업적 이용이 허용된 것만 쓴다** (저작권·라이선스 위반 금지)
+  - 대상: 폰트 · 아이콘 · 이미지 · 일러스트 · 템플릿 · UI 키트 · 코드 라이브러리 · 문구
+  - 라이선스를 확인할 수 없거나 비상업·개인용 한정이면 쓰지 않고 사용자에게 묻는다
+  - 레퍼런스 캡처 속 로고 · 그래픽 · 일러스트 · 고유 문구는 시안에 옮기지 않는다 (패턴 분석에만 쓴다)
+  - 새 외부 요소를 들여오면 이름 · 출처 · 라이선스를 NOTICE.md 에 적는다
 - **각 에이전트는 자기 담당 폴더 외 편집 금지**
 - **사용자 승인 없이 다음 Phase로 자동 진행 금지**
 

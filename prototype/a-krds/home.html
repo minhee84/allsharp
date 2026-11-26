@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ko" data-dhx-theme="trust-blue" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대시보드 · ALL# 2.0 프로토타입 (1안 KRDS · Trust Blue)</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/components.css">
+<link rel="stylesheet" href="assets/svg.css">
+<link rel="stylesheet" href="assets/concept.css">
+<link rel="stylesheet" href="proto.css">
+</head>
+<body data-screen="home">
+<div class="app" id="app">
+  <header class="gnb" data-ds="gnb">
+    <a class="gnb-brand" href="home.html" data-nav="home" aria-label="ALL# 대시보드로 이동">
+      <span class="bi" role="img" aria-label="ALL#(올샵)"></span>
+    </a>
+    <button type="button" class="gnb-org" data-ds="orgSwitcher" aria-label="기관 선택: 충남도립대학교"><i class="icon i-building-2" aria-hidden="true"></i><span>충남도립대학교</span><i class="icon i-chevron-down" aria-hidden="true"></i></button>
+    <button type="button" class="gnb-search" data-ds="globalSearch" data-open="palette" data-ix="home-4" aria-haspopup="dialog">
+      <i class="icon i-search" aria-hidden="true"></i><span>메뉴·기능·직원 검색 (초성 가능, 예: ㅇㅅㅎㅎ)</span>
+      <span class="kbd-group"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">K</kbd></span>
+    </button>
+    <span class="spacer"></span>
+    <div class="gnb-attendance" data-ds="attendanceSummary">
+      <span class="badge" data-ds="badge" data-ds-variant="success"><i class="icon i-circle-check" aria-hidden="true"></i>근무 중</span>
+      <span class="gnb-att-time"><small>출근</small><b>08:52</b></span>
+      <button type="button" class="btn btn-secondary btn-sm" data-ds="button" data-ds-variant="secondary" data-ds-size="small" data-ds-icon="log-out" title="GNB 출퇴근 상태 연동은 시안 확정 뒤 작업 (홈 '오늘 근태'에서 동작)"><i class="icon i-log-out" aria-hidden="true"></i>퇴근</button>
+    </div>
+    <div class="gnb-session" title="자동 로그아웃까지 남은 시간"><i class="icon i-clock-3" aria-hidden="true"></i><small>세션</small><b id="sessionLeft">59:40</b></div>
+    <span class="vr"></span>
+    <div class="gnb-tools">
+      <button type="button" class="icon-btn" data-ds="iconButton" aria-label="즐겨찾기"><i class="icon i-star" aria-hidden="true"></i></button>
+      <button type="button" class="icon-btn has-dot" data-ds="iconButton" aria-label="알림 (새 알림 있음)"><i class="icon i-bell" aria-hidden="true"></i></button>
+      <button type="button" class="icon-btn" data-ds="iconButton" aria-label="매뉴얼"><i class="icon i-book-open" aria-hidden="true"></i></button>
+      <button type="button" class="icon-btn" data-ds="iconButton" aria-label="지원요청"><i class="icon i-headphones" aria-hidden="true"></i></button>
+      <button type="button" class="icon-btn" data-ds="iconButton" data-open="settings" aria-haspopup="dialog" aria-expanded="false" aria-label="화면 설정"><i class="icon i-sliders-horizontal" aria-hidden="true"></i></button>
+    </div>
+    <span class="vr"></span>
+    <button type="button" class="gnb-user" data-ds="userButton" data-open="usermenu" aria-haspopup="menu" aria-expanded="false" aria-label="사용자 메뉴">
+      <span class="avatar">관</span>
+      <span class="gnb-user-name"><b>관리자3</b><small>사업기획팀</small></span>
+      <i class="icon i-chevron-down chev" aria-hidden="true"></i>
+    </button>
+    <a class="icon-btn" href="login.html" data-nav="login" data-ds="iconButton" aria-label="로그아웃"><i class="icon i-power" aria-hidden="true"></i></a>
+  </header>
+
+  <div class="body">
+    <nav class="lnb" id="lnb" data-ds="lnb" aria-label="주 메뉴">
+      <ul class="lnb-menu">
+        <li><a class="lnb-item" href="home.html" data-ds="lnbItem" data-nav="home" data-for="home" aria-current="page"><i class="icon i-house" aria-hidden="true"></i><span>대시보드</span></a></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem" data-flyout="fly-hr" data-for="hr-status" aria-expanded="false"><i class="icon i-users" aria-hidden="true"></i><span>인사관리</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-wallet" aria-hidden="true"></i><span>급여관리</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem" data-flyout="fly-work" data-for="work-standard" aria-expanded="false"><i class="icon i-clock" aria-hidden="true"></i><span>복무관리</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-chart-pie" aria-hidden="true"></i><span>예산회계</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-calculator" aria-hidden="true"></i><span>재무회계</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-file-check" aria-hidden="true"></i><span>회계결산</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-box" aria-hidden="true"></i><span>자산관리</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-briefcase" aria-hidden="true"></i><span>물품관리</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-file-text" aria-hidden="true"></i><span>세무관리</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-building" aria-hidden="true"></i><span>총무관리</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-network" aria-hidden="true"></i><span>e나라도움연계</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-settings-2" aria-hidden="true"></i><span>시스템관리</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-monitor" aria-hidden="true"></i><span>모니터링</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-award" aria-hidden="true"></i><span>평가관리</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
+      </ul>
+      <div class="lnb-ai">
+        <button type="button" class="alli-btn" data-ds="alliButton" data-open="alli" data-ix="home-5" aria-haspopup="dialog" aria-label="ALL#_i 물어보기 (Alt+I)">
+          <span class="alli-mark"><i class="icon i-sparkles" aria-hidden="true"></i></span><span class="alli-label">ALL#_i 물어보기</span><kbd class="kbd kbd-ai">Alt+I</kbd>
+        </button>
+      </div>
+      <button type="button" class="lnb-collapse" data-ds="lnbCollapse" id="lnbCollapse" aria-pressed="false"><i class="icon i-panel-left-close" aria-hidden="true"></i><span>메뉴 접기</span></button>
+    </nav>
+
+    <main class="main">
+      <div class="mdi" data-ds="mdiTabs" role="tablist" aria-label="열린 화면">
+        <div class="mdi-tab is-fixed" data-ds="mdiTab" data-tab="home" data-for="home" aria-current="page" role="presentation">
+          <a class="mdi-label" href="home.html" data-nav="home" role="tab">대시보드</a>
+        </div>
+        <div class="mdi-tab" data-ds="mdiTab" data-tab="hr-status" data-for="hr-status" role="presentation">
+          <button type="button" class="mdi-fav" aria-pressed="false" aria-label="즐겨찾기 등록"><i class="icon i-star" aria-hidden="true"></i></button><span class="mdi-div"></span>
+          <a class="mdi-label" href="hr-status.html" data-nav="hr-status" role="tab"><span class="dirty-dot" aria-label="저장 안 됨"></span>인사현황(재직기준일)</a>
+          <button type="button" class="mdi-close" aria-label="인사현황(재직기준일) 닫기"><i class="icon i-x" aria-hidden="true"></i></button>
+        </div>
+        <div class="mdi-tab" data-ds="mdiTab" data-tab="work-standard" data-for="work-standard" role="presentation">
+          <button type="button" class="mdi-fav" aria-pressed="true" aria-label="즐겨찾기 해제"><i class="icon i-star" aria-hidden="true"></i></button><span class="mdi-div"></span>
+          <a class="mdi-label" href="work-standard.html" data-nav="work-standard" role="tab"><span class="dirty-dot" aria-label="저장 안 됨"></span>근무기준설정</a>
+          <button type="button" class="mdi-close" aria-label="근무기준설정 닫기"><i class="icon i-x" aria-hidden="true"></i></button>
+        </div>
+        <span class="spacer"></span>
+        <div class="mdi-actions">
+          <span class="mdi-count" title="열린 화면 3개"><i class="icon i-copy" aria-hidden="true"></i><b id="tabCount">3</b></span>
+          <button type="button" class="mdi-settings" aria-label="탭 설정"><i class="icon i-settings-2" aria-hidden="true"></i></button>
+        </div>
+      </div>
+      <div class="page" id="page">
+<div class="title-bar" data-ds="titleBar">
+  <div class="title-main">
+    <h1 class="page-title">대시보드</h1>
+    <span class="title-meta">2026년 11월 17일 (화)</span>
+    <span class="title-asof">기준 <span id="asof">09:00</span>
+      <button type="button" class="icon-btn icon-btn-xs" id="refreshAll" data-ix="home-3" aria-label="위젯 새로고침"><i class="icon i-refresh-cw" aria-hidden="true"></i></button>
+    </span>
+  </div>
+  <span class="spacer"></span>
+  <button type="button" class="btn btn-ghost" data-ds="button" data-ds-variant="ghost" data-ds-icon="circle-help" data-open="help"><i class="icon i-circle-help" aria-hidden="true"></i>화면 도움말</button>
+  <button type="button" class="btn btn-secondary" data-ds="button" data-ds-variant="secondary" data-ds-icon="sliders-horizontal"><i class="icon i-sliders-horizontal" aria-hidden="true"></i>위젯 설정</button>
+</div>
+
+<div class="home-grid">
+  <div class="home-col8">
+    <!-- 오늘 처리할 일 -->
+    <section class="card widget-todo" data-ds="widget" aria-labelledby="w-todo">
+      <header class="card-head">
+        <h2 id="w-todo" class="card-title">오늘 처리할 일</h2><span class="card-sub">기한·지연 순</span>
+        <span class="spacer"></span>
+        <span class="badge" data-ds="badge" data-ds-variant="warning"><i class="icon i-triangle-alert" aria-hidden="true"></i>지연 5건</span>
+        <button type="button" class="btn btn-primary btn-sm" data-ds="button" data-ds-variant="primary" data-ds-size="small" data-ds-icon="inbox"><i class="icon i-inbox" aria-hidden="true"></i>결재함으로 이동</button>
+      </header>
+      <div class="todo-body">
+        <ul class="todo-rail" role="tablist" aria-label="처리할 일 종류" data-ix="home-2">
+          <li><button type="button" class="rail-item is-active" role="tab" aria-selected="true" data-ds="railItem" data-kind="결재 대기">
+            <i class="icon i-inbox" aria-hidden="true"></i><span class="rail-text"><b>결재 대기</b><small>전주 대비 +12</small></span><span class="rail-num"><b data-count="pending">96</b><small>건</small></span><span class="rail-hint">목록 보기 <i class="icon i-chevron-right" aria-hidden="true"></i></span></button></li>
+          <li><button type="button" class="rail-item" role="tab" aria-selected="false" data-ds="railItem" data-ds-variant="danger" data-kind="결재 반려">
+            <i class="icon i-undo-2" aria-hidden="true"></i><span class="rail-text"><b>결재 반려</b><small class="is-danger"><span class="dot"></span>재기안 필요</small></span><span class="rail-num is-danger"><b>5</b><small>건</small></span><span class="rail-hint">목록 보기 <i class="icon i-chevron-right" aria-hidden="true"></i></span></button></li>
+          <li><button type="button" class="rail-item" role="tab" aria-selected="false" data-ds="railItem" data-kind="결재 요청">
+            <i class="icon i-send" aria-hidden="true"></i><span class="rail-text"><b>결재 요청</b><small>진행 중 내 기안</small></span><span class="rail-num"><b>23</b><small>건</small></span><span class="rail-hint">목록 보기 <i class="icon i-chevron-right" aria-hidden="true"></i></span></button></li>
+          <li><button type="button" class="rail-item" role="tab" aria-selected="false" data-ds="railItem" data-kind="지출진행 대기">
+            <i class="icon i-wallet" aria-hidden="true"></i><span class="rail-text"><b>지출진행 대기</b><small class="is-warning"><span class="dot"></span>지연 3건</small></span><span class="rail-num"><b>59</b><small>건</small></span><span class="rail-hint">목록 보기 <i class="icon i-chevron-right" aria-hidden="true"></i></span></button></li>
+          <li><button type="button" class="rail-item" role="tab" aria-selected="false" data-ds="railItem" data-ds-variant="warning" data-kind="초과근무 승인">
+            <i class="icon i-clock-3" aria-hidden="true"></i><span class="rail-text"><b>초과근무 승인</b><small class="is-warning"><span class="dot"></span>오늘 18:00 마감</small></span><span class="rail-num is-warning"><b>4</b><small>건</small></span><span class="rail-hint">목록 보기 <i class="icon i-chevron-right" aria-hidden="true"></i></span></button></li>
+        </ul>
+        <div class="todo-list">
+          <table class="table table-todo" data-ds="dataTable">
+            <colgroup><col class="c-check"><col class="c-kind"><col><col class="c-dept"><col class="c-date"><col class="c-elapsed"><col class="c-status"></colgroup>
+            <thead><tr><th class="col-check"><input type="checkbox" class="checkbox" data-ds="checkbox" aria-label="전체 선택"></th><th>구분</th><th>문서 제목</th><th>기안 부서 · 기안자</th><th class="num">기안일</th><th class="num">경과</th><th>상태</th></tr></thead>
+            <tbody>
+              <tr><td class="col-check"><input type="checkbox" class="checkbox" data-ds="checkbox" aria-label="선택"></td><td class="muted">지출결의</td><td class="doc-title"><span class="ellipsis">정보시스템 유지보수 11월분 지출결의</span><button type="button" class="btn btn-subtle btn-sm" data-ds="button" data-ds-variant="subtle" data-ds-size="small">바로 결재</button></td><td class="muted">정보화지원팀 · 김서연</td><td class="num muted">11.08</td><td class="num elapsed is-warning">9일</td><td><span class="badge" data-ds="badge" data-ds-variant="warning"><i class="icon i-triangle-alert" aria-hidden="true"></i>지연</span></td></tr>
+              <tr><td class="col-check"><input type="checkbox" class="checkbox" data-ds="checkbox" aria-label="선택"></td><td class="muted">지출결의</td><td class="doc-title"><span class="ellipsis">청사 시설관리 용역 대가 지급</span></td><td class="muted">경영지원실 · 이민준</td><td class="num muted">11.09</td><td class="num elapsed is-warning">8일</td><td><span class="badge" data-ds="badge" data-ds-variant="warning"><i class="icon i-triangle-alert" aria-hidden="true"></i>지연</span></td></tr>
+              <tr><td class="col-check"><input type="checkbox" class="checkbox" data-ds="checkbox" aria-label="선택"></td><td class="muted">품의</td><td class="doc-title"><span class="ellipsis">2027 홈페이지 고도화 사전품의</span></td><td class="muted">대외협력팀 · 박지우</td><td class="num muted">11.16</td><td class="num elapsed">1일</td><td><span class="badge" data-ds="badge" data-ds-variant="neutral"><i class="icon i-circle-dot" aria-hidden="true"></i>대기</span></td></tr>
+              <tr><td class="col-check"><input type="checkbox" class="checkbox" data-ds="checkbox" aria-label="선택"></td><td class="muted">휴가</td><td class="doc-title"><span class="ellipsis">연차 · 11.20(금) 1일</span></td><td class="muted">사업운영본부 · 최도윤</td><td class="num muted">11.16</td><td class="num elapsed">1일</td><td><span class="badge" data-ds="badge" data-ds-variant="neutral"><i class="icon i-circle-dot" aria-hidden="true"></i>대기</span></td></tr>
+              <tr><td class="col-check"><input type="checkbox" class="checkbox" data-ds="checkbox" aria-label="선택"></td><td class="muted">출장</td><td class="doc-title"><span class="ellipsis">세종 정부청사 협의 출장</span></td><td class="muted">기획조정실 · 정하은</td><td class="num muted">11.17</td><td class="num elapsed">오늘</td><td><span class="badge" data-ds="badge" data-ds-variant="info"><i class="icon i-info" aria-hidden="true"></i>신규</span></td></tr>
+              <tr><td class="col-check"><input type="checkbox" class="checkbox" data-ds="checkbox" aria-label="선택"></td><td class="muted">초과근무</td><td class="doc-title"><span class="ellipsis">11월 3주차 초과근무 (3명)</span></td><td class="muted">총무팀 · 강서준</td><td class="num muted">11.17</td><td class="num elapsed">오늘</td><td><span class="badge" data-ds="badge" data-ds-variant="info"><i class="icon i-info" aria-hidden="true"></i>신규</span></td></tr>
+            </tbody>
+          </table>
+          <footer class="list-foot"><span id="todoFoot">결재 대기 96건 중 6건 · 지연 우선 정렬</span><span class="spacer"></span><a class="link link-strong" href="#">전체 보기 <i class="icon i-chevron-right" aria-hidden="true"></i></a></footer>
+        </div>
+      </div>
+    </section>
+
+    <!-- 업무 현황 (주제 탭) -->
+    <section class="card widget-work" data-ds="widget" aria-labelledby="w-work">
+      <header class="card-head card-head-tabs">
+        <h2 id="w-work" class="card-title">업무 현황</h2>
+        <div class="tabs" role="tablist" data-ds="tabs" aria-label="업무 주제">
+          <button type="button" class="tab" role="tab" aria-selected="false">결재 <small>124</small></button>
+          <button type="button" class="tab" role="tab" aria-selected="true">재무회계</button>
+          <button type="button" class="tab" role="tab" aria-selected="false">근태</button>
+          <button type="button" class="tab" role="tab" aria-selected="false">개인신청 <small>3</small></button>
+          <button type="button" class="tab" role="tab" aria-selected="false">인사·조직</button>
+        </div>
+        <span class="spacer"></span>
+        <span class="card-sub">기준 2026.11.17 09:00</span><button type="button" class="icon-btn icon-btn-xs" aria-label="업무 현황 새로고침" data-refresh><i class="icon i-refresh-cw" aria-hidden="true"></i></button>
+      </header>
+      <div class="work-body" id="workFinance">
+        <article class="subcard" data-ds="subCard">
+          <header class="subcard-head"><h3>지출진행 대기현황</h3><small>총 59건</small><span class="spacer"></span><a class="link" href="#">지출관리 <i class="icon i-chevron-right" aria-hidden="true"></i></a></header>
+          <ol class="steps" data-ds="stepFlow">
+            <li><span class="step-label">1. 품의</span><span class="step-value"><b>12</b><small>건</small></span></li>
+            <li><span class="step-label">2. 원인행위</span><span class="step-value"><b>17</b><small>건</small></span></li>
+            <li class="is-warning"><span class="step-label">3. 지출결의 <i class="icon i-triangle-alert" role="img" aria-label="지연 있음"></i></span><span class="step-value"><b>20</b><small>건</small><em>· 지연 3</em></span></li>
+            <li><span class="step-label">4. 지급명령</span><span class="step-value"><b>10</b><small>건</small></span></li>
+          </ol>
+        </article>
+        <article class="subcard" data-ds="subCard">
+          <header class="subcard-head"><h3>현금 수입·지출 누계</h3><small>단위 천원</small></header>
+          <div class="cash">
+            <div><small>수입</small><b>1,045,000</b></div>
+            <div><small>지출</small><b>786,400</b></div>
+            <div><small>잔액</small><b class="is-link">258,600</b></div>
+          </div>
+          <div class="progress" data-ds="progress" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="수입 대비 지출"><i class="w-75"></i></div>
+          <p class="caption">수입 대비 지출 75.3%</p>
+        </article>
+        <article class="subcard" data-ds="subCard">
+          <header class="subcard-head"><h3>월별 지출현황</h3><small>단위 백만원 · 2026 누계 786.4</small><span class="spacer"></span>
+            <span class="legend"><span class="legend-item"><span class="lg lg-cur"></span>2026</span><span class="legend-item"><span class="lg lg-prev"></span>2025</span><span class="legend-item"><span class="lg lg-prog"></span>진행 중</span></span></header>
+          <div class="bar-chart" id="monthChart" data-ds="barChart" role="img" aria-label="월별 지출현황 2026 대 2025"></div>
+          <p class="caption">11월 진행 중 (11.17 기준) · 12월 집계 전</p>
+        </article>
+        <article class="subcard" data-ds="subCard">
+          <header class="subcard-head"><h3>예산 대비 지출</h3><small>비목별 집행률</small><span class="spacer"></span><span class="legend-mark">경과율 88%</span></header>
+          <ul class="bullet-list" data-ds="bulletChart">
+            <li><span>인건비</span><span class="bullet"><i class="b-79"></i><em class="mark-88"></em></span><b>78.9%</b><small>-9.1%p</small></li>
+            <li><span>운영비</span><span class="bullet"><i class="b-57"></i><em class="mark-88"></em></span><b>56.5%</b><small class="is-warning"><i class="icon i-triangle-alert" aria-hidden="true"></i>-31.5%p</small></li>
+            <li><span>사업비</span><span class="bullet"><i class="b-47"></i><em class="mark-88"></em></span><b>47.3%</b><small class="is-warning"><i class="icon i-triangle-alert" aria-hidden="true"></i>-40.7%p</small></li>
+            <li><span>여비</span><span class="bullet"><i class="b-40"></i><em class="mark-88"></em></span><b>39.6%</b><small class="is-warning"><i class="icon i-triangle-alert" aria-hidden="true"></i>-48.4%p</small></li>
+            <li class="is-total"><span>합계</span><span class="bullet"><i class="b-63"></i><em class="mark-88"></em></span><b>62.9%</b><small class="is-warning"><i class="icon i-triangle-alert" aria-hidden="true"></i>-25.1%p</small></li>
+          </ul>
+          <p class="caption">집행 786,400 / 예산 1,250,000 (천원)</p>
+        </article>
+      </div>
+      <div class="work-body work-empty" id="workOther" hidden><p>시안 범위 밖 — Figma 에는 '재무회계' 탭 내용만 그려져 있습니다.</p></div>
+    </section>
+  </div>
+
+  <div class="home-col4">
+    <!-- 오늘 근태 — Figma 근태 / 오늘 근태 위젯 (617:1135, 상태=근무중 · 폭=기본) -->
+    <section class="card widget-att" data-ds="widget" aria-labelledby="w-att" id="attWidget" data-state="working">
+      <header class="card-head card-head-att">
+        <h2 id="w-att" class="card-title">오늘 근태</h2>
+        <span class="badge" data-ds="badge" data-ds-variant="success" id="attBadge">근무중</span>
+        <span class="card-sub">11.17 (화) · 08시 출근조</span>
+        <span class="spacer"></span><a class="link link-strong" href="#">근태현황 <i class="icon i-chevron-right" aria-hidden="true"></i></a>
+      </header>
+      <div class="att-body">
+        <div class="att-tiles">
+          <div class="att-tile"><small>출근 <i class="icon i-circle-check is-success" id="attInCheck" aria-hidden="true"></i></small><b id="attIn">08:52</b></div>
+          <div class="att-tile"><small><span id="attOutLabel">퇴근 예정</span> <i class="icon i-circle-check is-success" id="attOutCheck" aria-hidden="true"></i></small><b id="attOut" class="is-expected">17:52</b></div>
+          <div class="att-tile"><small>오늘 근무</small><b id="attWork">0:08</b></div>
+        </div>
+        <div class="timeline" aria-hidden="true">
+          <span class="tl-track"><i class="tl-break"></i><i class="tl-plan"></i></span>
+          <span class="tl-labels"><small>08:00</small><small>12:00 휴게</small><small>18:00</small></span>
+        </div>
+        <div class="att-actions" data-ix="home-1">
+          <button type="button" class="att-btn" data-ds="attendanceButton" data-att="in"><i class="icon i-log-in" aria-hidden="true"></i><span>출근</span></button>
+          <button type="button" class="att-btn" data-ds="attendanceButton" data-att="out"><i class="icon i-log-out" aria-hidden="true"></i><span>퇴근</span></button>
+          <button type="button" class="att-btn" data-ds="attendanceButton" data-att="next"><i class="icon i-moon" aria-hidden="true"></i><span>익일퇴근</span></button>
+          <button type="button" class="att-btn" data-ds="attendanceButton" data-att="away"><i class="icon i-coffee" aria-hidden="true"></i><span>외출</span></button>
+          <button type="button" class="att-btn" data-ds="attendanceButton" data-att="back"><i class="icon i-undo-2" aria-hidden="true"></i><span>복귀</span></button>
+          <button type="button" class="att-btn is-reset" data-ds="attendanceButton" data-att="reset" aria-label="근태 기록 초기화"><i class="icon i-rotate-ccw" aria-hidden="true"></i><span>초기화</span></button>
+        </div>
+        <p class="att-warn" id="attWarn" role="status" hidden>출퇴근 허용 IP가 아닙니다. 기록 버튼을 사용할 수 없습니다.</p>
+        <div class="att-meters">
+          <div class="meter"><span>이번 달 초과근무</span><span class="spacer"></span><b>6시간 30분</b><small>/ 한도 48시간</small></div>
+          <div class="progress progress-thin" data-ds="progress" role="progressbar" aria-valuenow="14" aria-valuemin="0" aria-valuemax="100" aria-label="초과근무 한도 사용"><i class="w-14"></i></div>
+          <div class="meter"><span>잔여 연차</span><span class="spacer"></span><b>9.5일</b><small>/ 15일 (사용 5.5)</small></div>
+          <div class="progress progress-thin progress-success" data-ds="progress" role="progressbar" aria-valuenow="37" aria-valuemin="0" aria-valuemax="100" aria-label="연차 사용 5.5일 / 15일"><i class="w-37"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 개인복무 캘린더 -->
+    <section class="card widget-cal" data-ds="widget" aria-labelledby="w-cal">
+      <header class="card-head">
+        <h2 id="w-cal" class="card-title">개인복무</h2><span class="spacer"></span>
+        <span class="legend"><span class="dot dot-leave"></span>휴가 <span class="dot dot-trip"></span>출장 <span class="dot dot-edu"></span>교육</span>
+      </header>
+      <div class="cal-body" data-ds="calendar">
+        <div class="cal-nav">
+          <button type="button" class="icon-btn icon-btn-sm" id="calPrev" aria-label="이전 달"><i class="icon i-chevron-left" aria-hidden="true"></i></button>
+          <b id="calTitle">2026년 11월</b>
+          <button type="button" class="icon-btn icon-btn-sm" id="calNext" aria-label="다음 달"><i class="icon i-chevron-right" aria-hidden="true"></i></button>
+          <span class="spacer"></span>
+          <button type="button" class="btn btn-secondary btn-sm" data-ds="button" data-ds-variant="secondary" data-ds-size="small" id="calToday">오늘</button>
+        </div>
+        <div class="cal-grid" id="calGrid" role="grid" aria-labelledby="calTitle"></div>
+        <div class="upcoming">
+          <p class="upcoming-title">다가오는 일정</p>
+          <ul>
+            <li><span class="num">11.20 (금)</span><span class="tag tag-leave">휴가</span><span>연차 1일 · 결재 완료</span></li>
+            <li><span class="num">11.26 (목)</span><span class="tag tag-trip">출장</span><span>세종 정부청사 협의</span></li>
+            <li><span class="num">11.27 (금)</span><span class="tag tag-edu">교육</span><span>개인정보보호 법정교육</span><span class="spacer"></span><small class="is-warning">8시간 남음</small></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+      </div>
+    </main>
+  </div>
+</div>
+
+
+<!-- ===== 공통 오버레이 (모든 화면 같은 마크업) ===== -->
+<div class="toast-region" id="toastRegion" data-ds="toastRegion" aria-live="polite" aria-atomic="false"></div>
+<template id="tpl-toast">
+  <div class="toast" data-ds="toast" role="status">
+    <span class="toast-icon"></span>
+    <div class="toast-body"><b class="toast-title"></b><p class="toast-desc"></p></div>
+    <button type="button" class="toast-close icon-btn icon-btn-sm" aria-label="알림 닫기"><i class="icon i-x" aria-hidden="true"></i></button>
+  </div>
+</template>
+
+<!-- LNB 플라이아웃: 메뉴 경로는 화면 브레드크럼(Figma) 기준 -->
+<div class="flyout" id="fly-hr" data-ds="lnbFlyout" role="menu" aria-label="인사관리" hidden>
+  <p class="flyout-group">인사현황/통계관리</p>
+  <a class="flyout-item" role="menuitem" href="hr-status.html" data-nav="hr-status">인사현황(재직기준일)</a>
+</div>
+<div class="flyout" id="fly-work" data-ds="lnbFlyout" role="menu" aria-label="복무관리" hidden>
+  <p class="flyout-group">복무관리</p>
+  <a class="flyout-item" role="menuitem" href="work-standard.html" data-nav="work-standard">근무기준설정</a>
+</div>
+
+<!-- 사용자 메뉴 — Figma Shell/사용자 메뉴 (625:766) -->
+<div class="dropdown usermenu" id="usermenu" data-ds="userMenu" role="menu" aria-label="사용자 메뉴" hidden>
+  <dl class="usermenu-info">
+    <div><dt>직급</dt><dd>주무관</dd></div>
+    <div><dt>사번</dt><dd class="num">20190312</dd></div>
+    <div><dt>최근 접속</dt><dd class="num">2026-11-24(화) 18:10</dd></div>
+    <div><dt>접속 IP</dt><dd class="num">192.168.10.24</dd></div>
+  </dl>
+  <hr class="divider">
+  <div class="usermenu-list">
+    <button type="button" class="menu-item" role="menuitem" data-ds="menuItem"><i class="icon i-user" aria-hidden="true"></i>내 정보</button>
+    <button type="button" class="menu-item" role="menuitem" data-ds="menuItem"><i class="icon i-lock" aria-hidden="true"></i>비밀번호 변경</button>
+  </div>
+</div>
+
+<!-- 화면 설정 — Figma 01 홈 · 화면 설정 열림 (210:12982) -->
+<div class="dropdown settings" id="settings" data-ds="settingsPanel" role="dialog" aria-modal="false" aria-labelledby="settingsTitle" hidden>
+  <div class="settings-head"><h2 id="settingsTitle">화면 설정</h2><button type="button" class="icon-btn" data-close aria-label="화면 설정 닫기"><i class="icon i-x" aria-hidden="true"></i></button></div>
+  <fieldset class="settings-group">
+    <legend>테마 컬러</legend>
+    <label class="theme-card" data-ds="themeOption"><span class="swatch swatch-trust-blue"></span><span class="theme-text"><b>A. Trust Blue</b><small>표준형 — 회계 · 재무</small><small>대비 6.7 : 1 · WCAG AA</small></span><input type="radio" name="theme" value="trust-blue" checked></label>
+    <label class="theme-card" data-ds="themeOption"><span class="swatch swatch-calm-teal"></span><span class="theme-text"><b>B. Calm Teal</b><small>장시간형 — 시각 피로 감소</small><small>대비 5.5 : 1 · WCAG AA</small></span><input type="radio" name="theme" value="calm-teal"></label>
+    <label class="theme-card" data-ds="themeOption"><span class="swatch swatch-graphite-indigo"></span><span class="theme-text"><b>C. Graphite Indigo</b><small>고대비형 — 관리자 화면</small><small>대비 7.9 : 1 · WCAG AA</small></span><input type="radio" name="theme" value="graphite-indigo"></label>
+  </fieldset>
+  <fieldset class="settings-group">
+    <legend>화면 모드</legend>
+    <div class="option-row">
+      <label class="option-card" data-ds="modeOption"><input type="radio" name="mode" value="light" checked><span class="mode-thumb mode-light" aria-hidden="true"><i></i><i></i></span><span>밝게</span></label>
+      <label class="option-card" data-ds="modeOption"><input type="radio" name="mode" value="dark"><span class="mode-thumb mode-dark" aria-hidden="true"><i></i><i></i></span><span>어둡게</span></label>
+      <label class="option-card" data-ds="modeOption"><input type="radio" name="mode" value="system"><span class="mode-thumb mode-system" aria-hidden="true"><i></i><i></i></span><span>시스템 설정</span></label>
+    </div>
+  </fieldset>
+  <fieldset class="settings-group">
+    <legend>글자 크기</legend>
+    <div class="option-row">
+      <label class="option-card font-opt" data-ds="modeOption"><input type="radio" name="scale" value="100" checked><b class="fs-100">가</b><small>보통</small><small>100%</small></label>
+      <label class="option-card font-opt" data-ds="modeOption"><input type="radio" name="scale" value="110"><b class="fs-110">가</b><small>크게</small><small>110%</small></label>
+      <label class="option-card font-opt" data-ds="modeOption"><input type="radio" name="scale" value="125"><b class="fs-125">가</b><small>가장 크게</small><small>125%</small></label>
+    </div>
+  </fieldset>
+  <div class="settings-foot">
+    <button type="button" class="btn btn-secondary" data-ds="button" data-ds-variant="secondary" data-settings="reset">초기화</button>
+    <button type="button" class="btn btn-primary" data-ds="button" data-ds-variant="primary" data-settings="apply">적용</button>
+  </div>
+</div>
+
+<!-- 통합 검색 (Ctrl+K) — 마이크로인터랙션 12-C 단축키 호출 · 12-D 최근 검색어 · 12-B 지우기·결과 수 -->
+<div class="modal-backdrop" id="palette" data-ds="commandPalette" hidden>
+  <div class="palette" role="dialog" aria-modal="true" aria-label="통합 검색">
+    <div class="palette-input">
+      <i class="icon i-search" aria-hidden="true"></i>
+      <input type="search" id="paletteInput" placeholder="메뉴·기능·직원 검색 (초성 가능, 예: ㅇㅅㅎㅎ)" autocomplete="off" aria-controls="paletteList">
+      <span class="palette-busy" aria-hidden="true"><i class="icon i-loader-circle" aria-hidden="true"></i></span>
+      <button type="button" class="icon-btn icon-btn-sm palette-clear" aria-label="검색어 지우기" hidden><i class="icon i-x" aria-hidden="true"></i></button>
+      <kbd class="kbd">Esc</kbd>
+    </div>
+    <p class="palette-meta" id="paletteMeta"></p>
+    <ul class="palette-list" id="paletteList" role="listbox"></ul>
+  </div>
+</div>
+
+<!-- 오른쪽 패널 (360) — ALL#_i · 화면 도움말 -->
+<aside class="side-panel" id="alli" data-ds="sidePanel" data-ds-variant="alli" role="dialog" aria-modal="false" aria-labelledby="alliTitle" hidden>
+  <div class="side-head"><span class="alli-mark"><i class="icon i-sparkles" aria-hidden="true"></i></span><h2 id="alliTitle">ALL#_i</h2><kbd class="kbd">Alt+I</kbd><button type="button" class="icon-btn" data-close aria-label="ALL#_i 닫기"><i class="icon i-x" aria-hidden="true"></i></button></div>
+  <div class="side-body">
+    <p class="side-label">현재 화면 데이터 참조</p>
+    <div class="ref-chips" id="alliRefs"></div>
+    <div class="alli-log" id="alliLog" aria-live="polite"></div>
+  </div>
+  <form class="alli-input" id="alliForm">
+    <input type="text" id="alliText" placeholder="ALL#_i 물어보기" aria-label="ALL#_i 에게 질문">
+    <button type="submit" class="icon-btn" aria-label="보내기"><i class="icon i-send" aria-hidden="true"></i></button>
+  </form>
+</aside>
+<aside class="side-panel" id="help" data-ds="sidePanel" data-ds-variant="help" role="dialog" aria-modal="false" aria-labelledby="helpTitle" hidden>
+  <div class="side-head"><i class="icon i-circle-help" aria-hidden="true"></i><h2 id="helpTitle">화면 도움말</h2><button type="button" class="icon-btn" data-close aria-label="화면 도움말 닫기"><i class="icon i-x" aria-hidden="true"></i></button></div>
+  <div class="side-body" id="helpBody"></div>
+</aside>
+
+<!-- 확인창 — 미저장 이탈 -->
+<div class="modal-backdrop" id="confirm" data-ds="dialog" hidden>
+  <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmDesc">
+    <h2 id="confirmTitle">저장하지 않은 변경 사항이 있습니다</h2>
+    <p id="confirmDesc"></p>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-secondary" data-ds="button" data-ds-variant="secondary" data-confirm="stay">계속 편집</button>
+      <button type="button" class="btn btn-danger" data-ds="button" data-ds-variant="danger" data-confirm="leave">저장하지 않고 이동</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/screens.js"></script>
+<script src="proto.js"></script>
+</body>
+</html>

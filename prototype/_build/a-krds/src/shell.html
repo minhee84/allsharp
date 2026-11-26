@@ -1,0 +1,88 @@
+<div class="app" id="app">
+  <header class="gnb" data-ds="gnb">
+    <a class="gnb-brand" href="home.html" data-nav="home" aria-label="ALL# 대시보드로 이동">
+      <span class="bi" role="img" aria-label="ALL#(올샵)"></span>
+    </a>
+    <button type="button" class="gnb-org" data-ds="orgSwitcher" aria-label="기관 선택: 충남도립대학교"><i data-lucide="building-2"></i><span>충남도립대학교</span><i data-lucide="chevron-down"></i></button>
+    <button type="button" class="gnb-search" data-ds="globalSearch" data-open="palette" data-ix-shell="palette" aria-haspopup="dialog">
+      <i data-lucide="search"></i><span>메뉴·기능·직원 검색 (초성 가능, 예: ㅇㅅㅎㅎ)</span>
+      <span class="kbd-group"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">K</kbd></span>
+    </button>
+    <span class="spacer"></span>
+    <div class="gnb-attendance" data-ds="attendanceSummary">
+      <span class="badge" data-ds="badge" data-ds-variant="success"><i data-lucide="circle-check"></i>근무 중</span>
+      <span class="gnb-att-time"><small>출근</small><b>08:52</b></span>
+      <button type="button" class="btn btn-secondary btn-sm" data-ds="button" data-ds-variant="secondary" data-ds-size="small" data-ds-icon="log-out" title="GNB 출퇴근 상태 연동은 시안 확정 뒤 작업 (홈 '오늘 근태'에서 동작)"><i data-lucide="log-out"></i>퇴근</button>
+    </div>
+    <div class="gnb-session" title="자동 로그아웃까지 남은 시간"><i data-lucide="clock-3"></i><small>세션</small><b id="sessionLeft">59:40</b></div>
+    <span class="vr"></span>
+    <div class="gnb-tools">
+      <button type="button" class="icon-btn" data-ds="iconButton" aria-label="즐겨찾기"><i data-lucide="star"></i></button>
+      <button type="button" class="icon-btn has-dot" data-ds="iconButton" aria-label="알림 (새 알림 있음)"><i data-lucide="bell"></i></button>
+      <button type="button" class="icon-btn" data-ds="iconButton" aria-label="매뉴얼"><i data-lucide="book-open"></i></button>
+      <button type="button" class="icon-btn" data-ds="iconButton" aria-label="지원요청"><i data-lucide="headphones"></i></button>
+      <button type="button" class="icon-btn" data-ds="iconButton" data-open="settings" aria-haspopup="dialog" aria-expanded="false" aria-label="화면 설정"><i data-lucide="sliders-horizontal"></i></button>
+    </div>
+    <span class="vr"></span>
+    <button type="button" class="gnb-user" data-ds="userButton" data-open="usermenu" aria-haspopup="menu" aria-expanded="false" aria-label="사용자 메뉴">
+      <span class="avatar">관</span>
+      <span class="gnb-user-name"><b>관리자3</b><small>사업기획팀</small></span>
+      <i data-lucide="chevron-down" class="chev"></i>
+    </button>
+    <a class="icon-btn" href="login.html" data-nav="login" data-ds="iconButton" aria-label="로그아웃"><i data-lucide="power"></i></a>
+  </header>
+
+  <div class="body">
+    <nav class="lnb" id="lnb" data-ds="lnb" aria-label="주 메뉴">
+      <ul class="lnb-menu">
+        <li><a class="lnb-item" href="home.html" data-ds="lnbItem" data-nav="home" data-for="home"><i data-lucide="house"></i><span>대시보드</span></a></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem" data-flyout="fly-hr" data-for="hr-status" aria-expanded="false"><i data-lucide="users"></i><span>인사관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="wallet"></i><span>급여관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem" data-flyout="fly-work" data-for="work-standard" aria-expanded="false"><i data-lucide="clock"></i><span>복무관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="chart-pie"></i><span>예산회계</span><i data-lucide="chevron-right" class="chev"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="calculator"></i><span>재무회계</span><i data-lucide="chevron-right" class="chev"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="file-check"></i><span>회계결산</span><i data-lucide="chevron-right" class="chev"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="box"></i><span>자산관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="briefcase"></i><span>물품관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="file-text"></i><span>세무관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="building"></i><span>총무관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="network"></i><span>e나라도움연계</span><i data-lucide="chevron-right" class="chev"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="settings-2"></i><span>시스템관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="monitor"></i><span>모니터링</span><i data-lucide="chevron-right" class="chev"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="award"></i><span>평가관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
+      </ul>
+      <div class="lnb-ai">
+        <button type="button" class="alli-btn" data-ds="alliButton" data-open="alli" data-ix-shell="alli" aria-haspopup="dialog" aria-label="ALL#_i 물어보기 (Alt+I)">
+          <span class="alli-mark"><i data-lucide="sparkles"></i></span><span class="alli-label">ALL#_i 물어보기</span><kbd class="kbd kbd-ai">Alt+I</kbd>
+        </button>
+      </div>
+      <button type="button" class="lnb-collapse" data-ds="lnbCollapse" id="lnbCollapse" aria-pressed="false"><i data-lucide="panel-left-close"></i><span>메뉴 접기</span></button>
+    </nav>
+
+    <main class="main">
+      <div class="mdi" data-ds="mdiTabs" role="tablist" aria-label="열린 화면">
+        <div class="mdi-tab is-fixed" data-ds="mdiTab" data-tab="home" data-for="home" role="presentation">
+          <a class="mdi-label" href="home.html" data-nav="home" role="tab">대시보드</a>
+        </div>
+        <div class="mdi-tab" data-ds="mdiTab" data-tab="hr-status" data-for="hr-status" role="presentation">
+          <button type="button" class="mdi-fav" aria-pressed="false" aria-label="즐겨찾기 등록"><i data-lucide="star"></i></button><span class="mdi-div"></span>
+          <a class="mdi-label" href="hr-status.html" data-nav="hr-status" role="tab"><span class="dirty-dot" aria-label="저장 안 됨"></span>인사현황(재직기준일)</a>
+          <button type="button" class="mdi-close" aria-label="인사현황(재직기준일) 닫기"><i data-lucide="x"></i></button>
+        </div>
+        <div class="mdi-tab" data-ds="mdiTab" data-tab="work-standard" data-for="work-standard" role="presentation">
+          <button type="button" class="mdi-fav" aria-pressed="true" aria-label="즐겨찾기 해제"><i data-lucide="star"></i></button><span class="mdi-div"></span>
+          <a class="mdi-label" href="work-standard.html" data-nav="work-standard" role="tab"><span class="dirty-dot" aria-label="저장 안 됨"></span>근무기준설정</a>
+          <button type="button" class="mdi-close" aria-label="근무기준설정 닫기"><i data-lucide="x"></i></button>
+        </div>
+        <span class="spacer"></span>
+        <div class="mdi-actions">
+          <span class="mdi-count" title="열린 화면 3개"><i data-lucide="copy"></i><b id="tabCount">3</b></span>
+          <button type="button" class="mdi-settings" aria-label="탭 설정"><i data-lucide="settings-2"></i></button>
+        </div>
+      </div>
+      <div class="page" id="page">
+{{page}}
+      </div>
+    </main>
+  </div>
+</div>

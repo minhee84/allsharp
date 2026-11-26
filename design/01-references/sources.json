@@ -69,6 +69,14 @@
       "note": "설정 화면 폼 레이아웃"
     },
     {
+      "id": "dintec-grow-sap",
+      "concept": "C",
+      "pattern": "dashboard",
+      "url": "https://www.dintec.com/grow",
+      "capture": "fullpage",
+      "note": "GROW with SAP(S/4HANA Cloud) 소개 페이지(DINTEC · SAP 파트너). 페이지 안 제품 화면 이미지 2~3장 확인용. 2026-11-24 사용자 추가 · 공개 접근 확인(HTTP 200)"
+    },
+    {
       "id": "amaranth-promo",
       "concept": "B",
       "pattern": "dashboard",
@@ -99,6 +107,104 @@
       "pattern": "form",
       "file": "raw/manual/A-krds-form-form.png",
       "note": "KRDS 입력·폼 컴포넌트 페이지"
+    },
+    {
+      "id": "sap-manage-production-orders",
+      "concept": "C",
+      "pattern": "data-grid",
+      "file": "raw/manual/C-sap-manage-production-orders-data-grid.png",
+      "note": "사용자 제공 이미지(2026-11-24). SAP Fiori Manage Production Orders: 필터 바 + 표, 진행률 막대 + 상태 아이콘"
+    },
+    {
+      "id": "sap-my-home-insights",
+      "concept": "C",
+      "pattern": "dashboard",
+      "file": "raw/manual/C-sap-my-home-insights-dashboard.png",
+      "note": "사용자 제공 이미지(2026-11-24). S/4HANA Cloud My Home: Apps + Insights KPI 카드(목표·편차, 이전 기간 마커)"
+    },
+    {
+      "id": "ui5-fcl-two-column",
+      "concept": "C",
+      "pattern": "shell",
+      "file": "raw/manual/C-ui5-fcl-two-column-shell.png",
+      "note": "UI5 데모 키트 샘플 https://ui5.sap.com/#/entity/sap.f.FlexibleColumnLayout/sample/sap.f.sample.FlexibleColumnLayoutWithTwoColumnStart · 목록-상세 분할"
+    },
+    {
+      "id": "ui5-object-page",
+      "concept": "C",
+      "pattern": "form",
+      "file": "raw/manual/C-ui5-object-page-form.png",
+      "note": "UI5 데모 키트 샘플 https://ui5.sap.com/#/entity/sap.uxap.ObjectPageLayout/sample/sap.uxap.sample.ObjectPageOnJSON · 머리 요약 + 앵커 탭 + 섹션"
+    },
+    {
+      "id": "ui5-grid-table",
+      "concept": "C",
+      "pattern": "data-grid",
+      "file": "raw/manual/C-ui5-grid-table-data-grid.png",
+      "note": "UI5 데모 키트 샘플 https://ui5.sap.com/#/entity/sap.ui.table.Table/sample/sap.ui.table.sample.Basic · 고밀도 그리드, 상태 텍스트색"
+    },
+    {
+      "id": "ui5-dynamic-page",
+      "concept": "C",
+      "pattern": "data-grid",
+      "file": "raw/manual/C-ui5-dynamic-page-data-grid.png",
+      "note": "UI5 데모 키트 샘플 https://ui5.sap.com/#/entity/sap.f.DynamicPage/sample/sap.f.sample.DynamicPageFreeStyle · 페이지 헤더(제목·액션) + 표"
+    },
+    {
+      "id": "ui5-bullet-microchart",
+      "concept": "C",
+      "pattern": "chart",
+      "file": "raw/manual/C-ui5-bullet-microchart-chart.png",
+      "note": "UI5 데모 키트 샘플 https://ui5.sap.com/#/entity/sap.suite.ui.microchart.BulletMicroChart/sample/sap.suite.ui.microchart.sample.BulletMicroChart · 불릿 차트(실적·목표선)"
+    },
+    {
+      "id": "ui5-kpi-tile",
+      "concept": "C",
+      "pattern": "dashboard",
+      "file": "raw/manual/C-ui5-kpi-tile-dashboard.png",
+      "note": "UI5 데모 키트 샘플 https://ui5.sap.com/#/entity/sap.m.GenericTile/sample/sap.m.sample.GenericTileAsKPITile · KPI 타일(수치·추세·단위)"
+    },
+    {
+      "id": "ui5-tool-page-sidenav",
+      "concept": "C",
+      "pattern": "shell",
+      "file": "raw/manual/C-ui5-tool-page-sidenav-shell.png",
+      "note": "UI5 데모 키트 샘플 https://ui5.sap.com/#/entity/sap.tnt.ToolPage/sample/sap.tnt.sample.ToolPage · 아이콘+라벨 사이드 내비, 하단 고정 항목"
+    },
+    {
+      "id": "publicx-erp-video",
+      "concept": "C",
+      "pattern": "other",
+      "file": "raw/manual/C-publicx-erp-tab-01-other.mp4",
+      "note": "사용자 추가(2026-11-24) 영상 원본 https://www.publicx.net/images/service/erp/erp-tab-01.mp4 (15초, 1920x944). publicERP 대시보드 데모"
+    },
+    {
+      "id": "publicx-erp-dashboard-summary",
+      "concept": "C",
+      "pattern": "dashboard",
+      "file": "raw/manual/C-publicx-erp-dashboard-summary-dashboard.png",
+      "note": "위 영상 0.6초 장면: 상단 건수 요약 띠(미작성·결재 상태별 건수 + 경고 아이콘), 위젯별 경과일 초과건"
+    },
+    {
+      "id": "publicx-erp-portlet-settings",
+      "concept": "C",
+      "pattern": "dashboard",
+      "file": "raw/manual/C-publicx-erp-portlet-settings-dashboard.png",
+      "note": "위 영상 5.5초 장면: 포틀릿 설정 패널(위젯별 ON/OFF, 저장·취소·레이아웃 초기화)"
+    },
+    {
+      "id": "dribbble-finance-erp",
+      "concept": "C",
+      "pattern": "shell",
+      "file": "raw/manual/C-dribbble-finance-erp-shell.png",
+      "note": "사용자 제공(2026-11-24) · 출처 미기재 Dribbble Finance ERP 시안 이미지. 브랜드 블루 사이드바·흰 상단 바·테두리 없는 카드·상태 필·정상/지연 비율 막대"
+    },
+    {
+      "id": "dribbble-erp-home-dashboard",
+      "concept": "C",
+      "pattern": "dashboard",
+      "file": "raw/manual/C-dribbble-erp-home-dashboard.png",
+      "note": "사용자 제공(2026-11-24) · https://dribbble.com/shots/24307104-ERP-System-Home-Dashboard · 아이콘 레일·KPI 타일 왼쪽 상태색 막대·모듈 탭 칩"
     }
   ],
   "figma": [
@@ -245,6 +351,34 @@
       "nodeId": "340:31688",
       "origin": "KRDS v1.0.0 (Community) — Tab(탭) component",
       "board": "KRDS_v1.0.0 (Community)"
+    },
+    {
+      "id": "figma-crm-ui-kit",
+      "concept": "C",
+      "pattern": "dashboard",
+      "fileKey": "jibiCaZ8WHN6zwlP94c1Ij",
+      "nodeId": "12068:2163",
+      "origin": "CRM UI Kit for SaaS Dashboards (Figma Community)",
+      "board": "사용자 제공 링크 (2026-11-24)"
+    },
+    {
+      "id": "figma-dashboard-practice",
+      "concept": "C",
+      "pattern": "dashboard",
+      "fileKey": "be2RpF013Y4BjkLBah5Fe1",
+      "nodeId": "0:2",
+      "origin": "Dashboard练习 (Figma Community) — Coinspace 화면",
+      "board": "사용자 제공 링크 (2026-11-24)"
+    },
+    {
+      "id": "figma-analytics-dashboard",
+      "concept": "C",
+      "pattern": "dashboard",
+      "fileKey": "lRqdDYjRJKEpfS7tX99i5P",
+      "nodeId": "2:2522",
+      "origin": "Analytics Dashboard (Figma Community) — Reports 화면",
+      "board": "사용자 제공 링크 (2026-11-24)"
     }
-  ]
+  ],
+  "_comment_sap": "sap.com/design-system(Fiori 가이드라인)은 자동 접근 403 차단(2026-11-24 확인) → 목록에서 제외. UI5 데모 키트 샘플은 쿠키 거부 후 샘플 iframe만 캡처해 manual로 보관"
 }

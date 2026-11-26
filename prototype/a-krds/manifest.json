@@ -1,0 +1,23 @@
+{
+  "concept": "A-krds",
+  "theme": "trust-blue",
+  "figma": {
+    "file": "wDJDQTBnDTp5gKcqx7Yo86",
+    "nodes": {
+      "home": "640:24566",
+      "hr-status": "640:25151",
+      "work-standard": "640:25799",
+      "settings-panel": "210:12982",
+      "loading": "345:14426",
+      "toast": "345:17275",
+      "home-dark": "210:10273"
+    },
+    "note": "Figma 는 해시를 낼 수 없어 노드만 적는다. Figma 가 바뀌면 다시 받아 빌드한다."
+  },
+  "sources": {
+    "design/02b-concepts/A-krds/login-visual/v3-recommended.html": "4dc8c67fc1404157a7fee451927b617025b20e188a5c831c6f049d64988bd1fd",
+    "design/02b-concepts/A-krds/login-visual/login-common.css": "c0bed2761751eef13f8e6d2bda6c4e5ae7c7d112b20b121b726d8b6a17665af3",
+    "design/02b-concepts/A-krds/login-visual/login-form.js": "8007c2c4626aa1697b5233ec525880bad4faf13c528ca50b27674c9cf19a7f4f",
+    "design/00-spec/screens.json": "8c5a3b7dc4aaba74fc27043c23893616622c89b079fac8671b6a87f46670fbc4"
+  }
+}

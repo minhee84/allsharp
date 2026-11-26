@@ -6,11 +6,15 @@
  *
  * 정적: 4화면 + proto.js, data-nav 대상 존재, 로그인에서 모든 화면 도달,
  *       data-ix 수 ≥ screens.json interactions 수, manifest 해시 = 현재 시안 (아니면 재생성 필요)
+ *       독립 실행: 폴더 밖 경로 · 외부(http) 참조 · 없는 로컬 파일 0건 (폴더째 압축 공유 전제)
+ *       디자인시스템 준비: ds/tokens.json ↔ assets/tokens.css, var() 정의, 색 리터럴 · 인라인 style 0, data-ds ↔ components.json
  * 렌더: 각 화면 콘솔 오류 0 (reduced-motion), 로그인 primary 클릭 → 홈 이동
+ *       폴더를 임시 위치에 복사해 file:// 로 열었을 때 외부 요청 · 로드 실패 0건
  */
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, relative, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 import { getArg, createLog } from "./lib/cli.mjs";
 import { loadScreens } from "./lib/concept-rules.mjs";
@@ -74,6 +78,187 @@ export function checkPrototypeStatic(dir, concept, screens, root = ".") {
   return r;
 }
 
+export const PROTOTYPE_ROOT = "prototype";
+
+function walk(dir) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)],
+  );
+}
+
+/** html · css · js 안의 참조(src · href · url() · import · fetch)를 모은다 */
+export function collectRefs(text, ext) {
+  const refs = [];
+  const add = (re) => {
+    for (const m of text.matchAll(re)) refs.push(m[1].trim());
+  };
+  if (ext === ".html") add(/\s(?:src|href|poster|data-src)\s*=\s*["']([^"']+)["']/gi);
+  if (ext === ".html" || ext === ".css") {
+    add(/url\(\s*["']?([^"')]+)["']?\s*\)/gi);
+    add(/@import\s+["']([^"']+)["']/gi);
+  }
+  if (ext === ".js") {
+    add(/\bimport\s*(?:[^"'()]*?from\s*)?["']([^"']+)["']/g);
+    add(/\bfetch\(\s*["']([^"']+)["']/g);
+  }
+  return refs;
+}
+
+/** 폴더 하나만 압축해 보내도 열리는지 (정적) */
+export function checkStandalone(dir) {
+  const root = resolve(dir);
+  const outside = [];
+  const external = [];
+  const missing = [];
+  for (const f of walk(root)) {
+    const ext = f.slice(f.lastIndexOf(".")).toLowerCase();
+    if (![".html", ".css", ".js"].includes(ext) || f.includes(`${sep}vendor${sep}`)) continue;
+    const at = relative(root, f).replaceAll(sep, "/");
+    for (const ref of collectRefs(readFileSync(f, "utf8"), ext)) {
+      if (/^(#|data:|mailto:|tel:|javascript:|blob:)/i.test(ref) || ref.includes("${")) continue;
+      if (/^(https?:)?\/\//i.test(ref)) {
+        external.push(`${at} → ${ref}`);
+        continue;
+      }
+      const target = resolve(dirname(f), decodeURI(ref.split(/[?#]/)[0]));
+      if (target !== root && !target.startsWith(root + sep)) outside.push(`${at} → ${ref}`);
+      else if (!existsSync(target)) missing.push(`${at} → ${ref}`);
+    }
+  }
+  const show = (a) => a.slice(0, 4).join(" · ") + (a.length > 4 ? ` 외 ${a.length - 4}건` : "");
+  const readme = existsSync(join(root, "README.txt"));
+  // SVG 는 CSS 코드(data URI)로: .svg 파일 · <img src="*.svg"> · url(*.svg) 금지
+  const svgFiles = walk(root).filter((f) => /\.svg$/i.test(f)).map((f) => relative(root, f).replaceAll(sep, "/"));
+  const svgRefs = walk(root)
+    .filter((f) => /\.(html|css|js)$/i.test(f) && !f.includes(`${sep}vendor${sep}`))
+    .flatMap((f) => [...readFileSync(f, "utf8").matchAll(/(?:src|href)\s*=\s*["']([^"']+\.svg)["']|url\(\s*["']?([^"')]+\.svg)["']?\s*\)/gi)]
+      .map((m) => `${relative(root, f).replaceAll(sep, "/")} → ${m[1] || m[2]}`));
+  return [
+    { name: "독립 실행 · 폴더 밖 경로", pass: !outside.length, detail: outside.length ? show(outside) : "0건" },
+    { name: "독립 실행 · 외부 요청(CDN 등)", pass: !external.length, detail: external.length ? `assets/vendor 로 옮길 것: ${show(external)}` : "0건" },
+    { name: "독립 실행 · 없는 로컬 파일", pass: !missing.length, detail: missing.length ? show(missing) : "0건" },
+    { name: "README.txt", pass: readme, detail: readme ? "있음" : "공유받는 사람용 안내 없음" },
+    { name: "SVG 는 CSS 코드로 (파일 · 파일 참조 없음)", pass: !svgFiles.length && !svgRefs.length, detail: [...svgFiles.map((f) => `파일 ${f}`), ...svgRefs].slice(0, 4).join(" · ") || "0건" },
+  ];
+}
+
+/** tokens.json (Tokens Studio 세트) → { "--ds-…": 세트 } */
+export function flattenTokens(json) {
+  const out = {};
+  const walkSet = (node, path, set) => {
+    if (!node || typeof node !== "object" || Array.isArray(node)) return; // 그룹의 description 등 글자 값
+    if ("value" in node) {
+      out[`--ds-${path.join("-")}`] = set;
+      return;
+    }
+    for (const [k, v] of Object.entries(node || {})) if (!k.startsWith("$")) walkSet(v, [...path, k], set);
+  };
+  for (const [set, node] of Object.entries(json || {})) if (!set.startsWith("$")) walkSet(node, [], set);
+  return out;
+}
+
+const COLOR_LIT = /#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(/g;
+const stripCssComments = (t) => t.replace(/\/\*[\s\S]*?\*\//g, "");
+
+/** 디자인시스템 · 스토리북으로 넘길 수 있게 나눠져 있는지 */
+export function checkDsReady(dir, screens) {
+  const root = resolve(dir);
+  const r = [];
+  const readJson = (p) => {
+    try {
+      return JSON.parse(readFileSync(join(root, p), "utf8"));
+    } catch {
+      return null;
+    }
+  };
+  const tokensJson = readJson("ds/tokens.json");
+  const compJson = readJson("ds/components.json");
+  const tokensCssPath = join(root, "assets/tokens.css");
+  const tokensCss = existsSync(tokensCssPath) ? stripCssComments(readFileSync(tokensCssPath, "utf8")) : "";
+  r.push({ name: "ds/tokens.json · assets/tokens.css", pass: !!tokensJson && !!tokensCss, detail: !tokensJson ? "tokens.json 없음 또는 JSON 오류" : !tokensCss ? "tokens.css 없음" : "있음" });
+  r.push({ name: "ds/components.json", pass: Array.isArray(compJson?.components), detail: compJson ? "있음" : "없음 또는 JSON 오류" });
+
+  const defined = new Set([...tokensCss.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]));
+  if (tokensJson && tokensCss) {
+    const fromJson = Object.keys(flattenTokens(tokensJson));
+    const dsDefined = [...defined].filter((n) => n.startsWith("--ds-"));
+    const notInCss = fromJson.filter((n) => !defined.has(n));
+    const notInJson = dsDefined.filter((n) => !fromJson.includes(n));
+    const badPrefix = [...defined].filter((n) => !/^--(ds|dhx|app)-/.test(n));
+    const issues = [
+      notInCss.length && `css 에 없음: ${notInCss.slice(0, 3).join(", ")}${notInCss.length > 3 ? ` 외 ${notInCss.length - 3}` : ""}`,
+      notInJson.length && `json 에 없음: ${notInJson.slice(0, 3).join(", ")}${notInJson.length > 3 ? ` 외 ${notInJson.length - 3}` : ""}`,
+      badPrefix.length && `--ds/--dhx/--app 아닌 이름: ${badPrefix.slice(0, 3).join(", ")}`,
+    ].filter(Boolean);
+    r.push({ name: "토큰 json ↔ css 일치", pass: !issues.length, detail: issues.join(" · ") || `${fromJson.length}개` });
+  }
+
+  const files = walk(root).filter((f) => /\.(html|css)$/i.test(f) && !f.includes(`${sep}vendor${sep}`));
+  // 같은 CSS 파일 안에서 선언한 변수(마우스 위치 같은 실행 중 상태값)는 정의된 것으로 본다. 색 · 간격 값은 토큰이어야 하므로 색 리터럴 검사가 따로 잡는다
+  const local = new Set(files.filter((f) => f.endsWith(".css") && !f.endsWith(`${sep}tokens.css`)).flatMap((f) => [...stripCssComments(readFileSync(f, "utf8")).matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1])));
+  for (const n of local) defined.add(n);
+  const undefinedVars = new Set();
+  const literals = [];
+  const inline = [];
+  for (const f of files) {
+    const at = relative(root, f).replaceAll(sep, "/");
+    const text = stripCssComments(readFileSync(f, "utf8"));
+    for (const m of text.matchAll(/var\(\s*(--[\w-]+)/g)) if (!defined.has(m[1])) undefinedVars.add(m[1]);
+    if (at !== "assets/tokens.css") {
+      const lits = text.replace(/<script[\s\S]*?<\/script>/gi, "").match(COLOR_LIT) || [];
+      if (lits.length) literals.push(`${at} ${lits.length}개`);
+    }
+    if (at.endsWith(".html")) {
+      const n = (text.match(/\sstyle\s*=\s*["']/gi) || []).length;
+      if (n) inline.push(`${at} ${n}개`);
+    }
+  }
+  r.push({ name: "var() 가 tokens.css 에 정의됨", pass: !undefinedVars.size, detail: undefinedVars.size ? [...undefinedVars].slice(0, 4).join(", ") : "통과" });
+  r.push({ name: "tokens.css 밖 색 리터럴", pass: !literals.length, detail: literals.join(" · ") || "0건" });
+  r.push({ name: "인라인 style 속성", pass: !inline.length, detail: inline.join(" · ") || "0건" });
+
+  // 글꼴: Pretendard GOV 굵기별 정적 subset 먼저 · 굵기 400~700 · 12px 미만 글자 없음 (작은 글자 선명도)
+  const fontsCss = existsSync(join(root, "assets/fonts.css")) ? readFileSync(join(root, "assets/fonts.css"), "utf8") : "";
+  const staticFaces = [400, 500, 600, 700].filter((w) => new RegExp(`font-family:\\s*"Pretendard GOV"[^}]*font-weight:\\s*${w}\\b`).test(fontsCss));
+  const famMatch = tokensCss.match(/--ds-font-family:\s*([^;]+);/);
+  const famFirst = famMatch ? famMatch[1].trim().split(",")[0].trim() : "";
+  const cssAll = files.filter((f) => f.endsWith(".css")).map((f) => [relative(root, f).replaceAll(sep, "/"), stripCssComments(readFileSync(f, "utf8"))]);
+  const badWeights = cssAll.flatMap(([at, t]) => [...t.matchAll(/font-weight:\s*(\d+)\s*[;}]/g)].filter((m) => ![400, 500, 600, 700].includes(+m[1]) && at !== "assets/fonts.css").map((m) => `${at} ${m[1]}`));
+  const tokenWeights = [...tokensCss.matchAll(/--ds-font-[\w-]*weight:\s*(\d+)/g)].filter((m) => ![400, 500, 600, 700].includes(+m[1])).map((m) => `tokens ${m[1]}`);
+  const tiny = cssAll.flatMap(([at, t]) => [...t.matchAll(/font-size:\s*(\d+(?:\.\d+)?)px/g)].filter((m) => +m[1] < 12).map((m) => `${at} ${m[1]}px`));
+  const fontIssues = [
+    staticFaces.length < 4 && `정적 subset @font-face ${staticFaces.length}/4`,
+    famFirst !== '"Pretendard GOV"' && `--ds-font-family 첫 글꼴 ${famFirst || "없음"} (→ "Pretendard GOV")`,
+    [...badWeights, ...tokenWeights].length && `400~700 밖 굵기: ${[...badWeights, ...tokenWeights].slice(0, 3).join(", ")}`,
+    tiny.length && `12px 미만: ${tiny.slice(0, 3).join(", ")}`,
+  ].filter(Boolean);
+  r.push({ name: "글꼴 · 작은 글자 선명도", pass: !fontIssues.length, detail: fontIssues.join(" · ") || "정적 subset 4종 먼저 · 굵기 400~700 · 12px 이상" });
+
+  const counts = {};
+  for (const s of screens) {
+    const f = join(root, s.file);
+    if (!existsSync(f)) continue;
+    for (const m of readFileSync(f, "utf8").matchAll(/\sdata-ds\s*=\s*["']([^"']+)["']/g)) {
+      (counts[m[1]] ??= {})[s.id] = (counts[m[1]][s.id] || 0) + 1;
+    }
+  }
+  if (Array.isArray(compJson?.components)) {
+    const listed = new Map(compJson.components.map((c) => [c.name, c]));
+    const unlisted = Object.keys(counts).filter((n) => !listed.has(n));
+    const unused = [...listed.keys()].filter((n) => !counts[n]);
+    const wrong = [...listed.values()]
+      .filter((c) => counts[c.name] && JSON.stringify(Object.entries(c.usedIn || {}).sort()) !== JSON.stringify(Object.entries(counts[c.name]).sort()))
+      .map((c) => c.name);
+    const issues = [
+      unlisted.length && `목록에 없음: ${unlisted.join(", ")}`,
+      unused.length && `화면에 없음: ${unused.join(", ")}`,
+      wrong.length && `usedIn 불일치: ${wrong.join(", ")}`,
+    ].filter(Boolean);
+    r.push({ name: "data-ds ↔ components.json", pass: !issues.length && Object.keys(counts).length > 0, detail: issues.join(" · ") || (Object.keys(counts).length ? `${Object.keys(counts).length}종` : "data-ds 표시 없음") });
+  }
+  return r;
+}
+
 async function renderChecks(dir, screens) {
   let chromium;
   try {
@@ -111,21 +296,54 @@ async function renderChecks(dir, screens) {
     landed = await page.evaluate(() => document.body.dataset.screen).catch(() => null);
   }
   r.push({ name: "로그인 → 홈", pass: landed === "home", detail: `도착: ${landed}` });
+  await page.close();
+
+  // 압축을 다른 곳에 푼 상황: 임시 폴더에 복사해서 file:// 로 연다
+  const tmp = mkdtempSync(join(tmpdir(), "proto-"));
+  const copy = join(tmp, "unzipped");
+  cpSync(dir, copy, { recursive: true });
+  const bad = [];
+  try {
+    for (const s of screens) {
+      const p = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+      p.on("request", (q) => {
+        const u = q.url();
+        if (!u.startsWith("file:") && !u.startsWith("data:") && !u.startsWith("blob:")) bad.push(`${s.id} 외부 ${u}`);
+      });
+      p.on("requestfailed", (q) => bad.push(`${s.id} 실패 ${q.url().split("/").slice(-2).join("/")}`));
+      await p.goto(pathToFileURL(join(copy, s.file)).href);
+      await p.waitForTimeout(300);
+      await p.close();
+    }
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+  r.push({ name: "다른 위치에서 열기 (압축 해제 가정)", pass: !bad.length, detail: bad.slice(0, 3).join(" / ") || "외부 요청 · 로드 실패 0건" });
   await browser.close();
   return r;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const screens = loadScreens();
-  const only = (getArg("--only") || "A,B,C").split(",");
+  const only = getArg("--only")
+    ? getArg("--only").split(",")
+    : existsSync(PROTOTYPE_ROOT)
+      ? readdirSync(PROTOTYPE_ROOT, { withFileTypes: true }).filter((e) => e.isDirectory() && !e.name.startsWith("_")).map((e) => e.name)
+      : [];
+  if (!only.length) log(`\n- ${PROTOTYPE_ROOT}/ 에 프로토타입 없음 (요청 시 /build-prototype html {안})`, "reset");
   let all = [];
   for (const c of only) {
-    const dir = join("design/05-prototype/html", c);
+    const dir = join(PROTOTYPE_ROOT, c);
     if (!existsSync(dir)) {
       log(`\n- ${c}: 프로토타입 없음 (요청 시 /build-prototype html ${c})`, "reset");
       continue;
     }
-    const res = [...checkPrototypeStatic(dir, c, screens), ...(await renderChecks(dir, screens))];
+    const res = [
+      ...checkPrototypeStatic(dir, c, screens),
+      ...checkStandalone(dir),
+      ...checkDsReady(dir, screens),
+      ...(await renderChecks(dir, screens)),
+    ];
     log(`\n🧭 프로토타입 · ${c}`, res.every((x) => x.pass) ? "green" : "red");
     for (const x of res) log(`  ${x.pass ? "✓" : "✗"} ${x.name}\n    ${x.detail}`, x.pass ? "green" : "red");
     all = all.concat(res);

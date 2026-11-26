@@ -25,3 +25,13 @@
 ## 원본 라이선스
 
 원본 `package.json`에 MIT로 표기되어 있으며, 그 조건을 따릅니다.
+
+## 외부 디자인 요소 (시안 3안)
+
+| 이름 | 버전 | 출처 | 라이선스 | 사용처 |
+|---|---|---|---|---|
+| Fluent UI System Icons (`@fluentui/svg-icons`, 20 Regular) | 1.1.340 | https://github.com/microsoft/fluentui-system-icons · jsDelivr CDN | MIT | Figma `02 Components` → `icon-fluent/*` 40종 · 3안 대시보드 3-B |
+| Phosphor Icons (`@phosphor-icons/core`, Bold) | 2.1.1 | https://github.com/phosphor-icons/core · jsDelivr CDN | MIT | Figma `02 Components` → `icon-phosphor/*` 40종 · 3안 대시보드 3-C (`file-check`는 Phosphor에 없어 `seal-check`로 대응) |
+| Fluent UI System Icons Color (`@fluentui/svg-icons`, 24 Color) | 1.1.340 | https://github.com/microsoft/fluentui-system-icons · jsDelivr CDN | MIT | Figma `02 Components` → `icon-fluent-color/*` 22종 · 3안 v3 W1 (용량 축소를 위해 일부 반투명 덧칠·방사형 그라데이션 레이어 단순화) |
+| Phosphor Icons Duotone (`@phosphor-icons/core`) | 2.1.1 | https://github.com/phosphor-icons/core · jsDelivr CDN | MIT | Figma `02 Components` → `icon-phosphor-duotone/*` 22종 · 3안 v3 W2 (`approvals`는 seal-check에서 바깥 윤곽선 제외) |
+| Phosphor Icons Fill (`@phosphor-icons/core`) | 2.1.1 | https://github.com/phosphor-icons/core · jsDelivr CDN | MIT | Figma `02 Components` → `icon-phosphor-fill/*` 45종 · 3안 v3 W2 GNB·LNB·본문 (사용자 제시 Iconly Bold 무드 참고 — Iconly 자체는 라이선스 미확인으로 미사용) |

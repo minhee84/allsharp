@@ -223,7 +223,100 @@
       "status": "ok",
       "via": "Figma MCP get_screenshot",
       "captured_at": "2026-11-19T01:47:58+00:00"
+    },
+    "dintec-grow-sap": {
+      "id": "dintec-grow-sap",
+      "concept": "C",
+      "pattern": "dashboard",
+      "url": "https://www.dintec.com/grow",
+      "capture": "fullpage",
+      "note": "GROW with SAP(S/4HANA Cloud) 소개 페이지(DINTEC · SAP 파트너). 페이지 안 제품 화면 이미지 2~3장 확인용. 2026-11-24 사용자 추가 · 공개 접근 확인(HTTP 200)",
+      "file": "web/C-dintec-grow-sap-dashboard.png",
+      "status": "ok",
+      "captured_at": "2026-11-24T01:53:00.014Z"
+    },
+    "amaranth-dashboard": {
+      "id": "amaranth-dashboard",
+      "concept": "B",
+      "pattern": "dashboard",
+      "file": "raw/manual/B-amaranth-dashboard-dashboard.png",
+      "note": "로그인 필요 -> 사람이 캡처",
+      "status": "missing"
+    },
+    "krds-form": {
+      "id": "krds-form",
+      "concept": "A",
+      "pattern": "form",
+      "file": "raw/manual/A-krds-form-form.png",
+      "note": "KRDS 입력·폼 컴포넌트 페이지",
+      "status": "missing"
+    },
+    "fiori-s4-my-home": {
+      "id": "fiori-s4-my-home",
+      "concept": "C",
+      "pattern": "dashboard",
+      "url": "https://www.sap.com/design-system/fiori-design-web/v1-148/discover/sap-products/sap-s4hana-only/s4hana-product-home-page-my-home",
+      "capture": "fullpage",
+      "note": "S/4HANA Cloud My Home (Apps · Insights 타일·카드) → T1 홈. 2026-11-24 추가",
+      "file": "web/C-fiori-s4-my-home-dashboard.png",
+      "status": "ok",
+      "captured_at": "2026-11-24T01:57:49.829Z"
+    },
+    "fiori-list-report": {
+      "id": "fiori-list-report",
+      "concept": "C",
+      "pattern": "data-grid",
+      "url": "https://www.sap.com/design-system/fiori-design-web/v1-148/page-types/floorplans/list-report-floorplan-sap-fiori-element/usage",
+      "capture": "fullpage",
+      "note": "List Report (필터 바 + 표 + 뷰) → T2 인사현황. 2026-11-24 추가",
+      "file": "web/C-fiori-list-report-data-grid.png",
+      "status": "ok",
+      "captured_at": "2026-11-24T01:57:56.350Z"
+    },
+    "fiori-worklist": {
+      "id": "fiori-worklist",
+      "concept": "C",
+      "pattern": "data-grid",
+      "url": "https://www.sap.com/design-system/fiori-design-web/v1-142/page-types/floorplans/work-list/usage",
+      "capture": "fullpage",
+      "note": "Worklist (처리 대기 목록, KPI 태그) → 홈 결재함. 2026-11-24 추가",
+      "file": "web/C-fiori-worklist-data-grid.png",
+      "status": "ok",
+      "captured_at": "2026-11-24T01:58:02.758Z"
+    },
+    "fiori-object-page": {
+      "id": "fiori-object-page",
+      "concept": "C",
+      "pattern": "form",
+      "url": "https://www.sap.com/design-system/fiori-design-web/v1-148/page-types/floorplans/object-page/usage",
+      "capture": "fullpage",
+      "note": "Object Page (머리 요약 + 섹션) → T3 상세. 2026-11-24 추가",
+      "file": "web/C-fiori-object-page-form.png",
+      "status": "ok",
+      "captured_at": "2026-11-24T01:58:09.167Z"
+    },
+    "fiori-flexible-column-layout": {
+      "id": "fiori-flexible-column-layout",
+      "concept": "C",
+      "pattern": "shell",
+      "url": "https://www.sap.com/design-system/fiori-design-web/v1-148/page-types/page-layouts/flexible-column-layout-web-component/usage",
+      "capture": "fullpage",
+      "note": "Flexible Column Layout (목록-상세 분할) → T3 좌우 분할. 2026-11-24 추가",
+      "file": "web/C-fiori-flexible-column-layout-shell.png",
+      "status": "ok",
+      "captured_at": "2026-11-24T01:58:15.582Z"
+    },
+    "fiori-analytical-list-page": {
+      "id": "fiori-analytical-list-page",
+      "concept": "C",
+      "pattern": "chart",
+      "url": "https://www.sap.com/design-system/fiori-design-web/v1-84/page-types/floorplans/analytical-list-page/usage",
+      "capture": "fullpage",
+      "note": "Analytical List Page (KPI 태그 + 차트·표 하이브리드) → 홈 업무 현황 탭. 2026-11-24 추가",
+      "file": "web/C-fiori-analytical-list-page-chart.png",
+      "status": "ok",
+      "captured_at": "2026-11-24T01:58:22.134Z"
     }
   },
-  "updated_at": "2026-11-19T01:47:58+00:00"
+  "updated_at": "2026-11-24T01:58:22.210Z"
 }

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko" data-dhx-theme="trust-blue" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로그인 · ALL# 2.0 프로토타입 (1안 KRDS · Trust Blue)</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/components.css">
+<link rel="stylesheet" href="assets/svg.css">
+<link rel="stylesheet" href="assets/concept.css">
+<link rel="stylesheet" href="proto.css">
+</head>
+<!-- 출처: design/02b-concepts/A-krds/login-visual/v3-recommended.html (로그인 3안 추천 · 선택 대기) + login-form.js (Figma 7:2 A안 폼) -->
+<body data-screen="login" class="login-page">
+<div class="login">
+  <section class="visual" aria-label="ALL# 2.0 소개">
+    <div class="hero" id="hero" aria-hidden="true">
+      <span class="glow"></span>
+      <span class="dots-field"></span>
+      <svg class="wave" id="heroWave" viewBox="0 0 860 400" preserveAspectRatio="none">
+        <path class="l l1" id="mainWave" d="M-40 300 C 180 350, 360 330, 520 240 S 780 120, 900 140"/>
+        <path class="l l2" d="M-40 322 C 190 362, 370 350, 530 270 S 780 160, 900 176"/>
+        <path class="l l3" d="M-40 276 C 170 330, 350 300, 510 210 S 770 84, 900 102"/>
+        <path class="l l4" d="M-40 350 C 200 380, 390 372, 550 305 S 790 210, 900 222"/>
+        <path class="l l5" d="M-40 252 C 160 312, 340 274, 500 182 S 760 52, 900 66"/>
+        <circle class="comet" r="3.5"><animateMotion dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .2 1"><mpath href="#mainWave"/></animateMotion></circle>
+      </svg>
+      <span class="kw kw-1" data-at=".2"><i class="icon i-file-check" aria-hidden="true"></i>결재</span>
+      <span class="kw kw-2" data-at=".4"><i class="icon i-users" aria-hidden="true"></i>인사</span>
+      <span class="kw kw-3" data-at=".6"><i class="icon i-clock" aria-hidden="true"></i>복무</span>
+      <span class="kw kw-4" data-at=".8"><i class="icon i-calculator" aria-hidden="true"></i>재무</span>
+    </div>
+    <span class="v-chip"><i class="icon i-building-2" aria-hidden="true"></i>ALL# 통합업무시스템 2.0</span>
+    <div class="copy">
+      <h2>오픈소스로 쉽고,<br><em>편리한</em> 공공기관 ERP</h2>
+      <p>결재·인사·복무·재무를 하나의 계정으로 처리하세요.</p>
+    </div>
+    <div class="news" data-ds="newsCarousel" aria-roledescription="carousel" aria-label="ALL# 2.0에서 달라진 점">
+      <header>ALL# 2.0에서 달라진 점
+        <nav>
+          <button type="button" id="newsPrev" aria-label="이전"><i class="icon i-chevron-left" aria-hidden="true"></i></button>
+          <span id="newsCnt">1 / 6</span>
+          <button type="button" id="newsNext" aria-label="다음"><i class="icon i-chevron-right" aria-hidden="true"></i></button>
+        </nav>
+      </header>
+      <div class="item" id="newsItem" aria-live="polite"></div>
+      <div class="bar"><i id="newsBar"></i></div>
+    </div>
+  </section>
+
+  <main class="form-side">
+    <div class="topbar">
+      <div class="seg" role="group" aria-label="화면 모드" data-ds="segmented">
+        <button type="button" data-mode-btn="light" aria-pressed="true"><i class="icon i-sun" aria-hidden="true"></i>라이트</button>
+        <button type="button" data-mode-btn="dark" aria-pressed="false"><i class="icon i-moon" aria-hidden="true"></i>다크</button>
+      </div>
+      <button type="button" class="ghost"><i class="icon i-type" aria-hidden="true"></i>글자 크기 보통</button>
+    </div>
+    <div class="login-center">
+      <form class="form" id="loginForm" autocomplete="off" novalidate data-ix="login-2">
+        <span class="bi login-bi" role="img" aria-label="ALL#(올샵)"></span>
+        <h1>로그인</h1>
+        <div class="field" data-ds="field" data-ds-label="아이디" data-ds-required="true">
+          <label for="f-id">아이디</label>
+          <div class="control"><input id="f-id" class="input input-lg" value="admin03" required aria-describedby="f-id-msg"></div>
+          <p class="field-msg" id="f-id-msg"></p>
+        </div>
+        <div class="field" data-ds="field" data-ds-label="비밀번호" data-ds-required="true">
+          <label for="f-pw">비밀번호</label>
+          <div class="control">
+            <input id="f-pw" class="input input-lg" type="password" value="password12" required aria-describedby="f-pw-msg f-caps">
+            <button type="button" class="suffix-btn" id="f-eye" aria-label="비밀번호 보기"><i class="icon i-eye-off" aria-hidden="true"></i></button>
+          </div>
+          <p class="hint" id="f-caps" role="status" data-ix="login-1"><i class="icon i-triangle-alert" aria-hidden="true"></i>Caps Lock이 켜져 있습니다.</p>
+          <p class="field-msg" id="f-pw-msg"></p>
+        </div>
+        <div class="row">
+          <label class="check" data-ds="checkbox"><input type="checkbox" class="checkbox" checked>아이디 저장</label>
+          <a href="#" class="link">비밀번호 재설정</a>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg" type="submit" data-ds="button" data-ds-variant="primary" data-ds-size="large" data-ds-icon="log-in" data-action="primary" data-nav="home" data-ix="login-3"><i class="icon i-log-in" aria-hidden="true"></i><span class="btn-label">로그인</span></button>
+        <div class="helps">
+          <a href="#"><i class="icon i-book-open" aria-hidden="true"></i>매뉴얼</a>
+          <a href="#"><i class="icon i-headphones" aria-hidden="true"></i>지원요청</a>
+          <a href="#"><i class="icon i-monitor" aria-hidden="true"></i>원격지원</a>
+        </div>
+        <p class="notice"><i class="icon i-info" aria-hidden="true"></i>5회 연속 실패 시 계정이 잠깁니다. Chrome·Edge 최신 버전을 권장하며, 공용 PC에서는 로그아웃 후 브라우저를 닫아 주세요.</p>
+      </form>
+    </div>
+    <div class="footer"><strong>개인정보처리방침</strong><span>이용약관</span><span>© 2026 ALL# 2.0</span></div>
+  </main>
+</div>
+<div class="toast-region" id="toastRegion" data-ds="toastRegion" aria-live="polite"></div>
+<script src="assets/data.js"></script>
+<script src="assets/screens.js"></script>
+<script src="proto.js"></script>
+</body>
+</html>

@@ -30,7 +30,7 @@ model: sonnet
 4. `sources.json` 의 `figma` 배열에 `{id, concept, pattern, fileKey, nodeId, origin}` 를 적고,
    `raw/sources.log.json` 의 `entries` 에 `file`, `url`, `status: "ok"`, `via: "Figma MCP get_screenshot"` 을 남긴다.
 5. 커뮤니티 파일은 사용자 드래프트로 복제된 것만 열린다. 안 열리면 복제를 요청한다.
-6. 사용자가 만든 **시안**(레퍼런스가 아닌 것)은 `raw/` 가 아니라 `design/01-references/concept-drafts/{컨셉}/` 에 둔다.
+6. 사용자가 만든 **시안**(레퍼런스가 아닌 것)은 `raw/` 가 아니라 `design/02b-concepts/{컨셉}/` 에 둔다 (레퍼런스 폴더에 두지 않는다).
    시안은 레퍼런스 장수·AS-IS 장수에 넣지 않는다.
 
 `www.figma.com` 다운로드가 막히면(403) 세션 환경의 허용 호스트에 `www.figma.com` 이 필요하다.

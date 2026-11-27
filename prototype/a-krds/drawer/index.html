@@ -1,0 +1,90 @@
+<!doctype html>
+<!-- 자동 생성 — 직접 고치지 말 것. 원본: _build/a-krds/drawer-cases.mjs -->
+<html lang="ko" data-dhx-theme="trust-blue" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>메뉴 드로어 케이스 · ALL# 2.0 프로토타입 (1안 KRDS)</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ds-bg-canvas); color: var(--ds-text-primary); font-family: var(--ds-font-family); font-size: var(--ds-font-body-size); line-height: var(--ds-font-body-line); }
+  main { max-width: 1280px; margin: 0 auto; padding: 40px 24px 64px; }
+  .back { color: var(--ds-text-link); font-size: var(--ds-font-body-s-size); }
+  h1 { margin: var(--ds-space-2) 0; font-size: 24px; line-height: 32px; }
+  .lead { margin: 0; color: var(--ds-text-secondary); font-size: var(--ds-font-body-s-size); line-height: var(--ds-font-body-s-line); }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-space-5); margin-top: var(--ds-space-5); align-items: start; }
+  .card { display: flex; flex-direction: column; background: var(--ds-bg-surface); border: 1px solid var(--ds-border-default); border-radius: var(--ds-radius-card); overflow: hidden; }
+  .card-head { display: flex; align-items: flex-start; gap: var(--ds-space-4); padding: var(--ds-space-4) 20px var(--ds-space-3); }
+  .title { flex: 1; min-width: 0; }
+  h2 { display: flex; align-items: center; gap: var(--ds-space-2); margin: 0; font-size: var(--ds-font-h2-size); line-height: var(--ds-font-h2-line); }
+  .no { color: var(--ds-text-tertiary); font-weight: 700; }
+  .badge { padding: 0 6px; border-radius: var(--ds-radius-xs); background: var(--ds-action-primary-subtle); color: var(--ds-text-link); font-size: var(--ds-font-caption-size); line-height: 20px; font-weight: 600; }
+  .desc, .note { margin: 4px 0 0; font-size: var(--ds-font-body-s-size); line-height: var(--ds-font-body-s-line); color: var(--ds-text-secondary); }
+  .note { color: var(--ds-status-warning); }
+  .open { flex: none; display: inline-flex; align-items: center; height: 36px; padding: 0 var(--ds-space-4); border-radius: var(--ds-radius-control); background: var(--ds-action-primary); color: var(--ds-text-on-primary); font-weight: var(--ds-font-body-strong-weight); text-decoration: none; white-space: nowrap; }
+  .open:hover { background: var(--ds-action-primary-hover); }
+  .rows { padding: 0 20px var(--ds-space-3); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--ds-space-3); margin: 0; padding: 6px 0; border-top: 1px solid var(--ds-border-default); font-size: var(--ds-font-body-s-size); }
+  .row b { width: 72px; flex: none; color: var(--ds-text-tertiary); font-weight: 600; }
+  .row a { color: var(--ds-text-link); }
+  .row .fig-sec { font-weight: 600; }
+  a:focus-visible { outline: 2px solid var(--ds-border-focus); outline-offset: 2px; border-radius: var(--ds-radius-xs); }
+  /* 드로어 영역만 (화면 왼쪽 680 × 1080) */
+  .frame { position: relative; aspect-ratio: 680 / 1080; overflow: hidden; border-top: 1px solid var(--ds-border-default); }
+  .frame iframe { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  @media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 600px) {
+    main { padding: 32px 16px 48px; }
+    .card-head { flex-direction: column; padding: var(--ds-space-4); }
+    .rows { padding: 0 var(--ds-space-4) var(--ds-space-3); }
+    .row b { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html">← 화면 목록</a>
+  <h1>메뉴 드로어 케이스 비교</h1>
+  <p class="lead">홈 화면에서 메뉴 드로어만 바꿨습니다. 아래 미리보기는 인사관리 드로어를 연 1920×1080 화면의 왼쪽 부분입니다. 프로토타입에서 LNB 메뉴(인사관리 · 복무관리)를 눌러 드로어를 열어 보세요.</p>
+  <div class="grid">
+    <section class="card" id="case-01">
+      <header class="card-head">
+        <div class="title">
+          <h2><span class="no">01</span>즐겨찾기 있음<span class="badge">현재 적용</span></h2>
+          <p class="desc">최근 사용 + 즐겨찾기 카드(개수 · [전체 보기]) + 전체 메뉴 트리. 즐겨찾기한 메뉴에만 ★ 표시. [전체 보기]를 누르면 드로어 오른쪽으로 즐겨찾기 전체 목록이 슬라이드되며 영역이 늘어남. ESC로 닫기.</p>
+          
+        </div>
+        <a class="open" href="01-fav.html?open=hr" target="_blank" rel="noopener">프로토타입 열기 ↗</a>
+      </header>
+      <div class="rows">
+        <p class="row"><b>프로토타입</b><a href="01-fav.html?open=hr" target="_blank" rel="noopener">인사관리 드로어</a><a href="01-fav.html?open=work" target="_blank" rel="noopener">복무관리 드로어</a><a href="01-fav.html?open=hr&mode=dark" target="_blank" rel="noopener">다크 모드</a><a href="01-fav.html" target="_blank" rel="noopener">닫힌 상태</a></p>
+        <p class="row"><b>Figma</b><a class="fig-sec" href="https://www.figma.com/design/wDJDQTBnDTp5gKcqx7Yo86/ALL?node-id=384-15931" target="_blank" rel="noopener">섹션 · 최종 · 즐겨찾기</a><a href="https://www.figma.com/design/wDJDQTBnDTp5gKcqx7Yo86/ALL?node-id=774-30054" target="_blank" rel="noopener">① 메뉴 드로어</a><a href="https://www.figma.com/design/wDJDQTBnDTp5gKcqx7Yo86/ALL?node-id=774-31266" target="_blank" rel="noopener">② [전체 보기] 슬라이드 확장</a><a href="https://www.figma.com/design/wDJDQTBnDTp5gKcqx7Yo86/ALL?node-id=774-32446" target="_blank" rel="noopener">③ 별 토글 해제</a></p>
+      </div>
+      <div class="frame"><iframe src="01-fav.html?open=hr" title="메뉴 드로어 01 즐겨찾기 있음 미리보기" loading="lazy" tabindex="-1"></iframe></div>
+    </section>
+    <section class="card" id="case-02">
+      <header class="card-head">
+        <div class="title">
+          <h2><span class="no">02</span>즐겨찾기 없음</h2>
+          <p class="desc">메뉴 드로어에서 즐겨찾기 구역·★ 표시·[즐겨찾기 편집] 버튼을 뺀 형태 · 최근 사용 + 전체 메뉴 트리만 표시 · ESC로 닫기.</p>
+          <p class="note">Figma에서는 보관용 페이지에 있는 이전 시안. 메뉴 행 · 선택 스타일은 현재 드로어 그대로 두고 즐겨찾기 요소만 뺌</p>
+        </div>
+        <a class="open" href="02-no-fav.html?open=hr" target="_blank" rel="noopener">프로토타입 열기 ↗</a>
+      </header>
+      <div class="rows">
+        <p class="row"><b>프로토타입</b><a href="02-no-fav.html?open=hr" target="_blank" rel="noopener">인사관리 드로어</a><a href="02-no-fav.html?open=work" target="_blank" rel="noopener">복무관리 드로어</a><a href="02-no-fav.html?open=hr&mode=dark" target="_blank" rel="noopener">다크 모드</a><a href="02-no-fav.html" target="_blank" rel="noopener">닫힌 상태</a></p>
+        <p class="row"><b>Figma</b><a class="fig-sec" href="https://www.figma.com/design/wDJDQTBnDTp5gKcqx7Yo86/ALL?node-id=809-31474" target="_blank" rel="noopener">섹션 · 보관 · 이전 최종 · 즐겨찾기</a><a href="https://www.figma.com/design/wDJDQTBnDTp5gKcqx7Yo86/ALL?node-id=688-31550" target="_blank" rel="noopener">메뉴 드로어 · 즐겨찾기 없음</a><a href="https://www.figma.com/design/wDJDQTBnDTp5gKcqx7Yo86/ALL?node-id=688-32135" target="_blank" rel="noopener">드로어만 (인사관리)</a></p>
+      </div>
+      <div class="frame"><iframe src="02-no-fav.html?open=hr" title="메뉴 드로어 02 즐겨찾기 없음 미리보기" loading="lazy" tabindex="-1"></iframe></div>
+    </section>
+  </div>
+</main>
+<script>
+  // 미리보기 축소 (드로어 영역 680 → 카드 폭)
+  var fit = function () { document.querySelectorAll(".frame").forEach(function (f) { f.querySelector("iframe").style.transform = "scale(" + f.clientWidth / 680 + ")"; }); };
+  addEventListener("resize", fit); fit();
+</script>
+</body>
+</html>

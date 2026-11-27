@@ -22,19 +22,31 @@
     <span class="title-desc">사원별 근무조·연차 기준·초과근무 한도를 설정합니다.</span>
   </div>
   <span class="spacer"></span>
+  <!-- P5-ACT1 상단 작업바 (화면템플릿 wireframe-site P5): 상태 / 삭제(위험) · 더보기 · 신규 · 저장(주). 하단 저장바는 두지 않는다 -->
+  <div class="title-actions">
+  <span class="save-status" data-ds="saveStatus" data-ix="work-standard-4">
+    <span class="badge" data-ds="badge" data-ds-variant="danger" id="errBadge"><i data-lucide="circle-x"></i>오류 <b id="errCount">1</b>건</span>
+    <span class="badge" data-ds="badge" data-ds-variant="modified" id="modBadge" hidden>변경 <b id="chgCount">0</b>건</span>
+    <small id="saveHint">오류를 고친 뒤 저장할 수 있습니다.</small>
+  </span>
   <button type="button" class="btn btn-ghost" data-ds="button" data-ds-variant="ghost" data-ds-icon="circle-help" data-open="help"><i data-lucide="circle-help"></i>화면 도움말</button>
+  <button type="button" class="btn btn-danger-outline" data-ds="button" data-ds-variant="danger-outline" data-ds-icon="trash-2" id="delBtn"><i data-lucide="trash-2"></i>삭제</button>
   <button type="button" class="btn btn-secondary" data-ds="button" data-ds-variant="secondary" data-ds-icon="ellipsis-vertical"><i data-lucide="ellipsis-vertical"></i>더보기</button>
+  <button type="button" class="btn btn-secondary" data-ds="button" data-ds-variant="secondary" data-ds-icon="plus" id="newBtn"><i data-lucide="plus"></i>신규</button>
+  <button type="button" class="btn btn-primary" data-ds="button" data-ds-variant="primary" data-ds-icon="save" id="saveBtn"><i data-lucide="save"></i><span class="btn-label">저장</span></button>
+  </div>
 </div>
 
 <section class="card search" data-ds="searchSection" aria-label="조회 조건">
   <form class="search-row" id="searchForm" autocomplete="off" novalidate>
+    <div class="search-fields">
     <div class="field field-inline" data-ds="field" data-ds-label="사업장">
       <label for="w-site">사업장</label>
       <div class="select-wrap"><select id="w-site" class="select w-168" data-cond="사업장"><option>충남도립대학교</option><option>평생교육원</option></select><i data-lucide="chevron-down" class="suffix"></i></div>
     </div>
     <div class="field field-inline" data-ds="field" data-ds-label="부서">
       <label for="w-dept">부서</label>
-      <div class="input-wrap"><input id="w-dept" class="input w-180" placeholder="전체 (하위 포함)" readonly><span class="suffix-btn" aria-hidden="true"><i data-lucide="network"></i></span></div>
+      <div class="input-wrap lookup" data-ds="orgPicker" data-org-picker><input id="w-dept" class="input lookup-input w-180" placeholder="전체 (하위 포함)" readonly data-cond="부서"><button type="button" class="suffix-btn lookup-clear" data-org-clear aria-label="부서 선택 지우기" hidden><i data-lucide="x"></i></button><button type="button" class="suffix-btn" data-org-open aria-label="조직도에서 부서 선택" aria-haspopup="tree" aria-expanded="false"><i data-lucide="network"></i></button></div>
     </div>
     <div class="field field-inline" data-ds="field" data-ds-label="근무조">
       <label for="w-shift">근무조</label>
@@ -42,16 +54,19 @@
     </div>
     <div class="field field-inline" data-ds="field" data-ds-label="사원명/사번">
       <label for="w-name">사원명/사번</label>
-      <div class="input-wrap"><input id="w-name" class="input w-160" placeholder="이름 또는 사번"><i data-lucide="search" class="suffix"></i></div>
+      <input id="w-name" class="input w-160" placeholder="이름 또는 사번">
     </div>
-    <span class="spacer"></span>
+    </div>
+    <div class="search-actions">
     <button type="button" class="btn btn-ghost" data-ds="button" data-ds-variant="ghost" data-ds-icon="rotate-ccw"><i data-lucide="rotate-ccw"></i>초기화</button>
-    <button type="submit" class="btn btn-secondary" data-ds="button" data-ds-variant="secondary" data-ds-icon="search" data-action="query" id="queryBtn"><i data-lucide="search"></i><span class="btn-label">조회</span></button>
+    <button type="submit" class="btn btn-secondary" data-ds="button" data-ds-variant="secondary" data-ds-icon="search" data-action="query" id="queryBtn"><i data-lucide="search"></i><span class="btn-label">조회</span><span class="stale-badge" id="queryStale" aria-hidden="true">조회 필요</span></button>
+    </div>
   </form>
 </section>
 
-<div class="ws-split">
-  <section class="card ws-list" data-ds="dataGrid" aria-label="사원 목록">
+<!-- P5-LST1 대상 목록: 폭 조절·접기 (화면템플릿 wireframe-site P5 "‹ 접기 · 폭 조절") -->
+<div class="ws-split" id="wsSplit">
+  <section class="card ws-list" id="wsList" data-ds="dataGrid" aria-label="사원 목록">
     <div class="ws-list-head">
       <span class="grid-total">사원 <b>267</b> 명</span>
       <button type="button" class="chip chip-count is-selected" data-ds="chip" aria-pressed="true">전체 <b>267</b></button>
@@ -67,11 +82,15 @@
         <tbody id="wsBody"></tbody>
       </table>
     </div>
-    <footer class="grid-foot"><span id="wsRange">1–60 / 267명 · 2명 선택</span><span class="spacer"></span><nav class="pagination" data-ds="pagination" aria-label="페이지"><button type="button" class="pg-arrow" aria-label="이전 페이지" disabled><i data-lucide="chevron-left"></i></button><button type="button" class="pg is-current" aria-current="page">1</button><button type="button" class="pg">2</button><button type="button" class="pg">3</button><button type="button" class="pg">4</button><button type="button" class="pg">5</button><button type="button" class="pg-arrow" aria-label="다음 페이지"><i data-lucide="chevron-right"></i></button></nav></footer>
+    <footer class="grid-foot"><button type="button" class="btn btn-ghost btn-xs" data-ds="button" data-ds-variant="ghost" data-ds-size="xsmall" data-ds-icon="panel-left-close" id="wsFold" aria-controls="wsList" aria-expanded="true"><i data-lucide="panel-left-close"></i>접기</button><span id="wsRange">1–60 / 267명 · 2명 선택</span><span class="spacer"></span><nav class="pagination" data-ds="pagination" aria-label="페이지"><button type="button" class="pg-arrow" aria-label="이전 페이지" disabled><i data-lucide="chevron-left"></i></button><button type="button" class="pg is-current" aria-current="page">1</button><button type="button" class="pg">2</button><button type="button" class="pg">3</button><button type="button" class="pg">4</button><button type="button" class="pg">5</button><button type="button" class="pg-arrow" aria-label="다음 페이지"><i data-lucide="chevron-right"></i></button></nav></footer>
+    <button type="button" class="ws-list-rail" id="wsUnfold" hidden aria-controls="wsList" aria-expanded="false"><i data-lucide="panel-left-open"></i><span>사원 목록</span><b>267</b></button>
   </section>
+  <div class="ws-resizer" id="wsResizer" data-ds="splitter" role="separator" tabindex="0" aria-orientation="vertical" aria-label="사원 목록 폭 조절 (←→ 키, 두 번 누르면 기본 폭)" aria-controls="wsList"></div>
 
   <section class="card ws-detail" data-ds="detailForm" aria-labelledby="empName">
-    <header class="ws-person"><span class="avatar avatar-lg">이</span><div><h2 id="empName">이정엽</h2><small>0000 · 산학협력단 · 대표이사</small></div><span class="spacer"></span><span class="badge" data-ds="badge" data-ds-variant="modified" id="modBadgeHead" hidden>수정됨 <b id="modCountHead">0</b></span></header>
+    <!-- P5-FRM0 레코드 헤더: 사진·이름·사번·재직상태·소속·직급·입사일 (화면템플릿 wireframe-site P5).
+         재직상태·입사일은 자료에 이정엽(0000) 값이 없어, 사용자 결정(2026-11-27)으로 연차산정기준일(2020-01-04)을 입사일로 쓰고 재직으로 표시 — 실데이터 확인 필요 -->
+    <header class="ws-person"><span class="avatar avatar-lg">이</span><div><div class="ws-person-name"><h2 id="empName">이정엽</h2><span class="ws-person-code">0000</span><span class="badge" data-ds="badge" data-ds-variant="success"><i data-lucide="circle-check"></i>재직</span></div><small>산학협력단 · 대표이사 · 2020-01-04 입사</small></div><span class="spacer"></span><span class="badge" data-ds="badge" data-ds-variant="modified" id="modBadgeHead" hidden>수정됨 <b id="modCountHead">0</b></span></header>
     <div class="ws-detail-body">
       <nav class="toc" data-ds="sectionNav" aria-label="이 화면의 섹션">
         <p class="toc-title">이 화면의 섹션</p>
@@ -134,14 +153,6 @@
         </fieldset>
       </form>
     </div>
-    <footer class="save-bar" data-ds="saveBar" data-ix="work-standard-4">
-      <span class="badge" data-ds="badge" data-ds-variant="danger" id="errBadge"><i data-lucide="circle-x"></i>오류 <b id="errCount">1</b>건</span>
-      <span class="badge" data-ds="badge" data-ds-variant="modified" id="modBadge" hidden>변경 <b id="chgCount">0</b>건</span>
-      <small id="saveHint">오류를 고친 뒤 저장할 수 있습니다.</small>
-      <span class="spacer"></span>
-      <button type="button" class="btn btn-ghost" data-ds="button" data-ds-variant="ghost" data-ds-icon="undo-2" id="revertBtn"><i data-lucide="undo-2"></i>변경 취소</button>
-      <button type="button" class="btn btn-primary" data-ds="button" data-ds-variant="primary" data-ds-icon="save" id="saveBtn"><i data-lucide="save"></i><span class="btn-label">저장</span></button>
-    </footer>
   </section>
 </div>
 <!--/page-->

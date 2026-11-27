@@ -1,0 +1,115 @@
+/*******************************************************************************
+ * 파일명 : app_dhtmlxChartAnim.css
+ * 설  명 : dhx.Chart(Suite 9.x) 등장 애니메이션 (app_dhtmlxChartAnim.js 와 세트)
+ *          컨테이너에 .cnf-chart-anim + .cnf-chart-anim--{bar|xbar|line} 클래스가 붙으면 동작
+ *
+ * [튜닝 변수] 컨테이너 또는 :root 에서 덮어쓰기 가능
+ *   --cnf-anim-dur     : 막대/선 1개 재생 시간
+ *   --cnf-anim-stagger : 막대/포인트 간 시차
+ *   --cnf-anim-series  : 시리즈 간 시차
+ ******************************************************************************/
+:root {
+	--cnf-anim-dur: .9s;
+	--cnf-anim-stagger: 55ms;
+	--cnf-anim-series: 140ms;
+	--cnf-anim-ease: cubic-bezier(.22, 1, .36, 1);   /* easeOutQuint - 끝에서 부드럽게 멈춤 */
+	--cnf-anim-pop: cubic-bezier(.34, 1.56, .64, 1); /* 살짝 튀어오르는 효과 */
+}
+
+/* ── 시차 계산용 인덱스 (막대 순번 --i / 시리즈 순번 --s) ───────────────── */
+.cnf-chart-anim g.seria:nth-child(2 of .seria) { --s:1; }
+.cnf-chart-anim g.seria:nth-child(3 of .seria) { --s:2; }
+.cnf-chart-anim g.seria:nth-child(4 of .seria) { --s:3; }
+.cnf-chart-anim g.seria:nth-child(5 of .seria) { --s:4; }
+.cnf-chart-anim g.seria > :nth-of-type(2) { --i:1; }
+.cnf-chart-anim g.seria > :nth-of-type(3) { --i:2; }
+.cnf-chart-anim g.seria > :nth-of-type(4) { --i:3; }
+.cnf-chart-anim g.seria > :nth-of-type(5) { --i:4; }
+.cnf-chart-anim g.seria > :nth-of-type(6) { --i:5; }
+.cnf-chart-anim g.seria > :nth-of-type(7) { --i:6; }
+.cnf-chart-anim g.seria > :nth-of-type(8) { --i:7; }
+.cnf-chart-anim g.seria > :nth-of-type(9) { --i:8; }
+.cnf-chart-anim g.seria > :nth-of-type(10) { --i:9; }
+.cnf-chart-anim g.seria > :nth-of-type(11) { --i:10; }
+.cnf-chart-anim g.seria > :nth-of-type(12) { --i:11; }
+.cnf-chart-anim g.seria > :nth-of-type(13) { --i:12; }
+.cnf-chart-anim g.seria > :nth-of-type(14) { --i:13; }
+.cnf-chart-anim g.seria > :nth-of-type(15) { --i:14; }
+.cnf-chart-anim g.seria > :nth-of-type(16) { --i:15; }
+.cnf-chart-anim g.seria > :nth-of-type(17) { --i:16; }
+.cnf-chart-anim g.seria > :nth-of-type(18) { --i:17; }
+.cnf-chart-anim g.seria > :nth-of-type(19) { --i:18; }
+.cnf-chart-anim g.seria > :nth-of-type(20) { --i:19; }
+
+/* ── 세로막대 : 아래→위 ─────────────────────────────────────────────── */
+.cnf-chart-anim--bar path.chart.bar {
+	transform-box: fill-box;
+	transform-origin: 50% 100%;
+	animation: cnfGrowY var(--cnf-anim-dur) var(--cnf-anim-ease) both;
+	animation-delay: calc(var(--s, 0) * var(--cnf-anim-series) + var(--i, 0) * var(--cnf-anim-stagger));
+}
+
+/* ── 가로막대 : 왼→오 ───────────────────────────────────────────────── */
+.cnf-chart-anim--xbar path.chart.xbar {
+	transform-box: fill-box;
+	transform-origin: 0 50%;
+	animation: cnfGrowX var(--cnf-anim-dur) var(--cnf-anim-ease) both;
+	animation-delay: calc(var(--s, 0) * var(--cnf-anim-series) + var(--i, 0) * var(--cnf-anim-stagger));
+}
+
+/* ── 선(line/spline/area) : 왼→오로 그려짐 + 포인트 팝 ───────────────── */
+.cnf-chart-anim--line g.seria {
+	animation: cnfReveal calc(var(--cnf-anim-dur) * 1.5) cubic-bezier(.45, .05, .25, 1) both;
+	animation-delay: calc(var(--s, 0) * var(--cnf-anim-series));
+}
+.cnf-chart-anim--line g.seria circle.point-circle {
+	transform-box: fill-box;
+	transform-origin: 50% 50%;
+	animation: cnfPop .45s var(--cnf-anim-pop) both;
+	animation-delay: calc(var(--s, 0) * var(--cnf-anim-series) + 200ms + var(--i, 0) * 90ms);
+}
+
+/* ── 도넛/파이 : 회전하며 커짐 (JS가 조각 묶음 <g>에 .cnf-pie-g 를 붙임) ───────────
+ *   묶음 <g>에는 위치용 transform 속성이 있어 직접 움직이면 자리가 틀어진다.
+ *   그래서 안쪽 조각 <g>들을 도넛 중심(묶음의 원점 0,0)을 기준으로 함께 돌린다. */
+.cnf-chart-anim--donut g.cnf-pie-g > g,
+.cnf-chart-anim--pie g.cnf-pie-g > g {
+	transform-box: view-box;
+	transform-origin: 0 0;
+	animation: cnfPieIn 1s var(--cnf-anim-ease) both;
+}
+.cnf-chart-anim--donut g.cnf-pie-g text,
+.cnf-chart-anim--pie g.cnf-pie-g text { animation: cnfFade .5s ease-out .8s both; }
+@keyframes cnfPieIn { from { transform: rotate(-120deg) scale(.55); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ── 공통 : 범례/축 텍스트 페이드 ───────────────────────────────────── */
+.cnf-chart-anim g[aria-label="Legend"] {
+	animation: cnfFade .6s ease-out .3s both;
+}
+
+/* ── 두 선 사이 그라데이션(appChart.fillBetween) : 선과 함께 왼→오로 드러나고, 끝점 원은 마지막에 팝 ── */
+.cnf-chart-anim g.cnf-band { animation: cnfReveal calc(var(--cnf-anim-dur) * 1.5) cubic-bezier(.45, .05, .25, 1) both; } /* 선과 같이 왼→오로 드러남 */
+.cnf-chart-anim g.cnf-band-marks circle {
+	transform-box: fill-box;
+	transform-origin: 50% 50%;
+	animation: cnfPop .45s var(--cnf-anim-pop) 1.2s both;
+}
+g.cnf-band, g.cnf-band-marks { pointer-events: none; }
+
+/* ── 화면에 보이기 전까지 대기 (첫 프레임 상태로 정지) ─────────────────── */
+.cnf-chart-anim--wait *,
+.cnf-chart-anim--wait g.seria,
+.cnf-chart-anim--wait g.cnf-band {
+	animation-play-state: paused !important;
+}
+
+@keyframes cnfGrowY  { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes cnfGrowX  { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes cnfReveal { from { clip-path: inset(-20px 100% -20px -20px); } to { clip-path: inset(-20px -20px -20px -20px); } }
+@keyframes cnfPop    { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes cnfFade   { from { opacity: 0; } to { opacity: 1; } }
+
+/* OS '동작 줄이기' 설정 존중 */
+@media (prefers-reduced-motion: reduce) {
+	.cnf-chart-anim * , .cnf-chart-anim g.seria { animation: none !important; }
+}

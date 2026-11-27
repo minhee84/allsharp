@@ -35,3 +35,9 @@
 | Fluent UI System Icons Color (`@fluentui/svg-icons`, 24 Color) | 1.1.340 | https://github.com/microsoft/fluentui-system-icons · jsDelivr CDN | MIT | Figma `02 Components` → `icon-fluent-color/*` 22종 · 3안 v3 W1 (용량 축소를 위해 일부 반투명 덧칠·방사형 그라데이션 레이어 단순화) |
 | Phosphor Icons Duotone (`@phosphor-icons/core`) | 2.1.1 | https://github.com/phosphor-icons/core · jsDelivr CDN | MIT | Figma `02 Components` → `icon-phosphor-duotone/*` 22종 · 3안 v3 W2 (`approvals`는 seal-check에서 바깥 윤곽선 제외) |
 | Phosphor Icons Fill (`@phosphor-icons/core`) | 2.1.1 | https://github.com/phosphor-icons/core · jsDelivr CDN | MIT | Figma `02 Components` → `icon-phosphor-fill/*` 45종 · 3안 v3 W2 GNB·LNB·본문 (사용자 제시 Iconly Bold 무드 참고 — Iconly 자체는 라이선스 미확인으로 미사용) |
+
+## 외부 코드 라이브러리 (HTML 프로토타입)
+
+| 이름 | 버전 | 출처 | 라이선스 | 사용처 |
+|---|---|---|---|---|
+| DHTMLX Suite (`suite.js` · `suite.css`, dhx.Chart) | 9.4.3 Professional | 사내 개발 서버 `scripts/lib-v2/dhtmlx/suite/codebase/` (대시보드 샘플 `tools/dashboard_sample.html` 이 쓰는 파일) · XB Software | DHTMLX Ultimate License (상용 · 회사 보유) | `prototype/a-krds/assets/vendor/dhtmlx/` → 홈 월별 지출현황 막대 차트 · 호버 툴팁. suite.css 는 오프라인 실행을 위해 외부 `@import`(dhx-icons) 와 Roboto `@font-face` 만 지움. 회사 밖 배포 시 라이선스 범위 확인 필요 |

@@ -76,17 +76,32 @@
 .grid-total b { color: var(--ds-text-primary); font-weight: var(--ds-font-body-s-strong-weight); }
 .grid-hint { display: inline-flex; align-items: center; gap: var(--ds-space-1); font-size: var(--ds-font-caption-size); color: var(--ds-text-tertiary); white-space: nowrap; }
 .grid-hint .icon { width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); }
-.count-chip { display: inline-grid; place-items: center; height: 24px; padding: 0 var(--ds-space-2); border-radius: var(--ds-radius-xs); background: var(--ds-bg-surface-sunken); font-size: var(--ds-font-caption-size); color: var(--ds-text-secondary); font-weight: var(--ds-font-body-s-strong-weight); }
+/* 그리드 툴바 숨김 열 개수 칩 (개수 칩 countChip과 별도 · 높이 24 · 각진 모서리) */
+.hidden-chip { display: inline-grid; place-items: center; height: 24px; padding: 0 var(--ds-space-2); border-radius: var(--ds-radius-xs); background: var(--ds-bg-surface-sunken); font-size: var(--ds-font-caption-size); color: var(--ds-text-secondary); font-weight: var(--ds-font-body-s-strong-weight); }
 .grid-card .grid-foot { flex: none; }
 
-.ws-split { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 740fr) minmax(0, 876fr); gap: var(--ds-space-4); min-height: 0; }
+/* 목록 | 폭 조절 손잡이(= 간격 16) | 상세. 사용자가 끈 폭은 proto.js 가 grid-template-columns 로 넣는다 */
+.ws-split { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 740fr) var(--ds-space-4) minmax(0, 876fr); min-height: 0; }
+.ws-split.is-list-collapsed { grid-template-columns: 48px var(--ds-space-4) minmax(0, 1fr); }
+.ws-resizer { position: relative; cursor: col-resize; touch-action: none; outline: none; }
+.ws-resizer::after { content: ""; position: absolute; top: 50%; left: 50%; width: 4px; height: 40px; margin: -20px 0 0 -2px; border-radius: var(--ds-radius-pill); background: var(--ds-border-strong); opacity: 0; transition: opacity var(--ds-motion-duration-fast) var(--ds-motion-ease-standard); }
+.ws-resizer:hover::after, .ws-resizer.is-dragging::after, .ws-resizer:focus-visible::after { opacity: 1; }
+.ws-resizer.is-dragging::after, .ws-resizer:focus-visible::after { background: var(--ds-action-primary); }
+.ws-split.is-list-collapsed .ws-resizer { cursor: default; pointer-events: none; }
+.ws-split.is-list-collapsed .ws-resizer::after { display: none; }
+body.is-col-resizing { cursor: col-resize; user-select: none; }
+.ws-split.is-list-collapsed .ws-list > :not(.ws-list-rail) { display: none; }
+.ws-list-rail { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--ds-space-2); padding: var(--ds-space-3) 0; color: var(--ds-text-secondary); border-radius: var(--ds-radius-card); }
+.ws-list-rail:hover { background: var(--ds-bg-hover); color: var(--ds-text-primary); }
+.ws-list-rail span { writing-mode: vertical-rl; font-size: var(--ds-font-body-s-size); font-weight: var(--ds-font-body-s-strong-weight); letter-spacing: .04em; }
+.ws-list-rail b { font-size: var(--ds-font-caption-size); color: var(--ds-text-tertiary); font-variant-numeric: tabular-nums; }
+.ws-list-rail[hidden] { display: none; }
 .ws-list, .ws-detail { display: flex; flex-direction: column; min-height: 0; }
 .ws-list-head { flex: none; display: flex; align-items: center; gap: var(--ds-space-2); height: 46px; padding: 0 var(--ds-space-3) 0 var(--ds-space-4); border-bottom: 1px solid var(--ds-border-default); }
 .ws-list-head .grid-total { margin-right: var(--ds-space-1); }
-.grid-ws td.is-modified-text { color: var(--ds-status-warning); }
+.grid-ws tr.is-current td.is-modified { background: var(--ds-state-modified-bg); }
 .grid-ws tr.is-current td { background: var(--ds-bg-selected); }
 .grid-ws tr.is-current td:first-child { box-shadow: inset 3px 0 0 var(--ds-action-primary); }
-.grid-ws .name-mod::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: var(--ds-space-1); border-radius: var(--ds-radius-pill); background: var(--ds-status-warning); vertical-align: middle; }
 .grid-ws td:nth-child(2) { font-weight: var(--ds-font-body-strong-weight); color: var(--ds-text-secondary); }
 .grid-ws tr.is-current td:nth-child(3) { font-weight: var(--ds-font-body-s-strong-weight); }
 .grid-ws .wc-check { width: 36px; } .grid-ws .wc-code { width: 84px; } .grid-ws .wc-name { width: 72px; } .grid-ws .wc-grade { width: 64px; } .grid-ws .wc-shift { width: 100px; } .grid-ws .wc-basis { width: 76px; } .grid-ws .wc-ot { width: 84px; }

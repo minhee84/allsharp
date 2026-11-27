@@ -9,9 +9,11 @@
 | `v1-interactive.html` | 1안 인터랙션형 | Three.js. 12개 모듈을 중심(하나의 계정) 주위 3D 점 구로 배치. 마우스 시차·끌어서 회전·가까운 노드 강조, 뒤쪽 라벨은 흐리게 |
 | `v2-slides.html` | 2안 슬라이드형 | 5장(헤드라인 · 모듈 12 · 통합 검색 · ALL#_i · 테마). 6초 자동 넘김, 진행 막대, 이전/멈춤/다음, ←/→ |
 | `v3-recommended.html` | 3안 추천 | 밝은 면 + 2안 첫 슬라이드 물결 히어로(ALL# 마크 제외: 빛·점 배경·물결 5줄·빛점·키워드 칩 4개, 마우스 시차). 색은 3안 토큰. 하단 '달라진 점' 6건을 1건씩 |
-| `login-common.css` · `login-form.js` | 공통 | 폼 마크업·토큰·라이트/다크·Caps Lock·비밀번호 보기. BI는 Figma Logo/ALL# Mark(30:1942·182:35) 인라인 SVG |
-| `icons.js` | 공통 | 아이콘 인라인 SVG(Lucide v0.460.0, ISC). CDN 없이 `<i data-lucide>`를 SVG로 바꿈 |
+| `login-common.css` · `login-form.js` | 공통 | 폼 마크업·토큰·라이트/다크·Caps Lock·비밀번호 보기 |
+| `svg.css` | 공통 | SVG를 CSS 코드(URL 인코딩 data URI)로. 아이콘 Lucide v0.460.0(ISC) 쓰는 것만 `mask-image` + `currentColor`, 마크업 `<i class="icon i-{이름}">` · BI는 Figma Logo/ALL# Mark(30:1942·182:35) `.bi` 배경, 다크는 흰색 BI |
 | `vendor/` | 공통 | 외부 접속 없이 쓰도록 둔 라이브러리: Three.js r128(MIT) · Pretendard GOV Variable 1.3.9(OFL 1.1, 라이선스 파일 포함) |
+
+SVG 예외(움직임 때문에 HTML 안 인라인 `<svg>`): 2·3안 물결(`#heroWave`), 2안 첫 슬라이드의 선으로 그려지는 ALL# 마크(`.bi-mark`).
 
 공통 동작: 폼 입력란에 포커스가 있으면 비주얼이 움직임을 줄인다(1안 회전 감속·먼지 흐림, 2·3안 자동 넘김 정지). `prefers-reduced-motion` 대응.
 

@@ -3,7 +3,7 @@
  * prototype/a-krds 빌드 — node prototype/_build/a-krds/build.mjs
  *
  *  1. ds/tokens.json (원본) → assets/tokens.css
- *  2. _build/icons/*.svg (lucide-static 0.460.0) → assets/icons.js (쓰는 아이콘만, 인라인)
+ *  2. _build/icons/*.svg (lucide-static 0.460.0) → assets/svg.css (쓰는 아이콘만, CSS data URI)
  *  3. src/pages/*.html + src/shell.html → 화면 HTML (셸 활성 상태 반영)
  *  4. 화면의 data-ds 개수 + src/components.meta.json → ds/components.json
  *  5. manifest.json (원본 시안·Figma 출처와 sha256)
@@ -67,6 +67,8 @@ for (const [id, s] of Object.entries(SCREENS)) {
   if (page.includes("{{shell}}")) {
     // 셸의 현재 화면 표시: data-for="{id}" 가 맞는 곳에 aria-current
     let sh = shell.replace(/data-for="([^"]+)"/g, (m, f) => (f === id ? `${m} aria-current="page"` : m));
+    // 대시보드(홈)는 탭이 아니라 메인 첫 화면 — 탭 영역을 두지 않는다 (2026-11-27 확정)
+    sh = id === "home" ? sh.replace(/[ \t]*<!--mdi-->[\s\S]*?<!--\/mdi-->\n?/, "") : sh.replace(/[ \t]*<!--\/?mdi-->\n/g, "");
     // 셸 공통 동작의 data-ix: screens.json 에서 홈 화면 항목으로 정의된 것 (Ctrl+K · ALL#_i)
     const SHELL_IX = { home: { palette: "home-4", alli: "home-5" } };
     sh = sh.replace(/ data-ix-shell="([^"]+)"/g, (m, k) => (SHELL_IX[id]?.[k] ? ` data-ix="${SHELL_IX[id][k]}"` : ""));
@@ -136,7 +138,7 @@ for (const n of [...used].sort()) {
 }
 // 즐겨찾기 ★ — 등록된 상태는 채운 별 (메모: favorite-star-roles)
 const starFill = dataUri(iconSvg("star-fill"));
-svgCss += `.mdi-fav[aria-pressed="true"] .i-star, .title-fav.is-on .i-star { -webkit-mask-image: ${starFill}; mask-image: ${starFill}; }\n`;
+svgCss += `.mdi-fav[aria-pressed="true"] .i-star, .title-fav.is-on .i-star, .fav-toggle[aria-pressed="true"] .i-star { -webkit-mask-image: ${starFill}; mask-image: ${starFill}; }\n`;
 // 로고 — 밝은 모드: Color=Default · 어두운 모드: Color=White
 const logo = read(join(SRC, "logo.svg"));
 const logoDark = logo.replace(/fill="#CE1B22"/g, 'fill="#FFFFFF"').replace(/fill="#005395"/g, 'fill="#FFFFFF"');
@@ -169,9 +171,9 @@ writeFileSync(join(OUT, "ds/components.json"), JSON.stringify({ theme: "trust-bl
 
 /* ---------- 5. manifest ---------- */
 const SOURCES = [
-  "design/02b-concepts/A-krds/login-visual/v3-recommended.html",
-  "design/02b-concepts/A-krds/login-visual/login-common.css",
-  "design/02b-concepts/A-krds/login-visual/login-form.js",
+  "prototype/a-krds/login-visual/v3-recommended.html",
+  "prototype/a-krds/login-visual/login-common.css",
+  "prototype/a-krds/login-visual/login-form.js",
   "design/00-spec/screens.json",
 ];
 const manifest = {

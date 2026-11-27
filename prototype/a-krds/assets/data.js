@@ -1,12 +1,12 @@
 /* 더미 데이터 — Figma 1안 화면(640:24566 · 640:25151 · 640:25799)에 그려진 값 그대로.
  * 화면에 없는 행(인사현황 17~266행, 근무기준 25~60행)은 그려진 행의 이름·부서·직급 값을 돌려 써서 만든다(새 값 없음). */
 window.DATA = (function () {
-  // 월별 지출현황 (단위 백만원) — Figma 640:24876 막대 높이(px) ÷ 183px × 120
+  // 월별 지출현황 (단위 백만원) — Figma 640:24876 막대 높이(px) ÷ 183px × 120 · 값은 막대 호버 툴팁으로만 표시 (확정 841:29704)
   var months = [
     { m: "1월", prev: 50, cur: 55 }, { m: "2월", prev: 58, cur: 62 }, { m: "3월", prev: 66, cur: 73 },
     { m: "4월", prev: 72, cur: 70 }, { m: "5월", prev: 74, cur: 79 }, { m: "6월", prev: 70, cur: 76 },
-    { m: "7월", prev: 75, cur: 72 }, { m: "8월", prev: 80, cur: 86 }, { m: "9월", prev: 84, cur: 89, label: "89" },
-    { m: "10월", prev: 82, cur: 79.4, label: "79.4" }, { m: "11월", prev: 88, cur: 45, label: "45", progress: true, now: true },
+    { m: "7월", prev: 75, cur: 72 }, { m: "8월", prev: 80, cur: 86 }, { m: "9월", prev: 84, cur: 89 },
+    { m: "10월", prev: 82, cur: 79.4 }, { m: "11월", prev: 88, cur: 45, progress: true, now: true },
     { m: "12월", prev: 104, cur: null }
   ];
 

@@ -133,12 +133,21 @@ export function checkStandalone(dir) {
     .filter((f) => /\.(html|css|js)$/i.test(f) && !f.includes(`${sep}vendor${sep}`))
     .flatMap((f) => [...readFileSync(f, "utf8").matchAll(/(?:src|href)\s*=\s*["']([^"']+\.svg)["']|url\(\s*["']?([^"')]+\.svg)["']?\s*\)/gi)]
       .map((m) => `${relative(root, f).replaceAll(sep, "/")} → ${m[1] || m[2]}`));
+  // JS 로 <svg> 를 끼워 넣는 방식 금지 (아이콘 스크립트 · createIcons 등). vendor 라이브러리는 제외
+  const svgInject = walk(root)
+    .filter((f) => /\.(html|js)$/i.test(f) && !f.includes(`${sep}vendor${sep}`))
+    .filter((f) => {
+      const t = readFileSync(f, "utf8");
+      const js = /\.js$/i.test(f) ? t : [...t.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]).join("\n");
+      return /<svg[\s>]|createIcons\s*\(|createElementNS\([^)]*svg/i.test(js);
+    })
+    .map((f) => `JS 주입 ${relative(root, f).replaceAll(sep, "/")}`);
   return [
     { name: "독립 실행 · 폴더 밖 경로", pass: !outside.length, detail: outside.length ? show(outside) : "0건" },
     { name: "독립 실행 · 외부 요청(CDN 등)", pass: !external.length, detail: external.length ? `assets/vendor 로 옮길 것: ${show(external)}` : "0건" },
     { name: "독립 실행 · 없는 로컬 파일", pass: !missing.length, detail: missing.length ? show(missing) : "0건" },
     { name: "README.txt", pass: readme, detail: readme ? "있음" : "공유받는 사람용 안내 없음" },
-    { name: "SVG 는 CSS 코드로 (파일 · 파일 참조 없음)", pass: !svgFiles.length && !svgRefs.length, detail: [...svgFiles.map((f) => `파일 ${f}`), ...svgRefs].slice(0, 4).join(" · ") || "0건" },
+    { name: "SVG 는 CSS 코드로 (파일 · 파일 참조 · JS 주입 없음)", pass: !svgFiles.length && !svgRefs.length && !svgInject.length, detail: [...svgFiles.map((f) => `파일 ${f}`), ...svgRefs, ...svgInject].slice(0, 4).join(" · ") || "0건" },
   ];
 }
 

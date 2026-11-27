@@ -140,7 +140,8 @@ prototype/{x}/
   마크업: `<i class="icon i-{이름}" aria-hidden="true"></i>`. 채운 모양 변형(즐겨찾기 ★ 등)은 `i-{이름}-fill` 로 따로 둔다.
 - 여러 색 SVG(로고 등)는 `background-image` 로 쓴다. 다크 모드 변형이 있으면 `[data-mode="dark"]` 규칙으로 바꾼다.
 - 변환은 빌드 스크립트가 한다 (아이콘 원본 `prototype/_build/icons/*.svg` → `assets/svg.css`, 쓰는 아이콘만). 손으로 붙여 넣지 않는다.
-- 예외: 스크립트가 모양을 읽거나 움직이는 SVG(로그인 물결의 `getPointAtLength` · `animateMotion` 등)만 HTML 안 인라인 `<svg>` 로 둔다. 예외는 README.txt 에 적는다.
+- 예외: 스크립트가 모양을 읽거나 움직이는 SVG(로그인 물결의 `getPointAtLength` · `animateMotion` 등)와 경로별 선 그리기 애니메이션(`stroke-dashoffset`)이 걸린 SVG만 HTML 안 인라인 `<svg>` 로 둔다. 예외는 README.txt 에 적는다.
+- 탐색 폴더(`login-visual/` 등 하위 폴더)도 같다 — 폴더 안에 `svg.css` 를 두고 같은 방식으로 쓴다. `npm run check:prototype` 이 `.svg` 파일 · 파일 참조 · JS 주입(`<svg` 문자열 · `createIcons`)을 모두 잡는다.
 - `file://` 로 열려야 한다: `fetch()` · ES module `import` · 서버 전제 기능 금지 (데이터는 `<script src>` 로 읽는다).
   `sessionStorage`·`localStorage` 는 try/catch — 막혀도 화면이 동작해야 한다.
 - 폴더 이름·파일 이름은 영문 소문자·하이픈만 (압축·OS 간 이동 시 한글 깨짐 방지).

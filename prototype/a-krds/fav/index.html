@@ -1,0 +1,139 @@
+<!doctype html>
+<!-- 자동 생성 — 직접 고치지 말 것. 원본: _build/a-krds/fav-cases.mjs -->
+<html lang="ko" data-dhx-theme="trust-blue" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>화면 즐겨찾기 케이스 · ALL# 2.0 프로토타입 (1안 KRDS)</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ds-bg-canvas); color: var(--ds-text-primary); font-family: var(--ds-font-family); font-size: var(--ds-font-body-size); line-height: var(--ds-font-body-line); }
+  main { max-width: 1280px; margin: 0 auto; padding: 40px 24px 64px; }
+  .back { color: var(--ds-text-link); font-size: var(--ds-font-body-s-size); }
+  h1 { margin: var(--ds-space-2) 0; font-size: 24px; line-height: 32px; }
+  .lead { margin: 0; color: var(--ds-text-secondary); font-size: var(--ds-font-body-s-size); line-height: var(--ds-font-body-s-line); }
+  .rules { margin: var(--ds-space-3) 0 0; padding-left: 20px; color: var(--ds-text-secondary); font-size: var(--ds-font-body-s-size); line-height: var(--ds-font-body-s-line); }
+  .toc { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); margin: var(--ds-space-5) 0 0; padding: 0; list-style: none; }
+  .toc a { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 var(--ds-space-3); border: 1px solid var(--ds-border-default); border-radius: var(--ds-radius-pill); background: var(--ds-bg-surface); color: var(--ds-text-primary); font-size: var(--ds-font-body-s-size); text-decoration: none; }
+  .toc a:hover { border-color: var(--ds-action-primary); color: var(--ds-text-link); }
+  .toc b { color: var(--ds-text-tertiary); font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-space-5); margin-top: var(--ds-space-5); }
+  .card { min-width: 0; background: var(--ds-bg-surface); border: 1px solid var(--ds-border-default); border-radius: var(--ds-radius-card); overflow: hidden; scroll-margin-top: 16px; }
+  .card-head { display: flex; align-items: flex-start; gap: var(--ds-space-4); padding: var(--ds-space-4) 20px var(--ds-space-3); }
+  .title { flex: 1; min-width: 0; }
+  h2 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-2); margin: 0; font-size: var(--ds-font-h2-size); line-height: var(--ds-font-h2-line); }
+  .no { color: var(--ds-text-tertiary); font-weight: 700; }
+  .state { padding: 0 8px; border-radius: var(--ds-radius-xs); border: 1px solid var(--ds-border-default); font-size: var(--ds-font-caption-size); line-height: 22px; font-weight: 600; color: var(--ds-text-secondary); }
+  .state-on { border-color: var(--ds-icon-favorite); color: var(--ds-text-primary); }
+  .badge { padding: 0 6px; border-radius: var(--ds-radius-xs); background: var(--ds-action-primary-subtle); color: var(--ds-text-link); font-size: var(--ds-font-caption-size); line-height: 20px; font-weight: 600; }
+  .desc { margin: 4px 0 0; font-size: var(--ds-font-body-s-size); line-height: var(--ds-font-body-s-line); color: var(--ds-text-secondary); }
+  .open { flex: none; display: inline-flex; align-items: center; height: 36px; padding: 0 var(--ds-space-4); border-radius: var(--ds-radius-control); background: var(--ds-action-primary); color: var(--ds-text-on-primary); font-weight: var(--ds-font-body-strong-weight); text-decoration: none; white-space: nowrap; }
+  .open:hover { background: var(--ds-action-primary-hover); }
+  .rows { padding: 0 20px var(--ds-space-3); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--ds-space-3); margin: 0; padding: 6px 0; border-top: 1px solid var(--ds-border-default); font-size: var(--ds-font-body-s-size); }
+  .row b { width: 72px; flex: none; color: var(--ds-text-tertiary); font-weight: 600; }
+  .row a { color: var(--ds-text-link); }
+  .row .fig-sec { font-weight: 600; }
+  a:focus-visible { outline: 2px solid var(--ds-border-focus); outline-offset: 2px; border-radius: var(--ds-radius-xs); }
+  /* 확대: 1920 화면의 MDI 탭 · 제목 줄만 잘라 1:1 로 보여 준다 (탭 줄 x 240 · y 56, 제목 줄 아래 끝 y 164 — Playwright 측정 · 셸이 바뀌면 다시 잰다) */
+  .zoom { position: relative; height: 124px; overflow: hidden; border-top: 1px solid var(--ds-border-default); }
+  .zoom iframe { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; border: 0; pointer-events: none; transform: translate(-232px, -48px); }
+  .frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-top: 1px solid var(--ds-border-default); }
+  .frame iframe { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) {
+    main { padding: 32px 16px 48px; }
+    .card-head { flex-direction: column; padding: var(--ds-space-4); }
+    .rows { padding: 0 var(--ds-space-4) var(--ds-space-3); }
+    .row b { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html">← 화면 목록</a>
+  <h1>화면 즐겨찾기 케이스 비교</h1>
+  <p class="lead">인사현황 · 근무기준설정 화면을 즐겨찾기 등록됨(★) / 미등록(☆) 두 상태로 열어 봅니다. 위 띠는 MDI 탭 · 제목 줄 1:1 확대, 아래는 1920×1080 축소입니다. 프로토타입에서 탭 별을 눌러 상태를 바꿔 보세요 (이 페이지의 값은 다른 화면에 남지 않습니다).</p>
+  <ul class="rules">
+    <li>★ 채움(노랑) = 즐겨찾기됨 · ☆ 빈 별 = 미등록</li>
+    <li>MDI 탭 별 = 등록 · 해제 토글 / 제목 옆 별 = 같은 상태 표시(누를 수 없음)</li>
+    <li>대시보드는 탭이 아니고 제목에 별이 없어 케이스에서 뺐습니다</li>
+  </ul>
+  <ul class="toc">
+    <li><a href="#case-01"><b>01</b>인사현황(재직기준일) · ☆ 즐겨찾기 미등록</a></li>
+    <li><a href="#case-02"><b>02</b>인사현황(재직기준일) · ★ 즐겨찾기 등록됨</a></li>
+    <li><a href="#case-03"><b>03</b>근무기준설정 · ★ 즐겨찾기 등록됨</a></li>
+    <li><a href="#case-04"><b>04</b>근무기준설정 · ☆ 즐겨찾기 미등록</a></li>
+  </ul>
+  <div class="grid">
+    <section class="card" id="case-01">
+      <header class="card-head">
+        <div class="title">
+          <h2><span class="no">01</span>인사현황(재직기준일)<span class="state state-off">☆ 즐겨찾기 미등록</span><span class="badge">Figma 기준</span></h2>
+          <p class="desc">MDI 탭 별 ☆ · 제목 옆 별 ☆ — 탭 별을 누르면 등록되고 제목 별도 ★로 바뀜. 제목 별은 누를 수 없음(상태 표시).</p>
+        </div>
+        <a class="open" href="01-hr-status-off.html" target="_blank" rel="noopener">프로토타입 열기 ↗</a>
+      </header>
+      <div class="rows">
+        <p class="row"><b>프로토타입</b><a href="01-hr-status-off.html" target="_blank" rel="noopener">☆ 즐겨찾기 미등록</a><a href="01-hr-status-off.html?mode=dark" target="_blank" rel="noopener">다크 모드</a><a href="01-hr-status-off.html?fav=on" target="_blank" rel="noopener">반대 상태(★ 즐겨찾기 등록됨)</a></p>
+        <p class="row"><b>Figma</b><a class="fig-sec" href="https://www.figma.com/design/wDJDQTBnDTp5gKcqx7Yo86/ALL?node-id=640-25151" target="_blank" rel="noopener">인사현황(재직기준일) · 대표 화면</a><a href="https://www.figma.com/design/wDJDQTBnDTp5gKcqx7Yo86/ALL?node-id=384-15931" target="_blank" rel="noopener">즐겨찾기 전체 보기</a></p>
+      </div>
+      <div class="zoom" aria-hidden="true"><iframe src="01-hr-status-off.html" title="즐겨찾기 01 탭·제목 확대" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="frame"><iframe src="01-hr-status-off.html" title="즐겨찾기 01 인사현황(재직기준일) · ☆ 즐겨찾기 미등록 미리보기" loading="lazy" tabindex="-1"></iframe></div>
+    </section>
+    <section class="card" id="case-02">
+      <header class="card-head">
+        <div class="title">
+          <h2><span class="no">02</span>인사현황(재직기준일)<span class="state state-on">★ 즐겨찾기 등록됨</span></h2>
+          <p class="desc">MDI 탭 별 ★(노랑) · 제목 옆 별 ★ — 탭 별을 누르면 해제되고 제목 별도 ☆로 바뀜. 즐겨찾기 전체 보기 목록에 들어감.</p>
+        </div>
+        <a class="open" href="02-hr-status-on.html" target="_blank" rel="noopener">프로토타입 열기 ↗</a>
+      </header>
+      <div class="rows">
+        <p class="row"><b>프로토타입</b><a href="02-hr-status-on.html" target="_blank" rel="noopener">★ 즐겨찾기 등록됨</a><a href="02-hr-status-on.html?mode=dark" target="_blank" rel="noopener">다크 모드</a><a href="02-hr-status-on.html?fav=off" target="_blank" rel="noopener">반대 상태(☆ 즐겨찾기 미등록)</a></p>
+        <p class="row"><b>Figma</b><a class="fig-sec" href="https://www.figma.com/design/wDJDQTBnDTp5gKcqx7Yo86/ALL?node-id=640-25151" target="_blank" rel="noopener">인사현황(재직기준일) · 대표 화면 (반대 상태)</a><a href="https://www.figma.com/design/wDJDQTBnDTp5gKcqx7Yo86/ALL?node-id=384-15931" target="_blank" rel="noopener">즐겨찾기 전체 보기</a></p>
+      </div>
+      <div class="zoom" aria-hidden="true"><iframe src="02-hr-status-on.html" title="즐겨찾기 02 탭·제목 확대" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="frame"><iframe src="02-hr-status-on.html" title="즐겨찾기 02 인사현황(재직기준일) · ★ 즐겨찾기 등록됨 미리보기" loading="lazy" tabindex="-1"></iframe></div>
+    </section>
+    <section class="card" id="case-03">
+      <header class="card-head">
+        <div class="title">
+          <h2><span class="no">03</span>근무기준설정<span class="state state-on">★ 즐겨찾기 등록됨</span><span class="badge">Figma 기준</span></h2>
+          <p class="desc">MDI 탭 별 ★(노랑) · 제목 옆 별 ★ — 탭 별을 누르면 해제되고 제목 별도 ☆로 바뀜. 즐겨찾기 전체 보기 목록에 들어감.</p>
+        </div>
+        <a class="open" href="03-work-standard-on.html" target="_blank" rel="noopener">프로토타입 열기 ↗</a>
+      </header>
+      <div class="rows">
+        <p class="row"><b>프로토타입</b><a href="03-work-standard-on.html" target="_blank" rel="noopener">★ 즐겨찾기 등록됨</a><a href="03-work-standard-on.html?mode=dark" target="_blank" rel="noopener">다크 모드</a><a href="03-work-standard-on.html?fav=off" target="_blank" rel="noopener">반대 상태(☆ 즐겨찾기 미등록)</a></p>
+        <p class="row"><b>Figma</b><a class="fig-sec" href="https://www.figma.com/design/wDJDQTBnDTp5gKcqx7Yo86/ALL?node-id=640-25799" target="_blank" rel="noopener">근무기준설정 · 대표 화면</a><a href="https://www.figma.com/design/wDJDQTBnDTp5gKcqx7Yo86/ALL?node-id=384-15931" target="_blank" rel="noopener">즐겨찾기 전체 보기</a></p>
+      </div>
+      <div class="zoom" aria-hidden="true"><iframe src="03-work-standard-on.html" title="즐겨찾기 03 탭·제목 확대" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="frame"><iframe src="03-work-standard-on.html" title="즐겨찾기 03 근무기준설정 · ★ 즐겨찾기 등록됨 미리보기" loading="lazy" tabindex="-1"></iframe></div>
+    </section>
+    <section class="card" id="case-04">
+      <header class="card-head">
+        <div class="title">
+          <h2><span class="no">04</span>근무기준설정<span class="state state-off">☆ 즐겨찾기 미등록</span></h2>
+          <p class="desc">MDI 탭 별 ☆ · 제목 옆 별 ☆ — 탭 별을 누르면 등록되고 제목 별도 ★로 바뀜. 제목 별은 누를 수 없음(상태 표시).</p>
+        </div>
+        <a class="open" href="04-work-standard-off.html" target="_blank" rel="noopener">프로토타입 열기 ↗</a>
+      </header>
+      <div class="rows">
+        <p class="row"><b>프로토타입</b><a href="04-work-standard-off.html" target="_blank" rel="noopener">☆ 즐겨찾기 미등록</a><a href="04-work-standard-off.html?mode=dark" target="_blank" rel="noopener">다크 모드</a><a href="04-work-standard-off.html?fav=on" target="_blank" rel="noopener">반대 상태(★ 즐겨찾기 등록됨)</a></p>
+        <p class="row"><b>Figma</b><a class="fig-sec" href="https://www.figma.com/design/wDJDQTBnDTp5gKcqx7Yo86/ALL?node-id=640-25799" target="_blank" rel="noopener">근무기준설정 · 대표 화면 (반대 상태)</a><a href="https://www.figma.com/design/wDJDQTBnDTp5gKcqx7Yo86/ALL?node-id=384-15931" target="_blank" rel="noopener">즐겨찾기 전체 보기</a></p>
+      </div>
+      <div class="zoom" aria-hidden="true"><iframe src="04-work-standard-off.html" title="즐겨찾기 04 탭·제목 확대" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="frame"><iframe src="04-work-standard-off.html" title="즐겨찾기 04 근무기준설정 · ☆ 즐겨찾기 미등록 미리보기" loading="lazy" tabindex="-1"></iframe></div>
+    </section>
+  </div>
+</main>
+<script>
+  // 미리보기 축소 (1920 → 카드 폭)
+  var fit = function () { document.querySelectorAll(".frame").forEach(function (f) { f.querySelector("iframe").style.transform = "scale(" + f.clientWidth / 1920 + ")"; }); };
+  addEventListener("resize", fit); fit();
+</script>
+</body>
+</html>

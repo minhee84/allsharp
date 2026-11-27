@@ -26,6 +26,7 @@
 
 <section class="card search" data-ds="searchSection" aria-label="조회 조건">
   <form class="search-row" id="searchForm" autocomplete="off" novalidate>
+    <div class="search-fields">
     <div class="field field-inline" data-ds="field" data-ds-label="재직기준일" data-ds-required="true" data-ix="hr-status-1">
       <label for="f-date">재직기준일 <em class="req" aria-label="필수">*</em></label>
       <div class="input-wrap date-input">
@@ -46,16 +47,18 @@
     </div>
     <div class="field field-inline" data-ds="field" data-ds-label="부서">
       <label for="f-dept">부서</label>
-      <div class="input-wrap"><input id="f-dept" class="input w-180" placeholder="전체 (하위 포함)" readonly data-cond="부서"><button type="button" class="suffix-btn" aria-label="부서 선택" data-toggle="detail"><i data-lucide="network"></i></button></div>
+      <div class="input-wrap lookup" data-ds="orgPicker" data-org-picker><input id="f-dept" class="input lookup-input w-180" placeholder="전체 (하위 포함)" readonly data-cond="부서"><button type="button" class="suffix-btn lookup-clear" data-org-clear aria-label="부서 선택 지우기" hidden><i data-lucide="x"></i></button><button type="button" class="suffix-btn" data-org-open aria-label="조직도에서 부서 선택" aria-haspopup="tree" aria-expanded="false"><i data-lucide="network"></i></button></div>
     </div>
     <div class="field field-inline" data-ds="field" data-ds-label="사원명/사번">
       <label for="f-name">사원명/사번</label>
-      <div class="input-wrap"><input id="f-name" class="input w-180" placeholder="이름 또는 사번"><i data-lucide="search" class="suffix"></i></div>
+      <input id="f-name" class="input w-160" placeholder="이름 또는 사번">
     </div>
-    <span class="spacer"></span>
+    </div>
+    <div class="search-actions">
     <button type="button" class="btn btn-link btn-detail" data-ds="button" data-ds-variant="link" data-toggle="detail" aria-expanded="false" aria-controls="detailRow"><i data-lucide="sliders-horizontal"></i>상세 조건 <span class="count-badge">2</span><i data-lucide="chevron-down" class="chev"></i></button>
     <button type="button" class="btn btn-ghost" data-ds="button" data-ds-variant="ghost" data-ds-icon="rotate-ccw" id="resetBtn"><i data-lucide="rotate-ccw"></i>초기화</button>
-    <button type="submit" class="btn btn-primary" data-ds="button" data-ds-variant="primary" data-ds-icon="search" data-action="query" id="queryBtn" data-ix="hr-status-3"><i data-lucide="search"></i><span class="btn-label">조회</span></button>
+    <button type="submit" class="btn btn-primary" data-ds="button" data-ds-variant="primary" data-ds-icon="search" data-action="query" id="queryBtn" data-ix="hr-status-3"><i data-lucide="search"></i><span class="btn-label">조회</span><span class="stale-badge" id="queryStale" aria-hidden="true">조회 필요</span></button>
+    </div>
   </form>
   <div class="search-detail" id="detailRow" hidden data-ix="hr-status-2">
     <div class="field field-inline" data-ds="field" data-ds-label="직급">
@@ -98,7 +101,7 @@
     <span class="spacer"></span>
     <label class="toggle" data-ds="toggle"><input type="checkbox" id="rrnToggle" role="switch"><span class="toggle-track"></span><i data-lucide="lock"></i>주민등록번호 표시</label>
     <button type="button" class="btn btn-secondary btn-sm" data-ds="button" data-ds-variant="secondary" data-ds-size="small" data-ds-icon="columns-3" id="colBtn" aria-haspopup="menu" aria-expanded="false" data-ix="hr-status-5"><i data-lucide="columns-3"></i>컬럼 설정</button>
-    <span class="count-chip" id="hiddenCount">숨김 2</span>
+    <span class="hidden-chip" id="hiddenCount">숨김 2</span>
     <button type="button" class="btn btn-secondary btn-sm" data-ds="button" data-ds-variant="secondary" data-ds-size="small" data-ds-icon="download" id="excelBtn" data-ix="hr-status-6"><i data-lucide="download"></i><span class="btn-label">엑셀 다운로드</span></button>
   </div>
   <div class="bulk-bar" id="bulkBar" data-ds="bulkBar" hidden>

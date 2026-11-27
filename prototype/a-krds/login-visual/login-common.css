@@ -14,6 +14,7 @@
   --action: var(--primary-700); --action-hover: var(--primary-800);
   --link: var(--primary-700); --focus: var(--primary-700);
   --warn: #92400E; --info: #0369A1;
+  --danger: #D0103A;        /* assets/tokens.css --ds-status-danger */
 
   --ease: cubic-bezier(.2,.8,.2,1);
   --fast: 150ms; --base: 200ms; --moderate: 250ms; --slow: 300ms;
@@ -27,6 +28,7 @@
   --action: var(--primary-600); --action-hover: var(--primary-800);
   --link: var(--primary-400); --focus: var(--primary-400);
   --warn: #FBBF24; --info: #38BDF8;
+  --danger: #FB7185;
   --navy: #0A2647; --navy-deep: #061A33;
   color-scheme: dark;
 }
@@ -55,14 +57,13 @@ a:hover { text-decoration: underline; }
 .seg { display: inline-flex; padding: 2px; border-radius: 9999px; background: var(--bg-subtle); border: 1px solid var(--border); }
 .seg button { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 12px; border: 0; border-radius: 9999px; background: transparent; color: var(--text-3); font-size: 12px; cursor: pointer; transition: background var(--fast) var(--ease), color var(--fast) var(--ease); }
 .seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
-.seg svg, .ghost svg { width: 16px; height: 16px; stroke-width: 1.5; }
+.seg .icon, .ghost .icon { width: 16px; height: 16px; }
 .ghost { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: var(--text-2); font-size: 13px; cursor: pointer; }
 
 .center { flex: 1; display: grid; place-items: center; padding: 24px 44px; }
 .form { width: 400px; max-width: 100%; }
-.form .bi { height: 44px; width: auto; display: block; margin-bottom: 24px; }
-.form .bi-dark, :root[data-theme="dark"] .form .bi-light { display: none; }
-:root[data-theme="dark"] .form .bi-dark { display: block; } /* 다크: 흰색 BI (Figma 182:35 인라인 SVG) */
+/* BI 그림은 svg.css 의 .bi */
+.form .bi { display: block; height: 44px; aspect-ratio: 60 / 28; margin-bottom: 24px; }
 .form h1 { font-size: 20px; line-height: 28px; font-weight: 700; }
 .field { margin-top: 16px; }
 .field:first-of-type { margin-top: 24px; }
@@ -75,10 +76,13 @@ a:hover { text-decoration: underline; }
 .control input:focus, .control select:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
 .control .suffix { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 28px; height: 28px; border: 0; background: none; color: var(--text-3); cursor: pointer; pointer-events: auto; border-radius: var(--r4); }
 .control .suffix.deco { pointer-events: none; }
-.control svg { width: 16px; height: 16px; stroke-width: 1.5; }
+.control .icon { width: 16px; height: 16px; }
 .hint { display: none; align-items: center; gap: 6px; margin-top: 6px; color: var(--warn); font-size: 12px; line-height: 16px; font-weight: 600; }
 .hint.on { display: flex; }
-.hint svg { width: 16px; height: 16px; stroke-width: 1.5; }
+/* 유효성 오류 */
+.control input[aria-invalid="true"], .control input[aria-invalid="true"]:focus { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
+.hint.error { color: var(--danger); }
+.hint .icon { width: 16px; height: 16px; }
 .row { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; font-size: 13px; }
 .check { display: inline-flex; align-items: center; gap: 8px; color: var(--text-2); cursor: pointer; }
 .check input { width: 16px; height: 16px; accent-color: var(--action); }
@@ -90,18 +94,18 @@ a:hover { text-decoration: underline; }
   transition: background var(--fast) var(--ease);
 }
 .btn-primary:hover { background: var(--action-hover); }
-.btn-primary svg { width: 16px; height: 16px; stroke-width: 1.5; }
+.btn-primary .icon { width: 16px; height: 16px; }
 .helps { display: flex; justify-content: center; gap: 16px; margin-top: 24px; }
 .helps a { display: inline-flex; align-items: center; gap: 4px; color: var(--text-2); font-size: 13px; }
-.helps svg { width: 16px; height: 16px; stroke-width: 1.5; }
+.helps .icon { width: 16px; height: 16px; }
 .notice { display: flex; gap: 8px; margin-top: 24px; padding: 12px; border-radius: var(--r4); background: var(--bg-subtle); color: var(--text-3); font-size: 12px; line-height: 16px; }
-.notice svg { flex: none; width: 16px; height: 16px; stroke-width: 1.5; color: var(--info); }
+.notice .icon { flex: none; width: 16px; height: 16px; color: var(--info); }
 .footer { display: flex; justify-content: center; gap: 12px; padding: 16px 44px 20px; font-size: 12px; color: var(--text-3); }
 .footer strong { color: var(--text-2); font-weight: 600; }
 
 /* ---------- 비주얼 공통 ---------- */
 .v-chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border: 1px solid rgba(255,255,255,.4); border-radius: var(--r4); color: #fff; font-size: 12px; font-weight: 600; }
-.v-chip svg { width: 16px; height: 16px; stroke-width: 1.5; }
+.v-chip .icon { width: 16px; height: 16px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {

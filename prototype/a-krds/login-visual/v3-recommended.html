@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="ko" data-theme="dark">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>로그인 · 3안 추천 (차분한 물결) · 다크</title>
+<title>로그인 · 3안 추천 (차분한 물결)</title>
 <link rel="stylesheet" href="login-common.css">
+<link rel="stylesheet" href="svg.css">
 <style>
   :root { --panel: #F1F5FB; --panel-line: #DCE5F2;
     --hero-glow: 96,165,250; --hero-dot: 29,78,216; --hero-line: var(--primary-400); --hero-comet: var(--action); --hero-icon: var(--action); }
@@ -36,7 +37,7 @@
     color: var(--text-2); font-size: 14px; font-weight: 600; white-space: nowrap; opacity: 0;
     transform: translate(calc(-50% + var(--mx,0) * 14px), calc(-50% + var(--my,0) * 10px)) translateY(8px);
     animation: kwin 400ms var(--ease) forwards, bob 4s ease-in-out infinite; animation-delay: var(--d), calc(var(--d) + 400ms); }
-  .kw svg { width: 16px; height: 16px; stroke-width: 1.5; color: var(--hero-icon); }
+  .kw .icon { width: 16px; height: 16px; color: var(--hero-icon); }
   .kw::before { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 18px; background: linear-gradient(var(--border), transparent); }
   @keyframes kwin { to { opacity: 1; transform: translate(calc(-50% + var(--mx,0) * 14px), calc(-50% + var(--my,0) * 10px)); } }
   @keyframes bob { 0%,100% { opacity: 1; transform: translate(calc(-50% + var(--mx,0) * 14px), calc(-50% + var(--my,0) * 10px)); } 50% { opacity: 1; transform: translate(calc(-50% + var(--mx,0) * 14px), calc(-50% - 6px + var(--my,0) * 10px)); } }
@@ -44,7 +45,7 @@
   .hero.calm .glow, .hero.calm .wave path.l { animation-play-state: paused; }
   .hero.calm .kw { animation-play-state: running, paused; }
   .chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; align-self: flex-start; border: 1px solid var(--border); border-radius: var(--r4); background: var(--surface); color: var(--text-2); font-size: 12px; font-weight: 600; }
-  .chip svg { width: 16px; height: 16px; stroke-width: 1.5; color: var(--action); }
+  .chip .icon { width: 16px; height: 16px; color: var(--action); }
   .copy { margin-top: 22vh; }
   .copy h2 { font-size: 44px; line-height: 56px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
   .copy h2 em { font-style: normal; color: var(--action); }
@@ -61,14 +62,14 @@
   .news nav span { min-width: 36px; text-align: center; }
   .news nav button { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: var(--r4); background: none; color: var(--text-2); cursor: pointer; }
   .news nav button:hover { background: var(--bg-subtle); }
-  .news nav svg { width: 16px; height: 16px; stroke-width: 1.5; }
+  .news nav .icon { width: 16px; height: 16px; }
   .item { position: relative; height: 80px; overflow: hidden; }
   .item > div { position: absolute; inset: 0; display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 12px; padding: 0 16px; transition: opacity var(--moderate) var(--ease), transform var(--moderate) var(--ease); }
   .item > div.out { opacity: 0; transform: translateY(-12px); }
   .item > div.in { opacity: 0; transform: translateY(12px); }
   .item .ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r8); background: var(--primary-50); color: var(--action); }
   :root[data-theme="dark"] .item .ic { background: rgba(96,165,250,.12); color: var(--primary-400); }
-  .item .ic svg { width: 20px; height: 20px; stroke-width: 1.5; }
+  .item .ic .icon { width: 20px; height: 20px; }
   .item b { display: block; font-size: 15px; line-height: 22px; color: var(--text); }
   .item small { display: block; font-size: 13px; line-height: 18px; color: var(--text-3); }
   .item kbd { height: 24px; padding: 0 8px; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: var(--r4); font-family: inherit; font-size: 12px; line-height: 22px; font-weight: 600; color: var(--text-2); }
@@ -93,12 +94,12 @@
         <path class="l" d="M-40 252 C 160 312, 340 274, 500 182 S 760 52, 900 66" stroke-width="1" opacity=".22"/>
         <circle class="comet" r="3.5"><animateMotion dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .2 1"><mpath href="#mainWave"/></animateMotion></circle>
       </svg>
-      <span class="kw" style="--d:1400ms" data-at=".2"><i data-lucide="file-check"></i>결재</span>
-      <span class="kw" style="--d:1520ms" data-at=".4"><i data-lucide="users"></i>인사</span>
-      <span class="kw" style="--d:1640ms" data-at=".6"><i data-lucide="clock"></i>복무</span>
-      <span class="kw" style="--d:1760ms" data-at=".8"><i data-lucide="calculator"></i>재무</span>
+      <span class="kw" style="--d:1400ms" data-at=".2"><i class="icon i-file-check" aria-hidden="true"></i>결재</span>
+      <span class="kw" style="--d:1520ms" data-at=".4"><i class="icon i-users" aria-hidden="true"></i>인사</span>
+      <span class="kw" style="--d:1640ms" data-at=".6"><i class="icon i-clock" aria-hidden="true"></i>복무</span>
+      <span class="kw" style="--d:1760ms" data-at=".8"><i class="icon i-calculator" aria-hidden="true"></i>재무</span>
     </div>
-    <span class="chip"><i data-lucide="building-2"></i>ALL# 통합업무시스템 2.0</span>
+    <span class="chip"><i class="icon i-building-2" aria-hidden="true"></i>ALL# 통합업무시스템 2.0</span>
     <div class="copy">
       <h2>오픈소스로 쉽고,<br><em>편리한</em> 공공기관 ERP</h2>
       <p>결재·인사·복무·재무를 하나의 계정으로 처리하세요.</p>
@@ -106,9 +107,9 @@
     <div class="news" aria-roledescription="carousel" aria-label="ALL# 2.0에서 달라진 점">
       <header>ALL# 2.0에서 달라진 점
         <nav>
-          <button type="button" id="prev" aria-label="이전"><i data-lucide="chevron-left"></i></button>
+          <button type="button" id="prev" aria-label="이전"><i class="icon i-chevron-left" aria-hidden="true"></i></button>
           <span id="cnt">1 / 6</span>
-          <button type="button" id="next" aria-label="다음"><i data-lucide="chevron-right"></i></button>
+          <button type="button" id="next" aria-label="다음"><i class="icon i-chevron-right" aria-hidden="true"></i></button>
         </nav>
       </header>
       <div class="item" id="item" aria-live="polite"></div>
@@ -118,7 +119,6 @@
   <main class="form-side"></main>
 </div>
 
-<script src="icons.js"></script>
 <script src="login-form.js"></script>
 <script>
 (function () {
@@ -136,7 +136,7 @@
   const DUR = 8000, itemEl = document.getElementById("item"), bar = document.getElementById("bar"), cnt = document.getElementById("cnt");
   document.querySelector(".news").style.setProperty("--dur", DUR + "ms");
   let cur = -1, timer, startAt, left = DUR, typing = false, hover = false;
-  const html = ([ic, t, d, k]) => `<div class="in"><span class="ic"><i data-lucide="${ic}"></i></span><span><b>${t}</b><small>${d}</small></span>${k ? `<kbd>${k}</kbd>` : "<span></span>"}</div>`;
+  const html = ([ic, t, d, k]) => `<div class="in"><span class="ic"><i class="icon i-${ic}" aria-hidden="true"></i></span><span><b>${t}</b><small>${d}</small></span>${k ? `<kbd>${k}</kbd>` : "<span></span>"}</div>`;
   function show(i, dir = 1) {
     i = (i + NEWS.length) % NEWS.length; if (i === cur) return; cur = i;
     // 빠르게 넘겨도 1건만 남도록: 이미 나가는 중인 항목은 즉시 지우고, 나머지는 모두 퇴장
@@ -147,7 +147,6 @@
     });
     itemEl.insertAdjacentHTML("beforeend", html(NEWS[i]));
     const n = itemEl.lastElementChild; n.style.transform = `translateY(${12 * dir}px)`;
-    lucide.createIcons();
     requestAnimationFrame(() => requestAnimationFrame(() => { n.classList.remove("in"); n.style.transform = ""; }));
     cnt.textContent = `${i + 1} / ${NEWS.length}`;
     left = DUR; bar.classList.remove("run", "hold"); void bar.offsetWidth; run();
@@ -182,7 +181,6 @@
     hero.classList.toggle("calm", e.detail);
     if (!reduce) e.detail ? heroWave.pauseAnimations() : heroWave.unpauseAnimations();
   });
-  lucide.createIcons();
 })();
 </script>
 </body>

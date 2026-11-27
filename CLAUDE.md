@@ -74,7 +74,7 @@ Phase 4  · Figma 생성 (선택안만) → 게이트 4 → 🎉 완료
 프로토타입 (요청 시에만) · html: 2b 이후 어느 안이든 · figma: Phase 4 이후 선택안
 ```
 
-- 화면은 `design/00-spec/screens.json` 의 4개로 고정: 로그인 · 01 홈 (T1) · 02 인사현황(재직기준일) (T2) · 03 근무기준설정 (T3)
+- 화면은 `design/00-spec/screens.json` 의 4개로 고정: 로그인 · 01 홈 (P0) · 02 인사현황(재직기준일) (P1) · 03 근무기준설정 (P5) — 템플릿 코드는 화면템플릿 와이어프레임(wireframe-site) 기준
 - 컨셉 3안의 차이는 `design/00-spec/concept-matrix.json` 값뿐. 세 안은 같은 구조·같은 데이터·같은 색
 - 고정 조건은 `design/00-spec/fixed-conditions.md`, 프로젝트 참고 자료(기획 · 마이크로인터랙션 예제 · 대시보드 샘플 · 화면 템플릿)는 `design/00-spec/local-sources.json`
 
@@ -161,7 +161,7 @@ prototype/                 ← HTML 프로토타입 (요청 시 · 저장소 최
 - **프로토타입은 사용자가 요청할 때만 만든다**
 - **HTML 프로토타입은 `prototype/{안}/` 에만 두고, 그 폴더만 압축해도 열리게 만든다** (폴더 밖 경로 · CDN 등 외부 요청 금지 · `file://` 로 동작)
 - **HTML 프로토타입 글꼴은 Pretendard GOV 굵기별 정적 subset(400·500·600·700)을 먼저, 가변 폰트는 대체용으로만** — 순서는 `ds/tokens.json` 의 `base.font.family` 에서 정한다 (작은 글자 선명도)
-- **HTML 프로토타입의 SVG 는 파일이 아니라 CSS 코드로 쓴다** — URL 인코딩한 `url("data:image/svg+xml,…")` 를 `assets/svg.css` 에 (단색 아이콘은 mask-image + currentColor). `.svg` 파일 · `<img src="*.svg">` · JS 주입 금지
+- **HTML 프로토타입의 SVG 는 파일이 아니라 CSS 코드로 쓴다** — URL 인코딩한 `url("data:image/svg+xml,…")` 를 `assets/svg.css` 에 (단색 아이콘은 mask-image + currentColor). `.svg` 파일 · `<img src="*.svg">` · JS 주입(아이콘 스크립트 · `createIcons`) 금지. 하위 탐색 폴더도 같다 (폴더 안 `svg.css`)
 - **HTML 프로토타입은 디자인시스템 · 스토리북의 원재료로 만든다** — 토큰은 `--ds-*` (base + theme 세트, `ds/tokens.json` 원본), 반복 패턴은 `data-ds` 경계 + `ds/components.json`, tokens.css 밖 색 리터럴 · 인라인 style 금지 (근거: allsharp-v2 디자인시스템 자동화 워크플로우 슬라이드)
 - **게이트 실패 시 다음 Phase 진입 금지**
 - **design/03-design-rules/design-rules.md 는 유일한 규칙 SSOT**

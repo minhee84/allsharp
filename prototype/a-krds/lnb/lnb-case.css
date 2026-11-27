@@ -1,0 +1,119 @@
+/* LNB 케이스 비교 — 케이스마다 home.html 의 LNB 만 바꾼다. 색·크기는 Figma 값(변수 이름은 주석)
+ * 원본: Figma wDJDQTBnDTp5gKcqx7Yo86 · 03 1안 대표 화면 시안
+ *   476:14616 호버 메뉴명 B안 · 668:22775 블릿·약어 · 688:25047 약어 스타일 4안 · 425:11522 LNB 어두운 배경(제안)
+ * html 속성: data-lnb-expanded = icon | blit   (펼침 모양)
+ *            data-lnb-collapsed = icon | abbr | a | b | c | d   (접힘 모양)
+ *            data-lnb-style = dark (밝은 모드에서만 · LNB 스타일 "제안 · 어두운 배경")
+ */
+
+/* nav/icon-point (D안 아이콘) — Light primary/700 · Dark primary/500 */
+:root { --lnb-icon-point: #1d4ed8; }
+[data-mode="dark"] { --lnb-icon-point: #3b82f6; }
+
+/* LNB 스타일 "제안 · 어두운 배경" (변수 컬렉션 LNB 스타일 425:11 · 모드 425:1) */
+html[data-lnb-style="dark"][data-mode="light"] {
+  --ds-nav-bg: #172554;            /* primary/950 */
+  --ds-nav-border: #1e40af;        /* primary/800 */
+  --ds-nav-text: #dbeafe;          /* primary/100 */
+  --ds-nav-icon: #dbeafe;
+  --ds-nav-icon-muted: #dbeafe;
+  --ds-nav-selected-bg: #1d4ed8;   /* action/primary */
+  --ds-nav-selected-text: #ffffff; /* text/on-primary */
+  --ds-nav-indicator: #ffffff;
+  --ds-nav-ai-bg: #1e3a8a;         /* primary/900 */
+  --ds-nav-ai-border: #1d4ed8;     /* primary/700 */
+  --ds-nav-ai-text: #dbeafe;
+  --ds-nav-ai-mark-bg: #1e40af;
+  --ds-nav-ai-icon: #bfdbfe;       /* primary/200 */
+  --ds-nav-ai-kbd-bg: #172554;
+  --ds-nav-ai-kbd-text: #bfdbfe;
+  --lnb-icon-point: #dbeafe;
+}
+html[data-lnb-style="dark"][data-mode="light"] .alli-btn:hover { background: var(--ds-nav-ai-mark-bg); }
+
+/* 넣어 둔 요소(lnb-case.js) — 기본은 숨김 */
+.lnb-dot, .lnb-abbr, .lnb-circle { display: none; }
+.lnb-dot { flex: none; width: 4px; height: 4px; border-radius: 50%; background: var(--ds-nav-icon); }
+
+/* ---------- 펼침 · 블릿 "·" (677:26003 · LNB Item 680:25137) ---------- */
+[data-lnb-expanded="blit"] .app:not(.is-collapsed) .lnb-item { gap: var(--ds-space-2); padding-left: 14px; }
+[data-lnb-expanded="blit"] .app:not(.is-collapsed) .lnb-item > .icon:not(.chev) { display: none; }
+[data-lnb-expanded="blit"] .app:not(.is-collapsed) .lnb-dot { display: block; }
+[data-lnb-expanded="blit"] .app:not(.is-collapsed) .lnb-item[aria-current="page"] .lnb-dot { background: var(--ds-nav-selected-text); }
+
+/* ---------- 접힘 공통 (약어 계열) ---------- */
+html[data-lnb-pill="float"] .app.is-collapsed .lnb-menu { margin: 0 -12px; padding: 0 4px 0 12px; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--ds-nav-border) transparent; }
+html[data-lnb-pill="float"] .app.is-collapsed .lnb-item,
+html[data-lnb-pill="float"] .app.is-collapsed .lnb-item:hover,
+html[data-lnb-pill="float"] .app.is-collapsed .lnb-item:focus-visible { flex: none; width: 40px; padding: 0; justify-content: center; box-shadow: none; font-size: inherit; }
+html[data-lnb-pill="float"] .app.is-collapsed .lnb-item:hover > span,
+html[data-lnb-pill="float"] .app.is-collapsed .lnb-item:focus-visible > span { display: none; }
+html[data-lnb-pill="float"] .app.is-collapsed .lnb-item:focus-visible { outline: 2px solid var(--ds-border-focus); outline-offset: -2px; }
+
+/* 호버 메뉴명 B안 · 버튼 확장 (Hover pill 668:25610 · 메모 lnb-collapsed-hover-pill) — 메뉴가 넘쳐 스크롤돼도 잘리지 않게 화면 위에 띄운다 */
+.lnb-pill { position: fixed; z-index: 46; display: flex; align-items: center; height: 40px; padding: 0 var(--ds-space-4) 0 15px; border-radius: var(--ds-radius-control); background: var(--ds-nav-selected-bg); box-shadow: var(--ds-shadow-hover); color: var(--ds-nav-selected-text); font-size: var(--ds-font-body-s-size); line-height: var(--ds-font-body-s-line); font-weight: var(--ds-font-body-s-strong-weight); white-space: nowrap; pointer-events: none; }
+.lnb-pill[hidden] { display: none; }
+
+[data-lnb-collapsed="abbr"] .app.is-collapsed .lnb-item > .icon:not(.chev),
+[data-lnb-collapsed="a"] .app.is-collapsed .lnb-item > .icon:not(.chev),
+[data-lnb-collapsed="b"] .app.is-collapsed .lnb-item > .icon:not(.chev),
+[data-lnb-collapsed="c"] .app.is-collapsed .lnb-item > .icon:not(.chev),
+[data-lnb-collapsed="d"] .app.is-collapsed .lnb-item > .icon:not(.chev) { display: none; }
+.app.is-collapsed .lnb-abbr { font-weight: 600; font-size: 13px; line-height: 16px; letter-spacing: -0.01em; }
+[data-lnb-collapsed="abbr"] .app.is-collapsed .lnb-abbr,
+[data-lnb-collapsed="a"] .app.is-collapsed .lnb-abbr,
+[data-lnb-collapsed="b"] .app.is-collapsed .lnb-abbr,
+[data-lnb-collapsed="c"] .app.is-collapsed .lnb-abbr,
+[data-lnb-collapsed="d"] .app.is-collapsed .lnb-abbr { display: block; }
+
+/* 약어 (블릿·약어 668:22777) — 40×40 · SemiBold · nav/icon, 선택 nav/selected-bg + nav/selected-text
+   글자: Figma 12 → 13 (2026-11-27 사용자 요청 · A~C 안과 맞춤 · Figma 미반영) */
+[data-lnb-collapsed="abbr"] .app.is-collapsed .lnb-item { height: 40px; color: var(--ds-nav-icon); }
+[data-lnb-collapsed="abbr"] .app.is-collapsed .lnb-item[aria-current="page"] { color: var(--ds-nav-selected-text); }
+
+/* A 모노그램 타일 (688:25049) — 40×40 · 반경 10 · 13 SemiBold. 기본 nav/border 면+선 · nav/text, 선택 action/primary · text/on-primary */
+[data-lnb-collapsed="a"] .app.is-collapsed .lnb-item { height: 40px; border: 1px solid var(--ds-nav-border); border-radius: 10px; background: var(--ds-nav-border); color: var(--ds-nav-text); }
+[data-lnb-collapsed="a"] .app.is-collapsed .lnb-item:hover,
+[data-lnb-collapsed="a"] .app.is-collapsed .lnb-item[aria-expanded="true"] { border-color: var(--ds-action-primary); }
+[data-lnb-collapsed="a"] .app.is-collapsed .lnb-item[aria-current="page"] { border-color: var(--ds-action-primary); background: var(--ds-action-primary); color: var(--ds-text-on-primary); }
+
+/* B 블릿+약어 세로 스택 (688:26663) — 40×44 · 반경 8 · 블릿과 약어 사이 4. 기본 블릿 4 nav/icon + 13 Medium nav/text, 선택 블릿 6 nav/indicator + 13 SemiBold nav/selected-text, 면 nav/selected-bg */
+[data-lnb-collapsed="b"] .app.is-collapsed .lnb-item { flex-direction: column; gap: var(--ds-space-1); height: 44px; border-radius: var(--ds-radius-card); color: var(--ds-nav-text); }
+[data-lnb-collapsed="b"] .app.is-collapsed .lnb-dot { display: block; }
+[data-lnb-collapsed="b"] .app.is-collapsed .lnb-abbr { font-weight: 500; }
+[data-lnb-collapsed="b"] .app.is-collapsed .lnb-item[aria-current="page"] { color: var(--ds-nav-selected-text); }
+[data-lnb-collapsed="b"] .app.is-collapsed .lnb-item[aria-current="page"] .lnb-abbr { font-weight: 600; }
+[data-lnb-collapsed="b"] .app.is-collapsed .lnb-item[aria-current="page"] .lnb-dot { width: 6px; height: 6px; background: var(--ds-nav-indicator); }
+
+/* C 레일 인디케이터 (688:28307) — 면 없음 · 13 Medium nav/text · 아래 구분선 16×1 nav/border. 선택 13 SemiBold nav/selected-text + LNB 왼쪽 끝 막대 3×20 nav/indicator */
+[data-lnb-collapsed="c"] .app.is-collapsed .lnb-item { height: 40px; border-radius: 0; color: var(--ds-nav-text); }
+[data-lnb-collapsed="c"] .app.is-collapsed .lnb-item:hover,
+[data-lnb-collapsed="c"] .app.is-collapsed .lnb-item[aria-expanded="true"],
+[data-lnb-collapsed="c"] .app.is-collapsed .lnb-item[aria-current="page"] { background: transparent; }
+[data-lnb-collapsed="c"] .app.is-collapsed .lnb-abbr { font-weight: 500; }
+[data-lnb-collapsed="c"] .app.is-collapsed .lnb-item::after { content: ""; position: absolute; left: 12px; bottom: 0; width: 16px; height: 1px; background: var(--ds-nav-border); }
+[data-lnb-collapsed="c"] .app.is-collapsed .lnb-item[aria-current="page"] { color: var(--ds-nav-selected-text); }
+[data-lnb-collapsed="c"] .app.is-collapsed .lnb-item[aria-current="page"] .lnb-abbr { font-weight: 600; }
+[data-lnb-collapsed="c"] .app.is-collapsed .lnb-item[aria-current="page"]::before { content: ""; position: absolute; left: -12px; top: 10px; width: 3px; height: 20px; border-radius: 0 2px 2px 0; background: var(--ds-nav-indicator); }
+
+/* D 아이콘+약어 (709:28199) — LNB bg/surface · 선 border/default · 메뉴 간격 2. 항목 40×58 · 위 5 · 아이콘 원 32(아이콘 18) · 12 · 아래 구분선.
+   기본 아이콘 nav/icon-point · 약어 Medium text/secondary, 선택 원 action/primary · 아이콘 text/on-primary · 약어 SemiBold text/primary */
+[data-lnb-collapsed="d"] .app.is-collapsed .lnb { background: var(--ds-bg-surface); border-right-color: var(--ds-border-default); }
+[data-lnb-collapsed="d"] .app.is-collapsed .lnb-menu { gap: 2px; }
+[data-lnb-collapsed="d"] .app.is-collapsed .lnb-item,
+[data-lnb-collapsed="d"] .app.is-collapsed .lnb-item:hover,
+[data-lnb-collapsed="d"] .app.is-collapsed .lnb-item:focus-visible { flex-direction: column; justify-content: flex-start; gap: 0; height: 58px; padding-top: 5px; border-radius: var(--ds-radius-card); color: var(--ds-text-secondary); }
+[data-lnb-collapsed="d"] .app.is-collapsed .lnb-item:hover,
+[data-lnb-collapsed="d"] .app.is-collapsed .lnb-item[aria-expanded="true"],
+[data-lnb-collapsed="d"] .app.is-collapsed .lnb-item[aria-current="page"] { background: transparent; }
+[data-lnb-collapsed="d"] .app.is-collapsed .lnb-circle { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; color: var(--lnb-icon-point); }
+[data-lnb-collapsed="d"] .app.is-collapsed .lnb-circle .icon { width: 18px; height: 18px; }
+[data-lnb-collapsed="d"] .app.is-collapsed .lnb-abbr { font-size: 12px; font-weight: 500; }
+[data-lnb-collapsed="d"] .app.is-collapsed .lnb-item::after { content: ""; position: absolute; left: 12px; bottom: 0; width: 16px; height: 1px; background: var(--ds-nav-border); }
+[data-lnb-collapsed="d"] .app.is-collapsed .lnb-item[aria-current="page"] { color: var(--ds-text-primary); }
+[data-lnb-collapsed="d"] .app.is-collapsed .lnb-item[aria-current="page"] .lnb-abbr { font-weight: 600; }
+[data-lnb-collapsed="d"] .app.is-collapsed .lnb-item[aria-current="page"] .lnb-circle { background: var(--ds-action-primary); color: var(--ds-text-on-primary); }
+[data-lnb-collapsed="d"] .app.is-collapsed .lnb-item:hover .lnb-circle,
+[data-lnb-collapsed="d"] .app.is-collapsed .lnb-item[aria-expanded="true"] .lnb-circle { background: var(--ds-nav-bg); }
+[data-lnb-collapsed="d"] .app.is-collapsed .lnb-item[aria-current="page"]:hover .lnb-circle { background: var(--ds-action-primary); }
+[data-lnb-collapsed="d"] .app.is-collapsed .lnb-collapse { border-top-color: var(--ds-border-default); }

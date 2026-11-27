@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>로그인 · 2안 슬라이드형</title>
 <link rel="stylesheet" href="login-common.css">
+<link rel="stylesheet" href="svg.css">
 <style>
   .visual { background: linear-gradient(160deg, #0E5AA6 0%, var(--navy) 50%, var(--navy-deep) 100%); color: #fff; display: flex; flex-direction: column; }
   .v-head { position: relative; z-index: 2; padding: 48px 48px 0; }
@@ -61,7 +62,7 @@
     background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.28); backdrop-filter: blur(6px);
     color: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; opacity: 0;
     transform: translate(calc(-50% + var(--mx,0) * 14px), calc(-50% + var(--my,0) * 10px)) translateY(8px); }
-  .kw svg { width: 16px; height: 16px; stroke-width: 1.5; color: #93C5FD; }
+  .kw .icon { width: 16px; height: 16px; color: #93C5FD; }
   .kw::before { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 18px; background: linear-gradient(rgba(255,255,255,.5), transparent); }
   .on .kw { animation: kwin 400ms var(--ease) forwards, bob 4s ease-in-out infinite; animation-delay: var(--d), calc(var(--d) + 400ms); }
   @keyframes kwin { to { opacity: 1; transform: translate(calc(-50% + var(--mx,0) * 14px), calc(-50% + var(--my,0) * 10px)); } }
@@ -71,7 +72,7 @@
   .mods { display: grid; grid-template-columns: repeat(4, 112px); gap: 28px 32px; }
   .mod { display: grid; justify-items: center; gap: 10px; font-size: 15px; font-weight: 600; }
   .mod span.ic { display: grid; place-items: center; width: 64px; height: 64px; border-radius: var(--r8); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); }
-  .mod svg { width: 28px; height: 28px; stroke-width: 1.5; }
+  .mod .icon { width: 28px; height: 28px; }
   .mod.ai span.ic { background: #fff; color: var(--primary-700); }
   .mods .mod { opacity: 0; transform: scale(.85); transition: opacity var(--moderate) var(--ease), transform var(--moderate) var(--ease); }
   .on .mods .mod { opacity: 1; transform: none; }
@@ -79,7 +80,7 @@
   /* 3 · 통합 검색 */
   .search { width: 440px; border-radius: var(--r8); background: #fff; color: var(--text); box-shadow: 0 24px 48px rgba(0,0,0,.25); overflow: hidden; }
   .search .bar { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 16px; border-bottom: 1px solid #E5E7EB; font-size: 16px; }
-  .search .bar svg { width: 20px; height: 20px; stroke-width: 1.5; color: #616B79; }
+  .search .bar .icon { width: 20px; height: 20px; color: #616B79; }
   .search .q { min-width: 2px; } .search .caret { width: 2px; height: 22px; background: var(--primary-700); animation: blink 1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
   .search .bar kbd { margin-left: auto; color: #616B79; border-color: #D5DAE1; }
@@ -87,13 +88,13 @@
   .search li { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; border-radius: var(--r4); font-size: 15px; opacity: 0; transform: translateY(4px); transition: all var(--base) var(--ease); }
   .search li.show { opacity: 1; transform: none; }
   .search li:first-child.show { background: var(--primary-50); }
-  .search li svg { width: 20px; height: 20px; stroke-width: 1.5; color: var(--primary-700); }
+  .search li .icon { width: 20px; height: 20px; color: var(--primary-700); }
   .search li b { color: var(--primary-700); }
 
   /* 4 · ALL#_i */
   .ai-orb { position: relative; width: 300px; height: 300px; display: grid; place-items: center; }
   .ai-orb .core { position: relative; z-index: 1; display: grid; place-items: center; width: 112px; height: 112px; border-radius: 50%; background: #fff; color: var(--primary-700); box-shadow: 0 0 60px rgba(147,197,253,.6); }
-  .ai-orb .core svg { width: 48px; height: 48px; stroke-width: 1.5; }
+  .ai-orb .core .icon { width: 48px; height: 48px; }
   .ai-orb i.ring { position: absolute; inset: 94px; border: 1.5px solid rgba(147,197,253,.7); border-radius: 50%; }
   .on .ai-orb i.ring { animation: ripple 3s var(--ease) infinite; }
   .ai-orb i.ring:nth-of-type(2) { animation-delay: 1s !important; } .ai-orb i.ring:nth-of-type(3) { animation-delay: 2s !important; }
@@ -124,13 +125,13 @@
   .ctrl .btns { margin-left: auto; display: flex; gap: 4px; }
   .ctrl .btns button { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid rgba(255,255,255,.3); border-radius: var(--r4); background: none; color: #fff; cursor: pointer; transition: background var(--fast) var(--ease); }
   .ctrl .btns button:hover { background: rgba(255,255,255,.1); }
-  .ctrl svg { width: 16px; height: 16px; stroke-width: 1.5; }
+  .ctrl .icon { width: 16px; height: 16px; }
 </style>
 </head>
 <body>
 <div class="login">
   <section class="visual" aria-roledescription="carousel" aria-label="ALL# 2.0 소개">
-    <div class="v-head"><span class="v-chip"><i data-lucide="building-2"></i>ALL# 통합업무시스템 2.0</span></div>
+    <div class="v-head"><span class="v-chip"><i class="icon i-building-2" aria-hidden="true"></i>ALL# 통합업무시스템 2.0</span></div>
 
     <div class="slides" id="slides" aria-live="off">
       <article class="slide on" aria-roledescription="slide" aria-label="1 / 5">
@@ -147,10 +148,10 @@
               <path class="l" d="M-40 252 C 160 312, 340 274, 500 182 S 760 52, 900 66" stroke-width="1" opacity=".22"/>
               <circle class="comet" r="3.5"><animateMotion dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .2 1"><mpath href="#mainWave"/></animateMotion></circle>
             </svg>
-            <span class="kw" style="--d:1400ms" data-at=".2"><i data-lucide="file-check"></i>결재</span>
-            <span class="kw" style="--d:1520ms" data-at=".4"><i data-lucide="users"></i>인사</span>
-            <span class="kw" style="--d:1640ms" data-at=".6"><i data-lucide="clock"></i>복무</span>
-            <span class="kw" style="--d:1760ms" data-at=".8"><i data-lucide="calculator"></i>재무</span>
+            <span class="kw" style="--d:1400ms" data-at=".2"><i class="icon i-file-check" aria-hidden="true"></i>결재</span>
+            <span class="kw" style="--d:1520ms" data-at=".4"><i class="icon i-users" aria-hidden="true"></i>인사</span>
+            <span class="kw" style="--d:1640ms" data-at=".6"><i class="icon i-clock" aria-hidden="true"></i>복무</span>
+            <span class="kw" style="--d:1760ms" data-at=".8"><i class="icon i-calculator" aria-hidden="true"></i>재무</span>
           </div>
         </div>
         <div class="txt"><h2>오픈소스로 쉽고,<br>편리한 공공기관 ERP</h2><p>결재·인사·복무·재무를 하나의 계정으로 처리하세요.</p></div>
@@ -164,10 +165,10 @@
       <article class="slide" aria-roledescription="slide" aria-label="3 / 5">
         <div class="art">
           <div class="search" aria-hidden="true">
-            <div class="bar"><i data-lucide="search"></i><span class="q" id="q"></span><span class="caret"></span><kbd>Ctrl+K</kbd></div>
+            <div class="bar"><i class="icon i-search" aria-hidden="true"></i><span class="q" id="q"></span><span class="caret"></span><kbd>Ctrl+K</kbd></div>
             <ul id="results">
-              <li><i data-lucide="users"></i><span><b>인</b><b>사</b></span></li>
-              <li><i data-lucide="chart-pie"></i><span><b>예</b><b>산</b></span></li>
+              <li><i class="icon i-users" aria-hidden="true"></i><span><b>인</b><b>사</b></span></li>
+              <li><i class="icon i-chart-pie" aria-hidden="true"></i><span><b>예</b><b>산</b></span></li>
             </ul>
           </div>
         </div>
@@ -175,7 +176,7 @@
       </article>
 
       <article class="slide" aria-roledescription="slide" aria-label="4 / 5">
-        <div class="art"><div class="ai-orb" aria-hidden="true"><i class="ring"></i><i class="ring"></i><i class="ring"></i><span class="core"><i data-lucide="sparkles"></i></span></div></div>
+        <div class="art"><div class="ai-orb" aria-hidden="true"><i class="ring"></i><i class="ring"></i><i class="ring"></i><span class="core"><i class="icon i-sparkles" aria-hidden="true"></i></span></div></div>
         <div class="txt"><h2>ALL#_i<kbd>Alt+I</kbd></h2><p>현재 화면의 데이터를 참고해 업무를 돕는 AI 도우미입니다</p></div>
       </article>
 
@@ -195,23 +196,21 @@
       <div class="dots" id="dots" role="tablist" aria-label="슬라이드 선택"></div>
       <span class="count" id="count"><b>01</b> / 05</span>
       <div class="btns">
-        <button type="button" id="prev" aria-label="이전 슬라이드"><i data-lucide="chevron-left"></i></button>
-        <button type="button" id="play" aria-label="자동 넘김 멈춤"><i data-lucide="pause"></i></button>
-        <button type="button" id="next" aria-label="다음 슬라이드"><i data-lucide="chevron-right"></i></button>
+        <button type="button" id="prev" aria-label="이전 슬라이드"><i class="icon i-chevron-left" aria-hidden="true"></i></button>
+        <button type="button" id="play" aria-label="자동 넘김 멈춤"><i class="icon i-pause" aria-hidden="true"></i></button>
+        <button type="button" id="next" aria-label="다음 슬라이드"><i class="icon i-chevron-right" aria-hidden="true"></i></button>
       </div>
     </div>
   </section>
   <main class="form-side"></main>
 </div>
 
-<script src="icons.js"></script>
 <script src="login-form.js"></script>
 <script>
 (function () {
   const MODULES = [["인사","users"],["급여","wallet"],["복무","clock"],["교육","graduation-cap"],["평가","award"],["예산","chart-pie"],["회계","calculator"],["계약","file-text"],["자산","box"],["전자결재","file-check"],["시스템","settings-2"],["ALL#_i","sparkles",1]];
   document.getElementById("mods").innerHTML = MODULES.map(([n, ic, ai], i) =>
-    `<div class="mod${ai ? " ai" : ""}" style="transition-delay:${120 + i * 40}ms"><span class="ic"><i data-lucide="${ic}"></i></span>${n}</div>`).join("");
-  lucide.createIcons();
+    `<div class="mod${ai ? " ai" : ""}" style="transition-delay:${120 + i * 40}ms"><span class="ic"><i class="icon i-${ic}" aria-hidden="true"></i></span>${n}</div>`).join("");
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const DUR = 6000;
@@ -240,7 +239,7 @@
     timer = setTimeout(() => go(cur + 1), left);
   }
   function hold() { if (!paused()) return; clearTimeout(timer); left = Math.max(0, left - (performance.now() - startAt)); dots[cur].classList.add("paused"); }
-  function setPlay() { playBtn.setAttribute("aria-label", userPaused ? "자동 넘김 시작" : "자동 넘김 멈춤"); playBtn.innerHTML = `<i data-lucide="${userPaused ? "play" : "pause"}"></i>`; lucide.createIcons(); }
+  function setPlay() { playBtn.setAttribute("aria-label", userPaused ? "자동 넘김 시작" : "자동 넘김 멈춤"); playBtn.innerHTML = `<i class="icon i-${userPaused ? "play" : "pause"}" aria-hidden="true"></i>`; }
 
   document.getElementById("prev").onclick = () => go(cur - 1, true);
   document.getElementById("next").onclick = () => go(cur + 1, true);

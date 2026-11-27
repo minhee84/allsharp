@@ -9,8 +9,12 @@
 
 /* 조회 필요 (신규 6-4-4): 조건이 바뀌었는데 아직 조회 안 함 */
 .btn.is-stale { box-shadow: 0 0 0 3px var(--ds-action-primary-border); }
-.btn.is-stale::after { content: "조회 필요"; margin-left: var(--ds-space-1); padding: 0 6px; border-radius: var(--ds-radius-xs); background: var(--ds-bg-surface); color: var(--ds-text-link); font-size: var(--ds-font-caption-size); line-height: 18px; font-weight: var(--ds-font-body-s-strong-weight); }
-.btn-secondary.is-stale::after { background: var(--ds-action-primary-subtle); }
+/* 배지 폭을 고정하고, 꺼져 있을 때는 버튼 그룹 왼쪽에 같은 폭을 비워 둔다 → 켜지고 꺼져도 조건 칸이 밀리지 않음 */
+.search-actions { --stale-slot: calc(var(--ds-font-caption-size) * 4.5 + 12px + var(--ds-space-2) + var(--ds-space-1)); /* 배지 폭 + 버튼 gap + 배지 margin */ }
+.search-actions:not(:has(.is-stale)) { padding-left: var(--stale-slot); }
+.stale-badge { display: none; box-sizing: border-box; width: calc(var(--ds-font-caption-size) * 4.5 + 12px); text-align: center; white-space: nowrap; margin-left: var(--ds-space-1); padding: 0 6px; border-radius: var(--ds-radius-xs); background: var(--ds-bg-surface); color: var(--ds-text-link); font-size: var(--ds-font-caption-size); line-height: 18px; font-weight: var(--ds-font-body-s-strong-weight); }
+.btn.is-stale .stale-badge { display: inline-block; }
+.btn-secondary .stale-badge { background: var(--ds-action-primary-subtle); }
 /* 조회 필요: 그리드 글자를 흐리게 하지 않는다 (작은 글자 대비 유지) — 조회 버튼 표시만 */
 
 /* 값 갱신 강조 (09-A 응용): 바뀐 숫자만 1회 */
@@ -21,6 +25,32 @@
 .is-skeleton { position: relative; color: transparent !important; pointer-events: none; }
 .is-skeleton::after { content: ""; position: absolute; inset: 2px 0; border-radius: var(--ds-radius-xs); background: linear-gradient(90deg, var(--ds-bg-surface-sunken), var(--ds-bg-hover), var(--ds-bg-surface-sunken)); background-size: 200% 100%; animation: ds-shimmer 1s linear infinite; }
 @keyframes ds-shimmer { to { background-position: -200% 0; } }
+
+/* 숫자 굴러감 (09-A 롤링 숫자 응용) — 자리마다 0~9 띠, 아래→위로 굴러 목표 숫자에서 멈춤 */
+.ix-rolling { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ix-roll { display: inline-block; height: 1lh; overflow: hidden; vertical-align: top; }
+.ix-roll-col { display: block; transition: transform 800ms var(--ds-motion-ease-standard); }
+.ix-roll-col > i { display: block; height: 1lh; font-style: normal; }
+.ix-roll-col.d0 { transform: translateY(0); } .ix-roll-col.d1 { transform: translateY(-10%); } .ix-roll-col.d2 { transform: translateY(-20%); }
+.ix-roll-col.d3 { transform: translateY(-30%); } .ix-roll-col.d4 { transform: translateY(-40%); } .ix-roll-col.d5 { transform: translateY(-50%); }
+.ix-roll-col.d6 { transform: translateY(-60%); } .ix-roll-col.d7 { transform: translateY(-70%); } .ix-roll-col.d8 { transform: translateY(-80%); }
+.ix-roll-col.d9 { transform: translateY(-90%); }
+
+/* 막대 차오름 (11-C '왼쪽부터 차오름' 응용) — 처음 표시 때 1회. 비목 행마다 조금씩 늦게, 경과율 표시선은 막대 뒤에 */
+.ix-enter .progress > i, .ix-enter .bullet > i { transform-origin: left center; animation: ix-fill 800ms var(--ds-motion-ease-standard) both; }
+.ix-enter .bullet-list li:nth-child(2) .bullet > i { animation-delay: 60ms; }
+.ix-enter .bullet-list li:nth-child(3) .bullet > i { animation-delay: 120ms; }
+.ix-enter .bullet-list li:nth-child(4) .bullet > i { animation-delay: 180ms; }
+.ix-enter .bullet-list li:nth-child(5) .bullet > i { animation-delay: 240ms; }
+.ix-enter .bullet > em { animation: ix-fade var(--ds-motion-duration-slow) var(--ds-motion-ease-standard) 700ms both; }
+@keyframes ix-fill { from { transform: scaleX(0); } }
+@keyframes ix-fade { from { opacity: 0; } }
+
+/* 예산 대비 지출 행 호버 — 행 강조 + 툴팁 (모양은 월별 지출 차트 툴팁과 같음) */
+.bullet-list li { margin: 0 calc(var(--ds-space-2) * -1); padding: 0 var(--ds-space-2); border-radius: var(--ds-radius-xs); transition: background var(--ds-motion-duration-fast) var(--ds-motion-ease-standard); }
+.bullet-list li:hover { background: var(--ds-bg-hover); }
+.ix-tip { position: fixed; z-index: 50; padding: var(--ds-space-1) var(--ds-space-2); border-radius: var(--ds-radius-control); background: var(--ds-bg-inverse); box-shadow: var(--ds-shadow-e2);
+  color: var(--ds-text-on-inverse); font-family: var(--ds-font-family); font-size: var(--ds-font-caption-size); line-height: var(--ds-font-caption-line); font-weight: var(--ds-font-caption-medium-weight); white-space: nowrap; pointer-events: none; }
 
 /* 실시간 검증 (01-B) · 수정됨 (03-C 응용) */
 .field.is-invalid > .input, .field.is-invalid > .input-wrap > .input, .input.is-invalid { border-color: var(--ds-status-danger); }

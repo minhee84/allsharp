@@ -8,14 +8,83 @@
   </div>
 </template>
 
-<!-- LNB 플라이아웃: 메뉴 경로는 화면 브레드크럼(Figma) 기준 -->
-<div class="flyout" id="fly-hr" data-ds="lnbFlyout" role="menu" aria-label="인사관리" hidden>
-  <p class="flyout-group">인사현황/통계관리</p>
-  <a class="flyout-item" role="menuitem" href="hr-status.html" data-nav="hr-status">인사현황(재직기준일)</a>
-</div>
-<div class="flyout" id="fly-work" data-ds="lnbFlyout" role="menu" aria-label="복무관리" hidden>
-  <p class="flyout-group">복무관리</p>
-  <a class="flyout-item" role="menuitem" href="work-standard.html" data-nav="work-standard">근무기준설정</a>
+<!-- 메뉴 드로어 · 즐겨찾기 전체 보기 — Figma '최종 · 즐겨찾기' 384:15931 (최종 ① 774:30054 · ② 774:31266 · ③ 774:32446)
+     드로어 400px 는 LNB 오른쪽에 열리고, [전체 보기]를 누르면 오른쪽에 즐겨찾기 패널 400px 가 붙는다. 나머지 본문은 딤. 메뉴 트리는 proto.js 가 그린다 -->
+<div class="mdrawer-dim" id="mdrawerDim" hidden></div>
+<section class="mdrawer" id="mdrawer-hr" data-ds="menuDrawer" data-module="hr" role="dialog" aria-labelledby="mdrawerHrTitle" hidden>
+  <header class="mdrawer-head">
+    <h2 id="mdrawerHrTitle">인사관리</h2>
+    <span class="count-chip" data-ds="countChip" data-menu-summary></span>
+    <span class="spacer"></span>
+    <kbd class="kbd">Esc</kbd>
+    <button type="button" class="icon-btn icon-btn-xs" data-drawer-close aria-label="메뉴 드로어 닫기"><i data-lucide="x"></i></button>
+  </header>
+  <div class="mdrawer-search">
+    <div class="input-wrap"><input class="input" type="search" data-menu-search placeholder="인사관리 안에서 메뉴 검색 (예: 증명서)" aria-label="인사관리 안에서 메뉴 검색"><i data-lucide="search" class="suffix"></i></div>
+  </div>
+  <div class="mdrawer-quick">
+    <section class="mdrawer-card" aria-labelledby="mdrawerRecent">
+      <h3 id="mdrawerRecent"><i data-lucide="history"></i>최근 사용<span class="count-chip" data-ds="countChip">2</span></h3>
+      <ul class="mdrawer-chips">
+        <li><button type="button" class="menu-chip">인사정보등록</button></li>
+        <li><button type="button" class="menu-chip">인사발령</button></li>
+      </ul>
+    </section>
+    <section class="mdrawer-card" aria-labelledby="mdrawerFav">
+      <h3 id="mdrawerFav"><i data-lucide="star-fill" class="is-fav"></i>즐겨찾기<span class="count-chip" data-ds="countChip" data-fav-count></span>
+        <span class="spacer"></span>
+        <button type="button" class="mdrawer-more" data-fav-open aria-controls="favPanel" aria-expanded="false">전체 보기<i data-lucide="chevron-right"></i></button>
+      </h3>
+    </section>
+  </div>
+  <div class="mdrawer-sep" aria-hidden="true"></div>
+  <nav class="mdrawer-tree" data-menu-tree aria-label="인사관리 메뉴"></nav>
+</section>
+<section class="mdrawer fav-panel" id="favPanel" data-ds="favoritesPanel" role="dialog" aria-labelledby="favPanelTitle" hidden>
+  <header class="mdrawer-head">
+    <h2 id="favPanelTitle">즐겨찾기</h2>
+    <span class="count-chip" data-ds="countChip" data-fav-count></span>
+    <span class="spacer"></span>
+    <button type="button" class="icon-btn icon-btn-xs" data-fav-close aria-label="즐겨찾기 전체 보기 닫기"><i data-lucide="x"></i></button>
+  </header>
+  <div class="mdrawer-search">
+    <div class="input-wrap"><input class="input" type="search" data-fav-search placeholder="즐겨찾기에서 메뉴 검색" aria-label="즐겨찾기에서 메뉴 검색"><i data-lucide="search" class="suffix"></i></div>
+  </div>
+  <div class="fav-tree" data-fav-tree></div>
+  <p class="fav-hint"><i data-lucide="star"></i>별을 누르면 즐겨찾기를 추가하거나 해제할 수 있습니다</p>
+</section>
+
+<!-- 복무관리 메뉴 드로어 — 인사관리 드로어와 같은 구조. 메뉴는 사용자 제공 AS-IS 메뉴(복무관리 · 복무현황 · 개인복무관리, 2026-11-27).
+     최근 사용은 근거 자료가 없어 카드를 두지 않는다 -->
+<section class="mdrawer" id="mdrawer-work" data-ds="menuDrawer" data-module="work" role="dialog" aria-labelledby="mdrawerWorkTitle" hidden>
+  <header class="mdrawer-head">
+    <h2 id="mdrawerWorkTitle">복무관리</h2>
+    <span class="count-chip" data-ds="countChip" data-menu-summary></span>
+    <span class="spacer"></span>
+    <kbd class="kbd">Esc</kbd>
+    <button type="button" class="icon-btn icon-btn-xs" data-drawer-close aria-label="메뉴 드로어 닫기"><i data-lucide="x"></i></button>
+  </header>
+  <div class="mdrawer-search">
+    <div class="input-wrap"><input class="input" type="search" data-menu-search placeholder="복무관리 안에서 메뉴 검색" aria-label="복무관리 안에서 메뉴 검색"><i data-lucide="search" class="suffix"></i></div>
+  </div>
+  <div class="mdrawer-quick">
+    <section class="mdrawer-card" aria-labelledby="mdrawerWorkFav">
+      <h3 id="mdrawerWorkFav"><i data-lucide="star-fill" class="is-fav"></i>즐겨찾기<span class="count-chip" data-ds="countChip" data-fav-count></span>
+        <span class="spacer"></span>
+        <button type="button" class="mdrawer-more" data-fav-open aria-controls="favPanel" aria-expanded="false">전체 보기<i data-lucide="chevron-right"></i></button>
+      </h3>
+    </section>
+  </div>
+  <div class="mdrawer-sep" aria-hidden="true"></div>
+  <nav class="mdrawer-tree" data-menu-tree aria-label="복무관리 메뉴"></nav>
+</section>
+
+<!-- 기관 선택 — GNB 기관 버튼 아래로 펼침. 기관 A~C 는 자리표시 (실제 기관 목록 확정 전) -->
+<div class="dropdown orgmenu" id="orgmenu" data-ds="orgMenu" role="menu" aria-label="기관 선택" hidden>
+  <button type="button" class="menu-item" role="menuitemradio" aria-checked="true" data-ds="menuItem" data-org="충남도립대학교"><span>충남도립대학교</span><i data-lucide="check" class="menu-check"></i></button>
+  <button type="button" class="menu-item" role="menuitemradio" aria-checked="false" data-ds="menuItem" data-org="기관 A"><span>기관 A</span><i data-lucide="check" class="menu-check"></i></button>
+  <button type="button" class="menu-item" role="menuitemradio" aria-checked="false" data-ds="menuItem" data-org="기관 B"><span>기관 B</span><i data-lucide="check" class="menu-check"></i></button>
+  <button type="button" class="menu-item" role="menuitemradio" aria-checked="false" data-ds="menuItem" data-org="기관 C"><span>기관 C</span><i data-lucide="check" class="menu-check"></i></button>
 </div>
 
 <!-- 사용자 메뉴 — Figma Shell/사용자 메뉴 (625:766) -->

@@ -3,7 +3,7 @@
     <a class="gnb-brand" href="home.html" data-nav="home" aria-label="ALL# 대시보드로 이동">
       <span class="bi" role="img" aria-label="ALL#(올샵)"></span>
     </a>
-    <button type="button" class="gnb-org" data-ds="orgSwitcher" aria-label="기관 선택: 충남도립대학교"><i data-lucide="building-2"></i><span>충남도립대학교</span><i data-lucide="chevron-down"></i></button>
+    <button type="button" class="gnb-org" data-ds="orgSwitcher" data-open="orgmenu" aria-haspopup="menu" aria-expanded="false" aria-controls="orgmenu" aria-label="기관 선택: 충남도립대학교"><i data-lucide="building-2"></i><span>충남도립대학교</span><i data-lucide="chevron-down"></i></button>
     <button type="button" class="gnb-search" data-ds="globalSearch" data-open="palette" data-ix-shell="palette" aria-haspopup="dialog">
       <i data-lucide="search"></i><span>메뉴·기능·직원 검색 (초성 가능, 예: ㅇㅅㅎㅎ)</span>
       <span class="kbd-group"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">K</kbd></span>
@@ -36,9 +36,9 @@
     <nav class="lnb" id="lnb" data-ds="lnb" aria-label="주 메뉴">
       <ul class="lnb-menu">
         <li><a class="lnb-item" href="home.html" data-ds="lnbItem" data-nav="home" data-for="home"><i data-lucide="house"></i><span>대시보드</span></a></li>
-        <li><button type="button" class="lnb-item" data-ds="lnbItem" data-flyout="fly-hr" data-for="hr-status" aria-expanded="false"><i data-lucide="users"></i><span>인사관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem" data-drawer="mdrawer-hr" data-for="hr-status" aria-controls="mdrawer-hr" aria-expanded="false"><i data-lucide="users"></i><span>인사관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="wallet"></i><span>급여관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
-        <li><button type="button" class="lnb-item" data-ds="lnbItem" data-flyout="fly-work" data-for="work-standard" aria-expanded="false"><i data-lucide="clock"></i><span>복무관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem" data-drawer="mdrawer-work" data-for="work-standard" aria-controls="mdrawer-work" aria-expanded="false"><i data-lucide="clock"></i><span>복무관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="chart-pie"></i><span>예산회계</span><i data-lucide="chevron-right" class="chev"></i></button></li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="calculator"></i><span>재무회계</span><i data-lucide="chevron-right" class="chev"></i></button></li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="file-check"></i><span>회계결산</span><i data-lucide="chevron-right" class="chev"></i></button></li>
@@ -60,10 +60,8 @@
     </nav>
 
     <main class="main">
+      <!--mdi-->
       <div class="mdi" data-ds="mdiTabs" role="tablist" aria-label="열린 화면">
-        <div class="mdi-tab is-fixed" data-ds="mdiTab" data-tab="home" data-for="home" role="presentation">
-          <a class="mdi-label" href="home.html" data-nav="home" role="tab">대시보드</a>
-        </div>
         <div class="mdi-tab" data-ds="mdiTab" data-tab="hr-status" data-for="hr-status" role="presentation">
           <button type="button" class="mdi-fav" aria-pressed="false" aria-label="즐겨찾기 등록"><i data-lucide="star"></i></button><span class="mdi-div"></span>
           <a class="mdi-label" href="hr-status.html" data-nav="hr-status" role="tab"><span class="dirty-dot" aria-label="저장 안 됨"></span>인사현황(재직기준일)</a>
@@ -76,10 +74,11 @@
         </div>
         <span class="spacer"></span>
         <div class="mdi-actions">
-          <span class="mdi-count" title="열린 화면 3개"><i data-lucide="copy"></i><b id="tabCount">3</b></span>
+          <span class="mdi-count" title="열린 화면 2개"><i data-lucide="copy"></i><b id="tabCount">2</b></span>
           <button type="button" class="mdi-settings" aria-label="탭 설정"><i data-lucide="settings-2"></i></button>
         </div>
       </div>
+      <!--/mdi-->
       <div class="page" id="page">
 {{page}}
       </div>

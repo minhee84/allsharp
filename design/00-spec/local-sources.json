@@ -19,7 +19,7 @@
     },
     {
       "id": "dashboard-samples",
-      "role": "대시보드 샘플 — 홈(T1) 위젯 구성·배치·차트 표현 참고",
+      "role": "대시보드 샘플 — 홈(P0) 위젯 구성·배치·차트 표현 참고",
       "local": "C:\\Users\\박민희\\Desktop\\클로드\\3300.UI,UX 프로젝트\\03. 디자인작업\\대시보드 샘플",
       "repo": "design/00-spec/sources/03-dashboard-samples",
       "used_by": ["structure-builder", "concept-designer"],
@@ -27,11 +27,11 @@
     },
     {
       "id": "screen-templates",
-      "role": "화면 템플릿 — index.html (AS-IS 120개 화면 분석, 8개 유형 T1~T8·비중·대메뉴별 분포·시사점), ERP 화면 템플릿 개선안.html (5종 템플릿 리스트·분할·목록+상세폼·대상 상세·계층 코드 동작 샘플과 개선 포인트)",
-      "local": "C:\\Users\\박민희\\Desktop\\클로드\\3300.UI,UX 프로젝트\\02. 화면 템플릿\\ALL#PLUS 화면 템플릿 유형",
+      "role": "화면 템플릿 — wireframe-site/index.html (2026-11-25 testor 808개 화면 전수 분석, P0 셸·홈 + P1~P12 템플릿 · 현행 UX 진단 ①~⑧ · 공통 규칙·영역 ID {템플릿}-{종류}{순번}), menu-map.json (824개 메뉴별 템플릿 대응표·측정값)",
+      "local": "C:\\Users\\박민희\\Desktop\\클로드\\3300.UI,UX 프로젝트\\02. 화면 템플릿\\wireframe-site",
       "repo": "design/00-spec/sources/02-screen-templates",
       "used_by": ["structure-builder", "concept-designer", "design-rules-generator", "prototype-builder"],
-      "use_for": ["업무 화면을 5종 템플릿 중 하나로 배정", "템플릿별 개선 포인트 반영(fixed-conditions.md '화면 템플릿' 절)", "AS-IS 셸 구조(버튼바·조회영역·그리드·입력폼) 대조"]
+      "use_for": ["업무 화면을 menu-map.json 대응표로 P1~P12 중 하나에 배정", "템플릿별 영역(zones)·규칙(rules)·개선안(fix) 반영", "공통 규칙(상단 작업바·검색·스크롤·목록·알림·위험 동작·기관별 변형) 대조"]
     }
   ]
 }

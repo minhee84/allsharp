@@ -111,7 +111,7 @@
       "usedIn": {
         "home": 9,
         "hr-status": 1,
-        "work-standard": 4
+        "work-standard": 5
       },
       "css": "assets/components.css#badge"
     },
@@ -188,7 +188,8 @@
         "ghost",
         "link",
         "subtle",
-        "danger"
+        "danger",
+        "danger-outline"
       ],
       "sizes": [
         "xsmall",
@@ -209,7 +210,7 @@
         "login": 1,
         "home": 10,
         "hr-status": 13,
-        "work-standard": 12
+        "work-standard": 14
       },
       "css": "assets/components.css#button"
     },
@@ -331,6 +332,26 @@
       "css": "assets/components.css#contextMenu"
     },
     {
+      "name": "countChip",
+      "tag": "ds:countChip",
+      "group": "data",
+      "props": [
+        "value"
+      ],
+      "variants": [
+        "neutral"
+      ],
+      "states": [],
+      "legacyClass": "개발자 확인",
+      "figma": "Count chip (384:15931 메뉴 드로어)",
+      "usedIn": {
+        "home": 6,
+        "hr-status": 6,
+        "work-standard": 6
+      },
+      "css": "assets/components.css#countChip"
+    },
+    {
       "name": "dataGrid",
       "tag": "ds:dataGrid",
       "group": "data",
@@ -418,6 +439,33 @@
         "work-standard": 1
       },
       "css": "assets/components.css#dialog"
+    },
+    {
+      "name": "favoritesPanel",
+      "tag": "ds:favoritesPanel",
+      "group": "shell",
+      "props": [
+        "count",
+        "modules",
+        "groups",
+        "items"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "open",
+        "star-on",
+        "star-off"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": "774:31266 · 774:32446 (최종 ②③ · 384:15931)",
+      "usedIn": {
+        "home": 1,
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "css": "assets/components.css#favoritesPanel"
     },
     {
       "name": "field",
@@ -584,29 +632,6 @@
       "css": "assets/components.css#lnbCollapse"
     },
     {
-      "name": "lnbFlyout",
-      "tag": "ds:lnbFlyout",
-      "group": "shell",
-      "props": [
-        "group",
-        "items"
-      ],
-      "variants": [
-        "default"
-      ],
-      "states": [
-        "open"
-      ],
-      "legacyClass": "개발자 확인",
-      "figma": null,
-      "usedIn": {
-        "home": 2,
-        "hr-status": 2,
-        "work-standard": 2
-      },
-      "css": "assets/components.css#lnbFlyout"
-    },
-    {
       "name": "lnbItem",
       "tag": "ds:lnbItem",
       "group": "shell",
@@ -657,11 +682,9 @@
       "group": "shell",
       "props": [
         "label",
-        "favorite",
-        "closable"
+        "favorite"
       ],
       "variants": [
-        "fixed(홈)",
         "default"
       ],
       "states": [
@@ -672,9 +695,8 @@
       "legacyClass": "개발자 확인",
       "figma": "MDI Tab 5:162",
       "usedIn": {
-        "home": 3,
-        "hr-status": 3,
-        "work-standard": 3
+        "hr-status": 2,
+        "work-standard": 2
       },
       "css": "assets/components.css#mdiTab"
     },
@@ -693,11 +715,38 @@
       "legacyClass": "개발자 확인",
       "figma": "MDI Tab Actions 454:397",
       "usedIn": {
-        "home": 1,
         "hr-status": 1,
         "work-standard": 1
       },
       "css": "assets/components.css#mdiTabs"
+    },
+    {
+      "name": "menuDrawer",
+      "tag": "ds:menuDrawer",
+      "group": "shell",
+      "props": [
+        "module",
+        "summary",
+        "recent",
+        "favoriteCount",
+        "groups"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "open",
+        "group-expanded",
+        "with-favorites-panel"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": "774:30054 (최종 ① 메뉴 드로어 · 384:15931)",
+      "usedIn": {
+        "home": 2,
+        "hr-status": 2,
+        "work-standard": 2
+      },
+      "css": "assets/components.css#menuDrawer"
     },
     {
       "name": "menuItem",
@@ -717,9 +766,9 @@
       "legacyClass": "개발자 확인",
       "figma": "625:765 (Shell/사용자 메뉴 항목)",
       "usedIn": {
-        "home": 2,
-        "hr-status": 2,
-        "work-standard": 2
+        "home": 6,
+        "hr-status": 6,
+        "work-standard": 6
       },
       "css": "assets/components.css#menuItem"
     },
@@ -768,6 +817,56 @@
       "css": "assets/components.css#newsCarousel"
     },
     {
+      "name": "orgMenu",
+      "tag": "ds:orgMenu",
+      "group": "overlay",
+      "props": [
+        "orgs",
+        "selected"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "open",
+        "item-selected"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": "871:1598 (Shell/기관 선택 메뉴) · 항목 871:1592 · 화면 871:27191",
+      "note": "기관 A~C 는 자리표시 (실제 기관 목록 확정 전)",
+      "usedIn": {
+        "home": 1,
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "css": "assets/components.css#orgMenu"
+    },
+    {
+      "name": "orgPicker",
+      "tag": "ds:orgPicker",
+      "group": "input",
+      "props": [
+        "value",
+        "placeholder"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "open",
+        "has-value",
+        "readonly"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": null,
+      "note": "코드 조회 필드(Lookup Field) — 기획 화면구성요소_명칭및용도 w-lookup: 결과 칸 읽기 전용 + 지우기 버튼. 조직도 트리(전문용어집 tree: →펼치기 ←접기)에서 고르며 하위 부서 포함",
+      "usedIn": {
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "css": "assets/components.css#orgPicker"
+    },
+    {
       "name": "orgSwitcher",
       "tag": "ds:orgSwitcher",
       "group": "shell",
@@ -777,9 +876,11 @@
       "variants": [
         "default"
       ],
-      "states": [],
+      "states": [
+        "expanded"
+      ],
       "legacyClass": "개발자 확인",
-      "figma": null,
+      "figma": "6:83 (Shell/GNB · Org)",
       "usedIn": {
         "home": 1,
         "hr-status": 1,
@@ -856,15 +957,16 @@
       "css": "assets/components.css#railItem"
     },
     {
-      "name": "saveBar",
-      "tag": "ds:saveBar",
+      "name": "saveStatus",
+      "tag": "ds:saveStatus",
       "group": "layout",
       "props": [
         "errors",
-        "changes"
+        "changes",
+        "hint"
       ],
       "variants": [
-        "sticky-bottom"
+        "title-bar"
       ],
       "states": [
         "error",
@@ -872,10 +974,11 @@
       ],
       "legacyClass": "개발자 확인",
       "figma": null,
+      "note": "P5-ACT1 상단 작업바 안 저장 상태 (화면템플릿 wireframe-site). 이전 saveBar(하단 고정)를 대체",
       "usedIn": {
         "work-standard": 1
       },
-      "css": "assets/components.css#saveBar"
+      "css": "assets/components.css#saveStatus"
     },
     {
       "name": "searchSection",
@@ -992,6 +1095,32 @@
         "work-standard": 2
       },
       "css": "assets/components.css#sidePanel"
+    },
+    {
+      "name": "splitter",
+      "tag": "ds:splitter",
+      "group": "layout",
+      "props": [
+        "orientation",
+        "min",
+        "max"
+      ],
+      "variants": [
+        "vertical"
+      ],
+      "states": [
+        "hover",
+        "dragging",
+        "focus",
+        "disabled(목록 접힘)"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": null,
+      "note": "P5-LST1 목록 폭 조절 (화면템플릿 wireframe-site). 드래그·←→ 키·더블클릭=기본 폭, 폭은 브라우저에 저장",
+      "usedIn": {
+        "work-standard": 1
+      },
+      "css": "assets/components.css#splitter"
     },
     {
       "name": "stepFlow",

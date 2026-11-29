@@ -83,7 +83,7 @@
   // 이 폴더만 압축해 공유받은 사람에게는 상위 페이지가 없으므로 링크를 만들지 않는다 (깨진 링크 방지)
   (function () {
     var back = document.getElementById("toIntro");
-    if (//prototype/b-commercial-erp/(index.html)?$/.test(location.pathname)) { back.href = "../index.html"; back.hidden = false; }
+    if (/\/prototype\/b-commercial-erp\/(index\.html)?$/.test(location.pathname)) { back.href = "../index.html"; back.hidden = false; }
   })();
 </script>
 </body>

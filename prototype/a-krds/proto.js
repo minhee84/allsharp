@@ -16,6 +16,23 @@
   icon("history"); icon("corner-down-left"); icon("arrow-up"); icon("arrow-down"); icon("arrow-up-down"); icon("panel-left-open");
   icon("user"); icon("check"); icon("minus");
 
+  /* ---------- 아이콘 마이크로 인터랙션 (@ds iconMotion · 근태 버튼. LNB 는 CSS 만) ----------
+   * 호버 = 들어올 때 아이콘 동작 1회, 끝까지 재생 후 클래스 뗌(중간에 끊기지 않음) · 누름 = 누른 자리에서 물결 */
+  var IX = ".att-btn";
+  var ixOff = function (b) { return !b || b.disabled || b.classList.contains("is-loading") || reduce; };
+  document.addEventListener("pointerover", function (e) {
+    var b = e.target.closest && e.target.closest(IX); if (ixOff(b) || b.contains(e.relatedTarget) || b.classList.contains("is-hover")) return;
+    b.classList.add("is-hover");
+    setTimeout(function () { b.classList.remove("is-hover"); }, 720);
+  });
+  document.addEventListener("pointerdown", function (e) {
+    var b = e.target.closest && e.target.closest(IX); if (ixOff(b)) return;
+    var r = b.getBoundingClientRect(), z = parseFloat(getComputedStyle(document.body).zoom) || 1, rp = document.createElement("span");
+    rp.className = "ix-ripple"; rp.setAttribute("aria-hidden", "true");
+    rp.style.setProperty("--rx", (e.clientX - r.left) / z + "px"); rp.style.setProperty("--ry", (e.clientY - r.top) / z + "px");
+    b.appendChild(rp); setTimeout(function () { rp.remove(); }, 700);
+  });
+
   /* ---------- 저장소 (sessionStorage · 막혀도 동작) ---------- */
   var store = {
     get: function (k, d) { try { var v = sessionStorage.getItem("allsharp." + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -256,7 +273,6 @@
   $$("[data-open]").forEach(function (b) {
     b.addEventListener("click", function () {
       var id = b.dataset.open, el = document.getElementById(id);
-      if (id === "palette") { openPalette(b); return; }
       if (id === "alli") { togglePanel("alli", b); return; }
       if (id === "help") { togglePanel("help", b); return; }
       if (!el) return;
@@ -319,7 +335,7 @@
   }
   document.addEventListener("keydown", function (e) {
     if (e.altKey && (e.key === "i" || e.key === "I" || e.code === "KeyI")) { e.preventDefault(); togglePanel("alli", $(".alli-btn")); }
-    if ((e.ctrlKey || e.metaKey) && (e.code === "KeyK" || e.key === "k" || e.key === "K")) { e.preventDefault(); openPalette($(".gnb-search")); }
+    if ((e.ctrlKey || e.metaKey) && (e.code === "KeyK" || e.key === "k" || e.key === "K")) { e.preventDefault(); focusSearch(); }
   });
   function fillAlli() {
     var refs = [];
@@ -370,7 +386,16 @@
     $$(".lnb-item").forEach(function (i) { var s = $("span", i); if (on && s) i.setAttribute("aria-label", s.textContent); else i.removeAttribute("aria-label"); });
     store.set("lnbCollapsed", on);
   }
-  if (col) { col.addEventListener("click", function () { setCollapsed(!app.classList.contains("is-collapsed")); }); if (store.get("lnbCollapsed", false)) setCollapsed(true); }
+  if (col) {
+    col.addEventListener("click", function (e) {
+      setCollapsed(!app.classList.contains("is-collapsed"));
+      // 사람이 누른 클릭만 새 아이콘 등장 모션 (미리보기 스크립트의 col.click() · 저장값 복원 때는 안 함)
+      if (!e.isTrusted) return;
+      col.classList.remove("is-flip"); void col.offsetWidth; col.classList.add("is-flip");
+    });
+    col.addEventListener("animationend", function (e) { if (e.target.classList.contains("icon")) col.classList.remove("is-flip"); });
+    if (store.get("lnbCollapsed", false)) setCollapsed(true);
+  }
 
   // MDI 탭 — 즐겨찾기(토글) · 닫기 · 저장 안 됨 표시. 대시보드는 탭이 아니라 메인 첫 화면 (메모: favorite-star-roles)
   // 현재 탭을 닫으면 남은 탭으로, 열린 탭을 모두 닫으면 대시보드(home.html)로 간다
@@ -474,10 +499,11 @@
       var open = !!q || !!drawerOpenGroups[g.name], gid = dr.id + "-g" + gi;
       h += '<button type="button" class="mdrawer-group"' + (g.items.length ? ' aria-expanded="' + open + '" aria-controls="' + gid + '"' : "") + ' data-group="' + esc(g.name) + '">' +
         icon("chevron-right") + "<span>" + esc(g.name) + '</span><span class="count-chip" data-ds="countChip">' + g.items.length + "</span></button>";
-      if (open && items.length) {
-        h += '<div class="mdrawer-items" id="' + gid + '">' + items.map(function (it) {
+      // 닫힌 그룹도 항목을 그려 두고 접는다 — 접기·펼치기 전환(높이·투명도)이 보이게. 닫힌 쪽은 inert 로 포커스 제외
+      if (items.length) {
+        h += '<div class="mdrawer-fold' + (open ? " is-open" : "") + '"' + (open ? "" : " inert") + '><div class="mdrawer-items" id="' + gid + '">' + items.map(function (it) {
           return menuLink(it, "mdrawer-link", "<span>" + esc(it.label) + "</span>" + (isFav(it.key) ? '<i class="icon i-star-fill" role="img" aria-label="즐겨찾기 등록됨"></i>' : ""));
-        }).join("") + "</div>";
+        }).join("") + "</div></div>";
       }
     });
     $("[data-menu-tree]", dr).innerHTML = h;
@@ -549,9 +575,11 @@
     $("[data-menu-tree]", dr).addEventListener("click", function (e) {
       var g = e.target.closest(".mdrawer-group[aria-expanded]");
       if (!g) return;
-      drawerOpenGroups[g.dataset.group] = g.getAttribute("aria-expanded") !== "true";
-      renderDrawer(dr);
-      var again = $('.mdrawer-group[data-group="' + g.dataset.group + '"]', dr); if (again) again.focus();
+      // 다시 그리지 않고 상태만 바꾼다 (CSS 전환이 이어지도록)
+      var open = g.getAttribute("aria-expanded") !== "true", fold = g.nextElementSibling;
+      drawerOpenGroups[g.dataset.group] = open;
+      g.setAttribute("aria-expanded", String(open));
+      if (fold && fold.classList.contains("mdrawer-fold")) { fold.classList.toggle("is-open", open); fold.inert = !open; }
     });
     $("[data-drawer-close]", dr).addEventListener("click", function () { closeLayer(dr); });
     $("[data-fav-open]", dr).addEventListener("click", function (e) {
@@ -575,7 +603,10 @@
   favListeners.push(function () { renderFavCounts(); if (favPanel && !favPanel.hidden) renderFavPanel(); if (openDrawer) renderDrawer(openDrawer); });
   renderFavCounts();
 
-  function setTabDirty(on) { var dt = store.get("dirtyTabs", { "work-standard": true }); if (on) dt[screen] = true; else delete dt[screen]; store.set("dirtyTabs", dt); renderTabs(); }
+  // 저장 안 됨 점 다시 알리기: 새로 입력하거나 브라우저 탭으로 돌아오면 3번 깜빡임을 처음부터 다시 (화면 이동은 페이지가 새로 열려 자동 · 움직임 줄이기면 애니메이션이 없어 그대로)
+  function pingDirty(sel) { $$(sel).forEach(function (d) { if (d.getAnimations) d.getAnimations().forEach(function (a) { a.cancel(); a.play(); }); }); }
+  function setTabDirty(on) { var dt = store.get("dirtyTabs", { "work-standard": true }); if (on) dt[screen] = true; else delete dt[screen]; store.set("dirtyTabs", dt); renderTabs(); if (on) pingDirty('.mdi-tab[data-tab="' + screen + '"].is-dirty .dirty-dot'); }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) pingDirty(".mdi-tab.is-dirty .dirty-dot"); });
 
   /* ---------- 통합 검색 팔레트 (12-C 단축키 · 12-D 최근 검색어 · 12-B 지우기·결과 수) ---------- */
   var CHO = ["ㄱ", "ㄲ", "ㄴ", "ㄷ", "ㄸ", "ㄹ", "ㅁ", "ㅂ", "ㅃ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅉ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"];
@@ -586,66 +617,93 @@
     (D.hr || []).forEach(function (p) { if (!seen[p.name]) { seen[p.name] = 1; people.push({ t: p.name, path: p.dept + " · " + p.pos, nav: "hr-status", q: p.name, kind: "user" }); } });
     return (D.menus || []).map(function (m) { return { t: m.t, path: m.path, nav: m.nav, kind: "menu" }; }).concat(people);
   }
-  var palette = $("#palette"), pInput = $("#paletteInput"), pList = $("#paletteList"), pMeta = $("#paletteMeta"), pTimer, pSel = 0, pItems = [];
-  function openPalette(trigger) {
-    if (!palette) return;
-    var s = $(".gnb-search"); if (s) { s.classList.remove("is-summoned"); void s.offsetWidth; s.classList.add("is-summoned"); }
-    openLayer(palette, trigger, { focus: "#paletteInput", onClose: function () { if (s) s.classList.remove("is-summoned"); } });
-    pInput.value = ""; renderPalette("");
+  /* 확정 A안 · GNB 인라인 콤보박스 (WAI-ARIA APG Combobox · 목록 팝업 · 자동 선택)
+   * 초점은 입력창에 둔 채 aria-activedescendant 로 선택 항목을 알린다. 모달·dim 없음 → 초점 가두기 없이 Tab 으로 빠져나감.
+   * 열기: 입력창 클릭 · 입력 · ↓ · Ctrl+K / 닫기: Esc(1번 닫기 · 2번 지우기) · Tab · 바깥 클릭 */
+  var sWrap = $(".gnb-search"), pInput = $("#gnbSearchInput"), pPop = $("#gnbSearchPop"), pList = $("#gnbSearchList"), pMeta = $("#paletteMeta"), pClear = $(".gnb-search-clear"), pHead = $("#gnbSearchHead"), pTimer, pSel = 0, pItems = [];
+  function popOpen() {
+    if (!pPop || !pPop.hidden) return;
+    pPop.hidden = false; pInput.setAttribute("aria-expanded", "true");
+    renderPalette(pInput.value.trim());
   }
+  function popClose() {
+    if (!pPop || pPop.hidden) return;
+    pPop.hidden = true; pInput.setAttribute("aria-expanded", "false"); pInput.removeAttribute("aria-activedescendant");
+  }
+  function setSel(i) {
+    var opts = $$('li[role="option"]', pList);
+    pSel = opts.length ? (i + opts.length) % opts.length : 0;
+    opts.forEach(function (o, k) { o.setAttribute("aria-selected", k === pSel); });
+    if (opts[pSel]) { pInput.setAttribute("aria-activedescendant", opts[pSel].id); opts[pSel].scrollIntoView({ block: "nearest" }); }
+    else pInput.removeAttribute("aria-activedescendant");
+  }
+  function focusSearch() { if (!pInput) return; pInput.focus(); pInput.select(); popOpen(); }
   function hl(t, q) {
     if (!q) return t;
     if (isCho(q)) { var c = chosung(t), i = c.indexOf(q); return i < 0 ? t : t.slice(0, i) + "<mark>" + t.slice(i, i + q.length) + "</mark>" + t.slice(i + q.length); }
     var j = t.indexOf(q); return j < 0 ? t : t.slice(0, j) + "<mark>" + q + "</mark>" + t.slice(j + q.length);
   }
   function renderPalette(q) {
-    $(".palette-clear", palette).hidden = !q;
+    pClear.hidden = !q;
     var recent = store.get("recent", []);
     if (!q) {
       pItems = recent.map(function (r) { return { t: r.t, path: r.path, nav: r.nav, q: r.q, kind: "recent" }; });
       pMeta.textContent = recent.length ? "" : "최근 검색어가 없습니다. 메뉴 이름이나 초성으로 찾아보세요.";
-      pList.innerHTML = (recent.length ? '<li class="group" role="presentation">최근 검색어<button type="button" id="recentClear">모두 지우기</button></li>' : "") +
-        pItems.map(function (it, i) { return '<li role="option" data-i="' + i + '" aria-selected="' + (i === 0) + '">' + icon("history") + "<span>" + it.t + "</span><small>" + it.path + "</small></li>"; }).join("");
-      var rc = $("#recentClear"); if (rc) rc.addEventListener("click", function () { store.set("recent", []); renderPalette(""); pInput.focus(); });
-      pSel = 0; return;
+      pHead.hidden = !recent.length;
+      pList.innerHTML = pItems.map(function (it, i) { return '<li role="option" id="gso-' + i + '" data-i="' + i + '" aria-selected="' + (i === 0) + '">' + icon("history") + "<span>" + it.t + "</span><small>" + it.path + "</small></li>"; }).join("");
+      setSel(0); return;
     }
+    pHead.hidden = true;
     var all = searchIndex();
     pItems = all.filter(function (it) { return isCho(q) ? chosung(it.t).indexOf(q) >= 0 : it.t.indexOf(q) >= 0 || (it.path || "").indexOf(q) >= 0; }).slice(0, 12);
     var total = all.filter(function (it) { return isCho(q) ? chosung(it.t).indexOf(q) >= 0 : it.t.indexOf(q) >= 0 || (it.path || "").indexOf(q) >= 0; }).length;
     pMeta.textContent = "결과 " + total + "건" + (total > pItems.length ? " · 상위 " + pItems.length + "건 표시" : "");
     pList.innerHTML = pItems.map(function (it, i) {
-      return '<li role="option" data-i="' + i + '" aria-selected="' + (i === 0) + '">' + icon(it.kind === "user" ? "user" : "corner-down-left") + "<span>" + hl(it.t, q) + "</span><small>" + it.path + (it.nav ? "" : " · 시안 범위 밖") + "</small></li>";
+      return '<li role="option" id="gso-' + i + '" data-i="' + i + '" aria-selected="' + (i === 0) + '">' + icon(it.kind === "user" ? "user" : "file-text") + "<span>" + hl(it.t, q) + "</span><small>" + it.path + (it.nav ? "" : " · 시안 범위 밖") + "</small></li>";
     }).join("") || '<li class="group" role="presentation">일치하는 메뉴·직원이 없습니다.</li>';
-    pSel = 0;
+    setSel(0);
   }
   function pick(i) {
     var it = pItems[i]; if (!it) return;
     var recent = store.get("recent", []).filter(function (r) { return r.t !== it.t; });
     recent.unshift({ t: it.t, path: it.path, nav: it.nav, q: it.q }); store.set("recent", recent.slice(0, 5));
-    if (!it.nav) { toast("시안 범위 밖 메뉴입니다", it.t + " 화면은 이 프로토타입에 없습니다.", "info"); closeLayer(palette); return; }
-    closeLayer(palette, false);
+    popClose();
+    if (!it.nav) { toast("시안 범위 밖 메뉴입니다", it.t + " 화면은 이 프로토타입에 없습니다.", "info"); return; }
+    pInput.value = ""; pClear.hidden = true;
     if (it.q) store.set("hrQuery", it.q);
     if (it.nav === screen && it.q && screen === "hr-status") { location.reload(); return; }
     go(it.nav);
   }
-  if (palette) {
+  if (pPop) {
+    pInput.addEventListener("click", popOpen);
     pInput.addEventListener("input", function () {
-      var q = pInput.value.trim(), box = $(".palette", palette);
-      box.classList.add("is-busy"); clearTimeout(pTimer);
-      pTimer = setTimeout(function () { box.classList.remove("is-busy"); renderPalette(q); }, reduce ? 0 : 150);
+      var q = pInput.value.trim();
+      pClear.hidden = !q; popOpen();
+      sWrap.classList.add("is-busy"); clearTimeout(pTimer);
+      pTimer = setTimeout(function () { sWrap.classList.remove("is-busy"); renderPalette(q); }, reduce ? 0 : 150);
     });
     pInput.addEventListener("keydown", function (e) {
-      var opts = $$('li[role="option"]', pList);
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-        e.preventDefault(); if (!opts.length) return;
-        pSel = (pSel + (e.key === "ArrowDown" ? 1 : -1) + opts.length) % opts.length;
-        opts.forEach(function (o, i) { o.setAttribute("aria-selected", i === pSel); });
+        e.preventDefault();
+        if (pPop.hidden) { popOpen(); return; }
+        setSel(pSel + (e.key === "ArrowDown" ? 1 : -1));
+      } else if (e.key === "Enter") {
+        if (!pPop.hidden) { e.preventDefault(); pick(pSel); }
+      } else if (e.key === "Escape") {
+        // APG: 목록이 열려 있으면 닫기, 닫혀 있으면 검색어 지우기 (다른 레이어 Esc 와 겹치지 않게 여기서 멈춤)
+        if (!pPop.hidden) { e.preventDefault(); e.stopPropagation(); popClose(); }
+        else if (pInput.value) { e.preventDefault(); e.stopPropagation(); pInput.value = ""; pClear.hidden = true; }
       }
-      if (e.key === "Enter") { e.preventDefault(); pick(pSel); }
     });
+    // 목록 · 지우기 버튼을 눌러도 초점은 입력창에 남긴다
+    pPop.addEventListener("mousedown", function (e) { e.preventDefault(); });
     pList.addEventListener("click", function (e) { var li = e.target.closest('li[role="option"]'); if (li) pick(+li.dataset.i); });
-    $(".palette-clear", palette).addEventListener("click", function () { pInput.value = ""; renderPalette(""); pInput.focus(); });
-    palette.addEventListener("mousedown", function (e) { if (e.target === palette) closeLayer(palette); });
+    pList.addEventListener("mousemove", function (e) { var li = e.target.closest('li[role="option"]'); if (li && +li.dataset.i !== pSel) setSel(+li.dataset.i); });
+    pClear.addEventListener("mousedown", function (e) { e.preventDefault(); });
+    pClear.addEventListener("click", function () { pInput.value = ""; pClear.hidden = true; pInput.focus(); popOpen(); renderPalette(""); });
+    $("#recentClear").addEventListener("click", function () { store.set("recent", []); renderPalette(""); pInput.focus(); });
+    document.addEventListener("mousedown", function (e) { if (!sWrap.contains(e.target)) popClose(); });
+    sWrap.addEventListener("focusout", function (e) { if (!e.relatedTarget || !sWrap.contains(e.relatedTarget)) popClose(); });
   }
 
   /* ---------- 화면별 ---------- */
@@ -686,7 +744,9 @@
       if (reduce || !/\d/.test(to)) return;
       var f = from && from.length === to.length ? from : "";
       el.textContent = "";
-      el.classList.add("ix-rolling"); el.setAttribute("aria-label", to);
+      // 화면낭독기에는 목표 숫자를 글자로 준다 (<b> 같은 일반 요소에는 aria-label 을 쓸 수 없다). 굴러가는 띠는 aria-hidden
+      el.classList.add("ix-rolling");
+      var sr = document.createElement("span"); sr.className = "sr-only"; sr.textContent = to; el.appendChild(sr);
       var cols = [];
       to.split("").forEach(function (ch, k) {
         // 콤마 · % · 소수점도 같은 높이 칸에 넣어 굴러가는 숫자와 줄을 맞춘다
@@ -700,7 +760,7 @@
       });
       void el.offsetWidth;
       cols.forEach(function (c) { c[0].className = "ix-roll-col d" + c[1]; });
-      setTimeout(function () { el.textContent = to; el.classList.remove("ix-rolling"); el.removeAttribute("aria-label"); }, 900);
+      setTimeout(function () { el.textContent = to; el.classList.remove("ix-rolling"); }, 900);
     }
 
     // 처음 표시 — 숫자 굴러감 + 막대가 왼쪽부터 차오름(11-C 응용) → 경과율 표시선
@@ -782,9 +842,17 @@
         ]
       });
       monthChart.data.parse(rows);
+      var chartLabel = chartEl.getAttribute("aria-label");
+      chartEl.removeAttribute("role"); chartEl.removeAttribute("aria-label");
       // 이번 달 축 라벨 강조 — 라이브러리가 눈금 글자에 개별 클래스를 주지 않아 다시 그릴 때마다 표시를 붙인다
       var nowLabel = (months.filter(function (m) { return m.now; })[0] || {}).m;
       var markNow = function () {
+        // 차트 이름: 라이브러리 위젯(.dhx_chart, 키보드 포커스를 받는 요소)에 role="img" + 한국어 이름을 준다.
+        //   라이브러리 기본 aria-label(영문 축 설명)은 role 없는 div 에 붙어 규칙 위반이라 덮어쓴다. 감싼 요소의 role="img" 는 차트가 안 그려졌을 때의 대체용
+        var w = $(".dhx_chart", chartEl);
+        if (w && w.getAttribute("aria-label") !== chartLabel) { w.setAttribute("role", "img"); w.setAttribute("aria-label", chartLabel); }
+        //   안쪽 svg 는 이름 없는 graphics-document 로 그려진다 → 그림 역할을 빼서 위젯 이름 하나만 읽히게
+        $$("svg[role]", chartEl).forEach(function (s) { s.setAttribute("role", "presentation"); });
         $$(".scale-text", chartEl).forEach(function (t) {
           if (t.textContent.trim() === nowLabel) t.setAttribute("data-now", ""); else t.removeAttribute("data-now");
         });
@@ -912,12 +980,18 @@
       A.now = { in: "09:00", away: toHHMM(toMin(t) + 52), back: toHHMM(toMin(t) + 8), out: t, next: t }[k]; // 샘플의 '지금' 진행
       return t;
     }
+    // 마이크로 인터랙션: 클래스를 붙였다가 애니메이션이 끝나면 뗌 (render 가 className 을 다시 쓰므로 render 뒤에 호출)
+    function flash(el, cls, ms) {
+      if (!el || reduce) return;
+      el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+      clearTimeout(el["_t" + cls]); el["_t" + cls] = setTimeout(function () { el.classList.remove(cls); }, ms);
+    }
     w.addEventListener("click", function (e) {
       var b = e.target.closest("[data-att]"); if (!b || b.disabled || b.classList.contains("is-loading")) return;
       var k = b.dataset.att;
       if (k === "reset") {
         confirmAsk({ title: "근태 기록 초기화", desc: "오늘 기록한 출근·퇴근·외출 시각을 모두 지웁니다. 계속할까요?", ok: "초기화", cancel: "취소",
-          onOk: function () { A.rec = { in: null, out: null, next: null, away: null, back: null, outings: [] }; A.now = D0.schStart; render(); toast("근태 기록이 초기화되었습니다", "", "info"); } });
+          onOk: function () { A.rec = { in: null, out: null, next: null, away: null, back: null, outings: [] }; A.now = D0.schStart; render(); flash(B("in"), "is-cue", 2250); toast("근태 기록이 초기화되었습니다", "", "info"); } });
         return;
       }
       // 처리 중 → 기록 시각 표시 → 토스트 (11-B · Figma Button State=Loading)
@@ -926,6 +1000,7 @@
       setTimeout(function () {
         b.classList.remove("is-loading"); b.removeAttribute("aria-busy"); sp.textContent = prevL; ic.className = prevI;
         var t = record(k); render();
+        flash(b, "is-done", 650); $$(".att-btn.is-primary", w).forEach(function (n) { flash(n, "is-cue", 2250); });
         toast(LABEL[k] + " 처리되었습니다", "기록 시각 " + t);
       }, reduce ? 50 : 550);
     });
@@ -1149,9 +1224,9 @@
       e.preventDefault();
       if (!checkDate()) { dateIn.focus(); if (!dField.classList.contains("is-invalid")) { dField.classList.add("is-invalid"); dmsg.innerHTML = icon("circle-x") + "재직기준일을 YYYY-MM-DD 로 입력하세요"; } return; }
       var btn = $("#queryBtn"), done = busy(btn, "조회 중"), ov = $("#gridLoading");
-      markStale(false); ov.hidden = false;
+      markStale(false); ov.hidden = false; $("#gridScroll").setAttribute("aria-busy", "true");
       setTimeout(function () {
-        done(); ov.hidden = true; $(".grid-card").classList.remove("is-stale");
+        done(); ov.hidden = true; $("#gridScroll").removeAttribute("aria-busy"); $(".grid-card").classList.remove("is-stale");
         S.query.name = $("#f-name").value.trim(); S.query.dept = dept.value(); S.page = 1; body(); applied();
         toast("조회 완료", rows().length + "건이 조회되었습니다.");
       }, reduce ? 50 : (+document.documentElement.dataset.queryMs || 900)); // 응답 시간: 로딩 케이스(loading/) 가 data-query-ms 로 바꿈
@@ -1222,7 +1297,12 @@
       var row = f.closest(".ot-row"), msg = $(".inline-msg", row);
       var bad = $$("[data-time]", row).filter(function (x) { var n = +x.value; return x.value === "" || (x.dataset.time === "m" ? n > 59 : n > 999); });
       $$("[data-time]", row).forEach(function (x) { x.classList.toggle("is-invalid", bad.indexOf(x) >= 0); x.setAttribute("aria-invalid", bad.indexOf(x) >= 0); });
-      if (msg) { row.classList.toggle("is-invalid", bad.length > 0); msg.innerHTML = bad.length ? icon("circle-x") + (bad[0].dataset.time === "m" ? "분은 00~59로 입력해 주세요." : "시간을 숫자로 입력해 주세요.") : ""; }
+      if (msg) {
+        row.classList.toggle("is-invalid", bad.length > 0);
+        // 문구가 바뀔 때만 다시 채운다 (입력 멈출 때마다 아이콘이 다시 흔들리지 않게)
+        var text = bad.length ? (bad[0].dataset.time === "m" ? "분은 00~59로 입력해 주세요." : "시간을 숫자로 입력해 주세요.") : "";
+        if (msg.textContent !== text) { msg.innerHTML = text ? icon("circle-x") : ""; if (text) msg.append(text); }
+      }
       return !bad.length;
     }
     $$("[data-time]").forEach(function (f) {
@@ -1340,7 +1420,12 @@
     $("#delBtn").addEventListener("click", function () { toast("시안 범위 밖", "삭제 확인 흐름은 시안에 없습니다.", "info"); });
     $("#searchForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      var btn = $("#queryBtn"), run = function () { markStale(false); var done = busy(btn, "조회 중"); setTimeout(function () { done(); toast("조회 완료", "267건이 조회되었습니다."); }, reduce ? 50 : 700); };
+      var btn = $("#queryBtn"), ov = $("#wsLoading"), sc = $("#wsScroll");
+      // 조회 — 버튼 처리 중 → 사원 목록 그리드 오버레이(로딩 1안 굵은 링, 인사현황과 같음) → 완료 토스트
+      var run = function () {
+        markStale(false); var done = busy(btn, "조회 중"); ov.hidden = false; sc.setAttribute("aria-busy", "true");
+        setTimeout(function () { done(); ov.hidden = true; sc.removeAttribute("aria-busy"); toast("조회 완료", "267건이 조회되었습니다."); }, reduce ? 50 : 900);
+      };
       if (dirty.value) confirmLeave(run); else run();
     });
     $$("#searchForm select, #searchForm input").forEach(function (f) { f.addEventListener("input", function () { markStale(true); }); });
@@ -1366,9 +1451,16 @@
 
     var id = $("#f-id"), pw = $("#f-pw"), caps = $("#f-caps"), form = $("#loginForm");
     // Caps Lock (login-1 · 02-C)
-    var capsCheck = function (e) { caps.classList.toggle("is-on", !!(e.getModifierState && e.getModifierState("CapsLock"))); };
+    //   role="status" 자리는 항상 두고, 상태가 바뀔 때만 채우거나 비운다 (키마다 다시 읽히거나 흔들리지 않게)
+    var capsOn = false;
+    function setCaps(on) {
+      if (on === capsOn) return; capsOn = on;
+      caps.innerHTML = on ? icon("triangle-alert") : "";
+      if (on) caps.append("Caps Lock이 켜져 있습니다.");
+    }
+    var capsCheck = function (e) { setCaps(!!(e.getModifierState && e.getModifierState("CapsLock"))); };
     pw.addEventListener("keydown", capsCheck); pw.addEventListener("keyup", capsCheck);
-    pw.addEventListener("blur", function () { caps.classList.remove("is-on"); });
+    pw.addEventListener("blur", function () { setCaps(false); });
     // 비밀번호 보기
     var eye = $("#f-eye");
     eye.addEventListener("click", function () {
@@ -1378,25 +1470,36 @@
     });
     // 필수값 누락 (login-2 · 01-B) · 로그인 처리 (login-3 · 11-B)
     var left = 5;
+    //   필드 메시지: 빈 자리(<p class="field-msg">)에 아이콘 + 문구를 채운다. 문구는 textContent 로만 (HTML 로 해석하지 않음)
     function fieldErr(input, msg) {
       var f = input.closest(".field"), m = $(".field-msg", f);
-      f.classList.toggle("is-invalid", !!msg); input.setAttribute("aria-invalid", !!msg);
-      m.innerHTML = msg ? icon("circle-x") + msg : "";
+      f.classList.toggle("is-invalid", !!msg);
+      msg ? input.setAttribute("aria-invalid", "true") : input.removeAttribute("aria-invalid");
+      m.innerHTML = msg ? icon("circle-x") : "";
+      if (msg) m.append(msg);
     }
+    //   오류 알림: 오류 칸으로 포커스를 옮기면 화면낭독기가 연결된 메시지(aria-describedby)를 읽는다.
+    //   이미 그 칸에 있으면(Enter 로 제출) 포커스 이동이 없어 읽히지 않으므로 숨은 알림 영역(#f-live)으로 한 번만 읽힌다
+    var live = $("#f-live");
+    function alertAt(input, msg) {
+      if (document.activeElement !== input) { input.focus(); return; }
+      live.textContent = ""; setTimeout(function () { live.textContent = msg; }, 50);
+    }
+    //   검사는 로그인을 누를 때만 (칸을 벗어날 때 검사하면 포커스가 이미 다음 칸이라 오류를 놓친다). 다시 입력하면 지운다
     [id, pw].forEach(function (i) { i.addEventListener("input", function () { fieldErr(i, ""); }); });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      fieldErr(id, id.value.trim() ? "" : "아이디를 입력해 주세요.");
-      fieldErr(pw, pw.value ? "" : "비밀번호를 입력해 주세요.");
-      var firstBad = !id.value.trim() ? id : !pw.value ? pw : null;
-      if (firstBad) { firstBad.focus(); return; }
+      var idMsg = id.value.trim() ? "" : "아이디를 입력해 주세요.", pwMsg = pw.value ? "" : "비밀번호를 입력해 주세요.";
+      fieldErr(id, idMsg); fieldErr(pw, pwMsg);
+      if (idMsg) { alertAt(id, idMsg); return; }
+      if (pwMsg) { alertAt(pw, pwMsg); return; }
       var btn = $('[data-action="primary"]', form), done = busy(btn, "로그인 중");
       setTimeout(function () {
         // 실패 흐름 보기: 비밀번호를 8자 미만으로 넣으면 실패 (README.txt)
         if (pw.value.length < 8) {
           done(); left = Math.max(0, left - 1);
-          fieldErr(pw, left ? "아이디 또는 비밀번호가 맞지 않습니다. (남은 횟수 " + left + "회)" : "5회 연속 실패로 계정이 잠겼습니다.");
-          pw.focus(); pw.select(); return;
+          var failMsg = left ? "아이디 또는 비밀번호가 맞지 않습니다. (남은 횟수 " + left + "회)" : "5회 연속 실패로 계정이 잠겼습니다.";
+          fieldErr(pw, failMsg); alertAt(pw, failMsg); pw.select(); return;
         }
         location.href = "home.html";
       }, reduce ? 50 : 700);

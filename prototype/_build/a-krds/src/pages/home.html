@@ -41,15 +41,15 @@
       </header>
       <div class="todo-body">
         <ul class="todo-rail" role="tablist" aria-label="처리할 일 종류" data-ix="home-2">
-          <li><button type="button" class="rail-item is-active" role="tab" aria-selected="true" data-ds="railItem" data-kind="결재 대기">
+          <li role="presentation"><button type="button" class="rail-item is-active" role="tab" aria-selected="true" data-ds="railItem" data-kind="결재 대기">
             <i data-lucide="inbox"></i><span class="rail-text"><b>결재 대기</b><small>전주 대비 +12</small></span><span class="rail-num"><b data-count="pending">96</b><small>건</small></span><span class="rail-hint">목록 보기 <i data-lucide="chevron-right"></i></span></button></li>
-          <li><button type="button" class="rail-item" role="tab" aria-selected="false" data-ds="railItem" data-ds-variant="danger" data-kind="결재 반려">
+          <li role="presentation"><button type="button" class="rail-item" role="tab" aria-selected="false" data-ds="railItem" data-ds-variant="danger" data-kind="결재 반려">
             <i data-lucide="undo-2"></i><span class="rail-text"><b>결재 반려</b><small class="is-danger"><span class="dot"></span>재기안 필요</small></span><span class="rail-num is-danger"><b>5</b><small>건</small></span><span class="rail-hint">목록 보기 <i data-lucide="chevron-right"></i></span></button></li>
-          <li><button type="button" class="rail-item" role="tab" aria-selected="false" data-ds="railItem" data-kind="결재 요청">
+          <li role="presentation"><button type="button" class="rail-item" role="tab" aria-selected="false" data-ds="railItem" data-kind="결재 요청">
             <i data-lucide="send"></i><span class="rail-text"><b>결재 요청</b><small>진행 중 내 기안</small></span><span class="rail-num"><b>23</b><small>건</small></span><span class="rail-hint">목록 보기 <i data-lucide="chevron-right"></i></span></button></li>
-          <li><button type="button" class="rail-item" role="tab" aria-selected="false" data-ds="railItem" data-kind="지출진행 대기">
+          <li role="presentation"><button type="button" class="rail-item" role="tab" aria-selected="false" data-ds="railItem" data-kind="지출진행 대기">
             <i data-lucide="wallet"></i><span class="rail-text"><b>지출진행 대기</b><small class="is-warning"><span class="dot"></span>지연 3건</small></span><span class="rail-num"><b>59</b><small>건</small></span><span class="rail-hint">목록 보기 <i data-lucide="chevron-right"></i></span></button></li>
-          <li><button type="button" class="rail-item" role="tab" aria-selected="false" data-ds="railItem" data-ds-variant="warning" data-kind="초과근무 승인">
+          <li role="presentation"><button type="button" class="rail-item" role="tab" aria-selected="false" data-ds="railItem" data-ds-variant="warning" data-kind="초과근무 승인">
             <i data-lucide="clock-3"></i><span class="rail-text"><b>초과근무 승인</b><small class="is-warning"><span class="dot"></span>오늘 18:00 마감</small></span><span class="rail-num is-warning"><b>4</b><small>건</small></span><span class="rail-hint">목록 보기 <i data-lucide="chevron-right"></i></span></button></li>
         </ul>
         <div class="todo-list">
@@ -90,7 +90,7 @@
           <ol class="steps" data-ds="stepFlow">
             <li><span class="step-label">1. 품의</span><span class="step-value"><b>12</b><small>건</small></span></li>
             <li><span class="step-label">2. 원인행위</span><span class="step-value"><b>17</b><small>건</small></span></li>
-            <li class="is-warning"><span class="step-label">3. 지출결의 <i data-lucide="triangle-alert" aria-label="지연 있음"></i></span><span class="step-value"><b>20</b><small>건</small><em>· 지연 3</em></span></li>
+            <li class="is-warning"><span class="step-label">3. 지출결의 <i data-lucide="triangle-alert" aria-label="지연 있음"></i></span><span class="step-value"><b>20</b><small>건</small><em><span aria-hidden="true">· </span>지연 3</em></span></li>
             <li><span class="step-label">4. 지급명령</span><span class="step-value"><b>10</b><small>건</small></span></li>
           </ol>
         </article>

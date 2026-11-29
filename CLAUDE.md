@@ -162,6 +162,7 @@ prototype/                 ← HTML 프로토타입 (요청 시 · 저장소 최
 - **HTML 프로토타입은 `prototype/{안}/` 에만 두고, 그 폴더만 압축해도 열리게 만든다** (폴더 밖 경로 · CDN 등 외부 요청 금지 · `file://` 로 동작)
 - **HTML 프로토타입 글꼴은 Pretendard GOV 굵기별 정적 subset(400·500·600·700)을 먼저, 가변 폰트는 대체용으로만** — 순서는 `ds/tokens.json` 의 `base.font.family` 에서 정한다 (작은 글자 선명도)
 - **HTML 프로토타입의 SVG 는 파일이 아니라 CSS 코드로 쓴다** — URL 인코딩한 `url("data:image/svg+xml,…")` 를 `assets/svg.css` 에 (단색 아이콘은 mask-image + currentColor). `.svg` 파일 · `<img src="*.svg">` · JS 주입(아이콘 스크립트 · `createIcons`) 금지. 하위 탐색 폴더도 같다 (폴더 안 `svg.css`)
+- **HTML 시안 · 프로토타입은 웹표준 · 웹접근성을 지킨다** — KWCAG 2.2 · WCAG 2.2 AA · WAI-ARIA 1.2 (기준과 폼 · 필드 메시지 · 알림 · 포커스 규칙은 `docs/a11y.md`). `npm run check:prototype` 의 웹표준 · 접근성 항목(정적 + axe-core) 통과 + 수동 체크리스트 결과 보고 없이 완료 보고 금지
 - **HTML 프로토타입은 디자인시스템 · 스토리북의 원재료로 만든다** — 토큰은 `--ds-*` (base + theme 세트, `ds/tokens.json` 원본), 반복 패턴은 `data-ds` 경계 + `ds/components.json`, tokens.css 밖 색 리터럴 · 인라인 style 금지 (근거: allsharp-v2 디자인시스템 자동화 워크플로우 슬라이드)
 - **게이트 실패 시 다음 Phase 진입 금지**
 - **design/03-design-rules/design-rules.md 는 유일한 규칙 SSOT**
@@ -181,6 +182,9 @@ prototype/                 ← HTML 프로토타입 (요청 시 · 저장소 최
   - 그릴 수 있는 것: 위 문서·참고 자료에 근거가 있는 기능·영역·버튼·탭·문구·데이터 항목만
   - 더 나은 UX로 보여도 임의로 넣지 않고, 결과 보고에 '제안' 목록으로만 적는다
   - 문구도 같다: 새 카피·설명문을 지어내지 않고 출처의 표현을 쓴다
+- **1안 HTML 프로토타입과 Figma 는 일치해야 한다 — 기준은 코드(`ds/tokens.json` · `prototype/a-krds`)** (docs/figma-code-parity.md)
+  - 다르면 Figma 를 코드에 맞춘다. 한쪽만 바꾸고 끝내지 않는다 — 코드와 짝이 있는 컴포넌트 작업은 `npm run check:parity` PASS 까지가 한 작업
+  - 짝이 있는 Figma 컴포넌트를 새로 만들거나 고치면 `scripts/figma-parity.map.json` 에 넣는다 (목록에 없으면 검사도 없다)
 - **Figma 노드 생성·수정은 docs/figma-layout-safety.md 를 따른다** (인스턴스 rescale 금지 → Size 변형 · strokesIncludedInLayout=false · 레이아웃 래퍼 clip 금지 · 반투명은 alpha 변수 · 끝내기 전 구조 검사 4종 · 재설계 시 기존 노드 이동·복제 대신 새로 생성 · 앱에서만 깨지면 같은 노드 반복 패치 금지 → 재생성. 서버 스크린샷만으로 판단 금지)
 - **컴포넌트를 만들 때는 상태 케이스를 모두 만들고, 각 케이스에 상태명을 텍스트로 적는다**
   - 그 컴포넌트에 해당하는 상태를 빠짐없이 만든다 (예: Default · Hover · Focus · Pressed · Selected · Disabled · Error · Loading)
@@ -311,3 +315,5 @@ node scripts/check-phase.mjs
 - Figma 안에서 돌리는 스크립트: scripts/figma-snapshot.js (추출 · v4 프로필 docs/full) · scripts/figma-lint.js (즉시 검증) · scripts/figma-token-docs.js (토큰 문서) · scripts/figma-component-docs.js (컴포넌트 문서 카드)
 - 스냅샷 전담 에이전트: .claude/agents/snapshot-runner.md (figma-builder 가 STAGE 를 끝낼 때마다 코디네이터가 백그라운드로 띄운다)
 - 기본 토큰: scripts/default-tokens.md
+- 웹표준 · 웹접근성 기준 (HTML 시안 · 프로토타입 · 폼 · 필드 메시지 · 점검 체크리스트): docs/a11y.md
+- 코드 ↔ Figma 일치 (기준 · 대조 절차 · 비교 방법): docs/figma-code-parity.md · scripts/figma-parity.map.json

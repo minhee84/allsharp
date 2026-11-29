@@ -1,0 +1,224 @@
+{
+  "$doc": "코드(HTML 프로토타입) ↔ Figma 대조 목록. 기준은 코드다 (ds/tokens.json · prototype/a-krds). 항목을 추가하면 npm run parity:emit → figma-parity 실행 → npm run check:parity. 규칙은 docs/figma-code-parity.md",
+  "prototype": "prototype/a-krds",
+  "figmaFileKey": "wDJDQTBnDTp5gKcqx7Yo86",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "tokens": {
+    "light": [
+      "base",
+      "theme/trust-blue"
+    ],
+    "dark": [
+      "base",
+      "theme/trust-blue",
+      "mode/dark",
+      "theme/trust-blue/dark"
+    ]
+  },
+  "components": [
+    {
+      "id": "kbd",
+      "name": "Kbd (키보드 키 칩)",
+      "page": "home.html",
+      "sample": "<kbd class=\"kbd\">Esc</kbd>",
+      "figma": {
+        "node": "822:987"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ]
+    },
+    {
+      "id": "gnb-search",
+      "name": "Shell/GNB 검색창 · Default",
+      "page": "home.html",
+      "code": ".gnb-search",
+      "figma": {
+        "node": "966:1671"
+      },
+      "props": [
+        "size",
+        "inset",
+        "border",
+        "radius",
+        "gap",
+        "font:input"
+      ]
+    },
+    {
+      "id": "gnb-shell-search",
+      "name": "Shell/GNB › Search (모든 화면의 GNB 검색창)",
+      "page": "home.html",
+      "code": ".gnb-search",
+      "figma": {
+        "node": "6:61",
+        "child": "Search"
+      },
+      "props": [
+        "size",
+        "inset",
+        "border",
+        "radius",
+        "gap",
+        "font:input"
+      ]
+    },
+    {
+      "id": "search-pop",
+      "name": "Shell/메뉴 검색 팝업 · 결과 (바깥 틀)",
+      "page": "home.html",
+      "setup": "search:인사",
+      "code": "#gnbSearchPop",
+      "figma": {
+        "node": "965:1624"
+      },
+      "props": [
+        "width",
+        "inset",
+        "border",
+        "radius"
+      ]
+    },
+    {
+      "id": "search-meta",
+      "name": "메뉴 검색 팝업 · 결과 수 줄",
+      "page": "home.html",
+      "setup": "search:인사",
+      "code": "#paletteMeta",
+      "figma": {
+        "node": "965:1624",
+        "child": "결과 수 (#paletteMeta · aria-live=polite)"
+      },
+      "props": [
+        "inset",
+        "font"
+      ]
+    },
+    {
+      "id": "search-head",
+      "name": "메뉴 검색 팝업 · 최근 검색어 머리글",
+      "page": "home.html",
+      "setup": "recent",
+      "code": "#gnbSearchHead",
+      "figma": {
+        "node": "965:1648",
+        "child": "최근 검색어 머리글 (#gnbSearchHead)"
+      },
+      "props": [
+        "inset",
+        "font:span"
+      ]
+    },
+    {
+      "id": "search-list",
+      "name": "메뉴 검색 팝업 · 목록 (listbox)",
+      "page": "home.html",
+      "setup": "search:인사",
+      "code": "#gnbSearchList",
+      "figma": {
+        "node": "965:1624",
+        "child": "listbox (role=listbox)"
+      },
+      "props": [
+        "inset"
+      ]
+    },
+    {
+      "id": "search-option",
+      "name": "메뉴 검색 팝업 · 항목 (option)",
+      "page": "home.html",
+      "setup": "search:인사",
+      "code": "#gnbSearchList li[role=option]",
+      "figma": {
+        "node": "965:1624",
+        "child": "option (aria-selected=true)"
+      },
+      "props": [
+        "height",
+        "inset",
+        "radius",
+        "gap",
+        "font:span"
+      ]
+    },
+    {
+      "id": "search-hint",
+      "name": "메뉴 검색 팝업 · 키보드 안내",
+      "page": "home.html",
+      "setup": "search:인사",
+      "code": ".gnb-search-hint",
+      "figma": {
+        "node": "965:1624",
+        "child": "키보드 안내"
+      },
+      "props": [
+        "inset",
+        "font"
+      ]
+    },
+    {
+      "id": "font-opt-100",
+      "name": "Shell/화면 설정 패널 › 글자 크기 · 보통 (100%)",
+      "page": "home.html",
+      "setup": "settings",
+      "code": "#settings .font-opt:has(input[value=\"100\"])",
+      "figma": {
+        "node": "107:147",
+        "child": "Size/보통"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "gap",
+        "font:b"
+      ]
+    },
+    {
+      "id": "font-opt-110",
+      "name": "Shell/화면 설정 패널 › 글자 크기 · 크게 (110%)",
+      "page": "home.html",
+      "setup": "settings",
+      "code": "#settings .font-opt:has(input[value=\"110\"])",
+      "figma": {
+        "node": "107:147",
+        "child": "Size/크게"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "gap",
+        "font:b"
+      ]
+    },
+    {
+      "id": "font-opt-125",
+      "name": "Shell/화면 설정 패널 › 글자 크기 · 가장 크게 (125%)",
+      "page": "home.html",
+      "setup": "settings",
+      "code": "#settings .font-opt:has(input[value=\"125\"])",
+      "figma": {
+        "node": "107:147",
+        "child": "Size/가장 크게"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "gap",
+        "font:b"
+      ]
+    }
+  ]
+}

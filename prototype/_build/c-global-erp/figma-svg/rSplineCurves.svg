@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="772" height="154" viewBox="0 0 772 154" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="SplineCurves" clip-path="url(#clip0_0_9)">
+<path id="Vector" d="M0 138C38.5 138 38.5 126 77 126C115.5 126 115.5 106 154 106C192.5 106 192.5 94 231 94C269.5 94 269.5 82 308 82C347 82 347 62 386 62C424.5 62 424.5 54 463 54C501.5 54 501.5 40 540 40C578.5 40 578.5 30 617 30C655.5 30 655.5 22 694 22C733 22 733 16 772 16V154H0V138Z" fill="url(#paint0_linear_0_9)"/>
+<path id="exp-line" d="M0 146C38.5 146 38.5 140 77 140C115.5 140 115.5 130 154 130C192.5 130 192.5 118 231 118C269.5 118 269.5 108 308 108C347 108 347 98 386 98C424.5 98 424.5 88 463 88C501.5 88 501.5 78 540 78C578.5 78 578.5 68 617 68C655.5 68 655.5 58 694 58C733 58 733 50 772 50" stroke-width="2.2" stroke-linecap="round" stroke="#FB6572"/>
+<path id="inc-line" d="M0 138C38.5 138 38.5 126 77 126C115.5 126 115.5 106 154 106C192.5 106 192.5 94 231 94C269.5 94 269.5 82 308 82C347 82 347 62 386 62C424.5 62 424.5 54 463 54C501.5 54 501.5 40 540 40C578.5 40 578.5 30 617 30C655.5 30 655.5 22 694 22C733 22 733 16 772 16" stroke-width="2.5" stroke-linecap="round" stroke="#1D4ED8"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_9" x1="0" y1="16" x2="0" y2="154" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1D4ED8" stop-opacity="0.14"/>
+<stop offset="1" stop-color="#1D4ED8" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="clip0_0_9">
+<rect width="772" height="154" fill="white"/>
+</clipPath>
+</defs>
+</svg>

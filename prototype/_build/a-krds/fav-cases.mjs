@@ -47,7 +47,7 @@ for (const c of CASES) {
   const src = readFileSync(join(OUT, `${c.screen}.html`), "utf8");
   let html = src
     .replace(/<html([^>]*)>/, (_, a) => `<html${a} data-fav-key="${esc(s.key)}" data-fav-default="${c.fav}">`)
-    .replace(/<head>\n/, `<head>\n<base href="../">\n`)
+    .replace(/<head>\r?\n/, `<head>\n<base href="../">\n`)
     .replace(/<title>[^<]*<\/title>/, `<title>즐겨찾기 ${c.no} ${esc(caseName(c))} · ALL# 2.0 프로토타입</title>`)
     .replace(/(<script src="assets\/data\.js"><\/script>)/, `<script src="fav/fav-case.js"></script>\n$1`);
   if (!html.includes("fav/fav-case.js") || !html.includes("<base href") || !html.includes("data-fav-key")) throw new Error(`${c.file}: ${c.screen}.html 구조가 바뀜 — 치환 실패`);

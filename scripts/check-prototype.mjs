@@ -10,11 +10,14 @@
  *       디자인시스템 준비: ds/tokens.json ↔ assets/tokens.css, var() 정의, 색 리터럴 · 인라인 style 0, data-ds ↔ components.json
  * 렌더: 각 화면 콘솔 오류 0 (reduced-motion), 로그인 primary 클릭 → 홈 이동
  *       폴더를 임시 위치에 복사해 file:// 로 열었을 때 외부 요청 · 로드 실패 0건
+ *       접근성 자동 검사(axe-core · WCAG 2.2 AA 태그) 각 화면 + 로그인 오류 상태, critical · serious 0건
+ * 웹표준 · 접근성(정적): <html lang> · <title> · 중복 id · 참조 id 존재 · img alt · 장식 아이콘 aria-hidden (기준 docs/a11y.md)
  */
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve, sep } from "node:path";
+import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 import { getArg, createLog } from "./lib/cli.mjs";
 import { loadScreens } from "./lib/concept-rules.mjs";
@@ -22,12 +25,27 @@ import { loadScreens } from "./lib/concept-rules.mjs";
 const log = createLog();
 const sha = (p) => createHash("sha256").update(readFileSync(p)).digest("hex");
 
+/**
+ * 화면 이동 그래프 — data-nav 링크 + 메뉴 서랍 버튼
+ *   메뉴 서랍(LNB 모듈 → 서랍 안 메뉴 링크)은 JS 가 열 때 그려서 정적 HTML 에 링크가 없다.
+ *   서랍을 여는 버튼에 data-drawer 와 data-for="{화면}" 이 함께 있으면 그 화면으로 가는 경로로 본다.
+ *   실제로 서랍을 열어 링크가 나오는지는 렌더 검사("메뉴 서랍 경로")가 확인한다.
+ */
 export function navGraph(htmlById) {
   const g = {};
   for (const [id, html] of Object.entries(htmlById)) {
-    g[id] = [...new Set([...html.matchAll(/data-nav="([^"]+)"/g)].map((m) => m[1]))];
+    const nav = [...html.matchAll(/data-nav="([^"]+)"/g)].map((m) => m[1]);
+    const drawer = drawerEdges(html).map((e) => e.to);
+    g[id] = [...new Set([...nav, ...drawer])];
   }
   return g;
+}
+
+/** 메뉴 서랍 버튼: <… data-drawer="{서랍 id}" … data-for="{화면}" …> */
+export function drawerEdges(html) {
+  return [...html.matchAll(/<[a-z]+\b[^>]*\bdata-drawer="([^"]+)"[^>]*>/g)]
+    .map((m) => ({ drawer: m[1], to: (m[0].match(/\bdata-for="([^"]+)"/) || [])[1] }))
+    .filter((e) => e.to);
 }
 
 export function reachable(graph, start) {
@@ -114,13 +132,19 @@ export function checkStandalone(dir) {
     const ext = f.slice(f.lastIndexOf(".")).toLowerCase();
     if (![".html", ".css", ".js"].includes(ext) || f.includes(`${sep}vendor${sep}`)) continue;
     const at = relative(root, f).replaceAll(sep, "/");
-    for (const ref of collectRefs(readFileSync(f, "utf8"), ext)) {
+    const text = readFileSync(f, "utf8");
+    // <base href> 가 있는 화면(케이스 비교 화면 등)은 상대 경로를 그 기준으로 푼다
+    const baseHref = ext === ".html" ? (text.match(/<base\s+href\s*=\s*["']([^"']+)["']/i) || [])[1] : null;
+    const baseDir = baseHref && !/^(https?:)?\/\//i.test(baseHref) ? resolve(dirname(f), baseHref) : dirname(f);
+    // 외부 사이트로 가는 하이퍼링크(<a href="https://…"> · Figma 바로가기 등)는 불러오는 자원이 아니라 이동이다 → 외부 요청에서 뺀다
+    const anchors = ext === ".html" ? new Set([...text.matchAll(/<a\b[^>]*\shref\s*=\s*["']([^"']+)["']/gi)].map((m) => m[1].trim())) : new Set();
+    for (const ref of collectRefs(text, ext)) {
       if (/^(#|data:|mailto:|tel:|javascript:|blob:)/i.test(ref) || ref.includes("${")) continue;
       if (/^(https?:)?\/\//i.test(ref)) {
-        external.push(`${at} → ${ref}`);
+        if (!anchors.has(ref)) external.push(`${at} → ${ref}`);
         continue;
       }
-      const target = resolve(dirname(f), decodeURI(ref.split(/[?#]/)[0]));
+      const target = resolve(ref === baseHref ? dirname(f) : baseDir, decodeURI(ref.split(/[?#]/)[0]));
       if (target !== root && !target.startsWith(root + sep)) outside.push(`${at} → ${ref}`);
       else if (!existsSync(target)) missing.push(`${at} → ${ref}`);
     }
@@ -202,7 +226,10 @@ export function checkDsReady(dir, screens) {
     r.push({ name: "토큰 json ↔ css 일치", pass: !issues.length, detail: issues.join(" · ") || `${fromJson.length}개` });
   }
 
-  const files = walk(root).filter((f) => /\.(html|css)$/i.test(f) && !f.includes(`${sep}vendor${sep}`));
+  // 탐색 시안 하위 폴더(manifest.json explore)는 디자인시스템 원재료가 아니다 → 토큰 · 색 리터럴 · 인라인 style · 글꼴 검사에서 뺀다 (독립 실행 검사는 그대로 받는다)
+  const explore = Object.keys(readJson("manifest.json")?.explore || {});
+  const inExplore = (f) => explore.some((d) => relative(root, f).replaceAll(sep, "/").startsWith(`${d}/`));
+  const files = walk(root).filter((f) => /\.(html|css)$/i.test(f) && !f.includes(`${sep}vendor${sep}`) && !inExplore(f));
   // 같은 CSS 파일 안에서 선언한 변수(마우스 위치 같은 실행 중 상태값)는 정의된 것으로 본다. 색 · 간격 값은 토큰이어야 하므로 색 리터럴 검사가 따로 잡는다
   const local = new Set(files.filter((f) => f.endsWith(".css") && !f.endsWith(`${sep}tokens.css`)).flatMap((f) => [...stripCssComments(readFileSync(f, "utf8")).matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1])));
   for (const n of local) defined.add(n);
@@ -268,7 +295,85 @@ export function checkDsReady(dir, screens) {
   return r;
 }
 
+/**
+ * 웹표준 · 접근성 (정적) — 기준 docs/a11y.md
+ *   <html lang> · <title> · 중복 id · aria-describedby / aria-labelledby / aria-controls / label[for] 대상 존재 · img alt · 장식 아이콘 aria-hidden
+ *   JS 가 나중에 만드는 요소는 여기서 못 본다 → 렌더 검사(axe-core)가 함께 본다
+ */
+export function checkA11yStatic(dir, screens) {
+  const r = [];
+  const issues = { lang: [], title: [], dupId: [], ref: [], alt: [], icon: [] };
+  for (const s of screens) {
+    const f = join(dir, s.file);
+    if (!existsSync(f)) continue;
+    const html = readFileSync(f, "utf8").replace(/<!--[\s\S]*?-->/g, "").replace(/<script\b[\s\S]*?<\/script>/gi, "");
+    if (!/<html\b[^>]*\blang="[a-z]{2}/i.test(html)) issues.lang.push(s.id);
+    if (!/<title>[^<]+<\/title>/i.test(html)) issues.title.push(s.id);
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+    const seen = new Set();
+    for (const id of ids) seen.has(id) ? issues.dupId.push(`${s.id}#${id}`) : seen.add(id);
+    for (const m of html.matchAll(/\s(aria-describedby|aria-labelledby|aria-controls|for)="([^"]+)"/g))
+      for (const t of m[2].split(/\s+/)) if (t && !seen.has(t)) issues.ref.push(`${s.id} ${m[1]}→${t}`);
+    for (const m of html.matchAll(/<img\b[^>]*>/gi)) if (!/\salt="/.test(m[0])) issues.alt.push(s.id);
+    for (const m of html.matchAll(/<i\b[^>]*class="[^"]*\bicon\b[^"]*"[^>]*>/g)) if (!/aria-hidden="true"|role="img"/.test(m[0])) issues.icon.push(s.id);
+  }
+  const uniq = (a) => [...new Set(a)];
+  const show = (a) => (a.length ? uniq(a).slice(0, 4).join(" · ") + (uniq(a).length > 4 ? ` 외 ${uniq(a).length - 4}` : "") : "0건");
+  r.push({ name: "웹표준 · <html lang> · <title>", pass: !issues.lang.length && !issues.title.length, detail: [issues.lang.length && `lang 없음: ${issues.lang.join(", ")}`, issues.title.length && `title 없음: ${issues.title.join(", ")}`].filter(Boolean).join(" · ") || "전 화면" });
+  r.push({ name: "웹표준 · 중복 id", pass: !issues.dupId.length, detail: show(issues.dupId) });
+  r.push({ name: "접근성 · 참조 대상 id 존재 (describedby · labelledby · controls · for)", pass: !issues.ref.length, detail: show(issues.ref) });
+  r.push({ name: "접근성 · img alt · 장식 아이콘 aria-hidden", pass: !issues.alt.length && !issues.icon.length, detail: [issues.alt.length && `alt 없음: ${show(issues.alt)}`, issues.icon.length && `aria-hidden 없음: ${show(issues.icon)}`].filter(Boolean).join(" · ") || "0건" });
+  return r;
+}
+
+/**
+ * 접근성 자동 검사 (렌더) — axe-core, WCAG 2.2 AA 태그 (KWCAG 2.2 중 자동 판정 가능한 항목과 겹친다)
+ *   각 화면 첫 상태 + 로그인 오류 상태(빈 칸 제출). critical · serious 0건이면 통과, moderate · minor 는 목록만
+ *   자동 검사는 일부만 잡는다 — 키보드 · 화면낭독기 확인은 docs/a11y.md 수동 체크리스트
+ */
+async function axeChecks(browser, dir, screens) {
+  let axePath;
+  try {
+    axePath = createRequire(import.meta.url).resolve("axe-core/axe.min.js");
+  } catch {
+    return [{ name: "접근성 자동 검사 (axe-core)", pass: false, detail: "axe-core 없음 (npm install)" }];
+  }
+  const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+  const run = async (page) => {
+    await page.addScriptTag({ path: axePath });
+    return page.evaluate((tags) => window.axe.run(document, { runOnly: { type: "tag", values: tags } }).then((x) => x.violations.map((v) => ({ id: v.id, impact: v.impact, n: v.nodes.length }))), TAGS);
+  };
+  const report = (name, v) => {
+    const bad = v.filter((x) => x.impact === "critical" || x.impact === "serious");
+    const fmt = (a) => a.map((x) => `${x.id}(${x.impact} ${x.n})`).join(" · ");
+    return { name, pass: !bad.length, detail: v.length ? fmt(bad.length ? bad : v) + (bad.length ? "" : " — 경미, 확인만") : "위반 0건" };
+  };
+  const r = [];
+  for (const s of screens) {
+    const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(pathToFileURL(resolve(dir, s.file)).href);
+    await page.waitForTimeout(300);
+    r.push(report(`접근성 자동 검사 (axe) · ${s.id}`, await run(page)));
+    if (s.id === screens[0].id) {
+      // 로그인 오류 상태 — 빈 칸으로 제출해 필드 메시지 · aria-invalid 가 붙은 상태를 본다
+      for (const input of await page.locator("input:visible").all()) {
+        const type = await input.getAttribute("type");
+        if (type !== "checkbox" && type !== "radio") await input.fill("").catch(() => {});
+      }
+      await page.locator('[data-action="primary"]').first().click().catch(() => {});
+      await page.waitForTimeout(200);
+      r.push(report(`접근성 자동 검사 (axe) · ${s.id} 오류 상태`, await run(page)));
+    }
+    await page.close();
+  }
+  return r;
+}
+
 async function renderChecks(dir, screens) {
+  // 화면 파일이 빠진 폴더(작업 중)는 브라우저를 열지 않는다 — goto 가 던져서 다음 폴더 검사까지 멈추기 때문
+  const absent = screens.filter((s) => !existsSync(join(dir, s.file))).map((s) => s.file);
+  if (absent.length) return [{ name: "렌더 검사 (콘솔 · 흐름 · axe)", pass: false, detail: `화면 파일 없음으로 건너뜀: ${absent.join(", ")}` }];
   let chromium;
   try {
     ({ chromium } = await import("playwright"));
@@ -327,6 +432,31 @@ async function renderChecks(dir, screens) {
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
+  // 메뉴 서랍 경로 — 정적 그래프가 data-drawer + data-for 로 가정한 경로를 실제로 열어 링크가 나오는지 확인
+  const drawerBad = [];
+  let drawerCount = 0;
+  for (const s of screens) {
+    const f = resolve(dir, s.file);
+    if (!existsSync(f)) continue;
+    const edges = drawerEdges(readFileSync(f, "utf8"));
+    if (!edges.length) continue;
+    const p = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+    await p.emulateMedia({ reducedMotion: "reduce" });
+    await p.goto(pathToFileURL(f).href);
+    await p.waitForTimeout(200);
+    for (const e of edges) {
+      drawerCount++;
+      const ok = await p.locator(`[data-drawer="${e.drawer}"]`).first().click().then(
+        () => p.waitForSelector(`#${e.drawer} [data-nav="${e.to}"]`, { state: "attached", timeout: 1500 }).then(() => true, () => false),
+        () => false,
+      );
+      if (!ok) drawerBad.push(`${s.id} ${e.drawer}→${e.to}`);
+      await p.keyboard.press("Escape").catch(() => {});
+    }
+    await p.close();
+  }
+  r.push({ name: "메뉴 서랍 경로 (열어서 링크 확인)", pass: !drawerBad.length, detail: drawerBad.length ? `링크 없음: ${drawerBad.join(" · ")}` : `${drawerCount}개 경로 확인` });
+  r.push(...(await axeChecks(browser, dir, screens)));
   r.push({ name: "다른 위치에서 열기 (압축 해제 가정)", pass: !bad.length, detail: bad.slice(0, 3).join(" / ") || "외부 요청 · 로드 실패 0건" });
   await browser.close();
   return r;
@@ -351,6 +481,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
       ...checkPrototypeStatic(dir, c, screens),
       ...checkStandalone(dir),
       ...checkDsReady(dir, screens),
+      ...checkA11yStatic(dir, screens),
       ...(await renderChecks(dir, screens)),
     ];
     log(`\n🧭 프로토타입 · ${c}`, res.every((x) => x.pass) ? "green" : "red");

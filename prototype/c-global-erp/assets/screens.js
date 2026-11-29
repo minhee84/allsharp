@@ -1,0 +1,83 @@
+/* 자동 생성 — design/00-spec/screens.json 의 interactions */
+window.SCREENS = {
+ "login": [
+  {
+   "trigger": "비밀번호 입력 중 Caps Lock",
+   "feedback": "필드 하단 경고 '대문자 입력 중'"
+  },
+  {
+   "trigger": "필수값 누락 후 로그인",
+   "feedback": "해당 필드 오류 표시 + 포커스 이동"
+  },
+  {
+   "trigger": "로그인 클릭",
+   "feedback": "버튼 처리 중 → 성공 시 홈 이동 / 실패 시 필드 하단 오류·남은 횟수"
+  }
+ ],
+ "home": [
+  {
+   "trigger": "출근·퇴근 버튼",
+   "feedback": "처리 중 → 기록 시각 표시 → 토스트 '출근 처리되었습니다'"
+  },
+  {
+   "trigger": "KPI 카드 호버·클릭",
+   "feedback": "카드 강조 + 이동 힌트 → 해당 화면 MDI 탭 열림"
+  },
+  {
+   "trigger": "위젯 데이터 갱신",
+   "feedback": "스켈레톤 → 값 갱신, 변경된 숫자만 1회 강조"
+  },
+  {
+   "trigger": "Ctrl+K",
+   "feedback": "통합 검색, 최근 검색어, 결과 수"
+  },
+  {
+   "trigger": "ALL#_i 버튼 (Alt+I)",
+   "feedback": "오른쪽 360px 패널, 현재 화면 데이터 참조 칩"
+  }
+ ],
+ "hr-status": [
+  {
+   "trigger": "재직기준일 입력",
+   "feedback": "마스킹 + 요일 표시, 프리셋(오늘·월말·연말)"
+  },
+  {
+   "trigger": "부서·직급 조건 선택",
+   "feedback": "다중 선택 칩, 적용 조건 칩, 조회 버튼 '조회 필요' 강조"
+  },
+  {
+   "trigger": "조회",
+   "feedback": "버튼 처리 중 → 그리드 스켈레톤 → 상태바 'N건 조회 완료'"
+  },
+  {
+   "trigger": "행 체크",
+   "feedback": "전체선택 + 일괄작업 바, Shift+클릭 범위 선택"
+  },
+  {
+   "trigger": "컬럼 정렬·숨기기·틀 고정",
+   "feedback": "정렬 아이콘 전환, 숨긴 컬럼 수 배지, 고정 경계선"
+  },
+  {
+   "trigger": "엑셀 다운로드",
+   "feedback": "버튼 내 진행 → 완료 토스트"
+  }
+ ],
+ "work-standard": [
+  {
+   "trigger": "시간·숫자 입력",
+   "feedback": "마스킹(09:00), 입력 멈춤 0.4초 후 실시간 검증"
+  },
+  {
+   "trigger": "사용 여부 토글(유연근무)",
+   "feedback": "하위 필드 펼침·접힘"
+  },
+  {
+   "trigger": "값 수정",
+   "feedback": "필드·섹션·탭 ● 수정됨, 저장 버튼 활성 + 변경 건수"
+  },
+  {
+   "trigger": "저장 / 미저장 이탈",
+   "feedback": "처리 중 → 성공 토스트 / 확인창 '저장하지 않은 변경 사항이 있습니다'"
+  }
+ ]
+};

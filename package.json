@@ -12,6 +12,8 @@
     "check:concepts": "node scripts/check-concepts.mjs",
     "check:concepts:render": "node scripts/check-concepts.mjs --render",
     "check:prototype": "node scripts/check-prototype.mjs",
+    "parity:emit": "node scripts/check-figma-parity.mjs --emit",
+    "check:parity": "node scripts/check-figma-parity.mjs",
     "check:rules": "node scripts/check-phase.mjs --phase rules",
     "check:screens": "node scripts/check-phase.mjs --phase screens",
     "check:assets": "node scripts/check-assets.mjs",
@@ -44,6 +46,7 @@
     "node": ">=18.0.0"
   },
   "devDependencies": {
+    "axe-core": "4.14.0",
     "playwright": "1.48.2"
   }
 }

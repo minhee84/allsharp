@@ -48,7 +48,7 @@ for (const c of CASES) {
   const attrs = Object.entries(c.attrs).map(([k, v]) => ` ${k}="${v}"`).join("");
   let html = home
     .replace(/<html([^>]*)>/, (_, a) => `<html${a}${attrs}>`)
-    .replace(/<head>\n/, `<head>\n<base href="../">\n`)
+    .replace(/<head>\r?\n/, `<head>\n<base href="../">\n`)
     .replace(/<title>[^<]*<\/title>/, `<title>메뉴 드로어 ${c.no} ${esc(c.name)} · ALL# 2.0 프로토타입</title>`)
     .replace(/(<link rel="stylesheet" href="proto\.css">)/, `$1\n<link rel="stylesheet" href="drawer/drawer-case.css">`)
     .replace(/(<script src="proto\.js"><\/script>)/, `$1\n<script src="drawer/drawer-case.js"></script>`);

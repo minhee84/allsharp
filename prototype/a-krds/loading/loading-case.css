@@ -5,29 +5,29 @@
  *   · 배경↔경로 · 경로↔식별자 대비 3:1 이상 (--ds-spinner-* 토큰, 값 근거는 ds/tokens.json) · reduced-motion 시 정지
  * 경로 = 테두리, 식별자 = 둥근 끝 호를 mask 로 (SVG 는 CSS 코드 · Figma 와 같은 좌표로 계산: _build 없이 node 로 만든 값) */
 .loading-card { box-shadow: var(--ds-shadow-e3); border: 1px solid var(--ds-border-default); padding: var(--ds-space-3) 40px; height: 120px; justify-content: center; font-size: var(--ds-font-body-size); line-height: var(--ds-font-body-line); font-weight: var(--ds-font-body-strong-weight); color: var(--ds-text-primary); }
-.loading-card .icon {
+.loading-card .spinner {
   --lc-d: 48px; --lc-w: 6px; --lc-track: var(--ds-spinner-track); --lc-ind: var(--ds-spinner-indicator); --lc-arc: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2048%2048%27%3E%3Cpath%20d%3D%27M24%203C35.6%203%2045%2012.4%2045%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E");
   position: relative; width: var(--lc-d); height: var(--lc-d); border-radius: 50%;
   background: none; -webkit-mask: none; mask: none;
   box-shadow: inset 0 0 0 var(--lc-w) var(--lc-track);
   animation: lc-spin 1s linear infinite;
 }
-.loading-card .icon::after {
+.loading-card .spinner::after {
   content: ""; position: absolute; inset: 0; background: var(--lc-ind);
   -webkit-mask: var(--lc-arc) center / contain no-repeat; mask: var(--lc-arc) center / contain no-repeat;
 }
 @keyframes lc-spin { to { transform: rotate(360deg); } }
 
 /* 2안 가는 링 — 40 · 선 3 · 식별자 3/4 · 무채색 */
-[data-loading-style="2"] .loading-card .icon { --lc-d: 40px; --lc-w: 3px; --lc-track: var(--ds-spinner-track-neutral); --lc-ind: var(--ds-spinner-indicator-neutral); --lc-arc: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2040%2040%27%3E%3Cpath%20d%3D%27M20%201.5C30.22%201.5%2038.5%209.78%2038.5%2020C38.5%2030.22%2030.22%2038.5%2020%2038.5C9.78%2038.5%201.5%2030.22%201.5%2020%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E"); }
+[data-loading-style="2"] .loading-card .spinner { --lc-d: 40px; --lc-w: 3px; --lc-track: var(--ds-spinner-track-neutral); --lc-ind: var(--ds-spinner-indicator-neutral); --lc-arc: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2040%2040%27%3E%3Cpath%20d%3D%27M20%201.5C30.22%201.5%2038.5%209.78%2038.5%2020C38.5%2030.22%2030.22%2038.5%2020%2038.5C9.78%2038.5%201.5%2030.22%201.5%2020%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E"); }
 
 /* 3안 가로 반 호 — 40 · 선 4 · 식별자 1/2 · 브랜드, 스피너 왼쪽 · 문구 오른쪽 · 내용 폭 */
 [data-loading-style="3"] .loading-card { flex-direction: row; width: auto; height: auto; gap: var(--ds-space-4); padding: 20px 28px 20px var(--ds-space-5); }
-[data-loading-style="3"] .loading-card .icon { --lc-d: 40px; --lc-w: 4px; --lc-arc: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2040%2040%27%3E%3Cpath%20d%3D%27M20%202C29.94%202%2038%2010.06%2038%2020C38%2029.94%2029.94%2038%2020%2038%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%274%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E"); }
+[data-loading-style="3"] .loading-card .spinner { --lc-d: 40px; --lc-w: 4px; --lc-arc: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2040%2040%27%3E%3Cpath%20d%3D%27M20%202C29.94%202%2038%2010.06%2038%2020C38%2029.94%2029.94%2038%2020%2038%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%274%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E"); }
 
 /* KRDS: 1초 미만이면 스피너를 쓰지 않음 — 버튼 문구만 '조회 중' */
 .lc-quick .btn.is-loading .icon:first-child { animation: none; visibility: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
-  .loading-card .icon { animation: none !important; }
+  .loading-card .spinner { animation: none !important; }
 }

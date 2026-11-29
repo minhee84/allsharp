@@ -205,7 +205,7 @@
       ],
       "legacyClass": "btn_base (size: medium) + 아이콘 span (예: retrieve)",
       "figma": "5:52",
-      "note": "State=Loading: 아이콘 → loader-circle 회전, 라벨 '~ 중', 폭 유지, aria-busy (Figma 설명)",
+      "note": "버튼 위계: primary(저장) > danger-outline(삭제 · Figma Danger) > secondary(조회·신규·더보기) > ghost(초기화·화면 도움말). primary 는 화면의 주 행동 1개만. State=Loading: 아이콘 → loader-circle 회전, 라벨 '~ 중', 폭 유지, aria-busy (Figma 설명)",
       "usedIn": {
         "login": 1,
         "home": 10,
@@ -303,8 +303,8 @@
         "empty"
       ],
       "legacyClass": "개발자 확인",
-      "figma": null,
-      "note": "Ctrl+K · 초성 검색",
+      "figma": "965:1678 (Shell/메뉴 검색 팝업 · 확정 A안)",
+      "note": "GNB 인라인 콤보박스(WAI-ARIA APG Combobox) · Ctrl+K · 초성 검색 · 모달·dim 없음",
       "usedIn": {
         "home": 1,
         "hr-status": 1,
@@ -508,10 +508,15 @@
         "default"
       ],
       "states": [
-        "is-summoned"
+        "default",
+        "hover",
+        "focus",
+        "filled",
+        "is-busy"
       ],
       "legacyClass": "개발자 확인",
-      "figma": null,
+      "figma": "966:1733 (Shell/GNB 검색창 · 확정 A안)",
+      "note": "input role=combobox · aria-expanded · aria-activedescendant · Ctrl+K",
       "usedIn": {
         "home": 1,
         "hr-status": 1,
@@ -620,6 +625,9 @@
         "default"
       ],
       "states": [
+        "hover",
+        "focus",
+        "active",
         "pressed"
       ],
       "legacyClass": "개발자 확인",
@@ -670,9 +678,11 @@
       ],
       "states": [],
       "legacyClass": "개발자 확인",
-      "figma": "345:14426 (확정 · C안 그리드 영역 오버레이)",
+      "figma": "345:14426 (확정 · C안 그리드 영역 오버레이) · 스피너 로딩 1안 굵은 링 847:953",
+      "note": "인사현황 · 근무기준설정 조회. 카드 안 .spinner (48 · 선 6 · 식별자 1/4 · --ds-spinner-*), role=status aria-live=polite, 처리 중 그리드에 aria-busy",
       "usedIn": {
-        "hr-status": 1
+        "hr-status": 1,
+        "work-standard": 1
       },
       "css": "assets/components.css#loadingOverlay"
     },

@@ -1,0 +1,280 @@
+{
+  "theme": "trust-blue",
+  "source": "Figma k8WVQaV1Ue7y1OpjWugkNM 4312:3828",
+  "components": [
+    {
+      "name": "lnb",
+      "tag": "ds:lnb",
+      "props": [],
+      "variants": [],
+      "states": [],
+      "usedIn": {
+        "home": 1
+      },
+      "legacyClass": null,
+      "css": "assets/components.css#lnb",
+      "figma": null
+    },
+    {
+      "name": "workplaceSelect",
+      "tag": "ds:workplaceSelect",
+      "props": [],
+      "variants": [],
+      "states": [],
+      "usedIn": {
+        "home": 1
+      },
+      "legacyClass": null,
+      "css": "assets/components.css#workplaceSelect",
+      "figma": null
+    },
+    {
+      "name": "lnbItem",
+      "tag": "ds:lnbItem",
+      "props": [],
+      "variants": [],
+      "states": [
+        "is-active"
+      ],
+      "usedIn": {
+        "home": 12
+      },
+      "legacyClass": null,
+      "css": "assets/components.css#lnbItem",
+      "figma": null
+    },
+    {
+      "name": "gnb",
+      "tag": "ds:gnb",
+      "props": [],
+      "variants": [],
+      "states": [],
+      "usedIn": {
+        "home": 1
+      },
+      "legacyClass": null,
+      "css": "assets/components.css#gnb",
+      "figma": null
+    },
+    {
+      "name": "attendanceChip",
+      "tag": "ds:attendanceChip",
+      "props": [],
+      "variants": [],
+      "states": [],
+      "usedIn": {
+        "home": 1
+      },
+      "legacyClass": null,
+      "css": "assets/components.css#attendanceChip",
+      "figma": null
+    },
+    {
+      "name": "statusBadge",
+      "tag": "ds:statusBadge",
+      "props": [],
+      "variants": [],
+      "states": [
+        "is-before",
+        "is-away",
+        "is-off"
+      ],
+      "usedIn": {
+        "home": 2
+      },
+      "legacyClass": null,
+      "css": "assets/components.css#statusBadge",
+      "figma": null
+    },
+    {
+      "name": "field",
+      "tag": "ds:field",
+      "props": [],
+      "variants": [],
+      "states": [],
+      "usedIn": {
+        "home": 2
+      },
+      "legacyClass": null,
+      "css": "assets/components.css#field",
+      "figma": null
+    },
+    {
+      "name": "titleBar",
+      "tag": "ds:titleBar",
+      "props": [],
+      "variants": [],
+      "states": [],
+      "usedIn": {
+        "home": 1
+      },
+      "legacyClass": null,
+      "css": "assets/components.css#titleBar",
+      "figma": null
+    },
+    {
+      "name": "button",
+      "tag": "ds:button",
+      "props": [],
+      "variants": [
+        "primary",
+        "secondary",
+        "ghost"
+      ],
+      "states": [
+        "is-disabled"
+      ],
+      "usedIn": {
+        "home": 4
+      },
+      "legacyClass": null,
+      "css": "assets/components.css#button",
+      "figma": null
+    },
+    {
+      "name": "attendanceCard",
+      "tag": "ds:attendanceCard",
+      "props": [],
+      "variants": [],
+      "states": [],
+      "usedIn": {
+        "home": 1
+      },
+      "legacyClass": null,
+      "css": "assets/components.css#attendanceCard",
+      "figma": null
+    },
+    {
+      "name": "attendanceButton",
+      "tag": "ds:attendanceButton",
+      "props": [
+        "act"
+      ],
+      "variants": [
+        "reset"
+      ],
+      "states": [
+        "is-primary",
+        "is-recorded",
+        "is-disabled",
+        "is-pulse"
+      ],
+      "usedIn": {
+        "home": 6
+      },
+      "legacyClass": null,
+      "css": "assets/components.css#attendanceButton",
+      "figma": null
+    },
+    {
+      "name": "kpiCard",
+      "tag": "ds:kpiCard",
+      "props": [],
+      "variants": [
+        "blue",
+        "orange",
+        "lilac"
+      ],
+      "states": [],
+      "usedIn": {
+        "home": 4
+      },
+      "legacyClass": null,
+      "css": "assets/components.css#kpiCard",
+      "figma": null
+    },
+    {
+      "name": "topicTabs",
+      "tag": "ds:topicTabs",
+      "props": [],
+      "variants": [],
+      "states": [],
+      "usedIn": {
+        "home": 1
+      },
+      "legacyClass": null,
+      "css": "assets/components.css#topicTabs",
+      "figma": null
+    },
+    {
+      "name": "widget",
+      "tag": "ds:widget",
+      "props": [],
+      "variants": [],
+      "states": [],
+      "usedIn": {
+        "home": 4
+      },
+      "legacyClass": null,
+      "css": "assets/components.css#widget",
+      "figma": null
+    },
+    {
+      "name": "stageTile",
+      "tag": "ds:stageTile",
+      "props": [],
+      "variants": [],
+      "states": [],
+      "usedIn": {
+        "home": 4
+      },
+      "legacyClass": null,
+      "css": "assets/components.css#stageTile",
+      "figma": null
+    },
+    {
+      "name": "dataTable",
+      "tag": "ds:dataTable",
+      "props": [],
+      "variants": [],
+      "states": [],
+      "usedIn": {
+        "home": 1
+      },
+      "legacyClass": null,
+      "css": "assets/components.css#dataTable",
+      "figma": null
+    },
+    {
+      "name": "emptyState",
+      "tag": "ds:emptyState",
+      "props": [],
+      "variants": [],
+      "states": [],
+      "usedIn": {
+        "home": 3
+      },
+      "legacyClass": null,
+      "css": "assets/components.css#emptyState",
+      "figma": null
+    },
+    {
+      "name": "sidePanel",
+      "tag": "ds:sidePanel",
+      "props": [],
+      "variants": [],
+      "states": [],
+      "usedIn": {
+        "home": 1
+      },
+      "legacyClass": null,
+      "css": "assets/components.css#sidePanel",
+      "figma": null
+    },
+    {
+      "name": "aiButton",
+      "tag": "ds:aiButton",
+      "props": [
+        "shortcut"
+      ],
+      "variants": [],
+      "states": [],
+      "usedIn": {
+        "home": 1
+      },
+      "legacyClass": null,
+      "css": "assets/components.css#aiButton",
+      "figma": "4133:560"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+/* 3안 셸 (GNB · LNB · 메뉴 서랍) — Figma 2125:4484 · 모든 화면 공통. 생성: apply-shell.mjs */
+.c3-art { display: inline-block; flex: none; vertical-align: middle; }
+body .gnb { padding-left: var(--ds-space-5); }
+body .gnb-org,
+body .gnb-search,
+body .gnb-attendance { height: var(--ds-size-control-lg); border-radius: var(--ds-radius-card); }
+body .gnb-search,
+body .gnb-attendance { background: var(--ds-bg-canvas); }
+body .gnb-search { color: var(--ds-text-secondary); }
+body .gnb .vr { display: none; }
+body .gnb-tools .icon-btn,
+body .gnb > .icon-btn { width: 36px; height: 36px; color: var(--ds-text-secondary); }
+body .gnb-tools .c3-notice { padding: 0; }
+body .gnb-attendance { gap: 8px; padding-right: 6px; }
+body .gnb-attendance .badge { min-height: 22px; border-radius: 2px; }
+body .gnb-attendance .btn { min-height: 24px; height: 24px; padding-inline: 10px; }
+body .gnb-session, body .gnb-user { color: var(--ds-text-secondary); }
+body .c3-gnb-ai { display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 140px; height: 36px; padding: 0 8px 0 6px; border: 1px solid var(--ds-border-default); border-radius: var(--ds-radius-card); background: var(--ds-bg-canvas); color: var(--ds-text-primary); font-size: var(--ds-font-body-s-size); }
+body .c3-gnb-ai .alli-mark { display: grid; place-items: center; width: 24px; height: 24px; background: var(--ds-bg-surface); color: var(--ds-text-link); }
+body .c3-gnb-ai .kbd-ai { padding-inline: 6px; margin: 0; background: var(--ds-bg-surface-sunken); color: var(--ds-text-secondary); }
+body .app.is-collapsed .c3-gnb-ai :is(.alli-label, .kbd-ai) { display: inline-flex; }
+
+body .app { --ds-size-lnb: 228px; }
+body .lnb { padding: 14px 12px; background: var(--ds-bg-surface); border-color: var(--ds-border-default); }
+body .lnb-menu { gap: 2px; }
+body .lnb-menu > li { flex: none; }
+body .lnb .lnb-item { gap: 10px; height: 34px; padding-inline: 10px; border-radius: var(--ds-radius-card); background-image: none; color: var(--ds-text-secondary); font-size: var(--ds-font-body-s-size); }
+body .lnb .lnb-item:is([aria-current="page"], [aria-expanded="true"]) { background: var(--ds-action-primary-subtle); color: var(--ds-text-link); box-shadow: none; padding-left: 21px; }
+body .lnb .lnb-item:is([aria-current="page"], [aria-expanded="true"])::before { content: ""; position: absolute; inset: 9px auto 9px 8px; width: 3px; border-radius: 2px; background: var(--ds-action-primary); }
+body .lnb .lnb-item:not([aria-current="page"]):not([aria-expanded="true"]):hover { background: var(--ds-bg-hover); }
+body .c3-lnb-group { min-height: 32px; padding: 12px 10px 4px; color: var(--ds-text-tertiary); font-size: var(--ds-font-caption-size); line-height: 16px; }
+body .lnb-collapse { padding: 10px 10px 4px; gap: 10px; border-color: var(--ds-border-default); color: var(--ds-text-secondary); line-height: 18px; }
+body .app.is-collapsed .c3-lnb-group { display: none; }
+body .app.is-collapsed .lnb .lnb-item { padding-inline: 10px; }
+body .app.is-collapsed .lnb .lnb-item::before { inset-inline-start: 3px; }
+body .mdrawer { left: 228px; }
+body :is(.mdrawer.fav-panel, .mdrawer-dim) { left: 628px; }
+body .mdrawer-dim.is-wide { left: 1028px; }
+
+
+@media (max-width: 1380px) {
+  body .gnb { gap: 8px; padding-left: 12px; }
+}

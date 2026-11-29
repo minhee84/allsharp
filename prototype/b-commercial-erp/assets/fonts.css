@@ -1,0 +1,15 @@
+/* Pretendard GOV v1.3.9 — SIL OFL 1.1 (상업적 이용 가능, vendor/Pretendard-LICENSE.txt). 외부 접속 없이 쓰도록 폴더 안에 둠
+ * 1순위: 굵기별 정적 subset 폰트 (KRDS 적용 사이트와 같은 방식, Windows 소형 글자 렌더링 선명)
+ * 2순위: 가변 폰트 — subset에 없는 드문 한글(인명 등) 대체용 */
+@font-face { font-family: "Pretendard GOV"; font-weight: 400; font-style: normal; font-display: swap; src: url("vendor/PretendardGOV-Regular.subset.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard GOV"; font-weight: 500; font-style: normal; font-display: swap; src: url("vendor/PretendardGOV-Medium.subset.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard GOV"; font-weight: 600; font-style: normal; font-display: swap; src: url("vendor/PretendardGOV-SemiBold.subset.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard GOV"; font-weight: 700; font-style: normal; font-display: swap; src: url("vendor/PretendardGOV-Bold.subset.woff2") format("woff2"); }
+
+@font-face {
+  font-family: "Pretendard GOV Variable";
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url("vendor/PretendardGOVVariable.woff2") format("woff2-variations"), url("vendor/PretendardGOVVariable.woff2") format("woff2");
+}

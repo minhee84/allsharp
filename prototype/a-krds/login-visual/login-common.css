@@ -13,8 +13,9 @@
   --border: #D5DAE1; --border-strong: #616B79;
   --action: var(--primary-700); --action-hover: var(--primary-800);
   --link: var(--primary-700); --focus: var(--primary-700);
-  --warn: #92400E; --info: #0369A1;
+  --info: #0369A1;
   --danger: #D0103A;        /* assets/tokens.css --ds-status-danger */
+  --warning: #C2410C; --success: #047857; --st-info: #0E7490;   /* --ds-status-warning/success/info (Field Message) */
 
   --ease: cubic-bezier(.2,.8,.2,1);
   --fast: 150ms; --base: 200ms; --moderate: 250ms; --slow: 300ms;
@@ -27,8 +28,9 @@
   --border: #39404A; --border-strong: #6A7480;
   --action: var(--primary-600); --action-hover: var(--primary-800);
   --link: var(--primary-400); --focus: var(--primary-400);
-  --warn: #FBBF24; --info: #38BDF8;
+  --info: #38BDF8;
   --danger: #FB7185;
+  --warning: #FB923C; --success: #34D399; --st-info: #22D3EE;
   --navy: #0A2647; --navy-deep: #061A33;
   color-scheme: dark;
 }
@@ -77,12 +79,31 @@ a:hover { text-decoration: underline; }
 .control .suffix { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 28px; height: 28px; border: 0; background: none; color: var(--text-3); cursor: pointer; pointer-events: auto; border-radius: var(--r4); }
 .control .suffix.deco { pointer-events: none; }
 .control .icon { width: 16px; height: 16px; }
-.hint { display: none; align-items: center; gap: 6px; margin-top: 6px; color: var(--warn); font-size: 12px; line-height: 16px; font-weight: 600; }
-.hint.on { display: flex; }
+/* Field Message — Figma 02 Components › Form Controls › Field Message (944:1595)
+   Type=Error|Warning|Success|Info → Caption Strong(12/16·600) + 상태색 / Type=Help → Caption(12/16·400) + text-3, 기본 노출
+   아이콘 16px · 간격 space/1(4px)
+   접근성: 자리(<p>)는 항상 DOM 에 두고 JS(setMsg)가 내용만 채우거나 비운다. 비어 있으면 높이 0.
+   숨김(display:none)으로 켜고 끄지 않는다 — role="status" 알림 영역이 숨김 상태면 화면낭독기가 못 읽는 경우가 있다 */
+.field-msg { display: flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 12px; line-height: 16px; font-weight: 600; }
+.field-msg:empty { margin-top: 0; }
+.field-msg .icon { flex: none; width: 16px; height: 16px; }
+/* 등장할 때 아이콘 인터랙션 — 상태마다 다르게 (setMsg 가 아이콘을 새로 넣을 때마다 재생)
+   Error·Warning = 흔들림(잘못됨) · Success = 튀어오름(확인) · Info = 위에서 내려앉음(알림) · Help = 갸웃(입력칸에 포커스가 들어올 때, 기본 노출이라) */
+.field-msg.is-error .icon, .field-msg.is-warning .icon { animation: msg-shake 400ms var(--ease, ease) 1; }
+.field-msg.is-success .icon { animation: msg-pop 360ms cubic-bezier(.34, 1.56, .64, 1) 1; }
+.field-msg.is-info .icon { animation: msg-drop 420ms cubic-bezier(.34, 1.56, .64, 1) 1; }
+.field:focus-within .field-msg.is-help .icon { animation: msg-tilt 600ms var(--ease, ease) 1; }
+@keyframes msg-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-3px) rotate(-8deg); } 40% { transform: translateX(3px) rotate(8deg); } 60% { transform: translateX(-2px) rotate(-4deg); } 80% { transform: translateX(2px) rotate(4deg); } }
+@keyframes msg-pop { 0% { transform: scale(.3); opacity: 0; } 60% { transform: scale(1.2); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes msg-drop { 0% { transform: translateY(-6px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+@keyframes msg-tilt { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-14deg); } 60% { transform: rotate(10deg); } 80% { transform: rotate(-4deg); } }
+.field-msg.is-error { color: var(--danger); }
+.field-msg.is-warning { color: var(--warning); }
+.field-msg.is-success { color: var(--success); }
+.field-msg.is-info { color: var(--st-info); }
+.field-msg.is-help { color: var(--text-3); font-weight: 400; }
 /* 유효성 오류 */
 .control input[aria-invalid="true"], .control input[aria-invalid="true"]:focus { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
-.hint.error { color: var(--danger); }
-.hint .icon { width: 16px; height: 16px; }
 .row { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; font-size: 13px; }
 .check { display: inline-flex; align-items: center; gap: 8px; color: var(--text-2); cursor: pointer; }
 .check input { width: 16px; height: 16px; accent-color: var(--action); }
@@ -95,6 +116,10 @@ a:hover { text-decoration: underline; }
 }
 .btn-primary:hover { background: var(--action-hover); }
 .btn-primary .icon { width: 16px; height: 16px; }
+/* 처리 중 (11-B · Figma Button State=Loading) — 폭 유지, 아이콘 회전, 다시 누르기 막음 */
+.btn-primary.is-loading { cursor: progress; }
+.btn-primary.is-loading .icon { animation: spin 700ms linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
 .helps { display: flex; justify-content: center; gap: 16px; margin-top: 24px; }
 .helps a { display: inline-flex; align-items: center; gap: 4px; color: var(--text-2); font-size: 13px; }
 .helps .icon { width: 16px; height: 16px; }

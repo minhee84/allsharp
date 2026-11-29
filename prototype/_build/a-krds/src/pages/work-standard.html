@@ -25,8 +25,8 @@
   <!-- P5-ACT1 상단 작업바 (화면템플릿 wireframe-site P5): 상태 / 삭제(위험) · 더보기 · 신규 · 저장(주). 하단 저장바는 두지 않는다 -->
   <div class="title-actions">
   <span class="save-status" data-ds="saveStatus" data-ix="work-standard-4">
-    <span class="badge" data-ds="badge" data-ds-variant="danger" id="errBadge"><i data-lucide="circle-x"></i>오류 <b id="errCount">1</b>건</span>
-    <span class="badge" data-ds="badge" data-ds-variant="modified" id="modBadge" hidden>변경 <b id="chgCount">0</b>건</span>
+    <span class="badge" data-ds="badge" data-ds-variant="danger" id="errBadge"><i data-lucide="circle-x"></i><span>오류 <b id="errCount">1</b>건</span></span>
+    <span class="badge" data-ds="badge" data-ds-variant="modified" id="modBadge" hidden><span>변경 <b id="chgCount">0</b>건</span></span>
     <small id="saveHint">오류를 고친 뒤 저장할 수 있습니다.</small>
   </span>
   <button type="button" class="btn btn-ghost" data-ds="button" data-ds-variant="ghost" data-ds-icon="circle-help" data-open="help"><i data-lucide="circle-help"></i>화면 도움말</button>
@@ -75,12 +75,13 @@
       <span class="spacer"></span>
       <button type="button" class="btn btn-secondary btn-sm" data-ds="button" data-ds-variant="secondary" data-ds-size="small" data-ds-icon="copy"><i data-lucide="copy"></i>선택 사원에 일괄 적용</button>
     </div>
-    <div class="grid-scroll">
+    <div class="grid-scroll" id="wsScroll">
       <table class="grid grid-ws" data-ds="grid">
         <colgroup><col class="wc-check"><col class="wc-code"><col class="wc-name"><col><col class="wc-grade"><col class="wc-shift"><col class="wc-basis"><col class="wc-ot"></colgroup>
         <thead><tr><th class="col-check"><input type="checkbox" class="checkbox" data-ds="checkbox" aria-label="전체 선택" id="wsAll"></th><th>사원코드</th><th>사원명</th><th>부서</th><th class="center">직급</th><th>근무조</th><th class="center">연차기준</th><th class="center">초과근무</th></tr></thead>
         <tbody id="wsBody"></tbody>
       </table>
+      <div class="grid-loading" id="wsLoading" hidden><div class="loading-card" data-ds="loadingOverlay" role="status" aria-live="polite"><span class="spinner" aria-hidden="true"></span><span>조회 중입니다…</span></div></div>
     </div>
     <footer class="grid-foot"><button type="button" class="btn btn-ghost btn-xs" data-ds="button" data-ds-variant="ghost" data-ds-size="xsmall" data-ds-icon="panel-left-close" id="wsFold" aria-controls="wsList" aria-expanded="true"><i data-lucide="panel-left-close"></i>접기</button><span id="wsRange">1–60 / 267명 · 2명 선택</span><span class="spacer"></span><nav class="pagination" data-ds="pagination" aria-label="페이지"><button type="button" class="pg-arrow" aria-label="이전 페이지" disabled><i data-lucide="chevron-left"></i></button><button type="button" class="pg is-current" aria-current="page">1</button><button type="button" class="pg">2</button><button type="button" class="pg">3</button><button type="button" class="pg">4</button><button type="button" class="pg">5</button><button type="button" class="pg-arrow" aria-label="다음 페이지"><i data-lucide="chevron-right"></i></button></nav></footer>
     <button type="button" class="ws-list-rail" id="wsUnfold" hidden aria-controls="wsList" aria-expanded="false"><i data-lucide="panel-left-open"></i><span>사원 목록</span><b>267</b></button>

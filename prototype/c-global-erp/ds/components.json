@@ -1,0 +1,1267 @@
+{
+  "theme": "trust-blue",
+  "generatedBy": "prototype/_build/c-global-erp/build-components.mjs",
+  "components": [
+    {
+      "name": "alliButton",
+      "tag": "ds:alliButton",
+      "group": "shell",
+      "props": [
+        "shortcut"
+      ],
+      "variants": [
+        "expanded",
+        "collapsed(40×40)"
+      ],
+      "states": [
+        "hover"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": "6:180 Shell/ALL#_i Button (디자인 C)",
+      "usedIn": {
+        "home": 1,
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "css": "assets/components.css#alliButton"
+    },
+    {
+      "name": "appliedFilters",
+      "tag": "ds:appliedFilters",
+      "group": "layout",
+      "props": [
+        "conditions"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [],
+      "legacyClass": "개발자 확인",
+      "figma": null,
+      "usedIn": {
+        "hr-status": 1
+      },
+      "css": "assets/components.css#appliedFilters"
+    },
+    {
+      "name": "attendanceButton",
+      "tag": "ds:attendanceButton",
+      "group": "action",
+      "props": [
+        "action"
+      ],
+      "variants": [
+        "default",
+        "is-primary",
+        "is-done",
+        "is-reset"
+      ],
+      "states": [
+        "is-loading",
+        "disabled"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": "근태 / 버튼 · 근태 / 초기화 버튼 (02 Components '근태')",
+      "usedIn": {
+        "home": 6
+      },
+      "css": "assets/components.css#attendanceButton"
+    },
+    {
+      "name": "attendanceCard",
+      "group": "dashboard",
+      "props": [
+        "state",
+        "time"
+      ],
+      "variants": [
+        "출근 전",
+        "근무중",
+        "외출중",
+        "퇴근"
+      ],
+      "states": [
+        "is-loading"
+      ],
+      "figma": "2169:488 Card/근태 · 출퇴근 (3안 01 홈)",
+      "tag": "ds:attendanceCard",
+      "legacyClass": "개발자 확인",
+      "usedIn": {
+        "home": 1
+      },
+      "css": "assets/c-home.css#attendanceCard"
+    },
+    {
+      "name": "attendanceSummary",
+      "tag": "ds:attendanceSummary",
+      "group": "shell",
+      "props": [
+        "status",
+        "checkIn"
+      ],
+      "variants": [
+        "working"
+      ],
+      "states": [],
+      "legacyClass": "개발자 확인",
+      "figma": null,
+      "note": "홈 '오늘 근태' 와 상태 연동은 시안 확정 뒤",
+      "usedIn": {
+        "home": 1,
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "css": "assets/components.css#attendanceSummary"
+    },
+    {
+      "name": "badge",
+      "tag": "ds:badge",
+      "group": "status",
+      "props": [
+        "variant",
+        "icon"
+      ],
+      "variants": [
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "neutral",
+        "modified"
+      ],
+      "states": [],
+      "legacyClass": "개발자 확인",
+      "figma": null,
+      "usedIn": {
+        "home": 1,
+        "hr-status": 1,
+        "work-standard": 5
+      },
+      "css": "assets/components.css#badge"
+    },
+    {
+      "name": "bulkBar",
+      "tag": "ds:bulkBar",
+      "group": "data",
+      "props": [
+        "count"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [],
+      "legacyClass": "개발자 확인",
+      "figma": null,
+      "usedIn": {
+        "hr-status": 1
+      },
+      "css": "assets/components.css#bulkBar"
+    },
+    {
+      "name": "button",
+      "tag": "ds:button",
+      "group": "action",
+      "props": [
+        "icon",
+        "size",
+        "variant"
+      ],
+      "variants": [
+        "primary",
+        "secondary",
+        "ghost",
+        "link",
+        "subtle",
+        "danger",
+        "danger-outline"
+      ],
+      "sizes": [
+        "xsmall",
+        "small",
+        "medium",
+        "large"
+      ],
+      "states": [
+        "hover",
+        "is-loading",
+        "disabled",
+        "is-stale"
+      ],
+      "legacyClass": "btn_base (size: medium) + 아이콘 span (예: retrieve)",
+      "figma": "5:52",
+      "note": "버튼 위계: primary(저장) > danger-outline(삭제 · Figma Danger) > secondary(조회·신규·더보기) > ghost(초기화·화면 도움말). primary 는 화면의 주 행동 1개만. State=Loading: 아이콘 → loader-circle 회전, 라벨 '~ 중', 폭 유지, aria-busy (Figma 설명)",
+      "usedIn": {
+        "login": 1,
+        "home": 6,
+        "hr-status": 13,
+        "work-standard": 14
+      },
+      "css": "assets/components.css#button"
+    },
+    {
+      "name": "checkbox",
+      "tag": "ds:checkbox",
+      "group": "input",
+      "props": [
+        "checked",
+        "indeterminate",
+        "label"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "checked",
+        "indeterminate",
+        "disabled"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": null,
+      "usedIn": {
+        "login": 1,
+        "work-standard": 5
+      },
+      "css": "assets/components.css#checkbox"
+    },
+    {
+      "name": "chip",
+      "tag": "ds:chip",
+      "group": "input",
+      "props": [
+        "selected",
+        "count"
+      ],
+      "variants": [
+        "filter",
+        "count",
+        "removable"
+      ],
+      "states": [
+        "is-selected",
+        "hover"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": null,
+      "usedIn": {
+        "hr-status": 16,
+        "work-standard": 3
+      },
+      "css": "assets/components.css#chip"
+    },
+    {
+      "name": "commandPalette",
+      "tag": "ds:commandPalette",
+      "group": "overlay",
+      "props": [
+        "index",
+        "recent"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "is-busy",
+        "empty"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": null,
+      "note": "Ctrl+K · 초성 검색",
+      "usedIn": {
+        "home": 1,
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "css": "assets/components.css#commandPalette"
+    },
+    {
+      "name": "contextMenu",
+      "tag": "ds:contextMenu",
+      "group": "overlay",
+      "props": [
+        "items"
+      ],
+      "variants": [
+        "header-menu",
+        "column-settings"
+      ],
+      "states": [],
+      "legacyClass": "개발자 확인",
+      "figma": null,
+      "usedIn": {
+        "hr-status": 1
+      },
+      "css": "assets/components.css#contextMenu"
+    },
+    {
+      "name": "countChip",
+      "tag": "ds:countChip",
+      "group": "data",
+      "props": [
+        "value"
+      ],
+      "variants": [
+        "neutral"
+      ],
+      "states": [],
+      "legacyClass": "개발자 확인",
+      "figma": "Count chip (384:15931 메뉴 드로어)",
+      "usedIn": {
+        "home": 6,
+        "hr-status": 6,
+        "work-standard": 6
+      },
+      "css": "assets/components.css#countChip"
+    },
+    {
+      "name": "dashboardCard",
+      "group": "dashboard",
+      "props": [
+        "title",
+        "subtitle"
+      ],
+      "variants": [],
+      "states": [
+        "is-refreshing"
+      ],
+      "figma": "2126:4655 · 2126:4724 · 2126:4806 · 2126:4879 (3안 01 홈 카드)",
+      "tag": "ds:dashboardCard",
+      "legacyClass": "개발자 확인",
+      "usedIn": {
+        "home": 4
+      },
+      "css": "assets/c-home.css#dashboardCard"
+    },
+    {
+      "name": "dataGrid",
+      "tag": "ds:dataGrid",
+      "group": "data",
+      "props": [
+        "toolbar",
+        "total",
+        "pagination"
+      ],
+      "variants": [
+        "full",
+        "split-list"
+      ],
+      "states": [
+        "is-stale"
+      ],
+      "legacyClass": "개발자 확인 (dhtmlx 그리드 — appGrid.setTheme)",
+      "figma": null,
+      "usedIn": {
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "css": "assets/components.css#dataGrid"
+    },
+    {
+      "name": "detailForm",
+      "tag": "ds:detailForm",
+      "group": "layout",
+      "props": [
+        "person",
+        "sections"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "dirty",
+        "error"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": null,
+      "usedIn": {
+        "work-standard": 1
+      },
+      "css": "assets/components.css#detailForm"
+    },
+    {
+      "name": "dialog",
+      "tag": "ds:dialog",
+      "group": "feedback",
+      "props": [
+        "title",
+        "description",
+        "actions"
+      ],
+      "variants": [
+        "confirm-leave"
+      ],
+      "states": [],
+      "legacyClass": "개발자 확인",
+      "figma": null,
+      "usedIn": {
+        "home": 1,
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "css": "assets/components.css#dialog"
+    },
+    {
+      "name": "favoritesPanel",
+      "tag": "ds:favoritesPanel",
+      "group": "shell",
+      "props": [
+        "count",
+        "modules",
+        "groups",
+        "items"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "open",
+        "star-on",
+        "star-off"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": "774:31266 · 774:32446 (최종 ②③ · 384:15931)",
+      "usedIn": {
+        "home": 1,
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "css": "assets/components.css#favoritesPanel"
+    },
+    {
+      "name": "field",
+      "tag": "ds:field",
+      "group": "input",
+      "props": [
+        "label",
+        "required",
+        "labelCol",
+        "inputCol"
+      ],
+      "variants": [
+        "stacked",
+        "inline"
+      ],
+      "states": [
+        "is-invalid",
+        "is-modified",
+        "readonly"
+      ],
+      "legacyClass": "labelContent colw-N + inputContent colw-N (+ nimsSelect)",
+      "figma": null,
+      "note": "슬라이드 04: <ds:field label=\"회계연도\" labelCol=\"6\" inputCol=\"8\">",
+      "usedIn": {
+        "login": 2,
+        "hr-status": 6,
+        "work-standard": 13
+      },
+      "css": "assets/components.css#field"
+    },
+    {
+      "name": "globalSearch",
+      "tag": "ds:globalSearch",
+      "group": "shell",
+      "props": [
+        "placeholder",
+        "shortcut"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "is-summoned"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": null,
+      "usedIn": {
+        "home": 1,
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "css": "assets/components.css#globalSearch"
+    },
+    {
+      "name": "gnb",
+      "tag": "ds:gnb",
+      "group": "shell",
+      "props": [],
+      "variants": [
+        "default"
+      ],
+      "states": [],
+      "legacyClass": "개발자 확인",
+      "figma": "Shell/GNB",
+      "usedIn": {
+        "home": 1,
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "css": "assets/components.css#gnb"
+    },
+    {
+      "name": "grid",
+      "tag": "ds:grid",
+      "group": "data",
+      "props": [
+        "columns",
+        "frozen",
+        "sort",
+        "hidden"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "row is-selected",
+        "cell is-modified",
+        "frozen edge",
+        "sort asc/desc"
+      ],
+      "legacyClass": "개발자 확인 (dhtmlx)",
+      "figma": null,
+      "note": "행 높이 --ds-size-row(28)",
+      "usedIn": {
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "css": "assets/components.css#grid"
+    },
+    {
+      "name": "iconButton",
+      "tag": "ds:iconButton",
+      "group": "action",
+      "props": [
+        "icon",
+        "label"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "hover",
+        "has-dot"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": null,
+      "usedIn": {
+        "home": 6,
+        "hr-status": 6,
+        "work-standard": 6
+      },
+      "css": "assets/components.css#iconButton"
+    },
+    {
+      "name": "kpiCard",
+      "group": "dashboard",
+      "props": [
+        "label",
+        "value",
+        "unit",
+        "meta",
+        "progress"
+      ],
+      "variants": [],
+      "states": [
+        "hover",
+        "focus",
+        "is-active"
+      ],
+      "figma": "2125:4711 KPI/결재대기 (3안 01 홈)",
+      "tag": "ds:kpiCard",
+      "legacyClass": "개발자 확인",
+      "usedIn": {
+        "home": 4
+      },
+      "css": "assets/c-home.css#kpiCard"
+    },
+    {
+      "name": "lnb",
+      "tag": "ds:lnb",
+      "group": "shell",
+      "props": [
+        "items"
+      ],
+      "variants": [
+        "light(기준)"
+      ],
+      "states": [
+        "collapsed(64)"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": null,
+      "usedIn": {
+        "home": 1,
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "css": "assets/components.css#lnb"
+    },
+    {
+      "name": "lnbCollapse",
+      "tag": "ds:lnbCollapse",
+      "group": "shell",
+      "props": [],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "active",
+        "pressed"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": null,
+      "usedIn": {
+        "home": 1,
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "css": "assets/components.css#lnbCollapse"
+    },
+    {
+      "name": "lnbItem",
+      "tag": "ds:lnbItem",
+      "group": "shell",
+      "props": [
+        "icon",
+        "label",
+        "children"
+      ],
+      "variants": [
+        "link",
+        "group"
+      ],
+      "states": [
+        "current",
+        "expanded",
+        "collapsed hover pill(B안)"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": "LNB Item 5:192",
+      "usedIn": {
+        "home": 15,
+        "hr-status": 15,
+        "work-standard": 15
+      },
+      "css": "assets/components.css#lnbItem"
+    },
+    {
+      "name": "loadingOverlay",
+      "tag": "ds:loadingOverlay",
+      "group": "feedback",
+      "props": [
+        "label"
+      ],
+      "variants": [
+        "grid-area"
+      ],
+      "states": [],
+      "legacyClass": "개발자 확인",
+      "figma": "345:14426 (확정 · C안 그리드 영역 오버레이) · 스피너 로딩 1안 굵은 링 847:953",
+      "note": "인사현황 · 근무기준설정 조회. 카드 안 .spinner (48 · 선 6 · 식별자 1/4 · --ds-spinner-*), role=status aria-live=polite, 처리 중 그리드에 aria-busy",
+      "usedIn": {
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "css": "assets/components.css#loadingOverlay"
+    },
+    {
+      "name": "mdiTab",
+      "tag": "ds:mdiTab",
+      "group": "shell",
+      "props": [
+        "label",
+        "favorite"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "active",
+        "dirty",
+        "favorite-on"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": "MDI Tab 5:162",
+      "usedIn": {
+        "hr-status": 2,
+        "work-standard": 2
+      },
+      "css": "assets/components.css#mdiTab"
+    },
+    {
+      "name": "mdiTabs",
+      "tag": "ds:mdiTabs",
+      "group": "shell",
+      "props": [
+        "tabs",
+        "count"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [],
+      "legacyClass": "개발자 확인",
+      "figma": "MDI Tab Actions 454:397",
+      "usedIn": {
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "css": "assets/components.css#mdiTabs"
+    },
+    {
+      "name": "menuDrawer",
+      "tag": "ds:menuDrawer",
+      "group": "shell",
+      "props": [
+        "module",
+        "summary",
+        "recent",
+        "favoriteCount",
+        "groups"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "open",
+        "group-expanded",
+        "with-favorites-panel"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": "774:30054 (최종 ① 메뉴 드로어 · 384:15931)",
+      "usedIn": {
+        "home": 2,
+        "hr-status": 2,
+        "work-standard": 2
+      },
+      "css": "assets/components.css#menuDrawer"
+    },
+    {
+      "name": "menuItem",
+      "tag": "ds:menuItem",
+      "group": "overlay",
+      "props": [
+        "icon",
+        "label"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "hover",
+        "focus"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": "625:765 (Shell/사용자 메뉴 항목)",
+      "usedIn": {
+        "home": 6,
+        "hr-status": 6,
+        "work-standard": 6
+      },
+      "css": "assets/components.css#menuItem"
+    },
+    {
+      "name": "modeOption",
+      "tag": "ds:modeOption",
+      "group": "input",
+      "props": [
+        "value"
+      ],
+      "variants": [
+        "mode",
+        "font-scale"
+      ],
+      "states": [
+        "checked"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": "210:12982",
+      "usedIn": {
+        "home": 6,
+        "hr-status": 6,
+        "work-standard": 6
+      },
+      "css": "assets/components.css#modeOption"
+    },
+    {
+      "name": "newsCarousel",
+      "tag": "ds:newsCarousel",
+      "group": "data",
+      "props": [
+        "items",
+        "interval"
+      ],
+      "variants": [
+        "login"
+      ],
+      "states": [
+        "paused"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": null,
+      "usedIn": {
+        "login": 1
+      },
+      "css": "assets/components.css#newsCarousel"
+    },
+    {
+      "name": "orgMenu",
+      "tag": "ds:orgMenu",
+      "group": "overlay",
+      "props": [
+        "orgs",
+        "selected"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "open",
+        "item-selected"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": "871:1598 (Shell/기관 선택 메뉴) · 항목 871:1592 · 화면 871:27191",
+      "note": "기관 A~C 는 자리표시 (실제 기관 목록 확정 전)",
+      "usedIn": {
+        "home": 1,
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "css": "assets/components.css#orgMenu"
+    },
+    {
+      "name": "orgPicker",
+      "tag": "ds:orgPicker",
+      "group": "input",
+      "props": [
+        "value",
+        "placeholder"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "open",
+        "has-value",
+        "readonly"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": null,
+      "note": "코드 조회 필드(Lookup Field) — 기획 화면구성요소_명칭및용도 w-lookup: 결과 칸 읽기 전용 + 지우기 버튼. 조직도 트리(전문용어집 tree: →펼치기 ←접기)에서 고르며 하위 부서 포함",
+      "usedIn": {
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "css": "assets/components.css#orgPicker"
+    },
+    {
+      "name": "orgSwitcher",
+      "tag": "ds:orgSwitcher",
+      "group": "shell",
+      "props": [
+        "org"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "expanded"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": "6:83 (Shell/GNB · Org)",
+      "usedIn": {
+        "home": 1,
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "css": "assets/components.css#orgSwitcher"
+    },
+    {
+      "name": "pagination",
+      "tag": "ds:pagination",
+      "group": "navigation",
+      "props": [
+        "page",
+        "total"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "current",
+        "disabled"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": null,
+      "usedIn": {
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "css": "assets/components.css#pagination"
+    },
+    {
+      "name": "saveStatus",
+      "tag": "ds:saveStatus",
+      "group": "layout",
+      "props": [
+        "errors",
+        "changes",
+        "hint"
+      ],
+      "variants": [
+        "title-bar"
+      ],
+      "states": [
+        "error",
+        "modified"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": null,
+      "note": "P5-ACT1 상단 작업바 안 저장 상태 (화면템플릿 wireframe-site). 이전 saveBar(하단 고정)를 대체",
+      "usedIn": {
+        "work-standard": 1
+      },
+      "css": "assets/components.css#saveStatus"
+    },
+    {
+      "name": "searchSection",
+      "tag": "ds:searchSection",
+      "group": "layout",
+      "props": [
+        "fields",
+        "detailCount"
+      ],
+      "variants": [
+        "primary-query",
+        "secondary-query"
+      ],
+      "states": [
+        "is-stale",
+        "detail-open"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": null,
+      "note": "슬라이드 레포 구성: WEB-INF/tags/ds/searchSection.tag",
+      "usedIn": {
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "css": "assets/components.css#searchSection"
+    },
+    {
+      "name": "sectionNav",
+      "tag": "ds:sectionNav",
+      "group": "layout",
+      "props": [
+        "sections"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "current",
+        "modified",
+        "error"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": null,
+      "usedIn": {
+        "work-standard": 1
+      },
+      "css": "assets/components.css#sectionNav"
+    },
+    {
+      "name": "segmented",
+      "tag": "ds:segmented",
+      "group": "input",
+      "props": [
+        "options"
+      ],
+      "variants": [
+        "pill"
+      ],
+      "states": [
+        "pressed"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": null,
+      "usedIn": {
+        "login": 1,
+        "home": 1
+      },
+      "css": "assets/components.css#segmented"
+    },
+    {
+      "name": "settingsPanel",
+      "tag": "ds:settingsPanel",
+      "group": "overlay",
+      "props": [
+        "theme",
+        "mode",
+        "scale"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "open"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": "210:12982 (화면 설정 열림)",
+      "usedIn": {
+        "home": 1,
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "css": "assets/components.css#settingsPanel"
+    },
+    {
+      "name": "sidePanel",
+      "tag": "ds:sidePanel",
+      "group": "overlay",
+      "props": [
+        "title",
+        "variant"
+      ],
+      "variants": [
+        "alli",
+        "help"
+      ],
+      "states": [
+        "open"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": null,
+      "note": "오른쪽 360",
+      "usedIn": {
+        "home": 2,
+        "hr-status": 2,
+        "work-standard": 2
+      },
+      "css": "assets/components.css#sidePanel"
+    },
+    {
+      "name": "splitter",
+      "tag": "ds:splitter",
+      "group": "layout",
+      "props": [
+        "orientation",
+        "min",
+        "max"
+      ],
+      "variants": [
+        "vertical"
+      ],
+      "states": [
+        "hover",
+        "dragging",
+        "focus",
+        "disabled(목록 접힘)"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": null,
+      "note": "P5-LST1 목록 폭 조절 (화면템플릿 wireframe-site). 드래그·←→ 키·더블클릭=기본 폭, 폭은 브라우저에 저장",
+      "usedIn": {
+        "work-standard": 1
+      },
+      "css": "assets/components.css#splitter"
+    },
+    {
+      "name": "tabs",
+      "tag": "ds:tabs",
+      "group": "navigation",
+      "props": [
+        "items",
+        "count"
+      ],
+      "variants": [
+        "default",
+        "small"
+      ],
+      "states": [
+        "selected",
+        "disabled"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": "Tab (02 Components)",
+      "usedIn": {
+        "home": 1,
+        "hr-status": 1
+      },
+      "css": "assets/components.css#tabs"
+    },
+    {
+      "name": "themeOption",
+      "tag": "ds:themeOption",
+      "group": "input",
+      "props": [
+        "theme",
+        "contrast"
+      ],
+      "variants": [
+        "trust-blue",
+        "calm-teal",
+        "graphite-indigo"
+      ],
+      "states": [
+        "checked"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": "210:12982",
+      "usedIn": {
+        "home": 3,
+        "hr-status": 3,
+        "work-standard": 3
+      },
+      "css": "assets/components.css#themeOption"
+    },
+    {
+      "name": "titleBar",
+      "tag": "ds:titleBar",
+      "group": "layout",
+      "props": [
+        "title",
+        "breadcrumb",
+        "favorite",
+        "description",
+        "actions"
+      ],
+      "variants": [
+        "dashboard",
+        "with-breadcrumb"
+      ],
+      "states": [
+        "favorite-on"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": null,
+      "note": "슬라이드 레포 구성: titleBar.tag. 제목 옆 별은 상태 표시용 (누를 수 없음)",
+      "usedIn": {
+        "home": 1,
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "css": "assets/components.css#titleBar"
+    },
+    {
+      "name": "toast",
+      "tag": "ds:toast",
+      "group": "feedback",
+      "props": [
+        "title",
+        "description",
+        "variant"
+      ],
+      "variants": [
+        "success",
+        "info",
+        "warning",
+        "danger"
+      ],
+      "states": [
+        "leaving"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": "345:17275 (확정 · C안 흰 카드 + 그림자)",
+      "note": "화면 하단 고정 · 최대 3 · 4초 · 상태바 없음",
+      "usedIn": {
+        "home": 1,
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "css": "assets/components.css#toast"
+    },
+    {
+      "name": "toastRegion",
+      "tag": "ds:toastRegion",
+      "group": "feedback",
+      "props": [],
+      "variants": [
+        "default"
+      ],
+      "states": [],
+      "legacyClass": "개발자 확인",
+      "figma": null,
+      "usedIn": {
+        "login": 1,
+        "home": 1,
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "css": "assets/components.css#toastRegion"
+    },
+    {
+      "name": "toggle",
+      "tag": "ds:toggle",
+      "group": "input",
+      "props": [
+        "checked",
+        "label"
+      ],
+      "variants": [
+        "default",
+        "end-label"
+      ],
+      "states": [
+        "checked",
+        "focus"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": null,
+      "usedIn": {
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "css": "assets/components.css#toggle"
+    },
+    {
+      "name": "userButton",
+      "tag": "ds:userButton",
+      "group": "shell",
+      "props": [
+        "name",
+        "dept",
+        "avatar"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "expanded"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": null,
+      "usedIn": {
+        "home": 1,
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "css": "assets/components.css#userButton"
+    },
+    {
+      "name": "userMenu",
+      "tag": "ds:userMenu",
+      "group": "overlay",
+      "props": [
+        "grade",
+        "employeeNo",
+        "lastLogin",
+        "ip"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "open"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": "625:766 (Shell/사용자 메뉴)",
+      "usedIn": {
+        "home": 1,
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "css": "assets/components.css#userMenu"
+    }
+  ]
+}

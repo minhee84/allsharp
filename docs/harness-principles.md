@@ -166,7 +166,7 @@ Layer 3: 스크립트 (자동) → "안 하면 진행 안 됨"
 
 - `dev-handoff` — 개발자 핸드오프 문서 자동 생성
 - `visual-qa` — Playwright로 렌더링 검증
-- `accessibility-checker` — 접근성 자동 검사
+- `accessibility-checker` — 접근성 자동 검사 (일부 반영: HTML 프로토타입은 `check:prototype` 에 정적 검사 + axe-core, 기준은 `docs/a11y.md`)
 
 ### 추가 가능 Phase
 

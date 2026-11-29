@@ -1,0 +1,41 @@
+ALL# 2.0 · 시안 3안 (해외 ERP) · Trust Blue — 클릭 프로토타입
+
+시작
+  login.html 을 더블클릭하세요.
+  화면만 바로 보려면 home.html 을 여세요.
+
+포함 화면
+  login.html         로그인
+  home.html          Figma 3안 홈 대시보드 (node 2125:4484)
+  hr-status.html     인사현황(재직기준일)
+  work-standard.html 근무기준설정
+  index.html         전체 화면 목록
+
+홈에서 동작하는 것
+  근태 카드: 출근·퇴근·익일퇴근·외출·복귀·초기화 (처리 중 → 기록 시각 → 토스트, 시각은 시연 값)
+  KPI 카드: 누르면 카드 강조
+  지출진행 대기현황: 카드를 두 번 누르거나 포커스 후 R → 스켈레톤 → 값 갱신, 바뀐 숫자만 강조
+  월별 지출현황: 월별 / 분기 전환
+  주제 탭: ←→ Home End 로 이동 (재무회계 외 주제는 Figma 에 위젯이 없어 빈 상태 안내)
+  공통: 메뉴 검색(검색창 클릭 또는 Ctrl+K — 결과가 검색창 바로 아래로 펼쳐짐 · 초성 가능 · Esc 1번 닫기 2번 지우기 · 1안과 같은 방식) · Alt+I ALL#_i · 화면 도움말 · LNB 메뉴 서랍 · Esc 로 닫기
+
+공유
+  c-global-erp 폴더만 압축해 전달할 수 있습니다.
+  외부 CDN이나 서버가 필요 없고 file:// 환경에서 동작합니다.
+
+기준
+  Figma: ALL# 2.0 · 시안 3안 · 01 홈 · A. Trust Blue
+  화면 크기: 1920×1080, 최소 1280×800
+  작성일: 2026-11-29
+
+다시 만들기 (prototype/_build/c-global-erp)
+  build-home-assets.mjs   Figma 홈 SVG(figma-svg/) → assets/svg.css 의 .c3-art 규칙
+  build-tokens.mjs        ds/tokens.json → assets/tokens.css
+  build-components.mjs    화면의 data-ds 개수 → ds/components.json
+  apply-shell.mjs         홈의 3안 셸(GNB · LNB) → 인사현황 · 근무기준설정, 셸 CSS → assets/c-shell.css
+
+구현 메모
+  홈 차트는 CSS 막대와 Figma 곡선 SVG(CSS 데이터 URI)로 그립니다. 외부 SVG 파일은 쓰지 않습니다.
+  Figma 의 11px 글자는 프로토타입 규칙(12px 이상)에 따라 12px 로 표시합니다.
+  모든 화면의 셸(GNB · LNB)은 Figma 3안 홈과 같습니다.
+  인사현황 · 근무기준설정 본문과 로그인은 Figma 3안에 화면이 없어 공통 기반(1안과 같은 구성)을 재사용했습니다.

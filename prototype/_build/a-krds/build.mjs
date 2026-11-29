@@ -146,8 +146,14 @@ svgCss += `.bi { display: block; width: 60px; height: 28px; background: ${dataUr
 svgCss += `[data-mode="dark"] .bi { background-image: ${dataUri(logoDark)}; }\n`;
 // 지출진행 단계 화살표 — Figma Step 모양(모서리 4 · 끝 둥글게)을 mask 로. 폭·높이에 맞춰 늘린다
 const stepFirst = dataUri(read(join(SRC, "step-first.svg"))), stepMid = dataUri(read(join(SRC, "step.svg")));
-svgCss += `.steps li, .steps li.is-warning::before { -webkit-mask: ${stepMid} 0 0 / 100% 100% no-repeat; mask: ${stepMid} 0 0 / 100% 100% no-repeat; }\n`;
-svgCss += `.steps li:first-child, .steps li.is-warning:first-child::before { -webkit-mask-image: ${stepFirst}; mask-image: ${stepFirst}; }\n`;
+svgCss += `.steps li { -webkit-mask: ${stepMid} 0 0 / 100% 100% no-repeat; mask: ${stepMid} 0 0 / 100% 100% no-repeat; }\n`;
+svgCss += `.steps li:first-child { -webkit-mask-image: ${stepFirst}; mask-image: ${stepFirst}; }\n`;
+// 지연 단계 테두리 — 같은 path 를 non-scaling-stroke 로 그려 늘어나도 두께 균일 · 바깥 절반은 li 마스크에 잘려 1.5px 만 보임
+const toStroke = (svg) => svg.replace(/fill="black"/, `fill="none" stroke="black" stroke-width="3" vector-effect="non-scaling-stroke"`);
+const stepFirstLine = dataUri(toStroke(read(join(SRC, "step-first.svg")))), stepMidLine = dataUri(toStroke(read(join(SRC, "step.svg"))));
+svgCss += `/* 지연 단계 테두리: 같은 path 를 non-scaling-stroke 로 그려 늘어나도 두께 균일 · 바깥 절반은 li 마스크에 잘려 1.5px 만 보임 */\n`;
+svgCss += `.steps li.is-warning::before { -webkit-mask: ${stepMidLine} 0 0 / 100% 100% no-repeat; mask: ${stepMidLine} 0 0 / 100% 100% no-repeat; }\n`;
+svgCss += `.steps li.is-warning:first-child::before { -webkit-mask-image: ${stepFirstLine}; mask-image: ${stepFirstLine}; }\n`;
 writeFileSync(join(OUT, "assets/svg.css"), svgCss);
 
 /* ---------- 4. 컴포넌트 목록 ---------- */
@@ -188,6 +194,15 @@ const manifest = {
     note: "Figma 는 해시를 낼 수 없어 노드만 적는다. Figma 가 바뀌면 다시 받아 빌드한다.",
   },
   sources: Object.fromEntries(SOURCES.map((p) => [p, sha(join(REPO, p))])),
+  // 탐색 시안 하위 폴더 — 화면 목록(index.html)에서 비교용으로 여는 화면. 폴더째 공유에 포함되므로 독립 실행 검사는 받고,
+  // 디자인시스템 원재료가 아니라서 토큰 · 색 리터럴 · 인라인 style · 글꼴 검사(check-prototype checkDsReady)는 받지 않는다
+  explore: {
+    "login-visual": "로그인 비주얼 3안 비교 (login.html 의 원본 시안)",
+    lnb: "LNB 케이스 비교 (_build/a-krds/lnb-cases.mjs)",
+    fav: "화면 즐겨찾기 케이스 비교 (_build/a-krds/fav-cases.mjs)",
+    drawer: "메뉴 드로어 케이스 비교 (_build/a-krds/drawer-cases.mjs)",
+    loading: "로딩 표시 케이스 비교 (_build/a-krds/loading-cases.mjs)",
+  },
 };
 writeFileSync(join(OUT, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
 

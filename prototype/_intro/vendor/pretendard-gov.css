@@ -1,0 +1,8 @@
+/* Pretendard GOV Variable v1.3.9 — SIL OFL 1.1 (상업적 이용 가능, Pretendard-LICENSE.txt). 외부 접속 없이 쓰도록 폴더 안에 둠 */
+@font-face {
+  font-family: 'Pretendard GOV Variable';
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url('PretendardGOVVariable.woff2') format('woff2-variations'), url('PretendardGOVVariable.woff2') format('woff2');
+}

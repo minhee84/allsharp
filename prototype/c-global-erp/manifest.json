@@ -1,0 +1,16 @@
+{
+  "concept": "C-global-erp",
+  "theme": "trust-blue",
+  "figma": {
+    "file": "ghq6W33n0kquNcdwkGQxtk",
+    "nodes": {
+      "home": "2125:4484"
+    },
+    "note": "홈 · 공통 셸(GNB·LNB)은 3안 Figma 노드 2125:4484 기준. 인사현황 · 근무기준설정 본문과 로그인은 1안 공통 기반(접근성 · 상태 처리)을 재사용했다."
+  },
+  "sources": {
+    "design/02b-concepts/C-global-erp/README.md": "370022cf261dae0470460674aac887f47b6a0cd05f9b6f27bdd2dd087a2c5299",
+    "design/00-spec/screens.json": "8587a47912413943446bbfa0c47f04d3a24010e751aeb5c2d9b225e4b69f8e85"
+  },
+  "explore": {}
+}

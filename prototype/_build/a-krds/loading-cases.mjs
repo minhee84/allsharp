@@ -62,7 +62,7 @@ const src = readFileSync(join(OUT, "hr-status.html"), "utf8");
 for (const c of CASES) {
   let html = src
     .replace(/<html([^>]*)>/, (_, a) => `<html${a} data-loading-style="${c.style}">`)
-    .replace(/<head>\n/, `<head>\n<base href="../">\n`)
+    .replace(/<head>\r?\n/, `<head>\n<base href="../">\n`)
     .replace(/<title>[^<]*<\/title>/, `<title>로딩 ${c.no} ${esc(c.name)} · ALL# 2.0 프로토타입</title>`)
     .replace(/<\/head>/, `<link rel="stylesheet" href="loading/loading-case.css">\n</head>`)
     .replace(/(<script src="assets\/data\.js"><\/script>)/, `<script src="loading/loading-case.js"></script>\n$1`);

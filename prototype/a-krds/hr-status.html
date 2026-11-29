@@ -18,10 +18,21 @@
       <span class="bi" role="img" aria-label="ALL#(올샵)"></span>
     </a>
     <button type="button" class="gnb-org" data-ds="orgSwitcher" data-open="orgmenu" aria-haspopup="menu" aria-expanded="false" aria-controls="orgmenu" aria-label="기관 선택: 충남도립대학교"><i class="icon i-building-2" aria-hidden="true"></i><span>충남도립대학교</span><i class="icon i-chevron-down" aria-hidden="true"></i></button>
-    <button type="button" class="gnb-search" data-ds="globalSearch" data-open="palette" aria-haspopup="dialog">
-      <i class="icon i-search" aria-hidden="true"></i><span>메뉴·기능·직원 검색 (초성 가능, 예: ㅇㅅㅎㅎ)</span>
-      <span class="kbd-group"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">K</kbd></span>
-    </button>
+    <!-- 메뉴 검색 (확정 A안 · GNB 인라인 콤보박스 · Figma Shell/메뉴 검색 팝업 965:1678) — WAI-ARIA APG Combobox(목록 팝업). 모달·dim 없음 -->
+    <div class="gnb-search" role="search" data-ds="globalSearch">
+      <label class="sr-only" for="gnbSearchInput">메뉴·기능·직원 검색</label>
+      <i class="icon i-search" aria-hidden="true"></i>
+      <input type="text" id="gnbSearchInput" role="combobox" aria-expanded="false" aria-controls="gnbSearchList" aria-autocomplete="list" aria-keyshortcuts="Control+K" autocomplete="off" spellcheck="false" placeholder="메뉴·기능·직원 검색 (초성 가능, 예: ㅇㅅㅎㅎ)">
+      <span class="palette-busy" aria-hidden="true"><i class="icon i-loader-circle" aria-hidden="true"></i></span>
+      <button type="button" class="icon-btn icon-btn-xs gnb-search-clear" aria-label="검색어 지우기" hidden><i class="icon i-circle-x" aria-hidden="true"></i></button>
+      <span class="kbd-group" aria-hidden="true"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">K</kbd></span>
+      <div class="gnb-search-pop" id="gnbSearchPop" data-ds="commandPalette" hidden>
+        <p class="palette-meta" id="paletteMeta" aria-live="polite"></p>
+        <div class="gnb-search-head" id="gnbSearchHead" hidden><span id="gnbSearchHeadLabel">최근 검색어</span><button type="button" id="recentClear">모두 지우기</button></div>
+        <ul class="palette-list" id="gnbSearchList" role="listbox" aria-label="메뉴 검색 결과"></ul>
+        <p class="gnb-search-hint" aria-hidden="true">↑↓ 이동 · Enter 열기 · Esc 닫기</p>
+      </div>
+    </div>
     <span class="spacer"></span>
     <div class="gnb-attendance" data-ds="attendanceSummary">
       <span class="badge" data-ds="badge" data-ds-variant="success"><i class="icon i-circle-check" aria-hidden="true"></i>근무 중</span>
@@ -38,8 +49,8 @@
       <button type="button" class="icon-btn" data-ds="iconButton" data-open="settings" aria-haspopup="dialog" aria-expanded="false" aria-label="화면 설정"><i class="icon i-sliders-horizontal" aria-hidden="true"></i></button>
     </div>
     <span class="vr"></span>
-    <button type="button" class="gnb-user" data-ds="userButton" data-open="usermenu" aria-haspopup="menu" aria-expanded="false" aria-label="사용자 메뉴">
-      <span class="avatar">관</span>
+    <button type="button" class="gnb-user" data-ds="userButton" data-open="usermenu" aria-haspopup="menu" aria-expanded="false">
+      <span class="avatar" aria-hidden="true">관</span>
       <span class="gnb-user-name"><b>관리자3</b><small>사업기획팀</small></span>
       <i class="icon i-chevron-down chev" aria-hidden="true"></i>
     </button>
@@ -66,7 +77,7 @@
         <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-award" aria-hidden="true"></i><span>평가관리</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
       </ul>
       <div class="lnb-ai">
-        <button type="button" class="alli-btn" data-ds="alliButton" data-open="alli" aria-haspopup="dialog" aria-label="ALL#_i 물어보기 (Alt+I)">
+        <button type="button" class="alli-btn" data-ds="alliButton" data-open="alli" aria-haspopup="dialog" aria-keyshortcuts="Alt+I">
           <span class="alli-mark"><i class="icon i-sparkles" aria-hidden="true"></i></span><span class="alli-label">ALL#_i 물어보기</span><kbd class="kbd kbd-ai">Alt+I</kbd>
         </button>
       </div>
@@ -74,15 +85,16 @@
     </nav>
 
     <main class="main">
-      <div class="mdi" data-ds="mdiTabs" role="tablist" aria-label="열린 화면">
-        <div class="mdi-tab" data-ds="mdiTab" data-tab="hr-status" data-for="hr-status" aria-current="page" role="presentation">
+      <!-- 열린 화면 탭: 화면을 이동하는 링크라 tablist 가 아니라 내비게이션 + aria-current (탭 안에 즐겨찾기 · 닫기 버튼이 있어 role="tab" 구조가 성립하지 않는다) -->
+      <div class="mdi" data-ds="mdiTabs" role="navigation" aria-label="열린 화면">
+        <div class="mdi-tab" data-ds="mdiTab" data-tab="hr-status">
           <button type="button" class="mdi-fav" aria-pressed="false" aria-label="즐겨찾기 등록"><i class="icon i-star" aria-hidden="true"></i></button><span class="mdi-div"></span>
-          <a class="mdi-label" href="hr-status.html" data-nav="hr-status" role="tab"><span class="dirty-dot" aria-label="저장 안 됨"></span>인사현황(재직기준일)</a>
+          <a class="mdi-label" href="hr-status.html" data-nav="hr-status" data-for="hr-status" aria-current="page"><span class="dirty-dot"><span class="sr-only">저장 안 됨</span></span>인사현황(재직기준일)</a>
           <button type="button" class="mdi-close" aria-label="인사현황(재직기준일) 닫기"><i class="icon i-x" aria-hidden="true"></i></button>
         </div>
-        <div class="mdi-tab" data-ds="mdiTab" data-tab="work-standard" data-for="work-standard" role="presentation">
+        <div class="mdi-tab" data-ds="mdiTab" data-tab="work-standard">
           <button type="button" class="mdi-fav" aria-pressed="true" aria-label="즐겨찾기 해제"><i class="icon i-star" aria-hidden="true"></i></button><span class="mdi-div"></span>
-          <a class="mdi-label" href="work-standard.html" data-nav="work-standard" role="tab"><span class="dirty-dot" aria-label="저장 안 됨"></span>근무기준설정</a>
+          <a class="mdi-label" href="work-standard.html" data-nav="work-standard" data-for="work-standard"><span class="dirty-dot"><span class="sr-only">저장 안 됨</span></span>근무기준설정</a>
           <button type="button" class="mdi-close" aria-label="근무기준설정 닫기"><i class="icon i-x" aria-hidden="true"></i></button>
         </div>
         <span class="spacer"></span>
@@ -135,7 +147,7 @@
     <div class="search-actions">
     <button type="button" class="btn btn-link btn-detail" data-ds="button" data-ds-variant="link" data-toggle="detail" aria-expanded="false" aria-controls="detailRow"><i class="icon i-sliders-horizontal" aria-hidden="true"></i>상세 조건 <span class="count-badge">2</span><i class="icon i-chevron-down chev" aria-hidden="true"></i></button>
     <button type="button" class="btn btn-ghost" data-ds="button" data-ds-variant="ghost" data-ds-icon="rotate-ccw" id="resetBtn"><i class="icon i-rotate-ccw" aria-hidden="true"></i>초기화</button>
-    <button type="submit" class="btn btn-primary" data-ds="button" data-ds-variant="primary" data-ds-icon="search" data-action="query" id="queryBtn" data-ix="hr-status-3"><i class="icon i-search" aria-hidden="true"></i><span class="btn-label">조회</span><span class="stale-badge" id="queryStale" aria-hidden="true">조회 필요</span></button>
+    <button type="submit" class="btn btn-secondary" data-ds="button" data-ds-variant="secondary" data-ds-icon="search" data-action="query" id="queryBtn" data-ix="hr-status-3"><i class="icon i-search" aria-hidden="true"></i><span class="btn-label">조회</span><span class="stale-badge" id="queryStale" aria-hidden="true">조회 필요</span></button>
     </div>
   </form>
   <div class="search-detail" id="detailRow" hidden data-ix="hr-status-2">
@@ -193,7 +205,7 @@
       <thead><tr id="gridHead"></tr></thead>
       <tbody id="gridBody"></tbody>
     </table>
-    <div class="grid-loading" id="gridLoading" hidden><div class="loading-card" data-ds="loadingOverlay"><i class="icon i-loader-circle spin" aria-hidden="true"></i><span>조회 중입니다…</span></div></div>
+    <div class="grid-loading" id="gridLoading" hidden><div class="loading-card" data-ds="loadingOverlay" role="status" aria-live="polite"><span class="spinner" aria-hidden="true"></span><span>조회 중입니다…</span></div></div>
   </div>
   <footer class="grid-foot">
     <span id="rangeText">1–50 / 266건</span>
@@ -342,21 +354,6 @@
   <div class="settings-foot">
     <button type="button" class="btn btn-secondary" data-ds="button" data-ds-variant="secondary" data-settings="reset">초기화</button>
     <button type="button" class="btn btn-primary" data-ds="button" data-ds-variant="primary" data-settings="apply">적용</button>
-  </div>
-</div>
-
-<!-- 통합 검색 (Ctrl+K) — 마이크로인터랙션 12-C 단축키 호출 · 12-D 최근 검색어 · 12-B 지우기·결과 수 -->
-<div class="modal-backdrop" id="palette" data-ds="commandPalette" hidden>
-  <div class="palette" role="dialog" aria-modal="true" aria-label="통합 검색">
-    <div class="palette-input">
-      <i class="icon i-search" aria-hidden="true"></i>
-      <input type="search" id="paletteInput" placeholder="메뉴·기능·직원 검색 (초성 가능, 예: ㅇㅅㅎㅎ)" autocomplete="off" aria-controls="paletteList">
-      <span class="palette-busy" aria-hidden="true"><i class="icon i-loader-circle" aria-hidden="true"></i></span>
-      <button type="button" class="icon-btn icon-btn-sm palette-clear" aria-label="검색어 지우기" hidden><i class="icon i-x" aria-hidden="true"></i></button>
-      <kbd class="kbd">Esc</kbd>
-    </div>
-    <p class="palette-meta" id="paletteMeta"></p>
-    <ul class="palette-list" id="paletteList" role="listbox"></ul>
   </div>
 </div>
 

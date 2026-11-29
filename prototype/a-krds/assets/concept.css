@@ -12,12 +12,18 @@
 [data-scale="125"] .app { height: calc(100vh / 1.25); }
 
 /* ---------- 01 홈 ---------- */
-.home-grid { flex: 1 1 auto; min-height: 0; display: grid; align-items: start; grid-template-columns: minmax(0, 1080fr) minmax(0, 528fr); gap: var(--ds-space-5); }
-.home-col8, .home-col4 { display: flex; flex-direction: column; gap: var(--ds-space-4); height: 100%; }
+/* 좌우 열을 한 그리드의 2행으로 합쳐 위(처리할 일 · 근태)·아래(업무 현황 · 개인복무) 카드의 위·아래 끝선을 맞춘다.
+   열 래퍼는 display: contents 로 풀고 각 위젯을 칸에 배치. 아래 행은 내용 최소 ~ 640 사이에서 창 높이를 따른다 */
+.home-grid { flex: 1 1 auto; min-height: 0; display: grid; align-items: stretch; align-content: start; grid-template-columns: minmax(0, 1080fr) minmax(0, 528fr); grid-template-rows: auto minmax(auto, 640px); gap: var(--ds-space-4) var(--ds-space-5); }
+.home-col8, .home-col4 { display: contents; }
+.home-col8 > .widget-todo { grid-area: 1 / 1; }
+.home-col8 > .widget-work { grid-area: 2 / 1; }
+.home-col4 > .widget-att { grid-area: 1 / 2; }
+.home-col4 > .widget-cal { grid-area: 2 / 2; }
 .widget-todo { flex: none; display: flex; flex-direction: column; }
 /* 업무 현황 · 개인복무: 브라우저 높이에 맞춰 늘고 줄되, 내용이 겹치지 않는 최소(내용 최소 크기)와 너무 늘어지지 않는 최대(640)를 둔다.
    최소보다 낮은 창에서는 본문(.page)이 스크롤된다. Figma 기준 높이: 업무 현황 516 · 개인복무 534 */
-.widget-work { flex: 1 1 0; min-height: auto; max-height: 640px; display: flex; flex-direction: column; }
+.widget-work { min-height: 0; display: flex; flex-direction: column; }
 .todo-body { flex: 1; display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 0; }
 .todo-rail { display: flex; flex-direction: column; background: var(--ds-bg-surface-subtle); border-bottom-left-radius: var(--ds-radius-card); overflow: hidden; }
 .todo-rail li { flex: 1 1 0; min-height: 0; }
@@ -62,7 +68,7 @@
 .meter { display: flex; align-items: center; gap: var(--ds-space-2); font-size: var(--ds-font-body-s-size); line-height: var(--ds-font-body-s-line); color: var(--ds-text-secondary); }
 .meter b { font-weight: var(--ds-font-body-s-strong-weight); color: var(--ds-text-primary); }
 .meter small { font-size: var(--ds-font-caption-size); line-height: var(--ds-font-caption-line); color: var(--ds-text-tertiary); }
-.widget-cal { flex: 1 1 0; min-height: auto; max-height: 640px; display: flex; flex-direction: column; }
+.widget-cal { min-height: 0; display: flex; flex-direction: column; }
 .widget-cal .card-head, .widget-att .card-head { height: 48px; }
 .cal-body { flex: 1; display: flex; flex-direction: column; gap: var(--ds-space-2); padding: var(--ds-space-3) var(--ds-space-5); min-height: 0; }
 
@@ -126,9 +132,10 @@ body.is-col-resizing { cursor: col-resize; user-select: none; }
 .form .field:first-of-type { margin-top: var(--ds-space-5); }
 .form .control { display: flex; }
 .form .control .input { padding-right: 40px; }
-.hint { display: none; align-items: center; gap: 6px; color: var(--ds-status-warning); font-size: var(--ds-font-caption-size); line-height: var(--ds-font-caption-line); font-weight: var(--ds-font-body-s-strong-weight); }
-.hint.is-on { display: flex; }
-.hint .icon { width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); }
+/* Caps Lock 안내 — role="status" 알림 영역이라 숨기지 않고 항상 둔다. proto.js 가 상태가 바뀔 때만 내용을 채우거나 비운다 (비면 높이 0) */
+.hint { display: flex; align-items: center; gap: 6px; color: var(--ds-status-warning); font-size: var(--ds-font-caption-size); line-height: var(--ds-font-caption-line); font-weight: var(--ds-font-body-s-strong-weight); }
+.hint .icon { flex: none; width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); animation: msg-shake 400ms var(--ds-motion-ease-standard) 1; }
+@media (prefers-reduced-motion: reduce) { .hint .icon { animation: none; } }
 .form .row { display: flex; justify-content: space-between; align-items: center; margin-top: var(--ds-space-4); }
 .form .row .link { font-size: var(--ds-font-body-s-size); font-weight: var(--ds-font-body-s-strong-weight); }
 .form .btn-primary { margin-top: var(--ds-space-4); }
@@ -182,8 +189,7 @@ body.is-col-resizing { cursor: col-resize; user-select: none; }
  * 내용은 그대로 두고 여백 · 간격만 줄여 홈 위젯이 스크롤 없이 들어가게 한다. Figma 기준(1080)은 위 규칙 그대로 */
 @media (max-height: 1000px) {
   .page { padding-top: var(--ds-space-3); gap: var(--ds-space-3); }
-  .home-grid { gap: var(--ds-space-4); }
-  .home-col8, .home-col4 { gap: var(--ds-space-3); }
+  .home-grid { gap: var(--ds-space-3) var(--ds-space-4); }
   .widget-work .card-head-tabs { height: 40px; }
   .widget-work .work-body { padding: var(--ds-space-2) var(--ds-space-4); gap: var(--ds-space-2) var(--ds-space-3); }
   .widget-work .subcard { padding: var(--ds-space-2) var(--ds-space-3); gap: var(--ds-space-1); }

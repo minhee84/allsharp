@@ -1,0 +1,41 @@
+/* 상태 클래스 — var() 만 */
+
+/* 첫 렌더 전에는 전환 효과 끔 (근태 버튼 상태가 깜빡이지 않게) */
+html:not(.is-ready) *, html:not(.is-ready) *::before { transition: none !important; }
+
+/* 근태 버튼 상태 (Figma C2 / 근태 버튼: Primary · Enabled · Recorded · Disabled) */
+.att-btn.is-primary {
+  background: var(--ds-color-primary-700); border-color: var(--ds-color-primary-700); color: var(--ds-color-white);
+  box-shadow: 0 4px 6px var(--ds-color-frost-att-shadow);
+}
+.att-btn.is-primary .icon, .att-btn.is-primary small { color: var(--ds-color-white); }
+.att-btn.is-primary:not(:disabled):hover { background: var(--ds-color-primary-strong); }
+.att-btn.is-recorded { background: var(--ds-color-primary-50); border-color: var(--ds-color-primary-200); cursor: default; }
+.att-btn.is-recorded small { color: var(--ds-color-primary-700); }
+.att-btn.is-disabled { background: var(--ds-color-surface-subtle); border-color: var(--ds-color-border-default); cursor: not-allowed; }
+.att-btn.is-disabled b, .att-btn.is-disabled small, .att-btn.is-disabled .icon { color: var(--ds-color-text-disabled); }
+.att-btn.att-reset { border-style: dashed; background: transparent; }
+.att-btn.att-reset .icon { width: 16px; height: 16px; color: var(--ds-color-text-secondary-alt); }
+.att-btn.att-reset small { color: var(--ds-color-text-secondary-alt); }
+.att-chip-btn[hidden] { display: none; }
+
+/* LNB 접기 */
+.shell.is-lnb-collapsed { grid-template-columns: var(--ds-size-lnb-collapsed) 1fr; }
+.is-lnb-collapsed .lnb-text, .is-lnb-collapsed .lnb-label, .is-lnb-collapsed .workplace-name, .is-lnb-collapsed .workplace .icon { display: none; }
+/* 접힌 LNB(72px)에서는 BI 를 자르지 않고 비율 그대로 줄여 가운데 둔다 (59.829×28 → 48×22.46) */
+.is-lnb-collapsed .lnb-logo { left: 12px; top: 29px; width: 48px; height: 22.46px; }
+.is-lnb-collapsed .workplace { width: 46px; left: 13px; padding-left: 8px; }
+.is-lnb-collapsed .lnb-list { width: 46px; left: 13px; }
+.is-lnb-collapsed .lnb-foot { width: 46px; left: 13px; }
+.is-lnb-collapsed .lnb-foot::before { left: 0; width: 46px; }
+.is-lnb-collapsed .lnb-collapse { width: 46px; padding-left: 13px; }
+.is-lnb-collapsed .ai-btn { left: 18px; width: 40px; padding: 5px; }
+.is-lnb-collapsed .lnb-collapse .icon { transform: scaleX(-1); }
+
+/* 위젯 숨김 */
+[data-widget][hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+  .kpi:hover, .stage:hover, .kpi:hover .kpi-icon, .stage:hover .stage-ico { transform: none; }
+}

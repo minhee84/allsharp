@@ -57,7 +57,7 @@
     <div class="search-actions">
     <button type="button" class="btn btn-link btn-detail" data-ds="button" data-ds-variant="link" data-toggle="detail" aria-expanded="false" aria-controls="detailRow"><i data-lucide="sliders-horizontal"></i>상세 조건 <span class="count-badge">2</span><i data-lucide="chevron-down" class="chev"></i></button>
     <button type="button" class="btn btn-ghost" data-ds="button" data-ds-variant="ghost" data-ds-icon="rotate-ccw" id="resetBtn"><i data-lucide="rotate-ccw"></i>초기화</button>
-    <button type="submit" class="btn btn-primary" data-ds="button" data-ds-variant="primary" data-ds-icon="search" data-action="query" id="queryBtn" data-ix="hr-status-3"><i data-lucide="search"></i><span class="btn-label">조회</span><span class="stale-badge" id="queryStale" aria-hidden="true">조회 필요</span></button>
+    <button type="submit" class="btn btn-secondary" data-ds="button" data-ds-variant="secondary" data-ds-icon="search" data-action="query" id="queryBtn" data-ix="hr-status-3"><i data-lucide="search"></i><span class="btn-label">조회</span><span class="stale-badge" id="queryStale" aria-hidden="true">조회 필요</span></button>
     </div>
   </form>
   <div class="search-detail" id="detailRow" hidden data-ix="hr-status-2">
@@ -115,7 +115,7 @@
       <thead><tr id="gridHead"></tr></thead>
       <tbody id="gridBody"></tbody>
     </table>
-    <div class="grid-loading" id="gridLoading" hidden><div class="loading-card" data-ds="loadingOverlay"><i data-lucide="loader-circle" class="spin"></i><span>조회 중입니다…</span></div></div>
+    <div class="grid-loading" id="gridLoading" hidden><div class="loading-card" data-ds="loadingOverlay" role="status" aria-live="polite"><span class="spinner" aria-hidden="true"></span><span>조회 중입니다…</span></div></div>
   </div>
   <footer class="grid-foot">
     <span id="rangeText">1–50 / 266건</span>

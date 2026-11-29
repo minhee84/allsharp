@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ko" data-dhx-theme="trust-blue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALL# 2.0 · 2안 홈 대시보드</title>
+<!-- 원본: Figma ALL# 2.0 · 시안 2안 (상용 ERP) · `2안 · 01 홈 · A. Trust Blue` (k8WVQaV1Ue7y1OpjWugkNM 4312:3828) -->
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/svg.css">
+<link rel="stylesheet" href="assets/components.css">
+<link rel="stylesheet" href="proto.css">
+</head>
+<body>
+<div class="shell" id="shell">
+
+  <!-- ───────── 고정 내비게이션 (LNB) ───────── -->
+  <aside class="lnb" data-ds="lnb" aria-label="업무 메뉴">
+    <a class="lnb-logo" href="home.html" aria-label="ALL# 홈"><span class="art a-logo logo-mark"></span></a>
+
+    <button class="workplace" type="button" data-ds="workplaceSelect" data-ix="home-workplace" aria-haspopup="listbox">
+      <span class="bldg" aria-hidden="true">
+        <span class="bldg-back"></span><span class="bldg-win w1"></span><span class="bldg-win w2"></span>
+        <span class="bldg-front"></span><span class="bldg-fwin f1"></span><span class="bldg-fwin f2"></span>
+      </span>
+      <span class="workplace-name">충남도립대학교</span>
+      <i class="icon i-chevron-down" aria-hidden="true"></i>
+    </button>
+
+    <p class="lnb-label">업무 메뉴</p>
+    <nav class="lnb-list">
+      <a class="lnb-item is-active" href="home.html" data-ds="lnbItem" aria-current="page"><span class="ico28"><span class="art a-m-home-back ins-home"></span><span class="glass g-m-home ins-home"></span><span class="art a-m-home-front ins-home"></span></span><span class="lnb-text">홈</span></a>
+      <a class="lnb-item" href="#" data-ds="lnbItem" data-todo="인사관리"><span class="ico28"><span class="art a-m-hr-back ins-hr"></span><span class="glass g-m-hr ins-hr"></span><span class="art a-m-hr-front ins-hr"></span></span><span class="lnb-text">인사관리</span></a>
+      <a class="lnb-item" href="#" data-ds="lnbItem" data-todo="급여관리"><span class="ico28"><span class="art a-m-pay-back ins-pay"></span><span class="glass g-m-pay ins-pay"></span><span class="art a-m-pay-front ins-pay"></span></span><span class="lnb-text">급여관리</span></a>
+      <a class="lnb-item" href="#" data-ds="lnbItem" data-todo="복무관리"><span class="ico28"><span class="art a-m-duty-back ins-duty"></span><span class="glass g-m-duty ins-duty"></span><span class="art a-m-duty-front ins-duty"></span></span><span class="lnb-text">복무관리</span></a>
+      <a class="lnb-item" href="#" data-ds="lnbItem" data-todo="교육관리"><span class="ico28"><span class="art a-m-edu-back ins-edu"></span><span class="glass g-m-edu ins-edu"></span><span class="art a-m-edu-front ins-edu"></span></span><span class="lnb-text">교육관리</span></a>
+      <a class="lnb-item" href="#" data-ds="lnbItem" data-todo="평가관리"><span class="ico28"><span class="art a-m-eval-back ins-eval"></span><span class="glass g-m-eval ins-eval"></span><span class="art a-m-eval-front ins-eval"></span></span><span class="lnb-text">평가관리</span></a>
+      <a class="lnb-item" href="#" data-ds="lnbItem" data-todo="예산관리"><span class="ico28"><span class="art a-m-budget-back ins-budget"></span><span class="glass g-m-budget ins-budget"></span><span class="art a-m-budget-front ins-budget"></span></span><span class="lnb-text">예산관리</span></a>
+      <a class="lnb-item" href="#" data-ds="lnbItem" data-todo="회계관리"><span class="ico28"><span class="art a-m-acct-back ins-acct"></span><span class="glass g-m-acct ins-acct"></span><span class="art a-m-acct-front ins-acct"></span></span><span class="lnb-text">회계관리</span></a>
+      <a class="lnb-item" href="#" data-ds="lnbItem" data-todo="계약관리"><span class="ico28"><span class="art a-m-contract-back ins-contract"></span><span class="glass g-m-contract ins-contract"></span><span class="art a-m-contract-front ins-contract"></span></span><span class="lnb-text">계약관리</span></a>
+      <a class="lnb-item" href="#" data-ds="lnbItem" data-todo="자산관리"><span class="ico28"><span class="art a-m-asset-back ins-asset"></span><span class="glass g-m-asset ins-asset"></span><span class="art a-m-asset-front ins-asset"></span></span><span class="lnb-text">자산관리</span></a>
+      <a class="lnb-item" href="#" data-ds="lnbItem" data-todo="전자결재"><span class="ico28"><span class="art a-m-approval-back ins-approval"></span><span class="glass g-m-approval ins-approval"></span><span class="art a-m-approval-front ins-approval"></span></span><span class="lnb-text">전자결재</span></a>
+      <a class="lnb-item" href="#" data-ds="lnbItem" data-todo="시스템관리"><span class="ico28"><span class="art a-m-system-back ins-system"></span><span class="glass g-m-system ins-system"></span><span class="art a-m-system-front ins-system"></span></span><span class="lnb-text">시스템관리</span></a>
+    </nav>
+
+    <!-- C2 / ALL#_i 버튼 (Figma 4133:560) — AI 도우미 호출, 단축키 Alt+I -->
+    <button class="ai-btn" type="button" id="aiBtn" data-ds="aiButton" data-ix="home-5" aria-keyshortcuts="Alt+I" aria-label="ALL#_i 물어보기 (Alt+I)">
+      <span class="ai-orb" aria-hidden="true"><i class="icon i-sparkles" aria-hidden="true"></i></span>
+      <span class="lnb-text ai-label">ALL#_i 물어보기</span>
+      <kbd class="lnb-text ai-kbd">Alt+I</kbd>
+    </button>
+
+    <div class="lnb-foot">
+      <button class="lnb-collapse" type="button" id="lnbCollapse" data-ix="home-lnb-collapse" aria-expanded="true">
+        <i class="icon i-collapse" aria-hidden="true"></i><span class="lnb-text" id="lnbCollapseText">메뉴 접기</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ───────── 고정 헤더 (GNB) ───────── -->
+  <header class="gnb" data-ds="gnb">
+    <div class="att-chip" data-ds="attendanceChip">
+      <span class="status-badge" data-ds="statusBadge" id="gnbBadge"><span class="status-dot"></span><span id="gnbBadgeText">근무 중</span></span>
+      <span class="att-chip-label">출근</span>
+      <span class="att-chip-time" id="gnbInTime">08:52</span>
+      <button class="att-chip-btn" type="button" id="gnbAttBtn" data-ix="home-gnb-attendance"><i class="icon i-logout-sm" aria-hidden="true"></i><span id="gnbAttBtnText">퇴근</span></button>
+    </div>
+
+    <div class="session" title="자동 로그아웃까지 남은 시간">
+      <i class="icon i-clock" aria-hidden="true"></i><span class="session-label">세션</span><span class="session-time" id="sessionTime">59:40</span>
+    </div>
+
+    <button class="mode-btn" type="button" aria-label="다크 모드로 전환" data-todo="다크 모드"><i class="icon i-moon-hdr" aria-hidden="true"></i></button>
+
+    <!-- 메뉴 검색 (1안 확정 A안과 통일 · GNB 인라인 콤보박스 · WAI-ARIA APG Combobox) — 모달·dim 없음 -->
+    <div class="gsearch" role="search" data-ds="field" data-ix="home-4">
+      <label class="sr-only" for="gsearch">메뉴·기능·직원 검색</label>
+      <i class="icon i-search" aria-hidden="true"></i>
+      <input type="text" id="gsearch" role="combobox" aria-expanded="false" aria-controls="gsearchList" aria-autocomplete="list" aria-keyshortcuts="Control+K" autocomplete="off" spellcheck="false" placeholder="메뉴·기능·직원 검색" data-ix="home-search">
+      <button type="button" class="gsearch-clear" aria-label="검색어 지우기" hidden><i class="icon i-circle-x" aria-hidden="true"></i></button>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+      <div class="gsearch-pop" id="gsearchPop" hidden>
+        <p class="gsearch-meta" id="gsearchMeta" aria-live="polite"></p>
+        <div class="gsearch-head" id="gsearchHead" hidden><span>최근 검색어</span><button type="button" id="gsearchRecentClear">모두 지우기</button></div>
+        <ul class="gsearch-list" id="gsearchList" role="listbox" aria-label="메뉴 검색 결과"></ul>
+        <p class="gsearch-hint" aria-hidden="true">↑↓ 이동 · Enter 열기 · Esc 닫기</p>
+      </div>
+    </div>
+
+    <div class="gnb-icons">
+      <button class="gnb-ico" type="button" aria-label="즐겨찾기" data-todo="즐겨찾기"><i class="icon i-star" aria-hidden="true"></i></button>
+      <button class="gnb-ico" type="button" aria-label="알림" data-todo="알림"><i class="icon i-bell" aria-hidden="true"></i></button>
+      <button class="gnb-ico" type="button" aria-label="매뉴얼" data-todo="매뉴얼"><i class="icon i-book-open" aria-hidden="true"></i></button>
+      <button class="gnb-ico" type="button" aria-label="지원요청" data-todo="지원요청"><i class="icon i-headphones" aria-hidden="true"></i></button>
+      <button class="gnb-ico" type="button" aria-label="도움말" data-todo="도움말"><i class="icon i-circle-help" aria-hidden="true"></i></button>
+    </div>
+
+    <span class="gnb-divider" aria-hidden="true"></span>
+
+    <button class="profile" type="button" data-todo="내 정보">
+      <span class="profile-avatar art a-profile"><span>관</span></span>
+      <span class="profile-meta"><b>관리자3</b><small>사업기획팀</small></span>
+      <i class="icon i-chevron-down" aria-hidden="true"></i>
+    </button>
+
+    <button class="gnb-ico power" type="button" aria-label="로그아웃" data-todo="로그아웃"><i class="icon i-power" aria-hidden="true"></i></button>
+  </header>
+
+  <!-- ───────── 업무 대시보드 ───────── -->
+  <main class="main" id="main">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <i class="icon i-bc-house" aria-hidden="true"></i><i class="icon i-bc-chevron" aria-hidden="true"></i>
+      <span>워크스페이스</span><i class="icon i-bc-chevron" aria-hidden="true"></i><span class="current">홈</span>
+    </nav>
+
+    <div class="title-row" data-ds="titleBar">
+      <h1 class="page-title">대시보드</h1>
+      <p class="page-date">2026년 11월 17일 화요일&nbsp;&nbsp;·&nbsp;&nbsp;09:00 기준</p>
+      <button class="widget-btn" type="button" id="widgetBtn" data-ds="button" data-ds-icon="settings-2" data-ix="home-widget-manage" aria-haspopup="dialog">
+        <i class="icon i-settings" aria-hidden="true"></i>위젯 관리
+      </button>
+    </div>
+
+    <!-- 1행: 근태 + KPI 4 -->
+    <section class="row row-top" aria-label="요약">
+      <article class="att-card" data-ds="attendanceCard" data-widget="attendance" aria-label="근태 · 출퇴근 기록">
+        <div class="att-summary">
+          <span class="att-frost"><span class="art a-att-frost-back ins-att"></span><span class="glass g-att-frost ins-att"></span><span class="art a-att-frost-front ins-att"></span></span>
+          <div class="att-info">
+            <div class="att-status"><span class="att-title">근태</span><span class="badge" data-ds="statusBadge" id="attBadge">근무중</span></div>
+            <p class="att-time" id="attTime">08:52:00</p>
+            <p class="att-caption" id="attCaption">출근 시각</p>
+          </div>
+        </div>
+        <div class="att-actions" role="group" aria-label="근태 기록" data-ix="home-1">
+          <button class="att-btn" type="button" data-ds="attendanceButton" data-act="in" data-ix="home-att-in"><i class="icon i-att-in" aria-hidden="true"></i><b>출근</b><small data-time>08:52:00</small></button>
+          <button class="att-btn" type="button" data-ds="attendanceButton" data-act="out" data-ix="home-att-out"><i class="icon i-att-out" aria-hidden="true"></i><b>퇴근</b><small data-time>--:--:--</small></button>
+          <button class="att-btn" type="button" data-ds="attendanceButton" data-act="next" data-ix="home-att-next"><i class="icon i-att-moon" aria-hidden="true"></i><b>익일퇴근</b><small data-time>--:--:--</small></button>
+          <button class="att-btn" type="button" data-ds="attendanceButton" data-act="away" data-ix="home-att-away"><i class="icon i-att-away" aria-hidden="true"></i><b>외출</b><small data-time>--:--:--</small></button>
+          <button class="att-btn" type="button" data-ds="attendanceButton" data-act="back" data-ix="home-att-back"><i class="icon i-att-back" aria-hidden="true"></i><b>복귀</b><small data-time>--:--:--</small></button>
+          <button class="att-btn att-reset" type="button" data-ds="attendanceButton" data-ds-variant="reset" data-act="reset" data-ix="home-att-reset" aria-label="근태 기록 초기화"><i class="icon i-att-reset" aria-hidden="true"></i><small>초기화</small></button>
+        </div>
+      </article>
+
+      <a class="kpi kpi-blue" href="#" data-ds="kpiCard" data-ds-variant="blue" data-widget="kpi-approval" data-todo="전자결재 · 결재대기" data-ix="home-2">
+        <span class="kpi-band"></span><span class="kpi-edge"></span>
+        <span class="kpi-title">결재대기</span>
+        <span class="kpi-value"><b class="kpi-num is-brand">96</b><small>건</small></span>
+        <span class="kpi-divider"></span>
+        <span class="kpi-foot"><span>요청 23</span><b class="is-danger">반려 5</b></span>
+        <span class="kpi-icon fi-approval" aria-hidden="true">
+          <span class="art a-ap-shadow ap-shadow"></span>
+          <span class="ap-back"></span><span class="ap-core"></span>
+          <span class="ap-glass">
+            <span class="ap-mark"></span><span class="ap-l1"></span><span class="ap-l2"></span><span class="ap-l3"></span><span class="ap-l4"></span>
+            <span class="ap-signbox"><span class="ap-baseline"></span><span class="art a-ap-sign ap-sign"></span></span>
+            <span class="sheen"></span>
+          </span>
+          <span class="ap-pen"><span class="art a-ap-pen"></span></span>
+          <span class="ap-sparkle"><span class="art a-ap-sparkle"></span></span>
+        </span>
+      </a>
+
+      <a class="kpi kpi-blue" href="#" data-ds="kpiCard" data-ds-variant="blue" data-widget="kpi-expense" data-todo="지출진행 대기" data-ix="home-2">
+        <span class="kpi-band"></span><span class="kpi-edge"></span>
+        <span class="kpi-title">지출진행 대기</span>
+        <span class="kpi-value"><b class="kpi-num">59</b><small>건</small></span>
+        <span class="kpi-divider"></span>
+        <span class="kpi-foot"><span>결의 단계 최다</span><b>20건</b></span>
+        <span class="kpi-icon fi-wallet" aria-hidden="true">
+          <span class="art a-wl-shadow wl-shadow"></span>
+          <span class="wl-cardwrap"><span class="wl-card"><span class="wl-bar"></span><span class="wl-chip"></span></span></span>
+          <span class="art a-wl-core wl-core"></span>
+          <span class="wl-glass"><span class="art a-wl-glass-back ins-wl-glass"></span><span class="glass g-wl-glass ins-wl-glass"></span><span class="art a-wl-glass-front ins-wl-glass"></span></span>
+          <span class="art a-wl-won wl-won"></span>
+          <span class="wl-badge"><span class="art a-wl-clock wl-hands"></span></span>
+        </span>
+      </a>
+
+      <a class="kpi kpi-orange" href="#" data-ds="kpiCard" data-ds-variant="orange" data-widget="kpi-leave" data-todo="복무관리 · 연차" data-ix="home-2">
+        <span class="kpi-band"></span><span class="kpi-edge"></span>
+        <span class="kpi-title">잔여 연차</span>
+        <span class="kpi-value"><b class="kpi-num">9.5</b><small>일</small></span>
+        <span class="kpi-divider"></span>
+        <span class="kpi-foot"><span>진행중 신청</span><b>1건</b></span>
+        <span class="kpi-icon fi-single" aria-hidden="true"><span class="art a-kpi-leave-back ins-leave"></span><span class="glass g-kpi-leave ins-leave"></span><span class="art a-kpi-leave-front ins-leave"></span></span>
+      </a>
+
+      <a class="kpi kpi-lilac" href="#" data-ds="kpiCard" data-ds-variant="lilac" data-widget="kpi-edu" data-todo="교육관리 · 교육 달성률" data-ix="home-2">
+        <span class="kpi-band"></span><span class="kpi-edge"></span>
+        <span class="kpi-title">교육 달성률</span>
+        <span class="kpi-value"><b class="kpi-num">80</b><small>%</small></span>
+        <span class="kpi-divider"></span>
+        <span class="kpi-progress" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="교육 달성률 80%"><span class="kpi-progress-fill"></span></span>
+        <span class="kpi-icon fi-single" aria-hidden="true"><span class="art a-kpi-edu-back ins-edu-kpi"></span><span class="glass g-kpi-edu ins-edu-kpi"></span><span class="art a-kpi-edu-front ins-edu-kpi"></span></span>
+      </a>
+    </section>
+
+    <!-- 주제 탭 -->
+    <div class="topic-bar" data-ds="topicTabs">
+      <div class="tablist" role="tablist" aria-label="주제">
+        <button class="tab" role="tab" type="button" id="tab-my" aria-controls="panel-my" aria-selected="false" data-ix="home-tab-my">나의 업무 <small>결재·근태</small></button>
+        <button class="tab" role="tab" type="button" id="tab-apply" aria-controls="panel-apply" aria-selected="false" data-ix="home-tab-apply">나의 신청·복무</button>
+        <button class="tab" role="tab" type="button" id="tab-hr" aria-controls="panel-hr" aria-selected="false" data-ix="home-tab-hr">인사·조직</button>
+        <button class="tab" role="tab" type="button" id="tab-fin" aria-controls="panel-fin" aria-selected="true" data-ix="home-tab-fin">재무회계</button>
+      </div>
+      <span class="topic-spacer"></span>
+      <div class="fy" id="fyTools">
+        <label class="fy-label" for="fySelect">회계연도</label>
+        <span class="select" data-ds="field" data-ds-label="회계연도">
+          <select id="fySelect" data-ix="home-fy"><option>2026</option><option>2025</option></select>
+        </span>
+        <span class="fy-unit">단위: 천원 · 11.17 기준</span>
+      </div>
+    </div>
+
+    <!-- 재무회계 탭 -->
+    <div class="tabpanel" role="tabpanel" id="panel-fin" aria-labelledby="tab-fin">
+      <div class="row row-mid">
+        <section class="widget w-stage" data-ds="widget" data-widget="stage" id="stageWidget" data-ix="home-3" tabindex="0" aria-labelledby="h-stage" aria-describedby="stageRefreshHint">
+          <header class="widget-head"><h2 id="h-stage">지출진행 대기현황</h2><span class="widget-meta">총 <span id="stageTotal">59</span>건</span></header>
+          <p class="sr-only" id="stageRefreshHint">위젯을 두 번 누르거나 R 키를 누르면 데이터를 갱신합니다</p>
+          <div class="stages">
+            <a class="stage" href="#" data-ds="stageTile" data-todo="지출품의" data-ix="home-stage-1">
+              <span class="stage-ico"><span class="art a-st-draft-back ins-st-draft"></span><span class="glass g-st-draft ins-st-draft"></span><span class="art a-st-draft-front ins-st-draft"></span></span>
+              <span class="stage-gap"></span>
+              <span class="stage-label">지출품의</span>
+              <span class="stage-value"><b>12</b><small>건</small></span>
+              <span class="stage-share">20%</span>
+            </a>
+            <span class="connector" aria-hidden="true"><span class="art a-connector"></span></span>
+            <a class="stage" href="#" data-ds="stageTile" data-todo="원인행위" data-ix="home-stage-2">
+              <span class="stage-ico"><span class="art a-st-cause-back ins-st-cause"></span><span class="glass g-st-cause ins-st-cause"></span><span class="art a-st-cause-front ins-st-cause"></span></span>
+              <span class="stage-gap"></span>
+              <span class="stage-label">원인행위</span>
+              <span class="stage-value"><b>17</b><small>건</small></span>
+              <span class="stage-share">29%</span>
+            </a>
+            <span class="connector" aria-hidden="true"><span class="art a-connector"></span></span>
+            <a class="stage" href="#" data-ds="stageTile" data-todo="지출결의" data-ix="home-stage-3">
+              <span class="delay-chip"><i class="icon i-alert" aria-hidden="true"></i>지연 3건</span>
+              <span class="stage-ico"><span class="art a-st-resol-back ins-st-resol"></span><span class="glass g-st-resol ins-st-resol"></span><span class="art a-st-resol-front ins-st-resol"></span></span>
+              <span class="stage-gap"></span>
+              <span class="stage-label">지출결의</span>
+              <span class="stage-value"><b>20</b><small>건</small></span>
+              <span class="stage-share">34%</span>
+            </a>
+            <span class="connector" aria-hidden="true"><span class="art a-connector"></span></span>
+            <a class="stage" href="#" data-ds="stageTile" data-todo="지급명령" data-ix="home-stage-4">
+              <span class="stage-ico pay" aria-hidden="true">
+                <span class="pay-shadow"><span class="art a-pay-shadow"></span></span>
+                <span class="pay-coin"><span class="art a-pay-coin"></span></span>
+                <span class="pay-card"><span class="pay-arrow"><span class="art a-pay-arrow"></span></span></span>
+                <span class="pay-sparkle"><span class="art a-pay-sparkle"></span></span>
+              </span>
+              <span class="stage-gap"></span>
+              <span class="stage-label">지급명령</span>
+              <span class="stage-value"><b>10</b><small>건</small></span>
+              <span class="stage-share">17%</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="widget w-budget" data-ds="widget" data-widget="budget" aria-labelledby="h-budget">
+          <header class="widget-head"><h2 id="h-budget">예산대비 지출 (비목별)</h2><span class="elapsed"><span class="elapsed-bar"></span>경과율 88%</span></header>
+          <div class="budget-body">
+            <div class="donut" id="donut" aria-hidden="true">
+              <span class="art a-dn-base dn-base"></span>
+              <span class="dn-ring">
+                <span class="art a-dn-labor dn-seg seg-labor" data-seg="labor"></span>
+                <span class="art a-dn-ops dn-seg seg-ops" data-seg="ops"></span>
+                <span class="art a-dn-biz dn-seg seg-biz" data-seg="biz"></span>
+                <span class="art a-dn-travel dn-seg seg-travel" data-seg="travel"></span>
+                <span class="art a-dn-rim dn-rim"></span>
+              </span>
+              <span class="dn-medal"><span class="art a-dn-medal"></span></span>
+              <span class="dn-value" id="dnValue">62.9%</span>
+              <span class="dn-caption" id="dnCaption">전체 집행률</span>
+            </div>
+            <table class="budget-table" data-ds="dataTable">
+              <thead><tr><th scope="col">비목</th><th scope="col">집행액 / 예산현액</th><th scope="col">집행률</th></tr></thead>
+              <tbody>
+                <tr data-seg="labor" tabindex="0"><th scope="row"><span class="art a-dot-labor dot"></span>인건비</th><td>410,200 / 520,000</td><td>78.9%</td></tr>
+                <tr data-seg="ops" tabindex="0"><th scope="row"><span class="art a-dot-ops dot"></span>운영비</th><td>214,600 / 380,000</td><td>56.5%</td></tr>
+                <tr data-seg="biz" tabindex="0"><th scope="row"><span class="art a-dot-biz dot"></span>사업비</th><td>141,800 / 300,000</td><td>47.3%</td></tr>
+                <tr data-seg="travel" tabindex="0"><th scope="row"><span class="art a-dot-travel dot"></span>여비</th><td>19,800 / 50,000</td><td>39.6%</td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row"><span class="dot"></span>전체</th><td>786,400 / 1,250,000</td><td>62.9%</td></tr></tfoot>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <div class="row row-bottom">
+        <section class="widget w-monthly" data-ds="widget" data-widget="monthly" aria-labelledby="h-monthly">
+          <header class="widget-head">
+            <h2 id="h-monthly">월별 지출현황 (전년 동월 비교)</h2>
+            <span class="legend"><span><i class="lg-sq lg-2026"></i>2026</span><span><i class="lg-sq lg-2025"></i>2025</span></span>
+          </header>
+          <div class="bars" id="bars" role="img" aria-label="1월부터 12월까지 2026년과 2025년 월별 지출 비교 막대 그래프">
+            <span class="guide g1"></span><span class="guide g2"></span><span class="guide g3"></span><span class="guide g4"></span><span class="baseline"></span>
+            <!-- 막대 높이(px)는 Figma 값. 그룹마다 2025(왼쪽) · 2026(오른쪽) -->
+            <div class="bar-group" data-m="1월" data-a="69.252" data-b="73.602"><span class="bar y25"></span><span class="bar y26"></span></div>
+            <div class="bar-group" data-m="2월" data-a="89.088" data-b="101.094"><span class="bar y25"></span><span class="bar y26"></span></div>
+            <div class="bar-group" data-m="3월" data-a="119.886" data-b="124.932"><span class="bar y25"></span><span class="bar y26"></span></div>
+            <div class="bar-group" data-m="4월" data-a="121.974" data-b="115.536"><span class="bar y25"></span><span class="bar y26"></span></div>
+            <div class="bar-group" data-m="5월" data-a="125.976" data-b="139.548"><span class="bar y25"></span><span class="bar y26"></span></div>
+            <div class="bar-group" data-m="6월" data-a="122.322" data-b="132.066"><span class="bar y25"></span><span class="bar y26"></span></div>
+            <div class="bar-group" data-m="7월" data-a="116.232" data-b="120.582"><span class="bar y25"></span><span class="bar y26"></span></div>
+            <div class="bar-group" data-m="8월" data-a="139.374" data-b="154.338"><span class="bar y25"></span><span class="bar y26"></span></div>
+            <div class="bar-group" data-m="9월" data-a="148.596" data-b="160.254"><span class="bar y25"></span><span class="bar y26"></span></div>
+            <div class="bar-group" data-m="10월" data-a="143.202" data-b="148.944"><span class="bar y25"></span><span class="bar y26"></span></div>
+            <div class="bar-group" data-m="11월" data-a="129.804" data-b="97.44" data-pending="1"><span class="bar y25"></span><span class="bar y26 is-pending"></span></div>
+            <div class="bar-group" data-m="12월" data-a="170.52"><span class="bar y25"></span></div>
+            <div class="chart-tip" id="barTip" hidden></div>
+          </div>
+          <div class="bar-labels" aria-hidden="true"><span>1월</span><span>2월</span><span>3월</span><span>4월</span><span>5월</span><span>6월</span><span>7월</span><span>8월</span><span>9월</span><span>10월</span><span>11월</span><span>12월</span></div>
+        </section>
+
+        <section class="widget w-cash" data-ds="widget" data-widget="cash" aria-labelledby="h-cash">
+          <header class="widget-head">
+            <h2 id="h-cash">세입세출외 현금 수입/지출 누계</h2>
+            <span class="legend"><span><i class="lg-line lg-income"></i>수입</span><span><i class="lg-line lg-expense"></i>지출</span><span><i class="lg-sq lg-balance"></i>잔액</span></span>
+          </header>
+          <p class="cash-sum"><span>수입 <b>1,045,000</b></span><span>지출 <b>786,400</b></span><span class="is-brand">잔액 <b>258,600</b></span></p>
+          <div class="cash-chart" role="img" aria-label="1월부터 11월까지 수입 누계와 지출 누계 꺾은선, 잔액 면적 그래프. 11월 기준 수입 1,045,000, 지출 786,400, 잔액 258,600 천원">
+            <span class="guide g1"></span><span class="guide g2"></span><span class="guide g3"></span><span class="guide g4"></span><span class="baseline"></span>
+            <span class="art a-cash-area"></span>
+            <span class="art a-cash-expense cash-line is-expense"></span>
+            <span class="art a-cash-income cash-line is-income"></span>
+            <span class="cash-dot is-expense"></span><span class="cash-dot is-income"></span>
+          </div>
+          <div class="cash-labels" aria-hidden="true"><span>1월</span><span>2월</span><span>3월</span><span>4월</span><span>5월</span><span>6월</span><span>7월</span><span>8월</span><span>9월</span><span>10월</span><span>11월</span></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- 나머지 탭: 2안 Figma 에 아직 화면이 없다 -->
+    <div class="tabpanel" role="tabpanel" id="panel-my" aria-labelledby="tab-my" hidden><div class="empty-panel" data-ds="emptyState">‘나의 업무’ 탭 위젯은 2안 Figma 에 아직 없습니다.</div></div>
+    <div class="tabpanel" role="tabpanel" id="panel-apply" aria-labelledby="tab-apply" hidden><div class="empty-panel" data-ds="emptyState">‘나의 신청·복무’ 탭 위젯은 2안 Figma 에 아직 없습니다.</div></div>
+    <div class="tabpanel" role="tabpanel" id="panel-hr" aria-labelledby="tab-hr" hidden><div class="empty-panel" data-ds="emptyState">‘인사·조직’ 탭 위젯은 2안 Figma 에 아직 없습니다.</div></div>
+  </main>
+</div>
+
+<!-- 위젯 관리 패널 (2안 · 위젯 개인화) -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="panel" id="widgetPanel" data-ds="sidePanel" role="dialog" aria-modal="true" aria-labelledby="wpTitle" hidden>
+  <header class="panel-head"><h2 id="wpTitle">위젯 관리</h2><button class="gnb-ico" type="button" id="wpClose" aria-label="닫기"><i class="icon i-bc-chevron" aria-hidden="true"></i></button></header>
+  <ul class="wp-list" id="wpList">
+    <li><label><input type="checkbox" value="attendance" checked> 근태 · 출퇴근 기록</label></li>
+    <li><label><input type="checkbox" value="kpi-approval" checked> 결재대기</label></li>
+    <li><label><input type="checkbox" value="kpi-expense" checked> 지출진행 대기</label></li>
+    <li><label><input type="checkbox" value="kpi-leave" checked> 잔여 연차</label></li>
+    <li><label><input type="checkbox" value="kpi-edu" checked> 교육 달성률</label></li>
+    <li><label><input type="checkbox" value="stage" checked> 지출진행 대기현황</label></li>
+    <li><label><input type="checkbox" value="budget" checked> 예산대비 지출 (비목별)</label></li>
+    <li><label><input type="checkbox" value="monthly" checked> 월별 지출현황 (전년 동월 비교)</label></li>
+    <li><label><input type="checkbox" value="cash" checked> 세입세출외 현금 수입/지출 누계</label></li>
+  </ul>
+  <footer class="panel-foot">
+    <button class="btn" type="button" data-ds="button" data-ds-variant="ghost" id="wpReset">초기화</button>
+    <span class="topic-spacer"></span>
+    <button class="btn" type="button" data-ds="button" data-ds-variant="secondary" id="wpCancel">취소</button>
+    <button class="btn" type="button" data-ds="button" data-ds-variant="primary" id="wpApply">적용</button>
+  </footer>
+</aside>
+
+<!-- 근태 기록 초기화 확인 (1안과 같은 흐름) -->
+<div class="scrim" id="confirmScrim" hidden></div>
+<div class="confirm" id="attConfirm" data-ds="confirmDialog" role="alertdialog" aria-modal="true" aria-labelledby="acTitle" aria-describedby="acDesc" hidden>
+  <h2 id="acTitle">근태 기록 초기화</h2>
+  <p id="acDesc">오늘 기록한 출근·퇴근·외출 시각을 모두 지웁니다. 계속할까요?</p>
+  <div class="confirm-foot">
+    <button class="btn" type="button" data-ds="button" data-ds-variant="secondary" id="acCancel">취소</button>
+    <button class="btn" type="button" data-ds="button" data-ds-variant="primary" id="acOk">초기화</button>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="assets/search-index.js"></script>
+<script src="proto.js"></script>
+</body>
+</html>

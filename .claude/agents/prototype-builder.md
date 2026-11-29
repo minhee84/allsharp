@@ -20,6 +20,7 @@ model: opus
 - 시안 파일을 고치지 않는다. 프로토타입은 별도 폴더에 만든다.
 - 인터랙션은 `design/00-spec/screens.json` 의 `interactions` 와 `concept-matrix.json` 의 모션 성격을 따른다. 없는 동작을 지어내지 않는다.
 - 모션 시간은 토큰(`--ds-motion-duration-*`, `--ds-motion-ease-standard`)만 쓰고 `prefers-reduced-motion` 에서 색·텍스트 피드백만 남긴다.
+- **웹표준 · 웹접근성은 `docs/a11y.md` 를 따른다** (KWCAG 2.2 · WCAG 2.2 AA). 폼은 §3 패턴 그대로: 메시지 자리는 비워 두고 JS 가 채움 · `aria-describedby` · `aria-invalid` · 제출 시 검사 + 첫 오류로 포커스 · 상태 안내는 항상 있는 `role="status"` 자리.
 - **프로토타입은 디자인시스템·스타일가이드(스토리북)의 원재료다.** 토큰과 컴포넌트를 아래 "디자인시스템 준비" 규칙대로 나눠 둬서,
   다음 단계가 화면을 다시 분해하지 않고 `ds/` 만 읽어 문서를 만들 수 있게 한다.
   근거: allsharp-v2 디자인시스템 자동화 워크플로우 (https://claude.ai/artifact/XDaZ2gx6rGQEMFiRGMXaZd) — 토큰 `--ds-*`, base + theme 세트,
@@ -165,6 +166,13 @@ npm run check:prototype -- --only {x}
 `file://` 로 열었을 때 외부 요청과 로드 실패가 0건인지.
 **디자인시스템 준비**도 확인한다: `ds/tokens.json` ↔ `assets/tokens.css` 이름 일치, 쓰인 `var(--…)` 가 전부 tokens.css 에 정의,
 tokens.css 밖 색 리터럴 · `style=""` 0건, `data-ds` 이름 ↔ components.json 일치, `usedIn` 개수 일치. 실패 항목을 고친 뒤 보고한다.
+탐색 시안 하위 폴더(로그인 비주얼 · 케이스 비교 등)는 `manifest.json` 의 `explore` 에 적는다 (빌드 스크립트가 쓴다). 폴더째 공유에 포함되므로
+독립 실행 검사는 받고, 디자인시스템 원재료가 아니므로 토큰 · 색 리터럴 · 인라인 style · 글꼴 검사는 받지 않는다.
+폴더 밖으로 가는 링크(상위 시안 선택 등)는 저장소 안에서 열었을 때만 JS 로 만들어 공유본에 깨진 링크가 남지 않게 한다.
+화면 이동 검사는 `data-nav` 링크와 메뉴 서랍 버튼(`data-drawer` + `data-for`)을 따라가고, 서랍 경로는 렌더 검사에서 실제로 열어 확인한다.
+**웹표준 · 접근성**도 확인한다: `<html lang>` · `<title>` · 중복 id 0 · 참조 id 존재 · img alt · 장식 아이콘 aria-hidden (정적),
+axe-core WCAG 2.2 AA 각 화면 + 로그인 오류 상태 critical · serious 0건 (렌더). 자동 검사가 못 보는 키보드 · 화면낭독기 · 확대는
+`docs/a11y.md` §5 수동 체크리스트를 항목별 PASS / FAIL / 해당 없음으로 결과 보고에 적는다 (확인 못 한 항목은 "미확인").
 
 ---
 

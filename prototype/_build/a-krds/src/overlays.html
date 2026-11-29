@@ -133,21 +133,6 @@
   </div>
 </div>
 
-<!-- 통합 검색 (Ctrl+K) — 마이크로인터랙션 12-C 단축키 호출 · 12-D 최근 검색어 · 12-B 지우기·결과 수 -->
-<div class="modal-backdrop" id="palette" data-ds="commandPalette" hidden>
-  <div class="palette" role="dialog" aria-modal="true" aria-label="통합 검색">
-    <div class="palette-input">
-      <i data-lucide="search"></i>
-      <input type="search" id="paletteInput" placeholder="메뉴·기능·직원 검색 (초성 가능, 예: ㅇㅅㅎㅎ)" autocomplete="off" aria-controls="paletteList">
-      <span class="palette-busy" aria-hidden="true"><i data-lucide="loader-circle"></i></span>
-      <button type="button" class="icon-btn icon-btn-sm palette-clear" aria-label="검색어 지우기" hidden><i data-lucide="x"></i></button>
-      <kbd class="kbd">Esc</kbd>
-    </div>
-    <p class="palette-meta" id="paletteMeta"></p>
-    <ul class="palette-list" id="paletteList" role="listbox"></ul>
-  </div>
-</div>
-
 <!-- 오른쪽 패널 (360) — ALL#_i · 화면 도움말 -->
 <aside class="side-panel" id="alli" data-ds="sidePanel" data-ds-variant="alli" role="dialog" aria-modal="false" aria-labelledby="alliTitle" hidden>
   <div class="side-head"><span class="alli-mark"><i data-lucide="sparkles"></i></span><h2 id="alliTitle">ALL#_i</h2><kbd class="kbd">Alt+I</kbd><button type="button" class="icon-btn" data-close aria-label="ALL#_i 닫기"><i data-lucide="x"></i></button></div>

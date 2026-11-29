@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALL# 2.0 시안 프로토타입</title>
+<!-- 프로토타입 인트로: ALL# BI 인트로(Three.js r128) → 시안 3안 선택.
+     BI 연출은 a-krds/login-visual/v2-slides.html 1번 히어로 컨셉(네이비 · 흰 외곽선 BI · 하늘색 스우시 · 물결 라인)을 따른다.
+     외부 요청 없음 · file:// 로 동작 (vendor 는 _intro/vendor 에 복사본).
+     시안 링크·준비 상태는 아래 script 의 CONCEPTS 배열에서 고친다.
+     검수용: index.html?at=3.0 → 타임라인을 그 시점(초)에 고정 -->
+<link rel="stylesheet" href="_intro/vendor/pretendard-gov.css">
+<style>
+  :root {
+    --navy-hi: #0E5AA6;
+    --navy: #0B4A89;
+    --navy-deep: #08386B;
+    --sky: #28AAE1;
+    --sky-line: #93C5FD;
+    --sky-soft: #BFDBFE;
+    --text: #FFFFFF;
+    --text-2: rgba(255,255,255,.80);
+    --text-3: rgba(255,255,255,.60);
+    --glass: rgba(255,255,255,.07);
+    --glass-hover: rgba(255,255,255,.11);
+    --glass-line: rgba(255,255,255,.18);
+    --glass-line-hover: rgba(255,255,255,.42);
+    --focus: #93C5FD;
+    --ease: cubic-bezier(.2,.8,.2,1);
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  html { background: var(--navy-deep); }
+  body {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--navy-hi) 0%, var(--navy) 50%, var(--navy-deep) 100%) fixed;
+    color: var(--text);
+    font-family: "Pretendard GOV Variable", "Pretendard GOV", system-ui, sans-serif;
+    font-size: 15px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all; text-wrap: pretty;
+  }
+  body.intro { overflow: hidden; }
+
+  /* 배경: 점 격자 + 빛무리 (v2 히어로) */
+  .bg-dots, .bg-glow { position: fixed; pointer-events: none; z-index: 0; }
+  .bg-dots { inset: 0; opacity: .35;
+    background-image: radial-gradient(rgba(255,255,255,.55) 1px, transparent 1.5px); background-size: 28px 28px;
+    -webkit-mask-image: radial-gradient(60% 55% at 50% 45%, #000 20%, transparent 75%); mask-image: radial-gradient(60% 55% at 50% 45%, #000 20%, transparent 75%);
+    transition: opacity 1s ease; }
+  .bg-glow { left: 50%; top: 44%; width: 760px; height: 760px; margin: -380px 0 0 -380px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(40,170,225,.32), rgba(40,170,225,.08) 55%, transparent);
+    animation: breathe 6s ease-in-out infinite; transition: top 1.2s var(--ease), opacity 1.2s ease; }
+  body:not(.intro) .bg-glow { top: 18%; opacity: .7; }
+  body:not(.intro) .bg-dots { opacity: .18; }
+  @keyframes breathe { 50% { opacity: .6; } }
+
+  #gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; pointer-events: none; }
+
+  /* ── 인트로 BI (흰 외곽선 → 반투명 채움 → 스우시) ── */
+  #introMark { position: fixed; z-index: 2; left: 0; top: 0; overflow: visible; pointer-events: none; display: block; }
+  #introMark.gone { display: none; }
+  .ink { fill: rgba(255,255,255,0); stroke: rgba(255,255,255,0); stroke-linejoin: round; stroke-dasharray: var(--len); stroke-dashoffset: var(--len); }
+  .draw .ink { stroke: rgba(255,255,255,.95); animation: draw 1300ms var(--ease) forwards; animation-delay: var(--d); }
+  /* 입자가 다 모이면 입자는 숨기고 깔끔한 흰색 채움(#solidFill)만 → 흩어질 때 오른쪽 위부터 대각선으로 지워지며 입자로 날아감 */
+  #solidFill { opacity: 0; transition: opacity 320ms var(--ease); }
+  #solidFill path { fill: #fff; }
+  .solid #solidFill { opacity: 1; }
+  .filled .ink { stroke-dashoffset: 0; animation: none; fill: rgba(255,255,255,.16); stroke: rgba(255,255,255,.85); }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .sw { fill: var(--sky); opacity: 0; filter: drop-shadow(0 0 18px rgba(40,170,225,.8)); transform-origin: 0 266px; transform: scaleX(.2); }
+  .swept .sw { animation: sweep 900ms var(--ease) forwards; }
+  @keyframes sweep { to { opacity: 1; transform: none; } }
+
+  .intro-copy {
+    position: fixed; left: 0; right: 0; z-index: 2; text-align: center; pointer-events: none;
+    opacity: 0; transform: translateY(10px); transition: opacity .6s ease, transform .6s var(--ease);
+  }
+  .intro-copy.show { opacity: 1; transform: none; }
+  .intro-copy p { margin: 0; }
+  .intro-copy .k1 { font-size: 13px; letter-spacing: .32em; color: var(--sky-line); font-weight: 600; }
+  .intro-copy .k2 { margin-top: 8px; font-size: clamp(20px, 2.4vw, 28px); font-weight: 700; letter-spacing: -.02em; }
+
+  .skip {
+    position: fixed; right: 24px; bottom: 24px; z-index: 3;
+    height: 36px; padding: 0 16px; border: 1px solid rgba(255,255,255,.3); border-radius: 999px;
+    background: rgba(255,255,255,.08); backdrop-filter: blur(6px);
+    color: var(--text-2); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: opacity .3s ease, background .15s ease, color .15s ease;
+  }
+  .skip:hover { background: rgba(255,255,255,.16); color: #fff; }
+  .skip:focus-visible, .replay:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  body:not(.intro) .skip { opacity: 0; pointer-events: none; }
+
+  /* ── 선택 화면 ── */
+  main {
+    position: relative; z-index: 1;
+    max-width: 1180px; margin: 0 auto; padding: 56px 24px 48px;
+    opacity: 0; pointer-events: none; transition: opacity .5s ease;
+  }
+  body.ready main { opacity: 1; pointer-events: auto; }
+  .head { text-align: center; }
+  #brandMark { display: inline-block; width: 200px; height: 93.6px; opacity: 0; }
+  #brandMark svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  #brandMark .ink { stroke-dasharray: none; stroke-dashoffset: 0; fill: rgba(255,255,255,.16); stroke: rgba(255,255,255,.85); stroke-width: 4; }
+  #brandMark .sw { opacity: 1; transform: none; }
+  body.mark #brandMark { opacity: 1; }
+  .eyebrow { margin: 22px 0 6px; color: var(--sky-line); font-size: 13px; font-weight: 700; letter-spacing: .02em; }
+  h1 { margin: 0; font-size: clamp(26px, 3vw, 36px); line-height: 1.3; font-weight: 700; letter-spacing: -.02em; }
+  .lead { margin: 10px auto 0; max-width: 560px; color: var(--text-2); }
+
+  .options { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .options > li { opacity: 0; transform: translateY(24px); transition: opacity .55s ease, transform .55s var(--ease); }
+  body.ready .options > li { opacity: 1; transform: none; }
+  body.ready .options > li:nth-child(2) { transition-delay: .09s; }
+  body.ready .options > li:nth-child(3) { transition-delay: .18s; }
+
+  .card {
+    display: flex; flex-direction: column; height: 100%;
+    background: var(--glass); border: 1px solid var(--glass-line); border-radius: var(--radius);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    color: inherit; text-decoration: none; overflow: hidden;
+    transition: transform .2s var(--ease), background .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  a.card:hover { transform: translateY(-4px); background: var(--glass-hover); border-color: var(--glass-line-hover); box-shadow: 0 18px 40px -16px rgba(0,0,0,.45), 0 0 0 1px rgba(147,197,253,.12); }
+  a.card:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .card.disabled { cursor: not-allowed; }
+  .card.disabled .preview .screen { opacity: .55; filter: grayscale(.5); }
+
+  .preview { position: relative; aspect-ratio: 16 / 9; background: rgba(255,255,255,.04); overflow: hidden; border-bottom: 1px solid var(--glass-line); }
+  .preview::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 18%; background: linear-gradient(transparent, rgba(8,56,107,.18)); pointer-events: none; }
+  .screen { position: absolute; left: 22px; right: 22px; top: 20px; bottom: -6px; display: grid; grid-template-columns: 22% 1fr; grid-template-rows: 14px 1fr; background: #fff; border-radius: 6px 6px 0 0; overflow: hidden; box-shadow: 0 10px 30px -10px rgba(0,0,0,.5); transition: transform .35s var(--ease); }
+  a.card:hover .screen { transform: translateY(-4px); }
+  .screen .gnb { grid-column: 1 / -1; background: #fff; border-bottom: 1px solid #E3E8F0; display: flex; align-items: center; gap: 4px; padding: 0 6px; }
+  .screen .gnb i { display: block; height: 4px; border-radius: 2px; background: #D7DEEA; }
+  .screen .gnb i:first-child { width: 18px; background: #1D4ED8; }
+  .screen .lnb { background: #F6F8FC; border-right: 1px solid #E3E8F0; padding: 6px; display: grid; gap: 4px; align-content: start; }
+  .screen .lnb i { display: block; height: 4px; border-radius: 2px; background: #D7DEEA; }
+  .screen .lnb i:nth-child(2) { background: #1D4ED8; opacity: .55; }
+  .screen .body { padding: 7px; display: grid; gap: 5px; align-content: start; }
+  .row { display: grid; gap: 4px; }
+  .bar { height: 4px; border-radius: 2px; background: #E3E8F0; }
+  .tile { border-radius: 3px; border: 1px solid #E3E8F0; background: #fff; height: 22px; }
+  .kpis { grid-template-columns: repeat(3, 1fr); }
+  /* 1안 KRDS: 테두리 중심 */
+  .v-a .tile { border-radius: 2px; }
+  .v-a .chart { height: 34px; border: 1px solid #E3E8F0; border-radius: 2px; display: flex; align-items: flex-end; gap: 3px; padding: 4px 6px; }
+  .v-a .chart b { flex: 1; background: #1D4ED8; opacity: .75; border-radius: 1px 1px 0 0; }
+  /* 2안 상용 ERP: 부드러운 그림자 */
+  .v-b .screen { border-radius: 8px 8px 0 0; }
+  .v-b .tile { border: 0; border-radius: 5px; box-shadow: 0 2px 6px rgba(29,78,216,.12); height: 26px; }
+  .v-b .tile.hi { background: linear-gradient(135deg, #3B6CF0, #1D4ED8); }
+  .v-b .area { height: 34px; border-radius: 5px; box-shadow: 0 2px 6px rgba(29,78,216,.10); background: linear-gradient(180deg, rgba(29,78,216,.22), rgba(29,78,216,0)) bottom / 100% 70% no-repeat, #fff; }
+  /* 3안 해외 ERP: 어두운 GNB · LNB 3그룹 + 액센트 바 · 수평 KPI 스트립 · 병목 강조 · 스플라인 */
+  .v-c .screen .gnb { background: #1E293B; border-bottom-color: #1E293B; }
+  .v-c .screen .gnb i { background: #475569; }
+  .v-c .screen .gnb i:first-child { background: #60A5FA; }
+  .v-c .screen .lnb { gap: 3px; }
+  .v-c .screen .lnb i:nth-child(2) { opacity: 1; background: #D7DEEA; box-shadow: -3px 0 0 #1D4ED8; }
+  .v-c .screen .lnb i:nth-child(3), .v-c .screen .lnb i:nth-child(5) { margin-top: 4px; }
+  .v-c .tabs { display: flex; gap: 6px; border-bottom: 1px solid #E3E8F0; padding-bottom: 3px; }
+  .v-c .tabs i { display: block; height: 3px; width: 16px; border-radius: 2px; background: #D7DEEA; }
+  .v-c .tabs i.on { background: #1D4ED8; }
+  .v-c .strip { grid-template-columns: repeat(4, 1fr); gap: 3px; }
+  .v-c .kpi { height: 16px; border: 1px solid #E3E8F0; border-radius: 3px; position: relative; }
+  .v-c .kpi b { position: absolute; left: 3px; right: 40%; bottom: 3px; height: 2px; border-radius: 1px; background: #1D4ED8; }
+  .v-c .kpi:nth-child(2) b { right: 25%; background: #22C55E; }
+  .v-c .kpi:nth-child(3) b { right: 55%; }
+  .v-c .kpi:nth-child(4) b { right: 15%; background: #F59E0B; }
+  .v-c .stages { grid-template-columns: repeat(4, 1fr); gap: 3px; }
+  .v-c .st { height: 12px; border: 1px solid #E3E8F0; border-radius: 3px; background: #fff; }
+  .v-c .st.hi { border-color: #1D4ED8; box-shadow: inset 0 0 0 1px #1D4ED8; background: #E8EFFD; }
+  .v-c .spline { display: block; width: 100%; height: 22px; border: 1px solid #E3E8F0; border-radius: 3px; }
+  .v-c .spline .fillp { fill: rgba(29,78,216,.12); }
+  .v-c .spline .line { fill: none; stroke: #1D4ED8; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+
+  .meta { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+  .tag-row { display: flex; align-items: center; gap: 8px; }
+  .no { display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border-radius: 6px; background: rgba(147,197,253,.18); color: var(--sky-soft); font-size: 12px; font-weight: 700; }
+  .ref { color: var(--text-3); font-size: 12px; }
+  .soon { margin-left: auto; height: 22px; padding: 0 8px; border-radius: 999px; background: rgba(255,255,255,.1); color: var(--text-3); font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; }
+  .name { margin: 12px 0 4px; font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+  .goal { margin: 0; color: var(--text-2); font-size: 14px; line-height: 1.55; }
+  .cta { margin-top: auto; padding-top: 18px; display: flex; align-items: center; gap: 6px; color: var(--sky-line); font-weight: 700; font-size: 14px; }
+  .cta svg { transition: transform .2s var(--ease); }
+  a.card:hover .cta svg { transform: translateX(4px); }
+  .card.disabled .cta { color: var(--text-3); }
+  .key { margin-left: auto; min-width: 22px; height: 22px; padding: 0 6px; border: 1px solid rgba(255,255,255,.35); border-bottom-width: 2px; border-radius: 5px; color: var(--text-2); font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+
+  .foot { margin-top: 36px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 16px; color: var(--text-3); font-size: 13px; }
+  .replay { border: 0; background: none; padding: 4px 2px; color: var(--text-2); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .replay:hover { color: #fff; }
+
+  @media (max-width: 960px) {
+    .options { grid-template-columns: 1fr; max-width: 520px; margin-left: auto; margin-right: auto; }
+    .key { display: none; }
+  }
+  @media (max-width: 600px) {
+    main { padding: 40px 16px 40px; }
+    .skip { right: 16px; bottom: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+  }
+</style>
+</head>
+<body class="intro">
+<span class="bg-glow" aria-hidden="true"></span>
+<span class="bg-dots" aria-hidden="true"></span>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<!-- 공식 BI 경로 (v2-slides 1번 히어로와 같은 좌표 · 올샵 글자 제외) -->
+<svg id="introMark" viewBox="0 0 750 351" aria-hidden="true">
+  <defs>
+    <!-- 대각선 지우개: 오른쪽 위(0) → 왼쪽 아래(1). 검정 = 이미 입자로 떠난 부분 -->
+    <linearGradient id="wipeGrad" gradientUnits="userSpaceOnUse" x1="750" y1="0" x2="0" y2="351">
+      <stop id="wipe0" offset="0" stop-color="#000"/><stop id="wipe1" offset="0" stop-color="#fff"/>
+    </linearGradient>
+    <mask id="wipeMask" maskUnits="userSpaceOnUse" x="-20" y="-20" width="790" height="391"><rect x="-20" y="-20" width="790" height="391" fill="url(#wipeGrad)"/></mask>
+  </defs>
+  <g id="solidFill" mask="url(#wipeMask)"></g>
+  <path class="ink" style="--d:0ms" d="M179.664 97.8572H140.788L94.004 350.415H152.164L155.039 328.925L166.204 243.759L179.035 137.055H179.664V97.8572Z"/>
+  <path class="ink" style="--d:110ms" d="M179.664 97.8572H218.54L265.324 350.415H207.165L204.289 328.925L193.124 243.759L180.293 137.055H179.664V97.8572Z"/>
+  <path class="ink" style="--d:220ms" d="M282.193 97.8572H340.349V301.737H403.569V350.415H282.193V97.8572Z"/>
+  <path class="ink" style="--d:330ms" d="M422.531 97.8572H480.691V301.737H543.915V350.415H422.531V97.8572Z"/>
+  <path class="ink" style="--d:440ms" d="M610.652 70.7758H587.105L581.217 102.787H604.758L610.652 70.7758ZM540.013 130.799H516.142V102.787H545.25L551.13 70.7758H527.264V42.7692H556.364L563.886 -0.000152588H600.185L592.334 42.7692H615.88L623.724 -0.000152588H659.697L651.854 42.7692H675.722V70.7758H646.618L640.733 102.787H664.605V130.799H635.501L627.978 173.562H592.013L599.525 130.799H575.988L568.458 173.562H532.493L540.013 130.799Z"/>
+  <path class="sw" fill-rule="evenodd" d="M0 265.857C0 265.857 193.237 305.032 340.349 265.857C487.464 226.68 568.072 167.964 749.745 159.161C749.745 159.161 568.636 146.525 371.28 212.37C197.553 270.333 69.5067 271.286 0 265.857Z"/>
+</svg>
+
+<div class="intro-copy" id="introCopy" aria-hidden="true">
+  <p class="k1">ALL# 2.0</p>
+  <p class="k2">UI/UX 리뉴얼 시안 프로토타입</p>
+</div>
+<button class="skip" id="skip" type="button">건너뛰기 <span aria-hidden="true">→</span></button>
+
+<main id="hub">
+  <header class="head">
+    <div id="brandMark" role="img" aria-label="ALL#"></div>
+    <p class="eyebrow">ALL# 2.0 · UI/UX 리뉴얼</p>
+    <h1>시안 프로토타입</h1>
+    <p class="lead">세 안은 같은 화면 구조와 데이터에 스타일 방향만 다르게 적용했습니다.<br>살펴볼 시안을 고르세요.</p>
+  </header>
+
+  <ol class="options" id="options"></ol>
+
+  <footer class="foot">
+    <span>권장: Chrome · Edge 최신 버전, 1920×1080 (최소 1280)</span>
+    <span aria-hidden="true">·</span>
+    <button class="replay" id="replay" type="button">인트로 다시 보기</button>
+  </footer>
+</main>
+
+<script src="_intro/vendor/three.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ───────── 시안 목록 (링크 · 준비 상태는 여기서 고친다) ───────── */
+  var CONCEPTS = [
+    { no: '1안', key: '1', name: 'KRDS', variant: 'v-a', href: 'a-krds/index.html', ready: true,
+      ref: '참고 · KRDS', goal: '공공 신뢰감 · 표준 준수 · 학습 부담 최소. 테두리 중심 면과 명료한 최소 모션.' },
+    { no: '2안', key: '2', name: '상용 ERP', variant: 'v-b', href: 'b-commercial-erp/index.html', ready: true,
+      ref: '참고 · 토스 · 플렉스 계열', goal: '친근함 · 개인화 · 상품성. 부드러운 그림자와 역할별 위젯 개인화.' },
+    { no: '3안', key: '3', name: '해외 ERP', variant: 'v-c', href: 'c-global-erp/index.html', ready: true,
+      ref: '참고 · Linear · SAP Horizon · Retool', goal: 'LNB 3개 업무 그룹 · 상단 수평 KPI 스트립 · 병목 중심 강조. 중립 화이트 카드와 슬림 바 · 스무스 스플라인 차트.' }
+  ];
+
+  var PREVIEW = {
+    'v-a': '<div class="row kpis"><div class="tile"></div><div class="tile"></div><div class="tile"></div></div>' +
+           '<div class="chart"><b style="height:40%"></b><b style="height:70%"></b><b style="height:55%"></b><b style="height:90%"></b><b style="height:65%"></b><b style="height:80%"></b></div>' +
+           '<div class="row"><div class="bar" style="width:80%"></div><div class="bar" style="width:60%"></div></div>',
+    'v-b': '<div class="row kpis"><div class="tile hi"></div><div class="tile"></div><div class="tile"></div></div>' +
+           '<div class="area"></div><div class="row"><div class="bar" style="width:70%"></div></div>',
+    'v-c': '<div class="tabs"><i class="on"></i><i></i><i></i><i></i></div>' +
+           '<div class="row strip"><div class="kpi"><b></b></div><div class="kpi"><b></b></div><div class="kpi"><b></b></div><div class="kpi"><b></b></div></div>' +
+           '<div class="row stages"><div class="st"></div><div class="st"></div><div class="st hi"></div><div class="st"></div></div>' +
+           '<svg class="spline" viewBox="0 0 100 24" preserveAspectRatio="none"><path class="fillp" d="M0 20 C 15 18, 25 12, 40 13 S 65 6, 80 8 S 95 4, 100 3 V24 H0Z"/><path class="line" d="M0 20 C 15 18, 25 12, 40 13 S 65 6, 80 8 S 95 4, 100 3"/></svg>'
+  };
+
+  var arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var list = document.getElementById('options');
+  list.innerHTML = CONCEPTS.map(function (c) {
+    var inner =
+      '<div class="preview ' + c.variant + '" aria-hidden="true"><div class="screen"><div class="gnb"><i></i><i style="width:24px"></i><i style="width:14px;margin-left:auto"></i></div>' +
+      '<div class="lnb"><i></i><i></i><i></i><i></i><i></i></div><div class="body">' + PREVIEW[c.variant] + '</div></div></div>' +
+      '<div class="meta"><div class="tag-row"><span class="no">' + c.no + '</span><span class="ref">' + c.ref + '</span>' +
+      (c.ready ? '' : '<span class="soon">준비 중</span>') + '</div>' +
+      '<p class="name">' + c.name + '</p><p class="goal">' + c.goal + '</p>' +
+      '<div class="cta">' + (c.ready ? '프로토타입 열기 ' + arrow + '<span class="key" aria-hidden="true">' + c.key + '</span>' : '프로토타입 준비 중') + '</div></div>';
+    return '<li>' + (c.ready
+      ? '<a class="card" href="' + c.href + '" aria-label="' + c.no + ' ' + c.name + ' 프로토타입 열기">' + inner + '</a>'
+      : '<div class="card disabled" aria-disabled="true">' + inner + '</div>') + '</li>';
+  }).join('');
+
+  /* 헤더 BI = 인트로 BI 의 최종 상태 복제 */
+  var introMark = document.getElementById('introMark');
+  var mark = document.getElementById('brandMark');
+  var clone = introMark.cloneNode(true);
+  clone.removeAttribute('id');
+  [].forEach.call(clone.querySelectorAll('defs, #solidFill'), function (n) { n.remove(); });
+  mark.appendChild(clone);
+
+  /* 흰색 채움 레이어: 글자 경로(외곽선과 같은 경로)를 복제 */
+  var solidFill = document.getElementById('solidFill');
+  [].forEach.call(introMark.querySelectorAll('.ink'), function (p) {
+    var c = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    c.setAttribute('d', p.getAttribute('d'));
+    solidFill.appendChild(c);
+  });
+  var wipe0 = document.getElementById('wipe0'), wipe1 = document.getElementById('wipe1');
+  var SPREAD = .5;   // 대각선 첫 입자 ~ 마지막 입자 출발 간격 (uBurst 비율)
+
+  /* 숫자 키 1 · 2 · 3 으로 바로 열기 (선택 화면에서만) */
+  document.addEventListener('keydown', function (e) {
+    if (!document.body.classList.contains('ready') || e.ctrlKey || e.metaKey || e.altKey) return;
+    var c = CONCEPTS.filter(function (x) { return x.key === e.key && x.ready; })[0];
+    if (c) location.href = c.href;
+  });
+
+  /* ───────── 인트로 타임라인 ───────── */
+  var body = document.body;
+  var skipBtn = document.getElementById('skip');
+  var copy = document.getElementById('introCopy');
+  var inks = [].slice.call(introMark.querySelectorAll('.ink'));
+  inks.forEach(function (p) { p.style.setProperty('--len', Math.ceil(p.getTotalLength())); });
+
+  var params = new URLSearchParams(location.search);
+  var freezeAt = parseFloat(params.get('at'));
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var seen = false;
+  try { seen = sessionStorage.getItem('allsharp-intro-seen') === '1'; } catch (e) {}
+
+  // 초 단위
+  // draw: 외곽선 · solid: 흰색 채움(입자 모두 도착) · fill: 입자 오른쪽으로 흩어짐 + 반투명으로 빠짐
+  var T = { form: 2.4, draw: 1.0, solid: 2.3, sweep: 2.5, fill: 3.0, burst: 2.0, copyIn: 3.2, move0: 4.5, move1: 5.7, reveal: 5.2, end: 5.8 };
+  var flags = {};
+  var t0 = performance.now();
+
+  var gl = null;
+  try { gl = window.THREE && initGL(); } catch (e) { gl = null; }
+
+  function markSeen() { try { sessionStorage.setItem('allsharp-intro-seen', '1'); } catch (e) {} }
+  function skip() { freezeAt = NaN; t0 = performance.now() - T.end * 1000 - 50; }
+  function replay() {
+    window.scrollTo(0, 0);
+    flags = {};
+    introMark.setAttribute('class', '');
+    body.classList.add('intro'); body.classList.remove('ready', 'mark');
+    copy.classList.remove('show');
+    if (gl) gl.reset();
+    t0 = performance.now();
+    skipBtn.focus({ preventScroll: true });
+  }
+  skipBtn.addEventListener('click', skip);
+  document.getElementById('replay').addEventListener('click', replay);
+  document.addEventListener('keydown', function (e) {
+    if (body.classList.contains('intro') && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); skip(); }
+  });
+  window.addEventListener('pointerdown', function (e) {
+    if (body.classList.contains('intro') && e.target !== skipBtn) skip();
+  });
+
+  window.scrollTo(0, 0);
+  if (isNaN(freezeAt) && (reduce || seen)) skip();
+
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function easeInOut(v) { return v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; }
+  function addCls(c) { introMark.classList.add(c); }
+
+  // 인트로 · 헤더 BI 위치 (px)
+  function introPose() {
+    var W = innerWidth, H = innerHeight;
+    var w = W < 700 ? W * .78 : Math.min(W * .5, 600);
+    return { cx: W / 2, cy: H * .42, w: w };
+  }
+  function headerPose() {
+    var r = mark.getBoundingClientRect();
+    return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, w: r.width };
+  }
+
+  function frame(now) {
+    var t = isNaN(freezeAt) ? (now - t0) / 1000 : freezeAt;
+    var move = easeInOut(clamp01((t - T.move0) / (T.move1 - T.move0)));
+
+    if (t >= T.draw && !flags.draw) { flags.draw = 1; addCls('draw'); }
+    if (t >= T.solid && !flags.solid) { flags.solid = 1; addCls('solid'); }
+    if (t >= T.sweep && !flags.sweep) { flags.sweep = 1; addCls('swept'); }
+    if (t >= T.fill && !flags.fill) { flags.fill = 1; addCls('filled'); }
+    if (t >= T.copyIn && t < T.move0 && !flags.copy) { flags.copy = 1; copy.classList.add('show'); }
+    if (t >= T.move0 && !flags.copyOut) { flags.copyOut = 1; copy.classList.remove('show'); }
+    if (t >= T.reveal && !flags.reveal) { flags.reveal = 1; body.classList.remove('intro'); body.classList.add('ready'); markSeen(); }
+    if (t >= T.end && !flags.end) { flags.end = 1; addCls('draw'); addCls('solid'); addCls('swept'); addCls('filled'); body.classList.add('mark'); addCls('gone'); }
+
+    var a = introPose(), b = headerPose();
+    var cx = a.cx + (b.cx - a.cx) * move, cy = a.cy + (b.cy - a.cy) * move, w = a.w + (b.w - a.w) * move;
+    // 대각선 지우개 위치 = 입자 출발 순서와 같은 기준
+    var g = clamp01((t - T.fill) / T.burst) / SPREAD;
+    wipe0.setAttribute('offset', Math.min(1, Math.max(0, g - .015)));
+    wipe1.setAttribute('offset', Math.min(1, Math.max(0, g + .015)));
+    if (!flags.end) {
+      var h = w * 351 / 750;
+      introMark.style.width = w + 'px'; introMark.style.height = h + 'px';
+      introMark.style.transform = 'translate(' + (cx - w / 2) + 'px,' + (cy - h / 2) + 'px)';
+      var sw = (1.6 * 750 / w).toFixed(2);           // 화면에서 약 1.6px 선
+      for (var i = 0; i < inks.length; i++) inks[i].style.strokeWidth = sw;
+      copy.style.top = (a.cy + a.w * 351 / 750 / 2 + 36) + 'px';
+    }
+    if (gl) gl.render(now / 1000, t, { cx: cx, cy: cy, w: w }, T);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* ───────── Three.js: BI 입자 + 물결 라인 + 혜성 ───────── */
+  function initGL() {
+    var THREE = window.THREE;
+    var canvas = document.getElementById('gl');
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    renderer.setPixelRatio(dpr);
+    var scene = new THREE.Scene();
+    var FOV = 35, CAMZ = 10;
+    var camera = new THREE.PerspectiveCamera(FOV, 1, .1, 100);
+    camera.position.z = CAMZ;
+    var W = 1, H = 1, wpp = 1;
+    function resize() {
+      W = innerWidth; H = innerHeight;
+      renderer.setSize(W, H, false);
+      camera.aspect = W / H; camera.updateProjectionMatrix();
+      wpp = 2 * CAMZ * Math.tan(FOV * Math.PI / 360) / H;
+    }
+    resize();
+    addEventListener('resize', resize);
+
+    /* BI 를 2D 캔버스에 그려 표본 추출 (인트로 SVG 와 같은 경로) */
+    var S = .88, CW = Math.round(750 * S), CH = Math.round(351 * S), STEP = 3;
+    var off = document.createElement('canvas'); off.width = CW; off.height = CH;
+    var ctx = off.getContext('2d');
+    var pts = [];
+    [].forEach.call(introMark.querySelectorAll('path'), function (el) {
+      var isSw = el.classList.contains('sw');
+      var isHash = !isSw && el === inks[4];
+      ctx.clearRect(0, 0, CW, CH);
+      ctx.save(); ctx.scale(S, S); ctx.fillStyle = '#fff'; ctx.fill(new Path2D(el.getAttribute('d')), 'evenodd'); ctx.restore();
+      var data = ctx.getImageData(0, 0, CW, CH).data;
+      for (var y = 0; y < CH; y += STEP) for (var x = 0; x < CW; x += STEP) {
+        if (data[(y * CW + x) * 4 + 3] > 140) {
+          // 대각선 순서: SVG 지우개 그라디언트(750,0 → 0,351)와 같은 식
+          var X = x / S, Y = y / S, ord = ((X - 750) * -750 + Y * 351) / (750 * 750 + 351 * 351);
+          pts.push({ x: x / CW - .5, y: -(y / CH - .5) * (351 / 750), g: isSw ? 'S' : isHash ? 'H' : 'L', o: ord });
+        }
+      }
+    });
+
+    var N = pts.length;
+    var pos = new Float32Array(N * 3), start = new Float32Array(N * 3), color = new Float32Array(N * 3),
+        delay = new Float32Array(N), seed = new Float32Array(N), order = new Float32Array(N), kind = new Float32Array(N);
+    var WHITE = new THREE.Color('#FFFFFF'), SKY = new THREE.Color('#7DD3FC');
+    for (var i = 0; i < N; i++) {
+      var p = pts[i], c = p.g === 'S' ? SKY : WHITE;
+      pos[i * 3] = p.x; pos[i * 3 + 1] = p.y;
+      color[i * 3] = c.r; color[i * 3 + 1] = c.g; color[i * 3 + 2] = c.b;
+      seed[i] = Math.random();
+      order[i] = p.o; kind[i] = p.g === 'S' ? 1 : 0;
+      var th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1), r = 4 + Math.random() * 5;
+      if (p.g === 'L') {            // 글자: 사방의 성운에서 모인다
+        start[i * 3] = r * Math.sin(ph) * Math.cos(th);
+        start[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th) * .7;
+        start[i * 3 + 2] = r * Math.cos(ph) * .8;
+        delay[i] = Math.random() * .3;
+      } else if (p.g === 'S') {     // 스우시: 왼쪽에서 흘러 들어온다
+        start[i * 3] = -7 - Math.random() * 2;
+        start[i * 3 + 1] = -1.5 + p.y * 3 + (Math.random() - .5);
+        start[i * 3 + 2] = (Math.random() - .5) * 2;
+        delay[i] = .12 + (p.x + .5) * .32 + Math.random() * .04;
+      } else {                      // #: 마지막에 위에서 떨어진다
+        start[i * 3] = 1 + p.x * 2 + (Math.random() - .5) * 1.5;
+        start[i * 3 + 1] = 4 + Math.random() * 3;
+        start[i * 3 + 2] = 2 + Math.random() * 3;
+        delay[i] = .34 + Math.random() * .1;
+      }
+    }
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('aStart', new THREE.BufferAttribute(start, 3));
+    geo.setAttribute('aColor', new THREE.BufferAttribute(color, 3));
+    geo.setAttribute('aDelay', new THREE.BufferAttribute(delay, 1));
+    geo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1));
+    geo.setAttribute('aOrder', new THREE.BufferAttribute(order, 1));
+    geo.setAttribute('aKind', new THREE.BufferAttribute(kind, 1));
+
+    var U = {
+      uTime: { value: 0 }, uForm: { value: 0 }, uScale: { value: 1 }, uFade: { value: 1 }, uSize: { value: 2 },
+      uHide: { value: 0 }, uSpread: { value: SPREAD },
+      uMouse: { value: new THREE.Vector2(99, 99) }, uRepel: { value: 0 }, uBurst: { value: 0 }
+    };
+    var logo = new THREE.Points(geo, new THREE.ShaderMaterial({
+      uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      vertexShader: [
+        'attribute vec3 aStart; attribute vec3 aColor; attribute float aDelay; attribute float aSeed; attribute float aOrder; attribute float aKind;',
+        'uniform float uTime, uForm, uScale, uFade, uSize, uRepel, uBurst, uHide, uSpread; uniform vec2 uMouse;',
+        'varying vec3 vColor; varying float vAlpha;',
+        'void main(){',
+        '  float t = clamp((uForm - aDelay) / 0.56, 0.0, 1.0);',
+        '  float e = 1.0 - pow(1.0 - t, 4.0);',
+        '  vec3 target = position * uScale;',
+        '  vec3 p = mix(aStart, target, e);',
+        '  float arc = sin(t * 3.14159);',
+        '  p.x += arc * (aSeed - 0.5) * 1.4; p.z += arc * 1.6 * (aSeed - 0.3);',
+        '  p.xy += vec2(sin(uTime * 1.4 + aSeed * 40.0), cos(uTime * 1.2 + aSeed * 31.0)) * 0.006 * uScale * e;',
+        /* 흩어짐: 오른쪽 위 모서리부터 대각선 순서로 떨어져 나와 오른쪽 위로 곡선을 그리며 날아간다 */
+        '  float b = clamp((uBurst - aOrder * uSpread) / (1.0 - uSpread), 0.0, 1.0);',
+        /* 바람: 입자마다 속도·각도가 다르고, 진행할수록 옆으로 넓게 퍼지며 난류에 휘날린다 */
+        '  float r2 = fract(aSeed * 91.73), r3 = fract(aSeed * 13.37), r4 = fract(aSeed * 47.11);',
+        '  float gust = pow(b, 1.7) * (1.4 + r3 * 3.6);',
+        '  vec2 dir = normalize(vec2(1.0, 0.38 + (r2 - 0.5) * 0.9));',
+        '  vec2 nrm = vec2(-dir.y, dir.x);',
+        '  vec2 off = dir * gust + nrm * (r4 - 0.5) * 1.6 * b * b;',
+        '  float tt = uTime * 1.6 + aSeed * 30.0;',
+        '  off += vec2(sin(tt + b * 6.0 + r2 * 6.28), cos(tt * 0.8 + b * 5.0 + r4 * 6.28)) * 0.16 * b;',
+        '  off.y += sin(b * 3.14159) * (r2 - 0.35) * 0.35;',
+        '  p.xy += off * uScale;',
+        '  p.z += (r4 - 0.5) * 1.4 * b * uScale + sin(tt * 0.7) * 0.1 * b * uScale;',
+        '  vec2 d = p.xy - uMouse; float l = length(d);',
+        '  float push = uRepel * smoothstep(0.9, 0.0, l) * e;',
+        '  p.xy += normalize(d + 1e-4) * push * 0.45; p.z += push * 0.8;',
+        '  vec4 mv = modelViewMatrix * vec4(p, 1.0);',
+        '  gl_Position = projectionMatrix * mv;',
+        '  gl_PointSize = uSize * (1.0 + (1.0 - e) * 0.9) * (10.0 / -mv.z);',
+        '  vColor = aColor;',
+        /* 채워진 동안은 숨김(깔끔한 흰 면만) → 지우개가 지나간 입자만 다시 보이며 떠남 · 스우시 입자는 다시 나오지 않음 */
+        '  float leaving = step(0.0001, b) * (1.0 - aKind);',
+        '  float vis = mix(1.0 - uHide, (1.0 - pow(b, 1.4)) * (0.7 + 0.3 * aSeed), leaving);',
+        '  gl_PointSize *= 1.0 - 0.55 * b;',
+        '  vAlpha = smoothstep(0.0, 0.25, uForm - aDelay * 0.6) * uFade * (0.55 + 0.45 * aSeed) * vis;',
+        '}'
+      ].join('\n'),
+      fragmentShader: [
+        'varying vec3 vColor; varying float vAlpha;',
+        'void main(){ float d = length(gl_PointCoord - 0.5); if (d > 0.5) discard;',
+        '  gl_FragColor = vec4(vColor, smoothstep(0.5, 0.0, d) * vAlpha); }'
+      ].join('\n')
+    }));
+    scene.add(logo);
+
+    /* 물결 라인 (v2 히어로의 5줄 물결 · 화면 아래에서 오른쪽 위로) */
+    var SEG = 180;
+    var LINES = [
+      { off: 0,    op: .95, amp: 1.0 },
+      { off: .045, op: .55, amp: .9 },
+      { off: -.05, op: .40, amp: 1.1 },
+      { off: .095, op: .30, amp: .8 },
+      { off: -.10, op: .22, amp: 1.2 }
+    ];
+    var waveGroup = new THREE.Group();
+    scene.add(waveGroup);
+    LINES.forEach(function (L) {
+      var g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(new Float32Array((SEG + 1) * 3), 3));
+      L.mat = new THREE.LineBasicMaterial({ color: 0x93C5FD, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+      L.line = new THREE.Line(g, L.mat);
+      L.geo = g;
+      waveGroup.add(L.line);
+    });
+    function waveY(u, L, time) {   // 0..1 → 화면 비율 y
+      var rise = u * u * (3 - 2 * u);
+      return .86 + L.off - .46 * rise + .05 * Math.sin(u * Math.PI) * (1 - u)
+        + .012 * L.amp * Math.sin(u * 7 + time * .5 + L.off * 40);
+    }
+
+    /* 혜성: 첫 물결 위를 흐르는 빛 */
+    var cometGeo = new THREE.BufferGeometry();
+    cometGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(3), 3));
+    var cometU = { uSize: { value: 26 * dpr }, uAlpha: { value: 0 } };
+    var comet = new THREE.Points(cometGeo, new THREE.ShaderMaterial({
+      uniforms: cometU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      vertexShader: 'uniform float uSize; void main(){ gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); gl_PointSize = uSize; }',
+      fragmentShader: 'uniform float uAlpha; void main(){ float d = length(gl_PointCoord - 0.5); float core = smoothstep(0.12, 0.0, d); float halo = smoothstep(0.5, 0.0, d) * 0.55;' +
+        ' gl_FragColor = vec4(mix(vec3(0.16,0.67,0.88), vec3(1.0), core), (core + halo) * uAlpha); }'
+    }));
+    scene.add(comet);
+
+    /* 포인터 */
+    var mouse = { nx: 0, ny: 0, px: -1e4, py: -1e4, active: false };
+    addEventListener('pointermove', function (e) {
+      mouse.nx = e.clientX / W * 2 - 1; mouse.ny = e.clientY / H * 2 - 1;
+      mouse.px = e.clientX; mouse.py = e.clientY; mouse.active = true;
+    });
+    document.addEventListener('pointerleave', function () { mouse.active = false; mouse.nx = 0; mouse.ny = 0; });
+    var tilt = { x: 0, y: 0 }, par = { x: 0, y: 0 }, repel = 0, burstPose = null;
+
+    function render(time, t, pose, T) {
+      var form = clamp01(t / T.form);
+      var burst = clamp01((t - T.fill) / T.burst);
+      U.uHide.value = clamp01((t - T.solid) / .32);
+      // 흩어지는 입자는 흩어지기 시작한 자리에 고정 (로고가 헤더로 이동해도 끌려가지 않게)
+      if (burst <= 0) burstPose = null;
+      else if (!burstPose) burstPose = { cx: pose.cx, cy: pose.cy, w: pose.w };
+      if (burstPose) pose = burstPose;
+      var scale = pose.w * wpp;
+      logo.visible = burst < 1;
+      logo.position.set((pose.cx - W / 2) * wpp, -(pose.cy - H / 2) * wpp, 0);
+      U.uScale.value = scale; U.uTime.value = time; U.uForm.value = form;
+      U.uSize.value = Math.max(STEP / CW * pose.w * 1.6, 2) * dpr;
+      U.uBurst.value = burst;
+      U.uFade.value = 1;
+
+      // 모이는 동안 포인터: 밀어내기 + 기울기
+      var live = form > .55 && burst < .3 && mouse.active;
+      repel += ((live ? 1 : 0) - repel) * .08;
+      U.uRepel.value = repel * scale;
+      if (mouse.active) U.uMouse.value.set((mouse.px - pose.cx) * wpp, -(mouse.py - pose.cy) * wpp);
+      tilt.x += (mouse.ny * .2 * (1 - burst) - tilt.x) * .06;
+      tilt.y += (mouse.nx * .3 * (1 - burst) - tilt.y) * .06;
+      logo.rotation.set(tilt.x, tilt.y, 0);
+
+      // 물결: 1.0s 부터 왼쪽→오른쪽으로 그려지고, 선택 화면에서는 옅게 남는다
+      var draw = easeInOut(clamp01((t - 1.0) / 1.6));
+      var dim = 1 - .55 * clamp01((t - T.move0) / (T.move1 - T.move0));
+      par.x += (mouse.nx - par.x) * .04; par.y += (mouse.ny - par.y) * .04;
+      var vw = W * wpp, vh = H * wpp;
+      LINES.forEach(function (L) {
+        var a = L.geo.attributes.position.array;
+        for (var s = 0; s <= SEG; s++) {
+          var u = s / SEG;
+          a[s * 3] = (u * 1.1 - .55) * vw + par.x * .12;
+          a[s * 3 + 1] = (.5 - waveY(u, L, time)) * vh + par.y * -.08;
+          a[s * 3 + 2] = 0;
+        }
+        L.geo.attributes.position.needsUpdate = true;
+        L.geo.setDrawRange(0, Math.max(2, Math.round((SEG + 1) * draw)));
+        L.mat.opacity = L.op * .7 * dim * clamp01(draw * 3);
+      });
+      var cu = ((time * .2) % 1);
+      var ca = cometGeo.attributes.position.array;
+      ca[0] = (cu * 1.1 - .55) * vw + par.x * .12;
+      ca[1] = (.5 - waveY(cu, LINES[0], time)) * vh + par.y * -.08;
+      cometGeo.attributes.position.needsUpdate = true;
+      cometU.uAlpha.value = clamp01((t - 2.4) / .6) * Math.sin(cu * Math.PI) * dim;
+
+      renderer.render(scene, camera);
+    }
+
+    return { render: render, reset: function () { logo.visible = true; } };
+  }
+})();
+</script>
+</body>
+</html>

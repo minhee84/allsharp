@@ -125,7 +125,7 @@
         "is-disabled"
       ],
       "usedIn": {
-        "home": 4
+        "home": 6
       },
       "legacyClass": null,
       "css": "assets/components.css#button",
@@ -259,6 +259,19 @@
       },
       "legacyClass": null,
       "css": "assets/components.css#sidePanel",
+      "figma": null
+    },
+    {
+      "name": "confirmDialog",
+      "tag": "ds:confirmDialog",
+      "props": [],
+      "variants": [],
+      "states": [],
+      "usedIn": {
+        "home": 1
+      },
+      "legacyClass": null,
+      "css": "assets/components.css#confirmDialog",
       "figma": null
     },
     {

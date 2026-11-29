@@ -1,0 +1,14 @@
+{
+  "concept": "B-commercial-erp",
+  "theme": "trust-blue",
+  "figma": {
+    "nodes": {
+      "home": "4312:3828"
+    },
+    "note": "2안 · 01 홈 · A. Trust Blue (Figma \"ALL# 2.0 · 시안 2안 (상용 ERP)\"). 로그인 · 인사현황 · 근무기준설정은 아직 없음."
+  },
+  "sources": {
+    "design/00-spec/screens.json": "8587a47912413943446bbfa0c47f04d3a24010e751aeb5c2d9b225e4b69f8e85"
+  },
+  "explore": {}
+}

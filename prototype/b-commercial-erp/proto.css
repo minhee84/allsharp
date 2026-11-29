@@ -1,5 +1,15 @@
 /* 상태 클래스 — var() 만 */
 
+/* 위젯 갱신 (screens.json home-3 · 09-A 응용) — 스켈레톤 → 값 갱신, 바뀐 숫자만 1회 강조 */
+.w-stage:focus-visible { outline: 2px solid var(--ds-color-primary); outline-offset: 2px; }
+.w-stage.is-refreshing :is(.stage-value b, .stage-share) { color: transparent; border-radius: var(--ds-radius-xs); background: var(--ds-color-surface-subtle); animation: stage-skeleton 900ms ease-in-out infinite; }
+.stage-changed { animation: stage-changed 1200ms ease-out 1; border-radius: var(--ds-radius-xs); }
+@keyframes stage-skeleton { 50% { opacity: .45; } }
+@keyframes stage-changed { 0%, 40% { background: var(--ds-color-primary-50); color: var(--ds-color-primary-700); } 100% { background: transparent; } }
+@media (prefers-reduced-motion: reduce) {
+  .w-stage.is-refreshing :is(.stage-value b, .stage-share), .stage-changed { animation: none; }
+}
+
 /* 첫 렌더 전에는 전환 효과 끔 (근태 버튼 상태가 깜빡이지 않게) */
 html:not(.is-ready) *, html:not(.is-ready) *::before { transition: none !important; }
 

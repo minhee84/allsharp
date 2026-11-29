@@ -92,7 +92,7 @@ h1, h2, p { margin: 0; }
   display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 4px 0 6px; background: var(--ds-color-white);
   border: 1px solid var(--ds-color-border-chip); border-radius: var(--ds-radius-field); white-space: nowrap;
 }
-.att-chip-label { font-size: 12px; line-height: 16px; color: var(--ds-color-text-muted); }
+.att-chip-label { font-size: 12px; line-height: 16px; color: var(--ds-color-text-tertiary); } /* muted(#8592a3)는 흰 바탕 12px 에서 3.16:1 → WCAG 1.4.3 미달 */
 .att-chip-time { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ds-color-text-primary); }
 .att-chip-btn {
   display: flex; align-items: center; gap: 5px; height: 32px; padding: 0 12px 0 10px; border: 1px solid var(--ds-color-border-button);
@@ -111,7 +111,7 @@ h1, h2, p { margin: 0; }
 
 .session { display: flex; align-items: center; gap: 6px; white-space: nowrap; margin-left: 0; }
 .session .icon { width: 16px; height: 16px; color: var(--ds-color-text-secondary); }
-.session-label { font-size: 12px; line-height: 16px; color: var(--ds-color-text-muted); }
+.session-label { font-size: 12px; line-height: 16px; color: var(--ds-color-text-tertiary); }
 .session-time { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ds-color-text-body); font-variant-numeric: tabular-nums; min-width: 34px; }
 
 .mode-btn {

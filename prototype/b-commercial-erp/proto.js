@@ -358,5 +358,28 @@
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
   applyWidgets();
+
+  /* ── 위젯 갱신 (screens.json home-3) — 스켈레톤 → 값 갱신, 바뀐 숫자만 1회 강조 ──
+     두 번 누르기 또는 위젯에 포커스 후 R. 시연용으로 두 묶음 값을 번갈아 보여 준다 (합계 59건 유지 · 3안과 같은 값) */
+  var stageW = $('#stageWidget');
+  var STAGE_SETS = [[12, 17, 20, 10], [11, 18, 20, 10]], stageIdx = 0;
+  function refreshStage() {
+    if (stageW.classList.contains('is-refreshing')) return;
+    stageW.classList.add('is-refreshing'); stageW.setAttribute('aria-busy', 'true');
+    setTimeout(function () {
+      stageIdx = (stageIdx + 1) % STAGE_SETS.length;
+      var vals = STAGE_SETS[stageIdx], total = vals.reduce(function (x, y) { return x + y; }, 0), changed = 0;
+      $$('.stage', stageW).forEach(function (st, i) {
+        var b = $('.stage-value b', st), sh = $('.stage-share', st), rate = Math.round(vals[i] / total * 100) + '%';
+        if (b.textContent !== String(vals[i])) { b.textContent = vals[i]; flash(b, 'stage-changed', 1200); changed++; }
+        if (sh.textContent !== rate) { sh.textContent = rate; flash(sh, 'stage-changed', 1200); }
+      });
+      $('#stageTotal').textContent = total;
+      stageW.classList.remove('is-refreshing'); stageW.removeAttribute('aria-busy');
+      toast('지출진행 대기현황을 갱신했습니다. ' + (changed ? '바뀐 단계 ' + changed + '곳' : '바뀐 값 없음'));
+    }, 700);
+  }
+  stageW.addEventListener('dblclick', function (e) { if (!e.target.closest('a, button')) refreshStage(); });
+  stageW.addEventListener('keydown', function (e) { if (e.target === stageW && (e.key === 'r' || e.key === 'R')) { e.preventDefault(); refreshStage(); } });
   requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.add('is-ready'); }); });
 })();

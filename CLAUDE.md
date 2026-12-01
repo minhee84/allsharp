@@ -162,6 +162,10 @@ prototype/                 ← HTML 프로토타입 (요청 시 · 저장소 최
 - **HTML 프로토타입은 `prototype/{안}/` 에만 두고, 그 폴더만 압축해도 열리게 만든다** (폴더 밖 경로 · CDN 등 외부 요청 금지 · `file://` 로 동작)
 - **HTML 프로토타입 글꼴은 Pretendard GOV 굵기별 정적 subset(400·500·600·700)을 먼저, 가변 폰트는 대체용으로만** — 순서는 `ds/tokens.json` 의 `base.font.family` 에서 정한다 (작은 글자 선명도)
 - **HTML 프로토타입의 SVG 는 파일이 아니라 CSS 코드로 쓴다** — URL 인코딩한 `url("data:image/svg+xml,…")` 를 `assets/svg.css` 에 (단색 아이콘은 mask-image + currentColor). `.svg` 파일 · `<img src="*.svg">` · JS 주입(아이콘 스크립트 · `createIcons`) 금지. 하위 탐색 폴더도 같다 (폴더 안 `svg.css`)
+- **모든 디자인 작업(HTML · Figma · 개선안 · 케이스 비교)은 KRDS · 웹표준 · 웹접근성 · UX 기준을 먼저 확인하고, 결과 보고에 "기준 점검" 표를 붙인다** — 상세는 상위 `../CLAUDE.md` "디자인 품질 기준"
+  - KRDS: 컴포넌트를 정하기 전에 krds.go.kr 해당 페이지를 읽고 근거 문구 인용 · 다르게 제안하면 이유 명시
+  - 접근성: 텍스트 대비 4.5:1 · 비텍스트 3:1 · 키보드/포커스 · 클릭 영역 · 색만으로 의미 전달 금지 · 스크린리더 이름
+  - 확인 못 한 항목은 "확인 못 함"으로 적는다. 화면 모양만 보고 안을 내지 않는다
 - **HTML 시안 · 프로토타입은 웹표준 · 웹접근성을 지킨다** — KWCAG 2.2 · WCAG 2.2 AA · WAI-ARIA 1.2 (기준과 폼 · 필드 메시지 · 알림 · 포커스 규칙은 `docs/a11y.md`). `npm run check:prototype` 의 웹표준 · 접근성 항목(정적 + axe-core) 통과 + 수동 체크리스트 결과 보고 없이 완료 보고 금지
 - **HTML 프로토타입은 디자인시스템 · 스토리북의 원재료로 만든다** — 토큰은 `--ds-*` (base + theme 세트, `ds/tokens.json` 원본), 반복 패턴은 `data-ds` 경계 + `ds/components.json`, tokens.css 밖 색 리터럴 · 인라인 style 금지 (근거: allsharp-v2 디자인시스템 자동화 워크플로우 슬라이드)
 - **게이트 실패 시 다음 Phase 진입 금지**

@@ -30,12 +30,13 @@ npm run check:parity     # 판정. 불일치 · 기대값이 낡음(코드가 �
 | 토큰 색 · 수치 | `ds/tokens.json` (light = base + theme/trust-blue · dark = + mode/dark + theme/trust-blue/dark) | 변수 `semantic` Light/Dark (별칭은 끝까지 따라감 · theme 컬렉션은 A. Trust Blue) | 색 채널 ±1 · 수치 0 |
 | 폭 · 높이 | border-box | 노드 크기 | ±0.5 |
 | 안쪽 여백 | padding **+ border** | padding | ±0.5 |
-| 테두리 | border-width (변별) | stroke weight (변별) · `strokesIncludedInLayout=false` · `strokeAlign=INSIDE` | 0 |
+| 테두리 | border-width (변별) — 투명 테두리(transparent)는 0 | stroke weight (변별) · `strokesIncludedInLayout=false` · `strokeAlign=INSIDE` | 0 |
 | 둥글기 | border-radius | 모서리 반경 | 0 |
 | 자식 간격 | 첫 두 자식 사이 거리 | itemSpacing | ±0.5 |
 | 글자 | font-size · line-height | 첫 텍스트의 크기 · 줄 높이 | 0 · ±0.5 |
 
 - **안쪽 여백 = 코드 padding + border.** Figma 는 `strokesIncludedInLayout=false` (figma-layout-safety.md §2)라 테두리를 여백 안쪽에 그린다. 코드는 테두리가 여백 바깥에 붙는다. 그래서 테두리 1px 인 요소의 Figma 여백은 코드보다 1 크다 (예: Kbd 좌우 9 = space/2 8 + 1). 이 값은 토큰이 없으므로 숫자로 넣고 컴포넌트 설명에 이유를 적는다.
+- **투명 테두리는 그리지 않고 여백에만 넣는다.** 코드의 `border: 1px solid transparent`(예: Button Primary · Ghost)는 자리만 차지한다. Figma 는 페인트 투명도를 쓰지 않으므로(figma-layout-safety.md §5) 테두리 없이 여백을 코드 padding + 1 로 둔다 (예: Button 좌우 13 = space/3 12 + 1). 대조는 테두리 0 · 여백 13 으로 본다.
 - **글자에 맞춰 늘어나는 요소(칩 등)는 폭을 비교하지 않는다.** 브라우저와 Figma 의 글자 폭이 소수점 단위로 달라서다 (예: "Esc" 코드 19.13 · Figma 20). 높이 · 여백 · 테두리 · 둥글기 · 글자로 비교한다.
 - **Figma 구조는 코드 DOM 을 따른다.** 코드에서 형제인 요소를 Figma 에서 한 프레임에 묶지 않는다 (여백을 1:1 로 비교할 수 없게 된다). 예: 메뉴 검색 팝업 = 결과 수 줄 · 최근 검색어 머리글 · listbox · 키보드 안내.
 - 코드에서 줄 높이를 지정하지 않아 부모 값을 물려받으면 실측값이 토큰과 달라진다. 이때는 코드에 토큰(`--ds-font-*-line`)을 지정해 고친다 (Figma 텍스트 스타일과 맞아진다).

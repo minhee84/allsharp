@@ -1,0 +1,44 @@
+/* @ds coachTour — 2안 상용 ERP(토스·플렉스 계열): 친근함 · 부드러운 그림자 · 둥근 면 · 탄성 모션 · 막대 진행 표시 */
+.tour-shade { position: fixed; inset: 0; z-index: 9000; }
+.tour-spot {
+  --tour-pad: 8px;
+  position: fixed; z-index: 9001; pointer-events: none;
+  border-radius: var(--ds-radius-widget);
+  box-shadow: 0 0 0 4px var(--ds-color-primary-200), 0 0 0 9999px var(--ds-color-surface-scrim);
+  transition: top var(--ds-motion-duration-slow) var(--ds-motion-ease-spring), left var(--ds-motion-duration-slow) var(--ds-motion-ease-spring), width var(--ds-motion-duration-slow) var(--ds-motion-ease-spring), height var(--ds-motion-duration-slow) var(--ds-motion-ease-spring);
+}
+.tour-pop {
+  position: fixed; z-index: 9002; width: 340px; padding: 24px 24px 20px;
+  background: var(--ds-color-surface-default); color: var(--ds-color-text-strong);
+  border-radius: var(--ds-radius-widget);
+  box-shadow: 0 16px 40px var(--ds-color-shadow-panel); font-family: var(--ds-font-family);
+  transition: top var(--ds-motion-duration-slow) var(--ds-motion-ease-spring), left var(--ds-motion-duration-slow) var(--ds-motion-ease-spring);
+}
+.tour-pop.is-in { animation: tour-pop-in var(--ds-motion-duration-slow) var(--ds-motion-ease-spring); }
+@keyframes tour-pop-in { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
+.tour-pop:focus { outline: none; }
+.tour-dots, .tour-keys { display: none; }
+.tour-progress { height: 4px; margin-bottom: 16px; border-radius: var(--ds-radius-pill); background: var(--ds-color-surface-track); overflow: hidden; }
+.tour-progress i { display: block; height: 100%; border-radius: inherit; background: var(--ds-color-primary-fill); transition: width var(--ds-motion-duration-slow) var(--ds-motion-ease-standard); }
+.tour-step { font-size: 13px; font-weight: 600; color: var(--ds-color-primary-700); }
+.tour-title { margin: 6px 0 8px; font-size: 20px; line-height: 1.4; font-weight: 700; letter-spacing: -0.01em; }
+.tour-text { margin: 0 0 20px; font-size: 15px; line-height: 1.6; color: var(--ds-color-text-body); }
+.tour-foot { display: flex; align-items: center; gap: 8px; }
+.tour-spacer { flex: 1; }
+.tour-btn {
+  height: 44px; padding: 0 20px; border-radius: var(--ds-radius-pill);
+  border: 0; background: transparent; color: var(--ds-color-text-muted);
+  font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+  transition: transform var(--ds-motion-duration-fast) var(--ds-motion-ease-standard), background var(--ds-motion-duration-fast);
+}
+.tour-btn:active { transform: scale(.96); }
+.tour-btn:focus-visible { outline: 2px solid var(--ds-color-primary-700); outline-offset: 2px; }
+.tour-btn-ghost { padding: 0 8px; }
+.tour-btn-ghost:hover { color: var(--ds-color-text-body); }
+.tour-btn-secondary { background: var(--ds-color-surface-subtle); color: var(--ds-color-text-body); }
+.tour-btn-primary { min-width: 88px; background: var(--ds-color-primary-fill); color: var(--ds-color-white); }
+.tour-btn-primary:hover { background: var(--ds-color-primary-fill-hover); }
+@media (prefers-reduced-motion: reduce) {
+  .tour-spot, .tour-pop, .tour-progress i, .tour-btn { transition: none; }
+  .tour-pop.is-in { animation: none; }
+}

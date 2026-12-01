@@ -13,8 +13,9 @@
 </head>
 <body data-screen="hr-status">
 <div class="app" id="app">
+  <!-- GNB 툴팁 (D안 소프트 섀도 칩 · Figma 1009:11600 · 2026-11-30 확정): data-tip = 이름 · data-tip-sub = 상태·설명 · data-tip-type="desc" = 설명형(aria-describedby). 툴팁 요소는 proto.js 가 만든다 -->
   <header class="gnb" data-ds="gnb">
-    <a class="gnb-brand" href="home.html" data-nav="home" aria-label="ALL# 대시보드로 이동">
+    <a class="gnb-brand" href="home.html" data-nav="home" aria-label="ALL# 대시보드로 이동" data-tip="ALL#" data-tip-sub="대시보드로 이동">
       <span class="bi" role="img" aria-label="ALL#(올샵)"></span>
     </a>
     <button type="button" class="gnb-org" data-ds="orgSwitcher" data-open="orgmenu" aria-haspopup="menu" aria-expanded="false" aria-controls="orgmenu" aria-label="기관 선택: 충남도립대학교"><i class="icon i-building-2" aria-hidden="true"></i><span>충남도립대학교</span><i class="icon i-chevron-down" aria-hidden="true"></i></button>
@@ -39,14 +40,14 @@
       <span class="gnb-att-time"><small>출근</small><b>08:52</b></span>
       <button type="button" class="btn btn-secondary btn-sm" data-ds="button" data-ds-variant="secondary" data-ds-size="small" data-ds-icon="log-out" title="GNB 출퇴근 상태 연동은 시안 확정 뒤 작업 (홈 '오늘 근태'에서 동작)"><i class="icon i-log-out" aria-hidden="true"></i>퇴근</button>
     </div>
-    <div class="gnb-session" title="자동 로그아웃까지 남은 시간"><i class="icon i-clock-3" aria-hidden="true"></i><small>세션</small><b id="sessionLeft">59:40</b></div>
+    <div class="gnb-session"><span class="gnb-session-time" role="timer" tabindex="0" aria-label="세션" data-tip="세션" data-tip-sub="자동 로그아웃까지 남은 시간" data-tip-type="desc"><i class="icon i-clock-3" aria-hidden="true"></i><small>세션</small><b id="sessionLeft">59:40</b></span><button type="button" class="btn btn-secondary btn-sm" id="sessionExtend" data-ds="button" data-ds-variant="secondary" data-ds-size="small" aria-label="세션 시간 연장">연장</button></div>
     <span class="vr"></span>
     <div class="gnb-tools">
-      <button type="button" class="icon-btn" data-ds="iconButton" aria-label="즐겨찾기"><i class="icon i-star" aria-hidden="true"></i></button>
-      <button type="button" class="icon-btn has-dot" data-ds="iconButton" aria-label="알림 (새 알림 있음)"><i class="icon i-bell" aria-hidden="true"></i></button>
-      <button type="button" class="icon-btn" data-ds="iconButton" aria-label="매뉴얼"><i class="icon i-book-open" aria-hidden="true"></i></button>
-      <button type="button" class="icon-btn" data-ds="iconButton" aria-label="지원요청"><i class="icon i-headphones" aria-hidden="true"></i></button>
-      <button type="button" class="icon-btn" data-ds="iconButton" data-open="settings" aria-haspopup="dialog" aria-expanded="false" aria-label="화면 설정"><i class="icon i-sliders-horizontal" aria-hidden="true"></i></button>
+      <button type="button" class="icon-btn" data-ds="iconButton" aria-label="즐겨찾기" data-tip="즐겨찾기"><i class="icon i-star" aria-hidden="true"></i></button>
+      <button type="button" class="icon-btn has-dot" data-ds="iconButton" aria-label="알림 (새 알림 있음)" data-tip="알림" data-tip-sub="새 알림 있음" data-tip-dot><i class="icon i-bell" aria-hidden="true"></i></button>
+      <button type="button" class="icon-btn" data-ds="iconButton" aria-label="매뉴얼" data-tip="매뉴얼"><i class="icon i-book-open" aria-hidden="true"></i></button>
+      <button type="button" class="icon-btn" data-ds="iconButton" aria-label="지원요청" data-tip="지원요청"><i class="icon i-headphones" aria-hidden="true"></i></button>
+      <button type="button" class="icon-btn" data-ds="iconButton" data-open="settings" aria-haspopup="dialog" aria-expanded="false" aria-label="화면 설정" data-tip="화면 설정"><i class="icon i-sliders-horizontal" aria-hidden="true"></i></button>
     </div>
     <span class="vr"></span>
     <button type="button" class="gnb-user" data-ds="userButton" data-open="usermenu" aria-haspopup="menu" aria-expanded="false">
@@ -54,27 +55,27 @@
       <span class="gnb-user-name"><b>관리자3</b><small>사업기획팀</small></span>
       <i class="icon i-chevron-down chev" aria-hidden="true"></i>
     </button>
-    <a class="icon-btn" href="login.html" data-nav="login" data-ds="iconButton" aria-label="로그아웃"><i class="icon i-power" aria-hidden="true"></i></a>
+    <a class="icon-btn" href="login.html" data-nav="login" data-ds="iconButton" aria-label="로그아웃" data-tip="로그아웃"><i class="icon i-power" aria-hidden="true"></i></a>
   </header>
 
   <div class="body">
     <nav class="lnb" id="lnb" data-ds="lnb" aria-label="주 메뉴">
       <ul class="lnb-menu">
-        <li><a class="lnb-item" href="home.html" data-ds="lnbItem" data-nav="home" data-for="home"><i class="icon i-house" aria-hidden="true"></i><span>대시보드</span></a></li>
-        <li><button type="button" class="lnb-item" data-ds="lnbItem" data-drawer="mdrawer-hr" data-for="hr-status" aria-current="page" aria-controls="mdrawer-hr" aria-expanded="false"><i class="icon i-users" aria-hidden="true"></i><span>인사관리</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
-        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-wallet" aria-hidden="true"></i><span>급여관리</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
-        <li><button type="button" class="lnb-item" data-ds="lnbItem" data-drawer="mdrawer-work" data-for="work-standard" aria-controls="mdrawer-work" aria-expanded="false"><i class="icon i-clock" aria-hidden="true"></i><span>복무관리</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
-        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-chart-pie" aria-hidden="true"></i><span>예산회계</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
-        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-calculator" aria-hidden="true"></i><span>재무회계</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
-        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-file-check" aria-hidden="true"></i><span>회계결산</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
-        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-box" aria-hidden="true"></i><span>자산관리</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
-        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-briefcase" aria-hidden="true"></i><span>물품관리</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
-        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-file-text" aria-hidden="true"></i><span>세무관리</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
-        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-building" aria-hidden="true"></i><span>총무관리</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
-        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-network" aria-hidden="true"></i><span>e나라도움연계</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
-        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-settings-2" aria-hidden="true"></i><span>시스템관리</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
-        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-monitor" aria-hidden="true"></i><span>모니터링</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
-        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-award" aria-hidden="true"></i><span>평가관리</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
+        <li><a class="lnb-item" href="home.html" data-ds="lnbItem" data-nav="home" data-for="home"><i class="icon i-house" aria-hidden="true"></i><i class="lnb-dot" aria-hidden="true"></i><b class="lnb-abbr" aria-hidden="true">홈</b><span>대시보드</span></a></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem" data-drawer="mdrawer-hr" data-for="hr-status" aria-current="page" aria-controls="mdrawer-hr" aria-expanded="false"><i class="icon i-users" aria-hidden="true"></i><i class="lnb-dot" aria-hidden="true"></i><b class="lnb-abbr" aria-hidden="true">인사</b><span>인사관리</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-wallet" aria-hidden="true"></i><i class="lnb-dot" aria-hidden="true"></i><b class="lnb-abbr" aria-hidden="true">급여</b><span>급여관리</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem" data-drawer="mdrawer-work" data-for="work-standard" aria-controls="mdrawer-work" aria-expanded="false"><i class="icon i-clock" aria-hidden="true"></i><i class="lnb-dot" aria-hidden="true"></i><b class="lnb-abbr" aria-hidden="true">복무</b><span>복무관리</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-chart-pie" aria-hidden="true"></i><i class="lnb-dot" aria-hidden="true"></i><b class="lnb-abbr" aria-hidden="true">예산</b><span>예산회계</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-calculator" aria-hidden="true"></i><i class="lnb-dot" aria-hidden="true"></i><b class="lnb-abbr" aria-hidden="true">재무</b><span>재무회계</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-file-check" aria-hidden="true"></i><i class="lnb-dot" aria-hidden="true"></i><b class="lnb-abbr" aria-hidden="true">회계</b><span>회계결산</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-box" aria-hidden="true"></i><i class="lnb-dot" aria-hidden="true"></i><b class="lnb-abbr" aria-hidden="true">자산</b><span>자산관리</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-briefcase" aria-hidden="true"></i><i class="lnb-dot" aria-hidden="true"></i><b class="lnb-abbr" aria-hidden="true">물품</b><span>물품관리</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-file-text" aria-hidden="true"></i><i class="lnb-dot" aria-hidden="true"></i><b class="lnb-abbr" aria-hidden="true">세무</b><span>세무관리</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-building" aria-hidden="true"></i><i class="lnb-dot" aria-hidden="true"></i><b class="lnb-abbr" aria-hidden="true">총무</b><span>총무관리</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-network" aria-hidden="true"></i><i class="lnb-dot" aria-hidden="true"></i><b class="lnb-abbr" aria-hidden="true">e나라</b><span>e나라도움연계</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-settings-2" aria-hidden="true"></i><i class="lnb-dot" aria-hidden="true"></i><b class="lnb-abbr" aria-hidden="true">시스템</b><span>시스템관리</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-monitor" aria-hidden="true"></i><i class="lnb-dot" aria-hidden="true"></i><b class="lnb-abbr" aria-hidden="true">모니터</b><span>모니터링</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="icon i-award" aria-hidden="true"></i><i class="lnb-dot" aria-hidden="true"></i><b class="lnb-abbr" aria-hidden="true">평가</b><span>평가관리</span><i class="icon i-chevron-right chev" aria-hidden="true"></i></button></li>
       </ul>
       <div class="lnb-ai">
         <button type="button" class="alli-btn" data-ds="alliButton" data-open="alli" aria-haspopup="dialog" aria-keyshortcuts="Alt+I">
@@ -108,7 +109,6 @@
   <nav class="crumb" aria-label="현재 위치"><a href="home.html" data-nav="home" aria-label="홈"><i class="icon i-house" aria-hidden="true"></i></a><i class="icon i-chevron-right" aria-hidden="true"></i><span>인사관리</span><i class="icon i-chevron-right" aria-hidden="true"></i><span>인사현황/통계관리</span><i class="icon i-chevron-right" aria-hidden="true"></i><span>인사현황(재직기준일)</span></nav>
   <div class="title-main">
     <h1 class="page-title">인사현황(재직기준일)</h1>
-    <span class="title-fav" data-fav-for="hr-status" role="img" aria-label="즐겨찾기 미등록"><i class="icon i-star" aria-hidden="true"></i></span>
   </div>
   <span class="spacer"></span>
   <button type="button" class="btn btn-ghost" data-ds="button" data-ds-variant="ghost" data-ds-icon="circle-help" data-open="help"><i class="icon i-circle-help" aria-hidden="true"></i>화면 도움말</button>
@@ -137,11 +137,11 @@
     </div>
     <div class="field field-inline" data-ds="field" data-ds-label="부서">
       <label for="f-dept">부서</label>
-      <div class="input-wrap lookup" data-ds="orgPicker" data-org-picker><input id="f-dept" class="input lookup-input w-180" placeholder="전체 (하위 포함)" readonly data-cond="부서"><button type="button" class="suffix-btn lookup-clear" data-org-clear aria-label="부서 선택 지우기" hidden><i class="icon i-x" aria-hidden="true"></i></button><button type="button" class="suffix-btn" data-org-open aria-label="조직도에서 부서 선택" aria-haspopup="tree" aria-expanded="false"><i class="icon i-network" aria-hidden="true"></i></button></div>
+      <div class="input-wrap lookup" data-ds="orgPicker" data-org-picker><input id="f-dept" class="input lookup-input w-180" placeholder="전체 (하위 포함)" readonly data-cond="부서"><button type="button" class="suffix-btn lookup-clear" data-org-clear aria-label="부서 선택 지우기" hidden><i class="icon i-x" aria-hidden="true"></i></button><button type="button" class="suffix-btn" data-org-open aria-label="부서 선택" aria-haspopup="dialog" aria-expanded="false"><i class="icon i-network" aria-hidden="true"></i></button></div>
     </div>
-    <div class="field field-inline" data-ds="field" data-ds-label="사원명/사번">
-      <label for="f-name">사원명/사번</label>
-      <input id="f-name" class="input w-160" placeholder="이름 또는 사번">
+    <div class="field field-inline" data-ds="field" data-ds-label="사원/사번">
+      <label for="f-name">사원/사번</label>
+      <input id="f-name" class="input w-180">
     </div>
     </div>
     <div class="search-actions">
@@ -172,15 +172,6 @@
   </div>
 </section>
 
-<div class="status-filter" role="radiogroup" aria-label="재직구분">
-  <span class="label">재직구분</span>
-  <button type="button" class="chip chip-count is-selected" data-ds="chip" data-status="전체" aria-pressed="true">전체 <b>266</b></button>
-  <button type="button" class="chip chip-count" data-ds="chip" data-status="재직" aria-pressed="false">재직 <b>248</b></button>
-  <button type="button" class="chip chip-count" data-ds="chip" data-status="휴직" aria-pressed="false">휴직 <b>12</b></button>
-  <button type="button" class="chip chip-count" data-ds="chip" data-status="파견" aria-pressed="false">파견 <b>6</b></button>
-  <button type="button" class="chip chip-count" data-ds="chip" data-status="퇴직 예정" aria-pressed="false">퇴직 예정 <b>3</b></button>
-</div>
-
 <section class="card grid-card" data-ds="dataGrid" aria-label="인사현황 목록">
   <div class="grid-toolbar">
     <div class="tabs" role="tablist" data-ds="tabs" aria-label="정보 구분">
@@ -190,8 +181,6 @@
     <span class="grid-hint"><i class="icon i-info" aria-hidden="true"></i>헤더 우클릭: 정렬·틀 고정·숨기기</span>
     <span class="spacer"></span>
     <label class="toggle" data-ds="toggle"><input type="checkbox" id="rrnToggle" role="switch"><span class="toggle-track"></span><i class="icon i-lock" aria-hidden="true"></i>주민등록번호 표시</label>
-    <button type="button" class="btn btn-secondary btn-sm" data-ds="button" data-ds-variant="secondary" data-ds-size="small" data-ds-icon="columns-3" id="colBtn" aria-haspopup="menu" aria-expanded="false" data-ix="hr-status-5"><i class="icon i-columns-3" aria-hidden="true"></i>컬럼 설정</button>
-    <span class="hidden-chip" id="hiddenCount">숨김 2</span>
     <button type="button" class="btn btn-secondary btn-sm" data-ds="button" data-ds-variant="secondary" data-ds-size="small" data-ds-icon="download" id="excelBtn" data-ix="hr-status-6"><i class="icon i-download" aria-hidden="true"></i><span class="btn-label">엑셀 다운로드</span></button>
   </div>
   <div class="bulk-bar" id="bulkBar" data-ds="bulkBar" hidden>
@@ -202,7 +191,7 @@
   <div class="grid-scroll" id="gridScroll">
     <table class="grid" id="grid" data-ds="grid" data-ix="hr-status-4">
       <colgroup id="gridCols"></colgroup>
-      <thead><tr id="gridHead"></tr></thead>
+      <thead data-ix="hr-status-5"><tr id="gridHead"></tr></thead>
       <tbody id="gridBody"></tbody>
     </table>
     <div class="grid-loading" id="gridLoading" hidden><div class="loading-card" data-ds="loadingOverlay" role="status" aria-live="polite"><span class="spinner" aria-hidden="true"></span><span>조회 중입니다…</span></div></div>
@@ -232,7 +221,7 @@
   </div>
 </template>
 
-<!-- 메뉴 드로어 · 즐겨찾기 전체 보기 — Figma '최종 · 즐겨찾기' 384:15931 (최종 ① 774:30054 · ② 774:31266 · ③ 774:32446)
+<!-- 메뉴 드로어 · 즐겨찾기 전체 보기 — Figma '최종 · 즐겨찾기' 384:15931 (최종 ① 774:30054 · ② 774:31266)
      드로어 400px 는 LNB 오른쪽에 열리고, [전체 보기]를 누르면 오른쪽에 즐겨찾기 패널 400px 가 붙는다. 나머지 본문은 딤. 메뉴 트리는 proto.js 가 그린다 -->
 <div class="mdrawer-dim" id="mdrawerDim" hidden></div>
 <section class="mdrawer" id="mdrawer-hr" data-ds="menuDrawer" data-module="hr" role="dialog" aria-labelledby="mdrawerHrTitle" hidden>
@@ -275,7 +264,6 @@
     <div class="input-wrap"><input class="input" type="search" data-fav-search placeholder="즐겨찾기에서 메뉴 검색" aria-label="즐겨찾기에서 메뉴 검색"><i class="icon i-search suffix" aria-hidden="true"></i></div>
   </div>
   <div class="fav-tree" data-fav-tree></div>
-  <p class="fav-hint"><i class="icon i-star" aria-hidden="true"></i>별을 누르면 즐겨찾기를 추가하거나 해제할 수 있습니다</p>
 </section>
 
 <!-- 복무관리 메뉴 드로어 — 인사관리 드로어와 같은 구조. 메뉴는 사용자 제공 AS-IS 메뉴(복무관리 · 복무현황 · 개인복무관리, 2026-11-27).
@@ -376,6 +364,70 @@
 </aside>
 
 <!-- 확인창 — 미저장 이탈 -->
+<!-- 부서 선택 — Figma 확정 '부서 검색 팝업 A안 모달 대화상자' 1130:40081 (컴포넌트 Popup/부서 선택 · Popup/부서 목록 행 · 2026-12-01)
+     구성은 AS-IS 부서팝업과 같음: 검색어 · 조회 · 결과 수 · 부서코드/부서명 목록 · 취소/선택. dim 검정 20%(확인 창보다 옅게).
+     열리면 검색어 입력창에 초점 · Tab 은 창 안에서만 순환 · 뒤 화면 inert · Esc/닫기/취소로 닫고 초점은 부서 필드로 복귀. 목록 행은 proto.js 가 그린다 -->
+<div class="modal-backdrop dept-backdrop" id="deptDialog" data-ds="deptPicker" hidden>
+  <div class="dialog dept-dialog" role="dialog" aria-modal="true" aria-labelledby="deptDialogTitle">
+    <div class="dept-head">
+      <h2 id="deptDialogTitle">부서 선택</h2>
+      <button type="button" class="icon-btn" data-dept-cancel aria-label="부서 선택 닫기"><i class="icon i-x" aria-hidden="true"></i></button>
+    </div>
+    <div class="dept-body">
+      <form class="dept-search" role="search" id="deptSearch" autocomplete="off">
+        <label for="deptQuery">검색어</label>
+        <input type="text" id="deptQuery" class="input" placeholder="부서명 또는 부서코드">
+        <button type="submit" class="btn btn-secondary" data-ds="button" data-ds-variant="secondary" data-ds-icon="search"><i class="icon i-search" aria-hidden="true"></i>조회</button>
+      </form>
+      <div class="dept-meta">
+        <b id="deptCount" aria-live="polite">결과 0건</b>
+        <span>부서명 · 부서코드로 찾을 수 있습니다</span>
+      </div>
+      <div class="dept-grid" role="grid" aria-label="부서 목록">
+        <div class="dept-row dept-row-head" role="row"><span role="columnheader">부서코드</span><span role="columnheader">부서명</span></div>
+        <div class="dept-rows" id="deptRows" role="rowgroup"></div>
+      </div>
+    </div>
+    <div class="dept-foot">
+      <button type="button" class="btn btn-secondary" data-ds="button" data-ds-variant="secondary" data-dept-cancel>취소</button>
+      <button type="button" class="btn btn-primary" data-ds="button" data-ds-variant="primary" data-dept-ok>선택</button>
+    </div>
+  </div>
+</div>
+
+<!-- 사원 선택 — Figma '사원 검색 팝업' 1161:26489 (컴포넌트 Popup/사원 선택 · Popup/사원 목록 행 · 2026-12-01)
+     부서 선택(A안)과 같은 모달 · 구성은 AS-IS 사원조회 팝업: 재직구분 · 검색어 · 조회 · 결과 수 · 부서코드/부서명/사원코드/사원명 목록 · 취소/선택.
+     열리면 검색어 입력창에 초점 · Tab 은 창 안에서만 순환 · 뒤 화면 inert · Esc/닫기/취소로 닫고 초점은 사원 검색 버튼으로 복귀. 목록 행은 proto.js 가 그린다 -->
+<div class="modal-backdrop dept-backdrop" id="empDialog" data-ds="empPicker" hidden>
+  <div class="dialog dept-dialog" role="dialog" aria-modal="true" aria-labelledby="empDialogTitle">
+    <div class="dept-head">
+      <h2 id="empDialogTitle">사원 선택</h2>
+      <button type="button" class="icon-btn" data-emp-cancel aria-label="사원 선택 닫기"><i class="icon i-x" aria-hidden="true"></i></button>
+    </div>
+    <div class="dept-body">
+      <form class="dept-search emp-search" role="search" id="empSearch" autocomplete="off">
+        <label for="empStatus">재직구분</label>
+        <div class="select-wrap"><select id="empStatus" class="select"><option>재직</option><option>휴직</option><option>퇴직</option><option>전체</option></select><i class="icon i-chevron-down suffix" aria-hidden="true"></i></div>
+        <label for="empQuery">검색어</label>
+        <input type="text" id="empQuery" class="input" placeholder="사원명 또는 사원코드">
+        <button type="submit" class="btn btn-secondary" data-ds="button" data-ds-variant="secondary" data-ds-icon="search"><i class="icon i-search" aria-hidden="true"></i>조회</button>
+      </form>
+      <div class="dept-meta">
+        <b id="empCount" aria-live="polite">결과 0건</b>
+        <span>사원명 · 사원코드로 찾을 수 있습니다</span>
+      </div>
+      <div class="dept-grid emp-grid" role="grid" aria-label="사원 목록">
+        <div class="dept-row dept-row-head" role="row"><span role="columnheader">부서코드</span><span role="columnheader">부서명</span><span role="columnheader">사원코드</span><span role="columnheader">사원명</span></div>
+        <div class="dept-rows" id="empRows" role="rowgroup"></div>
+      </div>
+    </div>
+    <div class="dept-foot">
+      <button type="button" class="btn btn-secondary" data-ds="button" data-ds-variant="secondary" data-emp-cancel>취소</button>
+      <button type="button" class="btn btn-primary" data-ds="button" data-ds-variant="primary" data-emp-ok>선택</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="confirm" data-ds="dialog" hidden>
   <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmDesc">
     <h2 id="confirmTitle">저장하지 않은 변경 사항이 있습니다</h2>

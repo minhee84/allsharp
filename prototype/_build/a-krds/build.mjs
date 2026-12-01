@@ -92,7 +92,7 @@ const dataUri = (svg) => `url("data:image/svg+xml,${encodeSvg(svg)}")`;
 
 // 화면 HTML 의 <i data-lucide="이름" class="…"></i> 자리표시 → <i class="icon i-이름 …" aria-hidden="true"></i>
 // star-fill: 즐겨찾기 ★ · 나머지: assets/data.js 의 로그인 '달라진 점' 아이콘
-const used = new Set(["star-fill", "search", "clock-3", "layers", "circle-help", "sun-moon", "sparkles", "circle-dashed"]);
+const used = new Set(["star-fill", "search", "clock-3", "layers", "circle-help", "sun-moon", "sparkles", "circle-dashed", "file-text", "lock"]); // file-text · lock: 홈 위젯 편집(proto.js)이 이름을 변수로 넘김
 // 화면 도움말 패널이 쓰는 인터랙션 목록 (design/00-spec/screens.json 그대로)
 const screensSpec = JSON.parse(read(join(REPO, "design/00-spec/screens.json"))).screens;
 writeFileSync(join(OUT, "assets/screens.js"), `/* 자동 생성 — design/00-spec/screens.json 의 interactions */\nwindow.SCREENS = ${JSON.stringify(Object.fromEntries(screensSpec.map((s) => [s.id, (s.interactions || []).map((i) => ({ trigger: i.trigger, feedback: i.feedback }))])), null, 1)};\n`);
@@ -138,7 +138,7 @@ for (const n of [...used].sort()) {
 }
 // 즐겨찾기 ★ — 등록된 상태는 채운 별 (메모: favorite-star-roles)
 const starFill = dataUri(iconSvg("star-fill"));
-svgCss += `.mdi-fav[aria-pressed="true"] .i-star, .title-fav.is-on .i-star, .fav-toggle[aria-pressed="true"] .i-star { -webkit-mask-image: ${starFill}; mask-image: ${starFill}; }\n`;
+svgCss += `.mdi-fav[aria-pressed="true"] .i-star { -webkit-mask-image: ${starFill}; mask-image: ${starFill}; }\n`;
 // 로고 — 밝은 모드: Color=Default · 어두운 모드: Color=White
 const logo = read(join(SRC, "logo.svg"));
 const logoDark = logo.replace(/fill="#CE1B22"/g, 'fill="#FFFFFF"').replace(/fill="#005395"/g, 'fill="#FFFFFF"');
@@ -170,7 +170,7 @@ const components = Object.keys(counts).sort().map((name) => ({
   tag: `ds:${name}`,
   ...meta.components[name],
   usedIn: counts[name],
-  css: `assets/components.css#${name}`,
+  css: meta.components[name]?.css ?? `assets/components.css#${name}`,
   figma: meta.components[name]?.figma ?? null,
 }));
 writeFileSync(join(OUT, "ds/components.json"), JSON.stringify({ theme: "trust-blue", generatedBy: "prototype/_build/a-krds/build.mjs", components }, null, 2) + "\n");

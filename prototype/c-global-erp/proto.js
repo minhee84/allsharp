@@ -75,6 +75,10 @@
   }
 
   /* ---------- 조회 필요 (6-4-4) — 표시는 .is-stale, 스크린리더는 버튼 설명(aria-describedby)으로 ---------- */
+  // 적용 조건 칩 하나 — c = [이름, 값] (1안 condChip 과 같음)
+  function condChip(c) {
+    return '<span class="chip-remove" data-ds="chip">' + c[0] + " " + c[1] + '<button type="button" data-rm="' + c[0] + '" aria-label="' + c[0] + ' 조건 해제">' + icon("x") + "</button></span>";
+  }
   function markStale(on) {
     var btn = $("#queryBtn"); if (!btn) return;
     btn.classList.toggle("is-stale", on);
@@ -223,6 +227,79 @@
   }
   var uniq = function (a) { return a.filter(function (v, i) { return a.indexOf(v) === i; }); };
 
+  /* ---------- 사원명 조회 필드 · 사원 선택 모달 (@ds empLookup · @ds empPicker) ----------
+   * AS-IS 사원명: 직접 입력 + 돋보기 버튼으로 사원조회 팝업. Figma '사원 검색 팝업' 1161:26489 (2026-12-01)
+   *   재직구분 · 검색어 · 조회 · 결과 수 · 부서코드/부서명/사원코드/사원명 목록(role=grid) · 취소/선택 — 틀은 부서 선택(A안)과 같음
+   * 접근성: 열리면 검색어 입력창 초점(필드에 쓴 글자를 검색어로 가져옴) · Tab 은 창 안에서만 · 뒤 화면 inert · 닫으면 초점은 돋보기 버튼
+   * 키보드(행): ↑↓ Home End 이동 · Space 고르기 · Enter 고르고 닫기 — 부서 선택과 같음
+   * 데이터는 D.ws (재직상태 값이 자료에 없어 모두 '재직'으로 본다 — 휴직/퇴직은 0건) */
+  function empPicker(wrap, emps, onChange) {
+    var input = $("input", wrap), openBtn = $("[data-emp-open]", wrap);
+    var dlg = $("#empDialog"), box = $(".dept-dialog", dlg), rowsEl = $("#empRows"), q = $("#empQuery"), st = $("#empStatus"), count = $("#empCount");
+    var pick = null, list = emps;
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    function render(focusCode) {
+      rowsEl.innerHTML = list.map(function (p) {
+        var on = pick && pick.code === p.code;
+        return '<div class="dept-row" role="row" tabindex="-1" data-code="' + p.code + '" aria-selected="' + !!on + '">' +
+          '<span role="gridcell" class="num">' + p.deptCode + '</span><span role="gridcell">' + esc(p.dept) + '</span><span role="gridcell" class="num">' + p.code + '</span><span role="gridcell">' + esc(p.name) + (on ? icon("check") : "") + "</span></div>";
+      }).join("");
+      count.textContent = "결과 " + list.length + "건";
+      var rs = $$(".dept-row", rowsEl);
+      var f = rs.filter(function (r) { return r.dataset.code === focusCode; })[0] || rs.filter(function (r) { return r.getAttribute("aria-selected") === "true"; })[0] || rs[0];
+      if (f) f.tabIndex = 0;
+      return f;
+    }
+    function search() {
+      var k = q.value.trim(), s = st.value;
+      list = emps.filter(function (p) { return (s === "재직" || s === "전체") && (!k || p.name.indexOf(k) >= 0 || p.code.indexOf(k) >= 0); });
+      render();
+    }
+    function select(code) { pick = emps.filter(function (p) { return p.code === code; })[0] || null; var f = render(code); if (f) f.focus(); }
+    function open() {
+      var v = input.value.trim();
+      pick = emps.filter(function (p) { return p.code === input.dataset.code; })[0] || null;
+      q.value = v; st.value = "재직"; search();
+      $("#app").inert = true;
+      openLayer(dlg, openBtn, { focus: "#empQuery", onClose: function () { $("#app").inert = false; } });
+    }
+    function close() { closeLayer(dlg); }
+    function set(p) {
+      input.value = p ? p.name : ""; input.dataset.code = p ? p.code : "";
+      input.title = p ? p.code + " " + p.name + " (" + p.dept + ")" : "";
+      if (onChange) onChange();
+    }
+    function confirm() { if (pick) set(pick); close(); }
+    openBtn.addEventListener("click", open);
+    input.addEventListener("input", function () { input.dataset.code = ""; input.title = ""; });
+    $("#empSearch").addEventListener("submit", function (e) { e.preventDefault(); search(); });
+    rowsEl.addEventListener("click", function (e) { var r = e.target.closest(".dept-row"); if (r) select(r.dataset.code); });
+    rowsEl.addEventListener("dblclick", function (e) { var r = e.target.closest(".dept-row"); if (r) { select(r.dataset.code); confirm(); } });
+    rowsEl.addEventListener("keydown", function (e) {
+      var r = e.target.closest(".dept-row"); if (!r) return;
+      var rs = $$(".dept-row", rowsEl), i = rs.indexOf(r);
+      var go = function (el) { if (!el) return; r.tabIndex = -1; el.tabIndex = 0; el.focus(); };
+      if (e.key === "ArrowDown") go(rs[i + 1]);
+      else if (e.key === "ArrowUp") go(rs[i - 1]);
+      else if (e.key === "Home") go(rs[0]);
+      else if (e.key === "End") go(rs[rs.length - 1]);
+      else if (e.key === " ") select(r.dataset.code);
+      else if (e.key === "Enter") { select(r.dataset.code); confirm(); }
+      else return;
+      e.preventDefault();
+    });
+    $$("[data-emp-cancel]", dlg).forEach(function (b) { b.addEventListener("click", close); });
+    $("[data-emp-ok]", dlg).addEventListener("click", confirm);
+    box.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab") return;
+      var fs = $$("input, select, button:not([disabled]), [tabindex='0']", box).filter(function (el) { return el.offsetParent !== null; });
+      var first = fs[0], last = fs[fs.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    return { clear: function () { set(null); } };
+  }
+
   /* ---------- 화면 이동 · 미저장 이탈 확인 (신규 6-4-4) ---------- */
   var dirty = { value: false, desc: "" };
   // 확인창 (공통) — 제목 · 설명 · 버튼 문구 · 확인 버튼 모양을 받아 띄운다
@@ -265,8 +342,12 @@
   // 세션 남은 시간
   (function () {
     var el = $("#sessionLeft"); if (!el) return;
-    var left = 59 * 60 + 40;
-    setInterval(function () { left = Math.max(0, left - 1); el.textContent = pad(Math.floor(left / 60)) + ":" + pad(left % 60); el.parentElement.classList.toggle("is-warning", left < 300); }, 1000);
+    var FULL = 60 * 60, left = 59 * 60 + 40, box = el.closest(".gnb-session");
+    var paint = function () { el.textContent = pad(Math.floor(left / 60)) + ":" + pad(left % 60); box.classList.toggle("is-warning", left < 300); };
+    setInterval(function () { left = Math.max(0, left - 1); paint(); }, 1000);
+    // 연장 — 남은 시간을 처음(60:00)으로 되돌리고 토스트(aria-live)로 알림 · 초점은 버튼에 그대로 (WCAG 2.2.1 · 4.1.3)
+    var ext = $("#sessionExtend");
+    if (ext) ext.addEventListener("click", function () { left = FULL; paint(); toast("세션 시간이 연장되었습니다", "남은 시간 60:00", "success"); });
   })();
 
   // GNB 드롭다운 (사용자 메뉴 · 화면 설정) — 클릭 · Enter · Space 로 열고 다시 누르면 닫힘. 호버로 열지 않음 (KRDS 메인 메뉴)
@@ -382,6 +463,7 @@
   function setCollapsed(on) {
     app.classList.toggle("is-collapsed", on);
     col.setAttribute("aria-pressed", on);
+    // 화살표 아이콘: 펼침 = panel-left-close(← 접기) · 접힘 = panel-left-open(→ 펼치기)
     col.innerHTML = icon(on ? "panel-left-open" : "panel-left-close") + "<span>" + (on ? "메뉴 펼치기" : "메뉴 접기") + "</span>";
     $$(".lnb-item").forEach(function (i) { var s = $("span", i); if (on && s) i.setAttribute("aria-label", s.textContent); else i.removeAttribute("aria-label"); });
     store.set("lnbCollapsed", on);
@@ -419,8 +501,6 @@
       var on = isFav(TAB_MENU[id]);
       if (f) { f.setAttribute("aria-pressed", on); f.setAttribute("aria-label", on ? "즐겨찾기 해제" : "즐겨찾기 등록"); }
     });
-    var tf = $(".title-fav");
-    if (tf) { var on = isFav(TAB_MENU[tf.dataset.favFor]); tf.classList.toggle("is-on", on); tf.setAttribute("aria-label", on ? "즐겨찾기 등록됨" : "즐겨찾기 미등록"); }
     var n = $$(".mdi-tab").filter(function (t) { return !t.hidden; }).length;
     var c = $("#tabCount"); if (c) { c.textContent = n; c.parentElement.title = "열린 화면 " + n + "개"; }
     store.set("tabs", tabs);
@@ -508,13 +588,13 @@
     });
     $("[data-menu-tree]", dr).innerHTML = h;
   }
-  // 즐겨찾기 전체 보기: 연 순간의 즐겨찾기 목록을 유지 — 별을 꺼도 ☆로 남고 다시 켤 수 있다 (Figma ③). 다시 열면 정리
-  var favSnapshot = [], favClosed = {};
+  // 즐겨찾기 전체 보기: 등록된 즐겨찾기 목록만 보여 준다 (등록·해제는 MDI 탭 · 화면 제목 별에서)
+  var favClosed = {};
   function renderFavPanel() {
     var q = ($("[data-fav-search]", favPanel).value || "").trim(), h = "";
     MENU.forEach(function (m, mi) {
       var groups = m.groups.map(function (g) {
-        return { g: g, items: g.items.filter(function (it) { return favSnapshot.indexOf(it.key) >= 0 && (!q || it.label.indexOf(q) >= 0); }) };
+        return { g: g, items: g.items.filter(function (it) { return isFav(it.key) && (!q || it.label.indexOf(q) >= 0); }) };
       }).filter(function (x) { return x.items.length; });
       if (!groups.length) return;
       var mk = "m" + mi, mOpen = !favClosed[mk];
@@ -523,9 +603,7 @@
         var gk = mk + "g" + gi, gOpen = !favClosed[gk];
         h += '<div class="fav-group"><button type="button" class="fav-row" aria-expanded="' + gOpen + '" data-fold="' + gk + '">' + icon("chevron-right") + "<span>" + esc(x.g.name) + "</span></button>";
         if (gOpen) h += '<div class="fav-items">' + x.items.map(function (it) {
-          var on = isFav(it.key);
-          return '<div class="fav-item">' + (it.nav ? '<a href="' + it.nav + '.html" data-nav="' + it.nav + '"' + (it.nav === screen ? ' aria-current="page"' : "") + ">" + esc(it.label) + "</a>" : "<span>" + esc(it.label) + "</span>") +
-            '<button type="button" class="fav-toggle" data-fav-key="' + esc(it.key) + '" aria-pressed="' + on + '" aria-label="' + esc(it.label) + (on ? " 즐겨찾기 해제" : " 즐겨찾기 등록") + '">' + icon("star") + "</button></div>";
+          return '<div class="fav-item">' + (it.nav ? '<a href="' + it.nav + '.html" data-nav="' + it.nav + '"' + (it.nav === screen ? ' aria-current="page"' : "") + ">" + esc(it.label) + "</a>" : "<span>" + esc(it.label) + "</span>") + "</div>";
         }).join("") + "</div>";
         h += "</div>";
       });
@@ -555,7 +633,7 @@
     tree.scrollTop += (c.top - t.top) - (tree.clientHeight - c.height) / 2;
   }
   function openFavPanel(trigger) {
-    favSnapshot = Object.keys(favs).filter(isFav); favClosed = {};
+    favClosed = {};
     $("[data-fav-search]", favPanel).value = "";
     renderFavPanel();
     openLayer(favPanel, trigger, { focus: "[data-fav-search]", onClose: function () { if (openDrawer) { placeDim(); renderDrawer(openDrawer); } } });
@@ -593,10 +671,6 @@
     $("[data-fav-tree]", favPanel).addEventListener("click", function (e) {
       var fold = e.target.closest("[data-fold]");
       if (fold) { favClosed[fold.dataset.fold] = fold.getAttribute("aria-expanded") === "true"; renderFavPanel(); var f = $('[data-fold="' + fold.dataset.fold + '"]', favPanel); if (f) f.focus(); return; }
-      var t = e.target.closest(".fav-toggle");
-      if (!t) return;
-      setFav(t.dataset.favKey, t.getAttribute("aria-pressed") !== "true");
-      var again = $('.fav-toggle[data-fav-key="' + t.dataset.favKey + '"]', favPanel); if (again) again.focus();
     });
   }
   if (dim) dim.addEventListener("click", function () { if (openDrawer) closeLayer(openDrawer, false); });
@@ -1136,7 +1210,6 @@
       head(); body();
     });
     var menu = $("#colMenu");
-    function hiddenCount() { var n = 2 + Object.keys(S.hidden).length; $("#hiddenCount").textContent = "숨김 " + n; }
     $("#gridHead").addEventListener("contextmenu", function (e) {
       var th = e.target.closest("th[data-k]"); if (!th) return;
       e.preventDefault();
@@ -1152,20 +1225,10 @@
         if (m.dataset.m === "asc") S.sort = { k: k, dir: 1 };
         if (m.dataset.m === "desc") S.sort = { k: k, dir: -1 };
         if (m.dataset.m === "freeze") S.frozen = S.frozen === idx ? -1 : idx;
-        if (m.dataset.m === "hide") { S.hidden[k] = true; hiddenCount(); }
+        if (m.dataset.m === "hide") { S.hidden[k] = true; }
         closeLayer(menu); head(); body();
       };
       openLayer(menu, th, { focus: ".menu-item" });
-    });
-    $("#colBtn").addEventListener("click", function () {
-      var b = this;
-      if (!menu.hidden) { closeLayer(menu); return; }
-      menu.innerHTML = '<p class="menu-title">표시할 컬럼</p>' + COLS.map(function (c) { return '<label class="menu-item"><input type="checkbox" class="checkbox" data-col="' + c.k + '"' + (S.hidden[c.k] ? "" : " checked") + ">" + c.t + "</label>"; }).join("") +
-        '<div class="menu-sep"></div><p class="menu-title">그 밖에 숨긴 컬럼 2개 (시안에 이름 없음)</p>';
-      menu.onchange = function (ev) { var k = ev.target.dataset.col; if (!k) return; if (ev.target.checked) delete S.hidden[k]; else S.hidden[k] = true; hiddenCount(); head(); body(); };
-      menu.onclick = null;
-      var r = b.getBoundingClientRect(); menu.style.left = (r.right - 200) + "px"; menu.style.top = (r.bottom + 4) + "px";
-      openLayer(menu, b, { focus: "input" });
     });
     $("#rrnToggle").addEventListener("change", body);
 
@@ -1197,7 +1260,7 @@
     var dept = orgPicker($("#f-dept").closest("[data-org-picker]"), uniq(D.hr.map(function (p) { return p.dept; })), function () { stale(); });
     function conds() {
       var multi = function (n) { var s = $$('[data-multi="' + n + '"] .chip.is-selected').map(function (c) { return c.textContent; }); return s.length ? s.join("·") : "전체"; };
-      return [["재직기준일", dateIn.value + " " + wd.textContent], ["사업장", $("#f-site").value]].concat(dept.value() ? [["부서", dept.label()]] : []).concat([["직급", multi("직급")], ["직종", multi("직종")]]).concat($("#f-name").value.trim() ? [["사원명/사번", $("#f-name").value.trim()]] : []);
+      return [["재직기준일", dateIn.value + " " + wd.textContent], ["사업장", $("#f-site").value]].concat(dept.value() ? [["부서", dept.label()]] : []).concat([["직급", multi("직급")], ["직종", multi("직종")]]).concat($("#f-name").value.trim() ? [["사원/사번", $("#f-name").value.trim()]] : []);
     }
     function applied() {
       $("#appliedChips").innerHTML = conds().map(function (c) { return '<span class="chip-remove" data-ds="chip">' + c[0] + " " + c[1] + '<button type="button" data-rm="' + c[0] + '" aria-label="' + c[0] + ' 조건 해제">' + icon("x") + "</button></span>"; }).join("");
@@ -1206,7 +1269,7 @@
       var b = e.target.closest("[data-rm]"); if (!b) return;
       var k = b.dataset.rm;
       if (k === "직급" || k === "직종") $$('[data-multi="' + k + '"] .chip').forEach(function (c) { c.classList.remove("is-selected"); c.setAttribute("aria-pressed", "false"); });
-      if (k === "사원명/사번") $("#f-name").value = "";
+      if (k === "사원/사번") $("#f-name").value = "";
       if (k === "부서") dept.set("", true);
       if (k === "재직기준일") { dateIn.value = PRESET.today; checkDate(); setPreset("today"); }
       if (k === "사업장") $("#f-site").selectedIndex = 0;
@@ -1270,7 +1333,6 @@
           "<td>" + p.code + "</td><td>" + p.name + "</td><td>" + p.dept + '</td><td class="center">' + p.grade + "</td>" + (shiftMod ? '<td class="is-modified">' : "<td>") + (cur ? $("#d-shift").value : p.shift) + (shiftMod ? '<span class="sr-only">수정됨, 저장 전</span>' : "") + '</td><td class="center">' + p.basis + '</td><td class="center"><span class="badge" data-ds-variant="' + (p.ot === "사용" ? "success" : "neutral") + '">' + icon(p.ot === "사용" ? "circle-check" : "circle-dashed") + p.ot + "</span></td></tr>";
       }).join("");
       $("#wsRange").textContent = "1–60 / 267명 · " + Object.keys(checked).length + "명 선택";
-      $("#modCount").textContent = listMod || dirty.value ? 1 : 0;
     }
     $("#wsBody").addEventListener("change", function (e) { var tr = e.target.closest("tr"); var code = D.ws[+tr.dataset.i].code; if (e.target.checked) checked[code] = true; else delete checked[code]; tr.classList.toggle("is-selected", e.target.checked); $("#wsRange").textContent = "1–60 / 267명 · " + Object.keys(checked).length + "명 선택"; });
     $("#wsBody").addEventListener("click", function (e) {
@@ -1426,12 +1488,47 @@
       // 조회 — 버튼 처리 중 → 사원 목록 그리드 오버레이(로딩 1안 굵은 링, 인사현황과 같음) → 완료 토스트
       var run = function () {
         markStale(false); var done = busy(btn, "조회 중"); ov.hidden = false; sc.setAttribute("aria-busy", "true");
-        setTimeout(function () { done(); ov.hidden = true; sc.removeAttribute("aria-busy"); toast("조회 완료", "267건이 조회되었습니다."); }, reduce ? 50 : 900);
+        setTimeout(function () { done(); ov.hidden = true; sc.removeAttribute("aria-busy"); applied(); toast("조회 완료", "267건이 조회되었습니다."); }, reduce ? 50 : 900);
       };
       if (dirty.value) confirmLeave(run); else run();
     });
-    $$("#searchForm select, #searchForm input").forEach(function (f) { f.addEventListener("input", function () { markStale(true); }); });
-    orgPicker($("#w-dept").closest("[data-org-picker]"), uniq(D.ws.map(function (p) { return p.dept; })), function () { markStale(true); });
+    // 조회 조건 = AS-IS (사업장 · 부서 · 직급 · 사원명 / 상세 조건: 재직구분 · 임용일) — 상세 조건 토글 · 적용 조건 칩은 인사현황과 같음
+    $$("#searchForm select, #searchForm input, #detailRow select, #detailRow input").forEach(function (f) { f.addEventListener("input", function () { markStale(true); }); });
+    var wsDept = orgPicker($("#w-dept").closest("[data-org-picker]"), uniq(D.ws.map(function (p) { return p.dept; })), function () { markStale(true); });
+    var wsEmp = empPicker($("[data-emp-picker]"), D.ws, function () { markStale(true); });
+    $$('[data-toggle="detail"]').forEach(function (b) {
+      b.addEventListener("click", function () { var row = $("#detailRow"); row.hidden = !row.hidden; b.setAttribute("aria-expanded", !row.hidden); });
+    });
+    var HIRE = ["1970-01-01", "2026-12-01"];
+    // 적용 조건 칩 — '전체'(걸러내지 않는 값)는 칩으로 그리지 않는다 (모두 해제 후 칩이 남지 않게)
+    function conds() {
+      var name = $("#w-name").value.trim(), v = function (id) { return $(id).value; };
+      var hire = v("#w-hire-from") !== HIRE[0] || v("#w-hire-to") !== HIRE[1];
+      return [].concat(v("#w-site") !== "전체" ? [["사업장", v("#w-site")]] : []).concat(wsDept.value() ? [["부서", wsDept.label()]] : [])
+        .concat(v("#w-grade") !== "전체" ? [["직급", v("#w-grade")]] : []).concat(name ? [["사원명", name]] : [])
+        .concat(v("#w-status") !== "전체" ? [["재직구분", v("#w-status")]] : []).concat(hire ? [["임용일", v("#w-hire-from") + " ~ " + v("#w-hire-to")]] : []);
+    }
+    function applied() { $("#appliedChips").innerHTML = conds().map(condChip).join(""); }
+    var setSel = function (id, v) { $(id).value = v; };
+    $("#appliedChips").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-rm]"); if (!b) return;
+      var k = b.dataset.rm;
+      if (k === "사업장") setSel("#w-site", "전체");
+      if (k === "부서") wsDept.set("", true);
+      if (k === "직급") setSel("#w-grade", "전체");
+      if (k === "사원명") wsEmp.clear();
+      if (k === "재직구분") setSel("#w-status", "전체");
+      if (k === "임용일") { $("#w-hire-from").value = HIRE[0]; $("#w-hire-to").value = HIRE[1]; }
+      b.parentElement.remove(); markStale(true);
+    });
+    $("#resetBtn").addEventListener("click", function () {
+      setSel("#w-site", "전체"); wsDept.set("", true); setSel("#w-grade", "전체"); wsEmp.clear(); setSel("#w-status", "재직");
+      $("#w-hire-from").value = HIRE[0]; $("#w-hire-to").value = HIRE[1]; markStale(true);
+    });
+    $("#clearAll").addEventListener("click", function () {
+      setSel("#w-site", "전체"); wsDept.set("", true); setSel("#w-grade", "전체"); wsEmp.clear(); setSel("#w-status", "전체"); markStale(true); applied();
+    });
+    applied();
 
     syncOt();
     $$("[data-time]").forEach(validate);

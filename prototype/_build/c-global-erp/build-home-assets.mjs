@@ -10,7 +10,7 @@ const icons = {
   finance: 'Icon13', closing: 'Icon14', assets: 'Icon15', supplies: 'Icon16', tax: 'Icon17',
   admin: 'Icon18', grants: 'Icon19', system: 'Icon20', monitor: 'Icon21', collapse: 'IconPhosphorPanelLeftClose',
   home: 'IconPhosphorHouse', breadcrumb: 'IconPhosphorChevronRight', titleDot: 'Ellipse',
-  help: 'IconPhosphorCircleHelp', tabWallet: 'IconPhosphorWallet', smallDown: 'IconPhosphorChevronDown1',
+  help: 'IconPhosphorCircleHelp', widget: 'IconPhosphorSettings2', tabWallet: 'IconPhosphorWallet', smallDown: 'IconPhosphorChevronDown1',
   approval: 'IconPhosphorPencil', expense: 'IconPhosphorWallet1', leave: 'IconPhosphorCalendar',
   education: 'IconPhosphorGraduationCap', in: 'Icon', out: 'Icon1', next: 'Icon2',
   away: 'Icon3', back: 'Icon4', reset: 'IconPhosphorRotateCcw', successDot: 'Dot',
@@ -23,7 +23,7 @@ const icons = {
 const useMask = new Set([
   'org', 'down', 'search', 'ai', 'working', 'gnbOut', 'clock', 'star', 'manual', 'support', 'settings', 'power',
   'dashboard', 'hr', 'pay', 'duty', 'review', 'budget', 'finance', 'closing', 'assets', 'supplies', 'tax',
-  'admin', 'grants', 'system', 'monitor', 'collapse', 'home', 'breadcrumb', 'help', 'tabWallet', 'smallDown',
+  'admin', 'grants', 'system', 'monitor', 'collapse', 'home', 'breadcrumb', 'help', 'widget', 'tabWallet', 'smallDown',
   'approval', 'expense', 'leave', 'education', 'in', 'out', 'next', 'away', 'back', 'reset', 'more', 'stageArrow', 'delay',
 ]);
 const rule = ([name, asset]) => {

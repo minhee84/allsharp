@@ -75,6 +75,11 @@
   }
 
   /* ---------- 조회 필요 (6-4-4) — 표시는 .is-stale, 스크린리더는 버튼 설명(aria-describedby)으로 ---------- */
+  // 적용 조건 칩 하나 — c = [이름, 값, 필수(해제 불가)]
+  function condChip(c) {
+    return '<span class="chip-remove' + (c[2] ? " is-fixed" : "") + '" data-ds="chip">' + c[0] + " " + c[1] +
+      (c[2] ? "" : '<button type="button" data-rm="' + c[0] + '" aria-label="' + c[0] + ' 조건 해제">' + icon("x") + "</button>") + "</span>";
+  }
   function markStale(on) {
     var btn = $("#queryBtn"); if (!btn) return;
     btn.classList.toggle("is-stale", on);
@@ -141,87 +146,165 @@
     else { el.style.left = r.left / z + "px"; el.style.right = "auto"; }
   }
 
-  /* ---------- 부서 조회 필드 · 조직도 트리 (@ds orgPicker) ----------
+  /* ---------- 부서 조회 필드 · 부서 선택 모달 (@ds orgPicker · @ds deptPicker) ----------
    * 기획: 화면구성요소_명칭및용도 w-lookup — 부서처럼 코드로 관리되는 값은 별도 창에서 골라 넣고, 결과 칸은 읽기 전용 + 지우기 버튼
-   *       전문용어집 tree — 조직도 부서 선택 · 방향키 → 펼치기 ← 접기
-   * 트리는 화면 데이터의 부서명만 쓴다. 띄어 쓴 부서명(예: '서비스혁신본부 디지털전환추진단 데이터관리파트')은 상위→하위 경로로 본다.
-   * 고른 부서는 하위 부서를 포함한다 (자리표시 '전체 (하위 포함)'). */
+   * Figma 확정 '부서 검색 팝업 A안 모달 대화상자' 1130:40081 (2026-12-01) — AS-IS 부서팝업과 같은 구성:
+   *   검색어 · 조회 · 결과 수 · 부서코드/부서명 목록(role=grid · 선택 행 aria-selected · 색 + 체크) · 취소/선택
+   * 접근성: 열리면 검색어 입력창 초점 · Tab 은 창 안에서만 순환 · 뒤 화면 inert · Esc/닫기/취소로 닫고 초점은 부서 필드로 복귀
+   * 목록 데이터는 D.depts (Figma 목록 그대로) */
   function orgPicker(wrap, depts, onChange) {
     var input = $(".lookup-input", wrap), openBtn = $("[data-org-open]", wrap), clearBtn = $("[data-org-clear]", wrap);
-    var root = { name: "전체", path: "", kids: [] }, map = { "": root };
-    depts.forEach(function (d) {
-      var path = "";
-      d.split(" ").forEach(function (part) {
-        var parent = map[path]; path = path ? path + " " + part : part;
-        if (!map[path]) { map[path] = { name: part, path: path, kids: [] }; parent.kids.push(map[path]); }
-      });
-    });
-    var flat = [];
-    (function walk(n, lv, parent) { n.level = lv; n.parent = parent; flat.push(n); n.kids.forEach(function (k) { walk(k, lv + 1, n); }); })(root, 1, null);
-    var value = "", expanded = { "": true };
-    var pop = document.createElement("div");
-    pop.className = "dropdown org-pop"; pop.id = input.id + "-org"; pop.hidden = true;
-    pop.innerHTML = '<div class="org-tree" role="tree" aria-label="조직도"></div>';
-    document.body.appendChild(pop);
-    openBtn.setAttribute("aria-controls", pop.id);
-    var tree = $(".org-tree", pop);
-    var items = function () { return $$(".org-item:not([hidden])", tree); };
-    var item = function (path) { return $$(".org-item", tree).filter(function (e) { return e.dataset.path === path; })[0]; };
-    var shown = function (n) { for (var p = n.parent; p; p = p.parent) if (!expanded[p.path]) return false; return true; };
-    function render(focusPath) {
-      tree.innerHTML = flat.map(function (n) {
-        var has = n.kids.length;
-        return '<div class="org-item" role="treeitem" tabindex="-1" aria-level="' + n.level + '" data-path="' + n.path + '" aria-selected="' + (n.path === value) + '"' +
-          (has ? ' aria-expanded="' + !!expanded[n.path] + '"' : "") + (shown(n) ? "" : " hidden") + '><span class="org-twisty">' + (has ? icon("chevron-right") : "") + "</span><span>" + n.name + "</span></div>";
+    var dlg = $("#deptDialog"), box = $(".dept-dialog", dlg), rowsEl = $("#deptRows"), q = $("#deptQuery"), count = $("#deptCount");
+    var value = null, pick = null, list = depts;
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    function render(focusCode) {
+      rowsEl.innerHTML = list.map(function (d) {
+        var on = pick && pick.code === d.code;
+        return '<div class="dept-row" role="row" tabindex="-1" data-code="' + d.code + '" aria-selected="' + !!on + '">' +
+          '<span role="gridcell" class="num">' + d.code + '</span><span role="gridcell">' + esc(d.name) + (on ? icon("check") : "") + "</span></div>";
       }).join("");
-      var f = item(focusPath) || item(value) || items()[0];
-      f.tabIndex = 0; return f;
+      count.textContent = "결과 " + list.length + "건";
+      var rs = $$(".dept-row", rowsEl);
+      var f = rs.filter(function (r) { return r.dataset.code === focusCode; })[0] || rs.filter(function (r) { return r.getAttribute("aria-selected") === "true"; })[0] || rs[0];
+      if (f) f.tabIndex = 0;
+      return f;
+    }
+    function search() {
+      var k = q.value.trim();
+      list = depts.filter(function (d) { return !k || d.name.indexOf(k) >= 0 || d.code.indexOf(k) >= 0; });
+      render();
+    }
+    function select(code) {
+      pick = depts.filter(function (d) { return d.code === code; })[0] || null;
+      var f = render(code); if (f) f.focus();
     }
     function open() {
-      for (var p = map[value]; p; p = p.parent) expanded[p.path] = true;
-      var f = render(value);
-      placeBelow(pop, wrap);
-      openLayer(pop, openBtn, { focus: false });
-      f.focus();
+      pick = value; q.value = ""; list = depts; render();
+      dlg.dataset.owner = input.id;
+      $("#app").inert = true;
+      openLayer(dlg, openBtn, { focus: "#deptQuery", onClose: function () { $("#app").inert = false; } });
     }
-    function close(restore) { closeLayer(pop, restore); }
-    function set(path, silent) {
-      value = path;
-      var n = map[path];
-      input.value = path ? n.name + (n.kids.length ? " (하위 포함)" : "") : "";
-      input.title = path;
-      wrap.classList.toggle("has-value", !!path); clearBtn.hidden = !path;
-      if (!silent && onChange) onChange(path);
+    function close() { closeLayer(dlg); }
+    function set(d, silent) {
+      value = d || null;
+      input.value = value ? value.name : "";
+      input.title = value ? value.code + " " + value.name : "";
+      wrap.classList.toggle("has-value", !!value); clearBtn.hidden = !value;
+      if (!silent && onChange) onChange(value ? value.name : "");
     }
-    function toggle(path, on) { expanded[path] = on; render(path).focus(); }
-    openBtn.addEventListener("click", function () { if (pop.hidden) open(); else close(); });
-    // 결과 칸을 눌러도 연다 (바깥 클릭 닫기보다 먼저 처리해 열고 닫기가 번갈아 되게)
-    input.addEventListener("mousedown", function (e) { e.stopPropagation(); e.preventDefault(); if (pop.hidden) open(); else close(); });
+    function confirm() { if (pick) set(pick); close(); }
+    openBtn.addEventListener("click", open);
+    input.addEventListener("click", open);
     input.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " " || e.key === "ArrowDown") { e.preventDefault(); open(); } });
-    clearBtn.addEventListener("click", function () { set(""); input.focus(); });
-    tree.addEventListener("click", function (e) {
-      var it = e.target.closest(".org-item"); if (!it) return;
-      if (e.target.closest(".org-twisty") && it.hasAttribute("aria-expanded")) toggle(it.dataset.path, it.getAttribute("aria-expanded") !== "true");
-      else { set(it.dataset.path); close(); }
-    });
-    tree.addEventListener("keydown", function (e) {
-      var it = e.target.closest(".org-item"); if (!it) return;
-      var list = items(), i = list.indexOf(it), n = map[it.dataset.path], ex = it.getAttribute("aria-expanded");
-      var go = function (el) { if (!el) return; it.tabIndex = -1; el.tabIndex = 0; el.focus(); };
-      if (e.key === "ArrowDown") go(list[i + 1]);
-      else if (e.key === "ArrowUp") go(list[i - 1]);
-      else if (e.key === "Home") go(list[0]);
-      else if (e.key === "End") go(list[list.length - 1]);
-      else if (e.key === "ArrowRight") { if (ex === "false") toggle(n.path, true); else if (ex === "true") go(list[i + 1]); }
-      else if (e.key === "ArrowLeft") { if (ex === "true") toggle(n.path, false); else if (n.parent) go(item(n.parent.path)); }
-      else if (e.key === "Enter" || e.key === " ") { set(n.path); close(); }
-      else if (e.key === "Tab") close();
+    clearBtn.addEventListener("click", function () { set(null); input.focus(); });
+    // 모달 하나를 여러 부서 필드가 같이 쓴다 — 지금 연 필드(owner)만 반응
+    var mine = function () { return dlg.dataset.owner === input.id && !dlg.hidden; };
+    $("#deptSearch").addEventListener("submit", function (e) { if (!mine()) return; e.preventDefault(); search(); });
+    rowsEl.addEventListener("click", function (e) { if (!mine()) return; var r = e.target.closest(".dept-row"); if (r) select(r.dataset.code); });
+    rowsEl.addEventListener("dblclick", function (e) { if (!mine()) return; var r = e.target.closest(".dept-row"); if (r) { select(r.dataset.code); confirm(); } });
+    rowsEl.addEventListener("keydown", function (e) {
+      if (!mine()) return;
+      var r = e.target.closest(".dept-row"); if (!r) return;
+      var rs = $$(".dept-row", rowsEl), i = rs.indexOf(r);
+      var go = function (el) { if (!el) return; r.tabIndex = -1; el.tabIndex = 0; el.focus(); };
+      if (e.key === "ArrowDown") go(rs[i + 1]);
+      else if (e.key === "ArrowUp") go(rs[i - 1]);
+      else if (e.key === "Home") go(rs[0]);
+      else if (e.key === "End") go(rs[rs.length - 1]);
+      else if (e.key === " ") select(r.dataset.code);
+      else if (e.key === "Enter") { select(r.dataset.code); confirm(); }
       else return;
       e.preventDefault();
     });
-    return { value: function () { return value; }, label: function () { return input.value; }, set: set };
+    $$("[data-dept-cancel]", dlg).forEach(function (b) { b.addEventListener("click", function () { if (mine()) close(); }); });
+    $("[data-dept-ok]", dlg).addEventListener("click", function () { if (mine()) confirm(); });
+    // Tab 은 창 안에서만 순환
+    box.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab" || !mine()) return;
+      var fs = $$("input, button:not([disabled]), [tabindex='0']", box).filter(function (el) { return el.offsetParent !== null; });
+      var first = fs[0], last = fs[fs.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    return {
+      value: function () { return value ? value.name : ""; },
+      label: function () { return input.value; },
+      set: function (v, silent) { set(v ? depts.filter(function (d) { return d.name === v || d.code === v; })[0] : null, silent); }
+    };
   }
-  var uniq = function (a) { return a.filter(function (v, i) { return a.indexOf(v) === i; }); };
+
+  /* ---------- 사원명 조회 필드 · 사원 선택 모달 (@ds empLookup · @ds empPicker) ----------
+   * AS-IS 사원명: 직접 입력 + 돋보기 버튼으로 사원조회 팝업. Figma '사원 검색 팝업' 1161:26489 (2026-12-01)
+   *   재직구분 · 검색어 · 조회 · 결과 수 · 부서코드/부서명/사원코드/사원명 목록(role=grid) · 취소/선택 — 틀은 부서 선택(A안)과 같음
+   * 접근성: 열리면 검색어 입력창 초점(필드에 쓴 글자를 검색어로 가져옴) · Tab 은 창 안에서만 · 뒤 화면 inert · 닫으면 초점은 돋보기 버튼
+   * 키보드(행): ↑↓ Home End 이동 · Space 고르기 · Enter 고르고 닫기 — 부서 선택과 같음
+   * 데이터는 D.ws (재직상태 값이 자료에 없어 모두 '재직'으로 본다 — 휴직/퇴직은 0건) */
+  function empPicker(wrap, emps, onChange) {
+    var input = $("input", wrap), openBtn = $("[data-emp-open]", wrap);
+    var dlg = $("#empDialog"), box = $(".dept-dialog", dlg), rowsEl = $("#empRows"), q = $("#empQuery"), st = $("#empStatus"), count = $("#empCount");
+    var pick = null, list = emps;
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    function render(focusCode) {
+      rowsEl.innerHTML = list.map(function (p) {
+        var on = pick && pick.code === p.code;
+        return '<div class="dept-row" role="row" tabindex="-1" data-code="' + p.code + '" aria-selected="' + !!on + '">' +
+          '<span role="gridcell" class="num">' + p.deptCode + '</span><span role="gridcell">' + esc(p.dept) + '</span><span role="gridcell" class="num">' + p.code + '</span><span role="gridcell">' + esc(p.name) + (on ? icon("check") : "") + "</span></div>";
+      }).join("");
+      count.textContent = "결과 " + list.length + "건";
+      var rs = $$(".dept-row", rowsEl);
+      var f = rs.filter(function (r) { return r.dataset.code === focusCode; })[0] || rs.filter(function (r) { return r.getAttribute("aria-selected") === "true"; })[0] || rs[0];
+      if (f) f.tabIndex = 0;
+      return f;
+    }
+    function search() {
+      var k = q.value.trim(), s = st.value;
+      list = emps.filter(function (p) { return (s === "재직" || s === "전체") && (!k || p.name.indexOf(k) >= 0 || p.code.indexOf(k) >= 0); });
+      render();
+    }
+    function select(code) { pick = emps.filter(function (p) { return p.code === code; })[0] || null; var f = render(code); if (f) f.focus(); }
+    function open() {
+      var v = input.value.trim();
+      pick = emps.filter(function (p) { return p.code === input.dataset.code; })[0] || null;
+      q.value = v; st.value = "재직"; search();
+      $("#app").inert = true;
+      openLayer(dlg, openBtn, { focus: "#empQuery", onClose: function () { $("#app").inert = false; } });
+    }
+    function close() { closeLayer(dlg); }
+    function set(p) {
+      input.value = p ? p.name : ""; input.dataset.code = p ? p.code : "";
+      input.title = p ? p.code + " " + p.name + " (" + p.dept + ")" : "";
+      if (onChange) onChange();
+    }
+    function confirm() { if (pick) set(pick); close(); }
+    openBtn.addEventListener("click", open);
+    input.addEventListener("input", function () { input.dataset.code = ""; input.title = ""; });
+    $("#empSearch").addEventListener("submit", function (e) { e.preventDefault(); search(); });
+    rowsEl.addEventListener("click", function (e) { var r = e.target.closest(".dept-row"); if (r) select(r.dataset.code); });
+    rowsEl.addEventListener("dblclick", function (e) { var r = e.target.closest(".dept-row"); if (r) { select(r.dataset.code); confirm(); } });
+    rowsEl.addEventListener("keydown", function (e) {
+      var r = e.target.closest(".dept-row"); if (!r) return;
+      var rs = $$(".dept-row", rowsEl), i = rs.indexOf(r);
+      var go = function (el) { if (!el) return; r.tabIndex = -1; el.tabIndex = 0; el.focus(); };
+      if (e.key === "ArrowDown") go(rs[i + 1]);
+      else if (e.key === "ArrowUp") go(rs[i - 1]);
+      else if (e.key === "Home") go(rs[0]);
+      else if (e.key === "End") go(rs[rs.length - 1]);
+      else if (e.key === " ") select(r.dataset.code);
+      else if (e.key === "Enter") { select(r.dataset.code); confirm(); }
+      else return;
+      e.preventDefault();
+    });
+    $$("[data-emp-cancel]", dlg).forEach(function (b) { b.addEventListener("click", close); });
+    $("[data-emp-ok]", dlg).addEventListener("click", confirm);
+    box.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab") return;
+      var fs = $$("input, select, button:not([disabled]), [tabindex='0']", box).filter(function (el) { return el.offsetParent !== null; });
+      var first = fs[0], last = fs[fs.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    return { clear: function () { set(null); } };
+  }
 
   /* ---------- 화면 이동 · 미저장 이탈 확인 (신규 6-4-4) ---------- */
   var dirty = { value: false, desc: "" };
@@ -265,8 +348,77 @@
   // 세션 남은 시간
   (function () {
     var el = $("#sessionLeft"); if (!el) return;
-    var left = 59 * 60 + 40;
-    setInterval(function () { left = Math.max(0, left - 1); el.textContent = pad(Math.floor(left / 60)) + ":" + pad(left % 60); el.parentElement.classList.toggle("is-warning", left < 300); }, 1000);
+    var FULL = 60 * 60, left = 59 * 60 + 40, box = el.closest(".gnb-session");
+    var paint = function () { el.textContent = pad(Math.floor(left / 60)) + ":" + pad(left % 60); box.classList.toggle("is-warning", left < 300); };
+    setInterval(function () { left = Math.max(0, left - 1); paint(); }, 1000);
+    // 연장 — 남은 시간을 처음(60:00)으로 되돌리고 토스트(aria-live)로 알림 · 초점은 버튼에 그대로 (WCAG 2.2.1 · 4.1.3)
+    var ext = $("#sessionExtend");
+    if (ext) ext.addEventListener("click", function () { left = FULL; paint(); toast("세션 시간이 연장되었습니다", "남은 시간 60:00", "success"); });
+  })();
+
+  /* GNB 툴팁 (@ds tooltip · D안 소프트 섀도 칩 · Figma 1009:11600 · 2026-11-30 확정)
+   *  - KRDS 툴팁(component_08_05): 마우스 올림 · 키보드 초점에 열림 / 버튼·툴팁 밖으로 나가거나 초점이 빠지면 닫힘 / Esc = 닫고 초점은 그대로
+   *  - WCAG 1.4.13: 툴팁 위로 마우스를 옮겨도 유지(CSS ::before 연결 영역) · 시간으로 사라지지 않음
+   *  - 연속 전환: 첫 버튼은 500ms 뒤 · 툴팁이 열려 있었거나 닫힌 지 300ms 안이면 이웃 버튼은 기다림 없이 바로
+   *  - 이름 툴팁 = 버튼과 aria-labelledby (이름이 한 번만 읽힘) · data-tip-type="desc" = aria-describedby
+   *  - 메뉴·대화상자를 연 버튼(aria-expanded="true")과 방금 누른 버튼은 띄우지 않음 */
+  (function () {
+    var targets = $$("[data-tip]"); if (!targets.length) return;
+    var DELAY = 500, SKIP = 300, GAP = 10, EDGE = 8;
+    var cur = null, showT = 0, hideT = 0, lastClose = 0, muted = null;
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    function place(t) {
+      var tip = t._tip, z = parseFloat(getComputedStyle(document.body).zoom) || 1; // 글자 크기 설정(body zoom) 보정
+      var r = t.getBoundingClientRect(), w = tip.offsetWidth, maxR = document.documentElement.clientWidth / z - EDGE;
+      var cx = (r.left + r.width / 2) / z, x = cx - w / 2;
+      if (x < EDGE) x = Math.max(EDGE, r.left / z);              // 왼쪽 끝(로고) → 왼쪽 맞춤
+      if (x + w > maxR) x = Math.min(maxR, r.right / z) - w;      // 오른쪽 끝(로그아웃) → 오른쪽 맞춤
+      tip.style.left = x + "px"; tip.style.top = r.bottom / z + GAP + "px";
+      tip.style.setProperty("--tip-x", cx - x + "px");
+    }
+    function close(quick) {
+      clearTimeout(showT); clearTimeout(hideT);
+      if (!cur) return;
+      var tip = cur._tip; cur = null; lastClose = Date.now();
+      tip.classList.remove("is-open");
+      if (quick || reduce) tip.hidden = true;
+      else setTimeout(function () { if (!tip.classList.contains("is-open")) tip.hidden = true; }, 120);
+    }
+    function open(t) {
+      clearTimeout(showT); clearTimeout(hideT);
+      if (t.getAttribute("aria-expanded") === "true") return;
+      if (cur && cur !== t) close(true);
+      var tip = t._tip; tip.hidden = false; place(t); cur = t;
+      requestAnimationFrame(function () { if (cur === t) tip.classList.add("is-open"); });
+    }
+    function hide() { clearTimeout(showT); clearTimeout(hideT); hideT = setTimeout(close, 80); }
+    targets.forEach(function (t, i) {
+      var tip = document.createElement("div"), sub = t.dataset.tipSub;
+      tip.className = "tip"; tip.id = "gnbTip" + i; tip.setAttribute("role", "tooltip"); tip.setAttribute("data-ds", "tooltip"); tip.hidden = true;
+      // 칸 사이 공백 = 접근 가능한 이름에서 단어가 붙지 않게 (화면에는 flex 라 안 보임)
+      // 구분점 '·' 은 CSS 대체 텍스트 "" 로 그린다 — 숨긴 툴팁을 참조하면 aria-hidden 이 무시돼 이름에 섞이므로
+      tip.innerHTML = '<span class="tip-name">' + esc(t.dataset.tip) + "</span>" + (sub ? ' <span class="tip-sep"></span>' +
+        (t.hasAttribute("data-tip-dot") ? '<span class="tip-dot"></span>' : "") + ' <span class="tip-sub" id="gnbTip' + i + 'Sub">' + esc(sub) + "</span>" : "");
+      document.body.appendChild(tip); t._tip = tip;
+      // 설명형(세션)은 이름이 따로 있으므로 상태 문구만 설명으로 잇는다
+      if (t.dataset.tipType === "desc") t.setAttribute("aria-describedby", sub ? tip.id + "Sub" : tip.id);
+      else t.setAttribute("aria-labelledby", tip.id);
+      tip.addEventListener("pointerenter", function () { clearTimeout(hideT); });
+      tip.addEventListener("pointerleave", function (e) { if (!t.contains(e.relatedTarget)) hide(); });
+      t.addEventListener("pointerenter", function (e) {
+        if (e.pointerType === "touch" || muted === t) return;
+        clearTimeout(hideT); clearTimeout(showT);
+        if (cur || Date.now() - lastClose < SKIP) open(t); else showT = setTimeout(function () { open(t); }, DELAY);
+      });
+      t.addEventListener("pointerleave", function (e) { clearTimeout(showT); if (muted === t) muted = null; if (!tip.contains(e.relatedTarget)) hide(); });
+      t.addEventListener("focus", function () { if (muted !== t && t.matches(":focus-visible")) open(t); });
+      t.addEventListener("blur", function () { if (muted === t) muted = null; if (cur === t) close(true); });
+      t.addEventListener("click", function () { muted = t; close(true); });
+    });
+    // Esc: 툴팁이 열려 있으면 툴팁만 닫는다 (뒤 레이어는 다음 Esc 에) · 다시 들어오기 전까지 숨김
+    window.addEventListener("keydown", function (e) { if (e.key === "Escape" && cur) { e.stopPropagation(); muted = cur; close(true); } }, true);
+    window.addEventListener("resize", function () { close(true); });
+    window.addEventListener("scroll", function () { close(true); }, true);
   })();
 
   // GNB 드롭다운 (사용자 메뉴 · 화면 설정) — 클릭 · Enter · Space 로 열고 다시 누르면 닫힘. 호버로 열지 않음 (KRDS 메인 메뉴)
@@ -340,7 +492,7 @@
   function fillAlli() {
     var refs = [];
     var title = ($(".page-title") || {}).textContent || "";
-    if (screen === "home") refs = ["대시보드", "결재 대기 " + ($('[data-count="pending"]') || {}).textContent + "건", "지연 5건", "오늘 근태 · " + ($("#attBadge") || {}).textContent];
+    if (screen === "home") refs = ["대시보드", "결재대기함 " + ($('[data-count="pending"]') || {}).textContent + "건", "반려함 1건", "오늘 근태 · " + ($("#attBadge") || {}).textContent];
     if (screen === "hr-status") refs = [title, "재직기준일 " + ($("#f-date") || {}).value, "조회 " + ($("#gridTotal") || {}).textContent + "명", "선택 " + $$("#gridBody tr.is-selected").length + "명"];
     if (screen === "work-standard") refs = [title, "이정엽 · 산학협력단", "변경 " + ($("#chgCount") || {}).textContent + "건", "오류 " + ($("#errCount") || {}).textContent + "건"];
     $("#alliRefs").innerHTML = refs.map(function (r) { return '<span class="ref-chip">' + icon("check") + r + "</span>"; }).join("");
@@ -419,8 +571,6 @@
       var on = isFav(TAB_MENU[id]);
       if (f) { f.setAttribute("aria-pressed", on); f.setAttribute("aria-label", on ? "즐겨찾기 해제" : "즐겨찾기 등록"); }
     });
-    var tf = $(".title-fav");
-    if (tf) { var on = isFav(TAB_MENU[tf.dataset.favFor]); tf.classList.toggle("is-on", on); tf.setAttribute("aria-label", on ? "즐겨찾기 등록됨" : "즐겨찾기 미등록"); }
     var n = $$(".mdi-tab").filter(function (t) { return !t.hidden; }).length;
     var c = $("#tabCount"); if (c) { c.textContent = n; c.parentElement.title = "열린 화면 " + n + "개"; }
     store.set("tabs", tabs);
@@ -508,13 +658,13 @@
     });
     $("[data-menu-tree]", dr).innerHTML = h;
   }
-  // 즐겨찾기 전체 보기: 연 순간의 즐겨찾기 목록을 유지 — 별을 꺼도 ☆로 남고 다시 켤 수 있다 (Figma ③). 다시 열면 정리
-  var favSnapshot = [], favClosed = {};
+  // 즐겨찾기 전체 보기: 등록된 즐겨찾기 목록만 보여 준다 (등록·해제는 MDI 탭 · 화면 제목 별에서)
+  var favClosed = {};
   function renderFavPanel() {
     var q = ($("[data-fav-search]", favPanel).value || "").trim(), h = "";
     MENU.forEach(function (m, mi) {
       var groups = m.groups.map(function (g) {
-        return { g: g, items: g.items.filter(function (it) { return favSnapshot.indexOf(it.key) >= 0 && (!q || it.label.indexOf(q) >= 0); }) };
+        return { g: g, items: g.items.filter(function (it) { return isFav(it.key) && (!q || it.label.indexOf(q) >= 0); }) };
       }).filter(function (x) { return x.items.length; });
       if (!groups.length) return;
       var mk = "m" + mi, mOpen = !favClosed[mk];
@@ -523,9 +673,7 @@
         var gk = mk + "g" + gi, gOpen = !favClosed[gk];
         h += '<div class="fav-group"><button type="button" class="fav-row" aria-expanded="' + gOpen + '" data-fold="' + gk + '">' + icon("chevron-right") + "<span>" + esc(x.g.name) + "</span></button>";
         if (gOpen) h += '<div class="fav-items">' + x.items.map(function (it) {
-          var on = isFav(it.key);
-          return '<div class="fav-item">' + (it.nav ? '<a href="' + it.nav + '.html" data-nav="' + it.nav + '"' + (it.nav === screen ? ' aria-current="page"' : "") + ">" + esc(it.label) + "</a>" : "<span>" + esc(it.label) + "</span>") +
-            '<button type="button" class="fav-toggle" data-fav-key="' + esc(it.key) + '" aria-pressed="' + on + '" aria-label="' + esc(it.label) + (on ? " 즐겨찾기 해제" : " 즐겨찾기 등록") + '">' + icon("star") + "</button></div>";
+          return '<div class="fav-item">' + (it.nav ? '<a href="' + it.nav + '.html" data-nav="' + it.nav + '"' + (it.nav === screen ? ' aria-current="page"' : "") + ">" + esc(it.label) + "</a>" : "<span>" + esc(it.label) + "</span>") + "</div>";
         }).join("") + "</div>";
         h += "</div>";
       });
@@ -555,7 +703,7 @@
     tree.scrollTop += (c.top - t.top) - (tree.clientHeight - c.height) / 2;
   }
   function openFavPanel(trigger) {
-    favSnapshot = Object.keys(favs).filter(isFav); favClosed = {};
+    favClosed = {};
     $("[data-fav-search]", favPanel).value = "";
     renderFavPanel();
     openLayer(favPanel, trigger, { focus: "[data-fav-search]", onClose: function () { if (openDrawer) { placeDim(); renderDrawer(openDrawer); } } });
@@ -593,10 +741,6 @@
     $("[data-fav-tree]", favPanel).addEventListener("click", function (e) {
       var fold = e.target.closest("[data-fold]");
       if (fold) { favClosed[fold.dataset.fold] = fold.getAttribute("aria-expanded") === "true"; renderFavPanel(); var f = $('[data-fold="' + fold.dataset.fold + '"]', favPanel); if (f) f.focus(); return; }
-      var t = e.target.closest(".fav-toggle");
-      if (!t) return;
-      setFav(t.dataset.favKey, t.getAttribute("aria-pressed") !== "true");
-      var again = $('.fav-toggle[data-fav-key="' + t.dataset.favKey + '"]', favPanel); if (again) again.focus();
     });
   }
   if (dim) dim.addEventListener("click", function () { if (openDrawer) closeLayer(openDrawer, false); });
@@ -715,30 +859,10 @@
    * 01 홈
    * ===================================================================== */
   function initHome() {
-    // KPI 레일 (home-2) — 카드 강조 + 이동 힌트
-    $$(".rail-item").forEach(function (b) {
-      b.addEventListener("click", function () {
-        $$(".rail-item").forEach(function (o) { o.classList.toggle("is-active", o === b); o.setAttribute("aria-selected", o === b); });
-        var n = $(".rail-num b", b).textContent;
-        $("#todoFoot").textContent = b.dataset.kind + " " + n + "건 · 지연 우선 정렬";
-      });
-    });
-    // 레일 키보드 (세로 tablist) — ↑↓ 이동하며 선택 · Home/End 처음/끝 · 선택된 탭만 Tab 순서에
-    var rails = $$(".rail-item");
-    function railTabIndex() { rails.forEach(function (o) { o.tabIndex = o.classList.contains("is-active") ? 0 : -1; }); }
-    railTabIndex();
-    rails.forEach(function (b, i) {
-      b.addEventListener("click", railTabIndex);
-      b.addEventListener("keydown", function (e) {
-        var to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: rails.length - 1 }[e.key];
-        if (to === undefined) return;
-        e.preventDefault();
-        var t = rails[(to + rails.length) % rails.length]; t.focus(); t.click();
-      });
-    });
+    // KPI 위젯 (home-2) — S 위젯 4개(Figma 640:24566 첫 줄). 카드 호버 강조 + '더보기' 이동 힌트는 CSS(proto.css)
 
     // 숫자 굴러감 (09-A 롤링 숫자 응용) — 자리마다 0~9 띠가 아래→위로 굴러 목표 숫자에 멈춤. 끝나면 원래 글자로 되돌림
-    //   from 을 주면 그 숫자에서 출발(값 갱신), 없으면 0 에서 출발(처음 표시). 콤마 · % · 소수점은 그대로 둔다
+    //   from 을 주면 그 숫자에서 출발(값 갱신), 없으면 0 에서 출발(처음 표시). 콤마 · % · 소수점 · 부호는 그대로 둔다
     function roll(el, from) {
       var to = el.textContent;
       if (reduce || !/\d/.test(to)) return;
@@ -763,34 +887,19 @@
       setTimeout(function () { el.textContent = to; el.classList.remove("ix-rolling"); }, 900);
     }
 
-    // 처음 표시 — 숫자 굴러감 + 막대가 왼쪽부터 차오름(11-C 응용) → 경과율 표시선
+    // 처음 표시 — 숫자 굴러감 + 근태 막대가 왼쪽부터 차오름(11-C 응용)
+    var att0 = $("#attWidget");
     if (!reduce) {
-      $$(".rail-num b, .widget-work .cash b, .bullet-list li > b").forEach(function (n) { roll(n); });
-      $(".widget-work").classList.add("ix-enter");
-      setTimeout(function () { $(".widget-work").classList.remove("ix-enter"); }, 1400);
+      $$(".kpi-value b, .cash-sum dd > b").forEach(function (n) { roll(n); });
+      att0.classList.add("ix-enter");
+      setTimeout(function () { att0.classList.remove("ix-enter"); }, 1400);
     }
-
-    // 예산 대비 지출 — 행 호버 강조 + 툴팁 (형식은 월별 지출 차트 툴팁 '{항목} · {값}' 과 같게, 값은 행에 있는 것만)
-    var tipEl = document.createElement("div");
-    tipEl.className = "ix-tip"; tipEl.setAttribute("aria-hidden", "true"); tipEl.hidden = true;
-    document.body.appendChild(tipEl);
-    var mark = ($(".widget-work .legend-mark") || {}).textContent || "";
-    $$(".bullet-list li").forEach(function (li) {
-      li.addEventListener("mouseenter", function () {
-        var name = li.firstElementChild.textContent, rate = $("b", li).textContent, gap = $("small", li).textContent.trim();
-        tipEl.textContent = name + " · 집행률 " + rate + " · " + mark.trim() + " 대비 " + gap;
-        var r = $(".bullet", li).getBoundingClientRect(), z = parseFloat(getComputedStyle(document.body).zoom) || 1;
-        tipEl.hidden = false;
-        tipEl.style.left = (r.left / z) + "px"; tipEl.style.top = (r.top / z - tipEl.offsetHeight - 6) + "px";
-      });
-      li.addEventListener("mouseleave", function () { tipEl.hidden = true; });
-    });
 
     // 위젯 갱신 (home-3) — 스켈레톤 → 값 갱신, 바뀐 숫자만 1회 강조 (09-A 응용: 바뀐 숫자는 이전 값에서 굴러감)
     var refreshing = false;
     function refresh(btn) {
       if (refreshing) return; refreshing = true;
-      var nums = $$(".rail-num b, .cash b, .att-tile b, .bullet-list li > b");
+      var nums = $$(".kpi-value b, .cash-sum dd > b, .att-tile b");
       nums.forEach(function (n) { n.classList.add("is-skeleton"); });
       if (btn) btn.classList.add("spin");
       setTimeout(function () {
@@ -805,95 +914,137 @@
     $("#refreshAll").addEventListener("click", function () { refresh($(".icon", this)); });
     $$("[data-refresh]").forEach(function (b) { b.addEventListener("click", function () { refresh($(".icon", b)); }); });
 
-    // 업무 현황 탭
-    $$(".widget-work .tab").forEach(function (t) {
-      t.addEventListener("click", function () {
-        $$(".widget-work .tab").forEach(function (o) { o.setAttribute("aria-selected", o === t); });
-        var fin = t.textContent.trim() === "재무회계";
-        $("#workFinance").hidden = !fin; $("#workOther").hidden = fin;
+    // 제목 줄 더보기(⋮) — Figma Dropdown · 더보기 메뉴 1132:24036 (항목: 화면 편집)
+    var moreBtn = $("#homeMoreBtn"), moreMenu = $("#homeMoreMenu");
+    if (moreBtn && moreMenu) {
+      moreBtn.addEventListener("click", function () {
+        if (!moreMenu.hidden) { closeLayer(moreMenu); return; }
+        placeBelow(moreMenu, moreBtn, true);
+        openLayer(moreMenu, moreBtn, { focus: ".menu-item" });
       });
-    });
+      moreMenu.addEventListener("click", function (e) { if (e.target.closest(".menu-item")) closeLayer(moreMenu); });
+    }
 
-    // 월별 지출현황 — dhx.Chart (DHTMLX Suite 9.4.3 · 실제 개발 라이브러리) · Figma 확정 841:29704
-    //  · 축 0~120 · 격자 30 간격 · 0 기준선 진하게 · 11월 진행 중 = chart/progress 채움 · 12월 당년 값 없음 = 높이 0 (아래 설명 문구로 안내)
-    //  · 막대 위 값 라벨 없음 → 막대에 마우스를 올리면 그 막대가 흐려지고(라이브러리 기본) 툴팁
-    //    툴팁 내용 '{월} · {연도} : {값}백만원' = 대시보드 샘플(dashboard_sample.html) tooltipTemplate 형식 그대로
-    //  · 색은 토큰(--ds-chart-*)을 읽어 넣고, 화면 모드가 바뀌면 다시 그린다
-    var chartEl = $("#monthChart");
-    if (chartEl && window.dhx && dhx.Chart) {
-      var tok = function (n) { return getComputedStyle(chartEl).getPropertyValue(n).trim(); };
-      var months = D.months || [];
-      var rows = months.map(function (m, i) { return { id: "m" + (i + 1), month: m.m, prev: m.prev, cur: m.cur, progress: !!m.progress }; });
-      var tip = function (year) {
-        return function (p) { // p = [값, 월]
-          return p[0] == null ? "" : p[1] + " · " + year + " : " + p[0] + "백만원";
-        };
-      };
-      var BAR = 16; // 보이는 폭 14 + 양쪽 1px 테두리(카드 면 색) → 전년·당년 간격 2 (dhx 는 두 막대를 붙여 그린다)
-      var monthChart = new dhx.Chart(chartEl, {
-        type: "bar",
-        scales: {
-          bottom: { text: "month", grid: false },
-          left: { min: 0, max: 120, maxTicks: 4, grid: true }
-        },
-        series: [
-          { id: "prev", value: "prev", barWidth: BAR, fill: function () { return tok("--ds-chart-previous"); }, tooltipTemplate: tip("2025") },
-          { id: "cur", value: "cur", barWidth: BAR, fill: function (r) { return tok(r.progress ? "--ds-chart-progress" : "--ds-chart-current"); }, tooltipTemplate: tip("2026") }
-        ]
-      });
-      monthChart.data.parse(rows);
-      var chartLabel = chartEl.getAttribute("aria-label");
-      chartEl.removeAttribute("role"); chartEl.removeAttribute("aria-label");
-      // 이번 달 축 라벨 강조 — 라이브러리가 눈금 글자에 개별 클래스를 주지 않아 다시 그릴 때마다 표시를 붙인다
-      var nowLabel = (months.filter(function (m) { return m.now; })[0] || {}).m;
-      var markNow = function () {
-        // 차트 이름: 라이브러리 위젯(.dhx_chart, 키보드 포커스를 받는 요소)에 role="img" + 한국어 이름을 준다.
-        //   라이브러리 기본 aria-label(영문 축 설명)은 role 없는 div 에 붙어 규칙 위반이라 덮어쓴다. 감싼 요소의 role="img" 는 차트가 안 그려졌을 때의 대체용
-        var w = $(".dhx_chart", chartEl);
-        if (w && w.getAttribute("aria-label") !== chartLabel) { w.setAttribute("role", "img"); w.setAttribute("aria-label", chartLabel); }
-        //   안쪽 svg 는 이름 없는 graphics-document 로 그려진다 → 그림 역할을 빼서 위젯 이름 하나만 읽히게
-        $$("svg[role]", chartEl).forEach(function (s) { s.setAttribute("role", "presentation"); });
-        $$(".scale-text", chartEl).forEach(function (t) {
+    // dhx.Chart 공통 (DHTMLX Suite 9.4.3 · 실제 개발 라이브러리) — 차트 이름(접근성) · 이번 달 축 글자 강조 · 글자 크기 배율 툴팁 보정 · 화면 모드 바뀌면 다시 그림
+    var fmt = function (v) { return Number(v).toLocaleString("ko-KR"); };
+    function setupChart(el, chart, nowLabel, after, onTheme, onResize) {
+      var label = el.getAttribute("aria-label");
+      el.removeAttribute("role"); el.removeAttribute("aria-label");
+      var mark = function () {
+        // 라이브러리 위젯(.dhx_chart, 키보드 포커스를 받는 요소)에 role="img" + 한국어 이름. 기본 aria-label(영문 축 설명)은 role 없는 div 에 붙어 규칙 위반이라 덮어쓴다
+        var w = $(".dhx_chart", el);
+        if (w && w.getAttribute("aria-label") !== label) { w.setAttribute("role", "img"); w.setAttribute("aria-label", label); }
+        // 안쪽 svg 는 이름 없는 graphics-document 로 그려진다 → 그림 역할을 빼서 위젯 이름 하나만 읽히게
+        $$("svg[role]", el).forEach(function (s) { s.setAttribute("role", "presentation"); });
+        //   곡선 차트는 계열 묶음(g)에 영문 aria-label 을 붙인다 — role 없는 요소의 이름이라 규칙 위반(aria-prohibited-attr) → 뺀다. 차트 이름은 위젯 하나로
+        $$("svg g[aria-label]", el).forEach(function (g) { g.removeAttribute("aria-label"); });
+        // 이번 달 축 글자 강조 — 라이브러리가 눈금 글자에 개별 클래스를 주지 않아 다시 그릴 때마다 표시
+        $$(".scale-text", el).forEach(function (t) {
           if (t.textContent.trim() === nowLabel) t.setAttribute("data-now", ""); else t.removeAttribute("data-now");
         });
-        // 값 없는 달(12월 당년)은 높이 0 막대로 그려진다 — 간격용 테두리가 0 기준선을 지우지 않게 표시
-        $$("path.chart.bar", chartEl).forEach(function (b) {
-          var v = ((b.getAttribute("d") || "").match(/V\s*[\d.]+/g) || []).map(function (s) { return parseFloat(s.slice(1)); });
-          if (v.length === 2 && Math.abs(v[0] - v[1]) <= 1) b.setAttribute("data-empty", ""); else b.removeAttribute("data-empty");
-        });
+        if (after) after();
       };
-      markNow();
-      new MutationObserver(markNow).observe(chartEl, { childList: true, subtree: true });
+      mark();
+      new MutationObserver(mark).observe(el, { childList: true, subtree: true });
       // 글자 크기(body zoom) 110·125% — 툴팁은 body 에 붙고 마우스 좌표로 자리를 잡으므로 zoom 만큼 되돌린다
-      monthChart.events.on("seriaMouseMove", function () {
+      chart.events.on("seriaMouseMove", function () {
         var z = parseFloat(getComputedStyle(document.body).zoom) || 1, t = $(".dhx_chart_tooltip__visible");
         if (z === 1 || !t) return;
         t.style.left = parseFloat(t.style.left) / z + "px";
         t.style.top = parseFloat(t.style.top) / z + "px";
       });
-      new MutationObserver(function () { monthChart.paint(); })
+      new MutationObserver(function () { if (onTheme) onTheme(); chart.paint(); })
         .observe(document.documentElement, { attributes: true, attributeFilter: ["data-mode", "data-dhx-theme"] });
-      // 차트가 좁아지면(글자 125% 등) 막대 폭을 줄인다 — 한 달 칸의 80% 안에 두 막대 (대시보드 샘플 buildChart 와 같은 방식)
+      // 칸 크기가 바뀌면(창 · 글자 크기 · 위젯 S/M/L) 전체를 다시 그린다 — 막대만 다시 그리면 격자선이 처음 폭에 남는다
+      var lastW = el.clientWidth, rt;
+      var repaint = function () {
+        var w = el.clientWidth;
+        if (!w || w === lastW) return;
+        lastW = w; if (onResize) onResize(); chart.paint();
+      };
+      if (window.ResizeObserver) new ResizeObserver(function () { clearTimeout(rt); rt = setTimeout(repaint, 60); }).observe(el);
+      charts.push({ el: el, chart: chart, onResize: onResize });
+    }
+    var charts = []; // 위젯 편집 · 크기 변경 뒤 다시 그리기용
+    function repaintCharts() { charts.forEach(function (c) { if (c.el.clientWidth) { if (c.onResize) c.onResize(); c.chart.paint(); } }); }
+    var hasDhx = window.dhx && dhx.Chart;
+    var tokOf = function (el) { return function (n) { return getComputedStyle(el).getPropertyValue(n).trim(); }; };
+
+    // 월별 지출현황 — Figma 1104:38017: 예산(primary/200) · 지출(chart/current) 막대 14 · 간격 2 · 축 0~60k(천원) 격자 3줄 · 0 기준선 진하게
+    //  · 막대 위 값 라벨 없음 → 막대에 마우스를 올리면 툴팁 '{월} · {예산|지출} : {값}천원' (대시보드 샘플 tooltipTemplate 형식)
+    //  · 12월 지출 없음(집계 전) = 높이 0 막대 → 숨김 (아래 설명 문구로 안내)
+    var chartEl = $("#monthChart");
+    if (chartEl && hasDhx) {
+      var tok = tokOf(chartEl);
+      var months = D.months || [];
+      var rows = months.map(function (m, i) { return { id: "m" + (i + 1), month: m.m, budget: m.budget, exp: m.exp }; });
+      var tip = function (name) { return function (p) { return p[0] == null ? "" : p[1] + " · " + name + " : " + fmt(p[0]) + "천원"; }; };
+      var BAR = 16; // 보이는 폭 14 + 양쪽 1px 테두리(카드 면 색) → 예산·지출 간격 2 (dhx 는 두 막대를 붙여 그린다)
+      var monthChart = new dhx.Chart(chartEl, {
+        type: "bar",
+        scales: {
+          bottom: { text: "month", grid: false },
+          left: { min: 0, max: 60000, maxTicks: 3, grid: true, textTemplate: function (v) { return +v ? v / 1000 + "k" : "0"; } }
+        },
+        series: [
+          { id: "budget", value: "budget", barWidth: BAR, fill: function () { return tok("--ds-chart-budget"); }, tooltipTemplate: tip("예산") },
+          { id: "exp", value: "exp", barWidth: BAR, fill: function () { return tok("--ds-chart-current"); }, tooltipTemplate: tip("지출") }
+        ]
+      });
+      monthChart.data.parse(rows);
+      // 차트가 좁아지면(글자 125% · S/M 위젯 등) 막대 폭을 줄인다 — 한 달 칸의 80% 안에 두 막대 (대시보드 샘플 buildChart 와 같은 방식)
       var fitBars = function () {
-        var plotW = chartEl.clientWidth - 80; // dhx 여백 좌우 20 + 왼쪽 축 글자 칸 (592 → 512 실측)
+        var plotW = chartEl.clientWidth - 80; // dhx 여백 좌우 20 + 왼쪽 축 글자 칸
         if (plotW <= 0) return;
         var w = Math.max(6, Math.min(BAR, Math.floor(plotW / rows.length * 0.8 / 2)));
-        if (w === monthChart.getSeries("prev").config.barWidth) return;
-        ["prev", "cur"].forEach(function (id) { monthChart.getSeries(id).config.barWidth = w; });
-        monthChart.paint();
+        ["budget", "exp"].forEach(function (id) { monthChart.getSeries(id).config.barWidth = w; });
       };
-      fitBars();
-      if (window.ResizeObserver) new ResizeObserver(function () { setTimeout(fitBars, 0); }).observe(chartEl);
-      // 등장 애니메이션 — 대시보드 샘플과 같은 회사 공통(app_dhtmlxChartAnim.js): 막대가 아래→위로 자람 · 막대별 시차 · 화면에 보일 때 1회 · OS '동작 줄이기'면 생략
+      fitBars(); monthChart.paint();
+      setupChart(chartEl, monthChart, (months.filter(function (m) { return m.now; })[0] || {}).m, function () {
+        // 값 없는 달(12월 지출)은 높이 0 막대로 그려진다 — 간격용 테두리가 0 기준선을 지우지 않게 표시
+        $$("path.chart.bar", chartEl).forEach(function (b) {
+          var v = ((b.getAttribute("d") || "").match(/V\s*[\d.]+/g) || []).map(function (s) { return parseFloat(s.slice(1)); });
+          if (v.length === 2 && Math.abs(v[0] - v[1]) <= 1) b.setAttribute("data-empty", ""); else b.removeAttribute("data-empty");
+        });
+      }, null, fitBars);
+      // 등장 애니메이션 — 대시보드 샘플과 같은 회사 공통(app_dhtmlxChartAnim.js): 막대가 아래→위로 자람 · 화면에 보일 때 1회 · OS '동작 줄이기'면 생략
       if (window.appChart && appChart.animate) appChart.animate(chartEl, "bar");
+    }
+
+    // 세입세출외 현금 수입·지출 누계 — Figma 1079:24862: 수입 = 곡선(chart/current) + 옅은 면 · 지출 = 산호색 곡선(chart/expense) · 축 0~1,200k(천원)
+    //  · 곡선 위에 마우스를 올리면 툴팁 '{월} 누적 · {수입|지출} : {값}천원' (Figma Tooltip/11월 누적 내용)
+    var cashEl = $("#cashChart");
+    if (cashEl && hasDhx) {
+      var ctok = tokOf(cashEl), cash = D.cash || [];
+      var crow = cash.map(function (m, i) { return { id: "c" + (i + 1), month: m.m, inc: m.inc, exp: m.exp }; });
+      var ctip = function (name) { return function (p) { return p[1] + " 누적 · " + name + " : " + fmt(p[0]) + "천원"; }; };
+      var cashChart = new dhx.Chart(cashEl, {
+        type: "spline",
+        scales: {
+          bottom: { text: "month", grid: false },
+          left: { min: 0, max: 1200000, exactTicks: 4, grid: true, textTemplate: function (v) { return +v ? fmt(v / 1000) + "k" : "0"; } }
+        },
+        series: [
+          { id: "inc", type: "splineArea", value: "inc", color: ctok("--ds-chart-current"), fill: ctok("--ds-chart-current"), alpha: 0.08, strokeWidth: 2.5, pointType: "empty", tooltipTemplate: ctip("수입") },
+          { id: "exp", type: "spline", value: "exp", color: ctok("--ds-chart-expense"), strokeWidth: 2.2, pointType: "empty", tooltipTemplate: ctip("지출") }
+        ]
+      });
+      cashChart.data.parse(crow);
+      // 선 · 면 색은 글자 값만 받으므로 화면 모드가 바뀌면 토큰을 다시 읽어 넣는다
+      var recolor = function () {
+        var inc = cashChart.getSeries("inc").config, exp = cashChart.getSeries("exp").config;
+        inc.color = inc.fill = ctok("--ds-chart-current"); exp.color = ctok("--ds-chart-expense");
+      };
+      setupChart(cashEl, cashChart, (cash.filter(function (m) { return m.now; })[0] || {}).m, null, recolor);
+      if (window.appChart && appChart.animate) appChart.animate(cashEl, "spline");
     }
 
     // 오늘 근태 (home-1) — 처리 중 → 기록 시각 → 토스트. GNB 출퇴근 묶음과는 연동하지 않음 (시안 확정 뒤 작업)
     // 오늘 근태 — 대시보드 샘플(dashboard_sample.html) 구현 로직 + Figma '근태 / 오늘 근태 위젯'(617:1135) 설명
     //  · 출근·퇴근·익일퇴근·외출·복귀 = 각각 시각을 한 번 기록하는 버튼(토글 아님)
-    //  · 상태: 출근 전(Neutral) → 근무중(Success) → (외출중(Warning) ↔ 근무중) → 퇴근·익일퇴근(Info)
+    //  · 상태: 출근 전(Neutral) → 근무중(Success) → (외출중(Neutral · 커피 아이콘 + 경과 n분째) ↔ 근무중) → 퇴근·익일퇴근(Info)
     //  · 일한 시간 = (퇴근 또는 지금) − 출근 − 외출 시간. 외출중에는 외출 시각에서 멈춤. 휴게시간은 빼지 않음
-    //  · 타임라인 08:00~18:00: 초록 = 일한 구간 · 주황 빗금 = 외출 구간 · 파란 선 = 지금 · 진한 선 = 퇴근
+    //  · 타임라인 08:00~18:00: 초록 = 일한 구간 · 회색 빗금 = 외출 구간 · 파란 선 = 지금 · 진한 선 = 퇴근
     //  · 퇴근 예정 = 출근 + 9시간 · 출퇴근 허용 IP 밖이면 기록 버튼 막음(?ip=off 로 확인)
     //  · 기록 시각은 정의서 예시 값(08:52 · 13:10 · 14:02 · 18:05 · 익일 01:20) — 실제는 서버 시각
     var w = $("#attWidget"), badge = $("#attBadge");
@@ -908,14 +1059,14 @@
     // 처음 화면 = Figma 시안 '근무중'(출근 08:52 · 지금 09:00)
     var A = { rec: { in: "08:52", out: null, next: null, away: null, back: null, outings: [] }, now: "09:00" };
     var LABEL = { in: "출근", out: "퇴근", next: "익일퇴근", away: "외출", back: "복귀" };
-    var STATE = { before: ["출근 전", "neutral"], working: ["근무중", "success"], away: ["외출중", "warning"], done: ["퇴근", "info"] };
+    var STATE = { before: ["출근 전", "neutral"], working: ["근무중", "success"], away: ["외출중", "neutral"], done: ["퇴근", "info"] };
     function stateOf(r) { if (!r.in) return "before"; if (r.out || r.next) return "done"; if (r.away && !r.back) return "away"; return "working"; }
     // 버튼 상태표 (Figma 설명 · 샘플 buttonStates 와 같음)
     function buttonStates(r) {
       var s = stateOf(r), rec = function (k) { return r[k] ? "recorded" : "disabled"; };
       if (s === "before") return { in: "primary", out: "disabled", next: "disabled", away: "disabled", back: "disabled" };
       if (s === "working") return { in: "recorded", out: "primary", next: "enabled", away: "enabled", back: rec("back") };
-      if (s === "away") return { in: "recorded", out: "disabled", next: "disabled", away: "recorded", back: "primary" };
+      if (s === "away") return { in: "recorded", out: "disabled", next: "enabled", away: "recorded", back: "primary" }; // 외출중에도 익일퇴근 가능 (2026-12-01 A안)
       return { in: "recorded", out: r.out ? "recorded" : "disabled", next: r.next ? "recorded" : "disabled", away: rec("away"), back: rec("back") };
     }
     function workMinutes(r, now) {
@@ -923,6 +1074,7 @@
       var s = stateOf(r), end = s === "done" ? after(toMin(r.out || r.next), tin) : s === "away" ? after(toMin(r.away), tin) : after(now, tin), away = 0;
       r.outings.forEach(function (o) { away += after(toMin(o.b), tin) - after(toMin(o.g), tin); });
       if (r.away && r.back) away += after(toMin(r.back), tin) - after(toMin(r.away), tin);
+      else if (r.away && s === "done") away += end - after(toMin(r.away), tin); // 외출중에 익일퇴근 → 외출~퇴근은 근무에서 뺌 (타임라인 외출 구간과 같게)
       return Math.max(0, end - tin - away);
     }
     function segments(r, now) {
@@ -940,7 +1092,14 @@
       var s0 = toMin(D0.schStart), span = toMin(D0.schEnd) - s0;
       var pct = function (m) { return Math.max(0, Math.min(100, (m - s0) / span * 100)); };
       w.dataset.state = s;
-      badge.textContent = STATE[s][0]; badge.dataset.dsVariant = STATE[s][1];
+      // 배지 = 상태 (외출중이면 커피 아이콘 + 경과 'n분째' · 안내 띠를 없애 카드 높이 고정 · 시작 시각은 외출 버튼 '외출 (13:10)')
+      badge.dataset.dsVariant = STATE[s][1];
+      badge.textContent = STATE[s][0];
+      if (s === "away") {
+        var bi = document.createElement("i"); bi.className = "icon i-coffee"; bi.setAttribute("aria-hidden", "true");
+        var be = document.createElement("b"); be.textContent = Math.max(0, after(now, tin) - after(toMin(r.away), tin)) + "분째";
+        badge.textContent = "외출중 · "; badge.prepend(bi); badge.appendChild(be);
+      }
       // 요약 칸
       var endKey = r.next ? "next" : r.out ? "out" : null;
       $("#attIn").textContent = r.in || "--:--"; $("#attInCheck").hidden = !r.in;
@@ -966,9 +1125,11 @@
       var bs = buttonStates(r);
       Object.keys(LABEL).forEach(function (k) {
         var st = ipAllowed ? bs[k] : bs[k] === "recorded" ? "recorded" : "disabled", b = B(k);
+        if (!b) return; // Figma 홈 위젯은 출근 · 퇴근 · 익일퇴근 · 외출 · 복귀 5개 (초기화 버튼 없음)
         b.className = "att-btn" + (st === "primary" ? " is-primary" : st === "recorded" ? " is-recorded" : "");
         b.disabled = !(st === "primary" || st === "enabled");
         b.title = st === "recorded" ? LABEL[k] + " " + (r[k] || "") + " 기록됨" : "";
+        $("span", b).textContent = st === "recorded" && r[k] ? LABEL[k] + " (" + r[k] + ")" : LABEL[k]; // 기록된 버튼 = '출근 (08:52)' (A안)
       });
       $("#attWarn").hidden = ipAllowed;
     }
@@ -1026,6 +1187,269 @@
     $("#calNext").addEventListener("click", function () { cur.setMonth(cur.getMonth() + 1); renderCal(); });
     $("#calToday").addEventListener("click", function () { cur = new Date(2026, 10, 1); renderCal(); });
     renderCal();
+
+    /* ---------- 위젯 그리드 · 화면 편집 (Figma 632:21090 · 기준 사내 대시보드 샘플 dashboard_sample.html) ----------
+     *  GridStack 14.1.1 · 12열 · 행 94 (S 2행 = 164 · M 4행 = 352) · 간격 24 · 크기 S=3 / M=6 / L=12열, 크기는 S/M/L 버튼으로만
+     *  보기 = 고정(staticGrid) · 편집 = 머리를 잡고 끌어 옮기기 · 목록에서 끌어 넣기 / + · 제거(✕) · 관리자 고정(자물쇠)은 제거 불가 · 최대 12개
+     *  완료 = 저장(브라우저 저장소) + 토스트 · 취소 = 바뀐 게 있으면 확인 후 되돌림 · 기본값으로(대표 화면) / 담당권한 변경 = 확인 후 배치 교체(완료해야 저장) */
+    var gridEl = $("#homeGrid");
+    if (!gridEl || !window.GridStack) return;
+    var LIMIT = 12, COLS = { S: 3, M: 6, L: 12 };
+    // 위젯 목록 (Figma 위젯 목록 634:20854 순서 · 설명 · 허용 크기) — 높이(행)는 샘플 h 기준, 화면에 없는 표현형식(KPI 의 M 목록 등)은 같은 내용을 넓게
+    var W = {
+      pending: { name: "결재대기함", cat: "결재", icon: "file-text", desc: "내가 결재할 문서", sizes: ["S", "M"], def: "S", h: { S: 2, M: 2 } },
+      request: { name: "결재요청함", cat: "결재", icon: "file-text", desc: "내가 올린 문서 진행", sizes: ["S", "M"], def: "S", h: { S: 2, M: 2 } },
+      reject: { name: "반려함", cat: "결재", icon: "file-text", desc: "반려된 문서", sizes: ["S", "M"], def: "S", h: { S: 2, M: 2 } },
+      notice: { name: "공지사항", cat: "공통", icon: "newspaper", desc: "최근 공지 5건", sizes: ["M", "L"], def: "M", h: { M: 4, L: 4 } },
+      fav: { name: "내 즐겨찾기", cat: "공통", icon: "star", desc: "자주 쓰는 메뉴 바로가기", sizes: ["S", "M"], def: "S", h: { S: 2, M: 4 } },
+      att: { name: "오늘 근태", cat: "근태", icon: "clock", desc: "오늘 출퇴근 · 주간 근무시간", sizes: ["S", "M"], def: "M", h: { S: 5, M: 4 } },
+      cal: { name: "개인복무", cat: "근태", icon: "clock", desc: "월 달력 + 일정", sizes: ["M", "L"], def: "M", h: { M: 4, L: 4 } },
+      apply: { name: "개인 신청현황", cat: "근태", icon: "clock", desc: "휴가 · 증명서 · 교육 신청 상태", sizes: ["S", "M"], def: "S", h: { S: 2, M: 2 } },
+      month: { name: "월별 지출현황", cat: "재정", icon: "calculator", desc: "예산 대비 월별 지출", sizes: ["M", "L"], def: "M", h: { M: 4, L: 4 } },
+      cash: { name: "세입세출외 현금 누계", cat: "재정", icon: "wallet", desc: "1~11월 수입·지출 누적 추이", sizes: ["M", "L"], def: "M", h: { M: 4, L: 4 } }
+    };
+    var TONE = { "결재": "primary", "공통": "neutral", "근태": "success", "재정": "neutral" };
+    // 역할별 기본 배치 — 일반 직원 = Figma 640:24566 · 나머지 = 샘플 PRESETS (이 목록에 있는 위젯만)
+    var P = function (id, x, y, size, fixed) { return { id: id, x: x, y: y, size: size, fixed: !!fixed }; };
+    var ROLES = { STAFF: "일반 직원", DEPT_HEAD: "부서장", FIN: "결산 담당", HR: "인사 담당" };
+    var KPI_ROW = [P("pending", 0, 0, "S"), P("request", 3, 0, "S"), P("fav", 6, 0, "S"), P("apply", 9, 0, "S")];
+    var PRESETS = {
+      STAFF: [P("pending", 0, 0, "S"), P("request", 3, 0, "S"), P("apply", 6, 0, "S"), P("reject", 9, 0, "S"), P("att", 0, 2, "M"), P("cal", 6, 2, "M"),
+        P("month", 0, 6, "M"), P("cash", 6, 6, "M"), P("notice", 0, 10, "M", true), P("fav", 6, 10, "M")],
+      DEPT_HEAD: KPI_ROW.concat([P("att", 0, 2, "M"), P("notice", 0, 6, "M", true), P("cal", 0, 10, "M")]),
+      FIN: [P("pending", 0, 0, "S"), P("request", 3, 0, "S"), P("fav", 6, 0, "S"), P("cash", 0, 2, "L"), P("att", 0, 6, "M"), P("month", 6, 6, "M"), P("notice", 0, 10, "M", true)],
+      HR: [P("pending", 0, 0, "S"), P("request", 3, 0, "S"), P("fav", 6, 0, "S"), P("att", 0, 2, "M"), P("notice", 0, 6, "M", true), P("cal", 6, 6, "M"), P("apply", 0, 10, "M")]
+    };
+    var KEY = "home.layout", state = { role: "STAFF", ver: 0, source: "PRESET", editing: false, snapshot: null };
+    var items = {}; // id → .grid-stack-item 요소 (그리드 밖에 있으면 widgetStash 에 보관 — 차트 · 이벤트를 그대로 유지)
+    $$(".grid-stack-item", gridEl).forEach(function (el) { el.dataset.wid = el.getAttribute("gs-id"); items[el.dataset.wid] = el; }); // GridStack 이 뺐다 넣을 때 gs-id 를 지우므로 따로 둔다
+    var stash = $("#widgetStash");
+
+    var grid = GridStack.init({
+      column: 12, cellHeight: 94, margin: 12, float: false, animate: !reduce,
+      disableResize: true, staticGrid: true, handle: ".widget-head",
+      draggable: { cancel: "button, a, input, .size-seg" },
+      acceptWidgets: function (el) { return el.classList.contains("cat-item"); }
+    }, gridEl);
+    var count = function () { return grid.getGridItems().length; };
+    var inGrid = function (id) { return !!items[id] && items[id].parentNode === gridEl; };
+
+    // 편집 도구 (끌기 손잡이 · S/M/L · 제거/고정) — 각 위젯 머리에 한 번만 붙이고 편집 중에만 보인다
+    Object.keys(items).forEach(function (id) {
+      var el = items[id], head = $(".widget-head", el), def = W[id];
+      var grip = document.createElement("button");
+      grip.type = "button"; grip.className = "widget-grip edit-only"; grip.setAttribute("aria-label", def.name + " 옮기기 (방향키)");
+      grip.innerHTML = icon("grip-vertical");
+      head.insertBefore(grip, head.firstChild);
+      var seg = $("#tplEditTools").content.firstElementChild.cloneNode(true);
+      seg.classList.add("edit-only"); seg.setAttribute("aria-label", def.name + " 크기");
+      seg.innerHTML = def.sizes.map(function (s) { return '<button type="button" data-size="' + s + '" aria-pressed="false" aria-label="크기 ' + s + '">' + s + "</button>"; }).join("");
+      head.appendChild(seg);
+      var x = document.createElement("button");
+      x.type = "button"; x.className = "icon-btn icon-btn-xs widget-remove edit-only";
+      head.appendChild(x);
+      $$(".widget-head > .icon-btn[data-refresh], .widget-head > .link", el).forEach(function (n) { n.classList.add("view-only"); });
+    });
+    function markItem(el) {
+      var id = el.dataset.wid, size = el.dataset.size, fixed = el.hasAttribute("data-fixed"), x = $(".widget-remove", el);
+      $$(".size-seg button", el).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.size === size); });
+      x.innerHTML = icon(fixed ? "lock" : "x"); x.disabled = fixed;
+      x.setAttribute("aria-label", fixed ? W[id].name + " · 관리자 고정 위젯 · 삭제 불가" : W[id].name + " 제거");
+      x.title = fixed ? "관리자 고정 위젯 · 삭제 불가" : "제거";
+    }
+
+    // 배치 적용 — 지금 위젯을 모두 보관함으로 뺀 뒤 목록 위치 그대로(위 → 아래 · 왼 → 오) 다시 놓는다
+    // (제자리에서 하나씩 옮기면 float:false 그리드가 겹치는 위젯을 밀어내 배치가 어긋난다 — 담당권한 변경 뒤 기본값으로)
+    function apply(list) {
+      grid.batchUpdate();
+      Object.keys(items).forEach(function (id) {
+        if (inGrid(id)) { grid.removeWidget(items[id], false); stash.appendChild(items[id]); }
+      });
+      list.slice(0, LIMIT).slice().sort(function (a, b) { return a.y - b.y || a.x - b.x; }).forEach(function (it) {
+        var el = items[it.id]; if (!el) return;
+        el.dataset.size = it.size; el.toggleAttribute("data-fixed", !!it.fixed);
+        gridEl.appendChild(el);
+        grid.makeWidget(el, { id: it.id, x: it.x, y: it.y, w: COLS[it.size], h: W[it.id].h[it.size] });
+        markItem(el);
+      });
+      grid.batchUpdate(false);
+      afterChange();
+    }
+    function current() {
+      return grid.getGridItems().map(function (el) {
+        var n = el.gridstackNode;
+        return { id: el.dataset.wid, x: n.x, y: n.y, size: el.dataset.size, fixed: el.hasAttribute("data-fixed") };
+      }).sort(function (a, b) { return a.y - b.y || a.x - b.x; });
+    }
+    function afterChange() {
+      $("#editCount").textContent = "위젯 " + count() + "/" + LIMIT;
+      if (state.editing) renderCatalog();
+      setTimeout(repaintCharts, reduce ? 0 : 320);
+    }
+    function renderSource() {
+      $("#dashSrc").textContent = state.source === "USER" ? "내 설정 · v" + state.ver : ROLES[state.role] + " 기본 화면 · [화면 편집]으로 바꿀 수 있어요";
+    }
+
+    // 크기 · 제거 (편집 중 위젯 머리 버튼)
+    gridEl.addEventListener("click", function (e) {
+      var el = e.target.closest(".grid-stack-item"); if (!el || !state.editing) return;
+      var id = el.dataset.wid, sb = e.target.closest(".size-seg button");
+      if (sb && sb.dataset.size !== el.dataset.size) {
+        el.dataset.size = sb.dataset.size; markItem(el);
+        grid.update(el, { w: COLS[sb.dataset.size], h: W[id].h[sb.dataset.size] });
+        afterChange(); return;
+      }
+      if (e.target.closest(".widget-remove") && !el.hasAttribute("data-fixed")) {
+        var next = grid.getGridItems().filter(function (n) { return n !== el; })[0];
+        grid.removeWidget(el, false); stash.appendChild(el); afterChange();
+        var f = next && $(".widget-grip", next); if (f) f.focus();
+      }
+    });
+    // 키보드로 옮기기 — 손잡이에서 ← ↑ 앞으로 · → ↓ 뒤로 (자리 순서를 바꿔 다시 배치)
+    gridEl.addEventListener("keydown", function (e) {
+      var grip = e.target.closest(".widget-grip"); if (!grip || !state.editing) return;
+      var d = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key]; if (!d) return;
+      e.preventDefault();
+      var list = current(), id = grip.closest(".grid-stack-item").dataset.wid;
+      var i = list.findIndex(function (it) { return it.id === id; }), j = i + d;
+      if (j < 0 || j >= list.length) return;
+      var t = list[i]; list[i] = list[j]; list[j] = t;
+      apply(pack(list));
+      setTimeout(function () { grip.focus(); }, 0);
+    });
+
+    // 순서대로 12열에 채워 넣기 (줄이 넘치면 다음 줄) — 키보드로 옮길 때
+    function pack(list) {
+      var x = 0, y = 0, rowH = 0;
+      return list.map(function (it) {
+        var w = COLS[it.size], h = W[it.id].h[it.size];
+        if (x + w > 12) { x = 0; y += rowH; rowH = 0; }
+        var o = { id: it.id, x: x, y: y, size: it.size, fixed: it.fixed };
+        x += w; rowH = Math.max(rowH, h);
+        return o;
+      });
+    }
+
+    // 위젯 목록 패널
+    var catFilter = "전체", catSearch = "";
+    function renderCatalog() {
+      var full = count() >= LIMIT, ids = Object.keys(W);
+      var cats = ["전체"].concat(ids.map(function (id) { return W[id].cat; }).filter(function (c, i, a) { return a.indexOf(c) === i; }));
+      $("#catTabs").innerHTML = cats.map(function (c) { return '<button type="button" class="chip" aria-pressed="' + (c === catFilter) + '" data-cat="' + c + '">' + c + "</button>"; }).join("");
+      var list = $("#catList"); list.innerHTML = "";
+      var shown = ids.filter(function (id) { return (catFilter === "전체" || W[id].cat === catFilter) && (!catSearch || W[id].name.indexOf(catSearch) > -1); });
+      shown.forEach(function (id) {
+        var def = W[id], used = inGrid(id), li = $("#tplCatItem").content.firstElementChild.cloneNode(true);
+        li.dataset.widget = id; li.setAttribute("gs-w", COLS[def.def]); li.setAttribute("gs-h", def.h[def.def]);
+        li.classList.toggle("is-used", used); li.classList.toggle("is-full", !used && full);
+        li.title = full && !used ? "위젯은 " + LIMIT + "개까지 놓을 수 있습니다" : used ? "" : "끌어다 놓거나 + 를 누르세요";
+        var chip = $(".icon-chip", li); chip.dataset.tone = TONE[def.cat]; chip.innerHTML = icon(def.icon);
+        $("b", li).textContent = def.name;
+        $("small", li).innerHTML = def.desc + " · " + def.sizes.join("/") + (used ? ' · <span class="is-link">사용 중</span>' : "");
+        var add = $(".cat-add", li); add.hidden = used; add.disabled = full; add.setAttribute("aria-label", def.name + " 추가");
+        list.appendChild(li);
+      });
+      if (!shown.length) list.innerHTML = '<li class="cat-empty">검색 결과가 없습니다.</li>';
+      GridStack.setupDragIn(".cat-item:not(.is-used):not(.is-full)", { appendTo: "body", helper: "clone" });
+    }
+    function addWidget(id, x, y) {
+      if (inGrid(id) || count() >= LIMIT) return;
+      var el = items[id], size = W[id].def;
+      el.dataset.size = size; el.removeAttribute("data-fixed");
+      gridEl.appendChild(el);
+      grid.makeWidget(el, x == null ? { id: id, w: COLS[size], h: W[id].h[size], autoPosition: true } : { id: id, x: x, y: y, w: COLS[size], h: W[id].h[size] });
+      markItem(el); afterChange();
+      return el;
+    }
+    grid.on("dropped", function (e, prev, node) {
+      var id = node.el.dataset.widget, x = node.x, y = node.y;
+      grid.removeWidget(node.el, true, false);
+      if (id) addWidget(id, x, y);
+    });
+    $("#catList").addEventListener("click", function (e) {
+      var b = e.target.closest(".cat-add"); if (!b) return;
+      var el = addWidget(b.closest(".cat-item").dataset.widget);
+      if (el) { el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); var g = $(".widget-grip", el); if (g) g.focus({ preventScroll: true }); }
+    });
+    $("#catTabs").addEventListener("click", function (e) { var b = e.target.closest("[data-cat]"); if (b) { catFilter = b.dataset.cat; renderCatalog(); } });
+    $("#catSearch").addEventListener("input", function (e) { catSearch = e.target.value.trim(); renderCatalog(); });
+
+    // 편집 들어가기 · 나가기
+    function enterEdit() {
+      state.editing = true; state.snapshot = current();
+      document.body.classList.add("is-editing");
+      $("#editBar").hidden = false; $("#widgetCatalog").hidden = false; $("#dashSrc").hidden = false;
+      renderSource();
+      grid.setStatic(false);
+      afterChange();
+      var g = $(".widget-grip", gridEl); if (g) g.focus();
+    }
+    function exitEdit() {
+      state.editing = false;
+      document.body.classList.remove("is-editing");
+      $("#editBar").hidden = true; $("#widgetCatalog").hidden = true; $("#dashSrc").hidden = true;
+      grid.setStatic(true);
+      afterChange();
+      var m = $("#homeMoreBtn"); if (m) m.focus();
+    }
+    function save() {
+      state.ver += 1; state.source = "USER";
+      store.set(KEY, { role: state.role, ver: state.ver, items: current() });
+      exitEdit();
+      toast("대시보드를 저장했습니다");
+    }
+    $("#editDone").addEventListener("click", save);
+    $("#editCancel").addEventListener("click", function () {
+      var changed = JSON.stringify(current()) !== JSON.stringify(state.snapshot);
+      if (!changed) { exitEdit(); return; }
+      confirmAsk({ title: "화면 편집 취소", desc: "변경한 내용을 버릴까요?", ok: "버리기", cancel: "계속 편집",
+        onOk: function () { apply(state.snapshot); exitEdit(); } });
+    });
+    function resetTo(role) {
+      confirmAsk({ title: "기본 화면", desc: ROLES[role] + " 기본 화면으로 바꿀까요? [완료]를 눌러야 저장됩니다.", ok: "바꾸기", cancel: "취소",
+        onOk: function () { state.role = role; apply(PRESETS[role]); renderPresetSel(); } });
+    }
+    // 기본값으로 = 대표 화면 대시보드(Figma 640:24566 · 일반 직원 기본 배치)로 교체
+    $("#editReset").addEventListener("click", function () { resetTo("STAFF"); });
+    // 담당 권한 변경 = 담당별 기본 배치 고르기 (사용자 시안 이미지) — 메뉴 단추 + 펼침
+    //  제목 '담당 권한별 기본 화면' · 항목 = 이름 + 설명 · 지금 배치 = 연한 면 + '현재' 배지 (menuitemradio · aria-checked)
+    var PRESET_OPTS = [["FIN", "결산 담당", "결산 담당 테스트"], ["HR", "인사 담당", "인사 담당 권한 변경 테스트"], ["STAFF", "기본 화면", ""]];
+    var presetBtn = $("#editPreset"), presetMenu = $("#presetMenu");
+    function renderPresetSel() {
+      presetMenu.innerHTML = '<div class="menu-title" aria-hidden="true">담당 권한별 기본 화면</div>' + PRESET_OPTS.map(function (o) {
+        var on = o[0] === state.role;
+        return '<button type="button" class="menu-item" role="menuitemradio" tabindex="-1" aria-checked="' + on + '" data-role="' + o[0] + '">' +
+          "<b>" + o[1] + (on ? ' <span class="badge" data-ds="badge" data-ds-variant="info">현재</span>' : "") + "</b>" +
+          (o[2] ? "<small>" + o[2] + "</small>" : "") + "</button>";
+      }).join("");
+    }
+    presetBtn.addEventListener("click", function () {
+      if (!presetMenu.hidden) { closeLayer(presetMenu); return; }
+      placeBelow(presetMenu, presetBtn, false); openLayer(presetMenu, presetBtn, { focus: '[aria-checked="true"]' });
+    });
+    presetMenu.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-role]"); if (!b) return;
+      closeLayer(presetMenu);
+      if (b.dataset.role !== state.role) resetTo(b.dataset.role);
+    });
+    // 펼침 안 방향키 이동 (↑ ↓ · Home · End)
+    presetMenu.addEventListener("keydown", function (e) {
+      var list = $$(".menu-item", presetMenu), i = list.indexOf(document.activeElement), n = list.length;
+      var j = { ArrowDown: (i + 1) % n, ArrowUp: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+      if (j == null) return;
+      e.preventDefault(); list[j].focus();
+    });
+    // 제목 줄 ⋮ › 화면 편집
+    var editItem = $("#homeMoreMenu .menu-item");
+    if (editItem) editItem.addEventListener("click", function () { setTimeout(enterEdit, 0); });
+    // 편집 중 이탈 경고 (샘플과 같음)
+    window.addEventListener("beforeunload", function (e) { if (state.editing) { e.preventDefault(); e.returnValue = ""; } });
+
+    // 저장본 불러오기
+    var saved = store.get(KEY);
+    if (saved && saved.items && saved.items.length) { state.role = saved.role || "STAFF"; state.ver = saved.ver || 0; state.source = "USER"; apply(saved.items); }
+    else apply(PRESETS.STAFF);
+    renderPresetSel();
   }
 
   /* =====================================================================
@@ -1039,14 +1463,13 @@
       { k: "pos", t: "직위", w: 68, al: "center" }, { k: "status", t: "재직구분", w: 84, al: "center" }, { k: "join", t: "입사일", w: 96, al: "center", cls: "num" },
       { k: "appoint", t: "임용일", w: 96, al: "center", cls: "num" }, { k: "sex", t: "성별", w: 52, al: "center" }, { k: "rrn", t: "주민등록번호", w: 132, al: "center" }
     ];
-    var S = { status: "전체", sort: { k: "code", dir: 0 }, page: 1, per: 50, frozen: 2, hidden: {}, sel: {}, last: null, query: { name: store.get("hrQuery", ""), dept: "" } };
+    var S = { sort: { k: "code", dir: 0 }, page: 1, per: 50, frozen: 2, hidden: {}, sel: {}, last: null, query: { name: store.get("hrQuery", ""), dept: "" } };
     store.set("hrQuery", "");
     // Figma 초기 상태: 3 · 5행 선택
     S.sel[D.hr[2].code] = true; S.sel[D.hr[4].code] = true;
     var BADGE = { "재직": ["success", "circle-check"], "휴직": ["warning", "triangle-alert"], "파견": ["info", "info"], "퇴직 예정": ["neutral", "clock"] };
     var rows = function () {
       var r = D.hr.filter(function (p) {
-        if (S.status !== "전체" && p.status !== S.status) return false;
         if (S.query.name && p.name.indexOf(S.query.name) < 0 && p.code.indexOf(S.query.name) < 0) return false;
         if (S.query.dept && p.dept !== S.query.dept && p.dept.indexOf(S.query.dept + " ") !== 0) return false; // 하위 부서 포함
         return true;
@@ -1134,7 +1557,6 @@
       head(); body();
     });
     var menu = $("#colMenu");
-    function hiddenCount() { var n = 2 + Object.keys(S.hidden).length; $("#hiddenCount").textContent = "숨김 " + n; }
     $("#gridHead").addEventListener("contextmenu", function (e) {
       var th = e.target.closest("th[data-k]"); if (!th) return;
       e.preventDefault();
@@ -1150,20 +1572,10 @@
         if (m.dataset.m === "asc") S.sort = { k: k, dir: 1 };
         if (m.dataset.m === "desc") S.sort = { k: k, dir: -1 };
         if (m.dataset.m === "freeze") S.frozen = S.frozen === idx ? -1 : idx;
-        if (m.dataset.m === "hide") { S.hidden[k] = true; hiddenCount(); }
+        if (m.dataset.m === "hide") S.hidden[k] = true;
         closeLayer(menu); head(); body();
       };
       openLayer(menu, th, { focus: ".menu-item" });
-    });
-    $("#colBtn").addEventListener("click", function () {
-      var b = this;
-      if (!menu.hidden) { closeLayer(menu); return; }
-      menu.innerHTML = '<p class="menu-title">표시할 컬럼</p>' + COLS.map(function (c) { return '<label class="menu-item"><input type="checkbox" class="checkbox" data-col="' + c.k + '"' + (S.hidden[c.k] ? "" : " checked") + ">" + c.t + "</label>"; }).join("") +
-        '<div class="menu-sep"></div><p class="menu-title">그 밖에 숨긴 컬럼 2개 (시안에 이름 없음)</p>';
-      menu.onchange = function (ev) { var k = ev.target.dataset.col; if (!k) return; if (ev.target.checked) delete S.hidden[k]; else S.hidden[k] = true; hiddenCount(); head(); body(); };
-      menu.onclick = null;
-      var r = b.getBoundingClientRect(); menu.style.left = (r.right - 200) + "px"; menu.style.top = (r.bottom + 4) + "px";
-      openLayer(menu, b, { focus: "input" });
     });
     $("#rrnToggle").addEventListener("change", body);
 
@@ -1192,19 +1604,22 @@
     $$(".multi .chip").forEach(function (c) { c.addEventListener("click", function () { c.classList.toggle("is-selected"); c.setAttribute("aria-pressed", c.classList.contains("is-selected")); stale(); }); });
     $("#f-site").addEventListener("change", stale);
     $("#f-name").addEventListener("input", stale);
-    var dept = orgPicker($("#f-dept").closest("[data-org-picker]"), uniq(D.hr.map(function (p) { return p.dept; })), function () { stale(); });
+    var dept = orgPicker($("#f-dept").closest("[data-org-picker]"), D.depts, function () { stale(); });
+    // 적용 조건 칩 — 재직기준일 · 사업장은 필수 조건(해제 불가, x 없음), 나머지는 '전체'가 아닐 때만 칩으로 (모두 해제 후 칩이 남지 않게)
     function conds() {
-      var multi = function (n) { var s = $$('[data-multi="' + n + '"] .chip.is-selected').map(function (c) { return c.textContent; }); return s.length ? s.join("·") : "전체"; };
-      return [["재직기준일", dateIn.value + " " + wd.textContent], ["사업장", $("#f-site").value]].concat(dept.value() ? [["부서", dept.label()]] : []).concat([["직급", multi("직급")], ["직종", multi("직종")]]).concat($("#f-name").value.trim() ? [["사원명/사번", $("#f-name").value.trim()]] : []);
+      var multi = function (n) { return $$('[data-multi="' + n + '"] .chip.is-selected').map(function (c) { return c.textContent; }).join("·"); };
+      var name = $("#f-name").value.trim();
+      return [["재직기준일", dateIn.value + " " + wd.textContent, true], ["사업장", $("#f-site").value, true]]
+        .concat(dept.value() ? [["부서", dept.label()]] : [])
+        .concat(multi("직급") ? [["직급", multi("직급")]] : []).concat(multi("직종") ? [["직종", multi("직종")]] : [])
+        .concat(name ? [["사원/사번", name]] : []);
     }
-    function applied() {
-      $("#appliedChips").innerHTML = conds().map(function (c) { return '<span class="chip-remove" data-ds="chip">' + c[0] + " " + c[1] + '<button type="button" data-rm="' + c[0] + '" aria-label="' + c[0] + ' 조건 해제">' + icon("x") + "</button></span>"; }).join("");
-    }
+    function applied() { $("#appliedChips").innerHTML = conds().map(condChip).join(""); }
     $("#appliedChips").addEventListener("click", function (e) {
       var b = e.target.closest("[data-rm]"); if (!b) return;
       var k = b.dataset.rm;
       if (k === "직급" || k === "직종") $$('[data-multi="' + k + '"] .chip').forEach(function (c) { c.classList.remove("is-selected"); c.setAttribute("aria-pressed", "false"); });
-      if (k === "사원명/사번") $("#f-name").value = "";
+      if (k === "사원/사번") $("#f-name").value = "";
       if (k === "부서") dept.set("", true);
       if (k === "재직기준일") { dateIn.value = PRESET.today; checkDate(); setPreset("today"); }
       if (k === "사업장") $("#f-site").selectedIndex = 0;
@@ -1216,6 +1631,7 @@
       stale();
     }
     $("#resetBtn").addEventListener("click", resetConds);
+    // 모두 해제 — 해제할 수 있는 조건(부서 · 직급 · 직종 · 사원/사번)을 모두 비운다. 필수 조건(재직기준일 · 사업장)은 그대로
     $("#clearAll").addEventListener("click", function () { $$(".multi .chip").forEach(function (c) { c.classList.remove("is-selected"); c.setAttribute("aria-pressed", "false"); }); $("#f-name").value = ""; dept.set("", true); stale(); applied(); });
     function stale() { markStale(true); $(".grid-card").classList.add("is-stale"); }
 
@@ -1230,14 +1646,6 @@
         S.query.name = $("#f-name").value.trim(); S.query.dept = dept.value(); S.page = 1; body(); applied();
         toast("조회 완료", rows().length + "건이 조회되었습니다.");
       }, reduce ? 50 : (+document.documentElement.dataset.queryMs || 900)); // 응답 시간: 로딩 케이스(loading/) 가 data-query-ms 로 바꿈
-    });
-
-    // 재직구분 칩
-    $$("[data-status]").forEach(function (c) {
-      c.addEventListener("click", function () {
-        $$("[data-status]").forEach(function (o) { o.classList.toggle("is-selected", o === c); o.setAttribute("aria-pressed", o === c); });
-        S.status = c.dataset.status; S.page = 1; body();
-      });
     });
 
     // 엑셀 다운로드 (hr-status-6) — 버튼 안 진행 → 완료 토스트 (11-B · 10-B 응용)
@@ -1267,9 +1675,7 @@
         return '<tr class="' + (cur ? "is-current" : "") + (checked[p.code] ? " is-selected" : "") + '" data-i="' + i + '"><td class="col-check"><input type="checkbox" class="checkbox" aria-label="' + p.name + ' 선택"' + (checked[p.code] ? " checked" : "") + "></td>" +
           "<td>" + p.code + "</td><td>" + p.name + "</td><td>" + p.dept + '</td><td class="center">' + p.grade + "</td>" + (shiftMod ? '<td class="is-modified">' : "<td>") + (cur ? $("#d-shift").value : p.shift) + (shiftMod ? '<span class="sr-only">수정됨, 저장 전</span>' : "") + '</td><td class="center">' + p.basis + '</td><td class="center"><span class="badge" data-ds-variant="' + (p.ot === "사용" ? "success" : "neutral") + '">' + icon(p.ot === "사용" ? "circle-check" : "circle-dashed") + p.ot + "</span></td></tr>";
       }).join("");
-      $("#wsRange").textContent = "1–60 / 267명 · " + Object.keys(checked).length + "명 선택";
-      $("#modCount").textContent = listMod || dirty.value ? 1 : 0;
-    }
+      $("#wsRange").textContent = "1–60 / 267명 · " + Object.keys(checked).length + "명 선택";    }
     $("#wsBody").addEventListener("change", function (e) { var tr = e.target.closest("tr"); var code = D.ws[+tr.dataset.i].code; if (e.target.checked) checked[code] = true; else delete checked[code]; tr.classList.toggle("is-selected", e.target.checked); $("#wsRange").textContent = "1–60 / 267명 · " + Object.keys(checked).length + "명 선택"; });
     $("#wsBody").addEventListener("click", function (e) {
       if (e.target.closest("input")) return;
@@ -1424,12 +1830,47 @@
       // 조회 — 버튼 처리 중 → 사원 목록 그리드 오버레이(로딩 1안 굵은 링, 인사현황과 같음) → 완료 토스트
       var run = function () {
         markStale(false); var done = busy(btn, "조회 중"); ov.hidden = false; sc.setAttribute("aria-busy", "true");
-        setTimeout(function () { done(); ov.hidden = true; sc.removeAttribute("aria-busy"); toast("조회 완료", "267건이 조회되었습니다."); }, reduce ? 50 : 900);
+        setTimeout(function () { done(); ov.hidden = true; sc.removeAttribute("aria-busy"); applied(); toast("조회 완료", "267건이 조회되었습니다."); }, reduce ? 50 : 900);
       };
       if (dirty.value) confirmLeave(run); else run();
     });
-    $$("#searchForm select, #searchForm input").forEach(function (f) { f.addEventListener("input", function () { markStale(true); }); });
-    orgPicker($("#w-dept").closest("[data-org-picker]"), uniq(D.ws.map(function (p) { return p.dept; })), function () { markStale(true); });
+    // 조회 조건 = AS-IS (사업장 · 부서 · 직급 · 사원명 / 상세 조건: 재직구분 · 임용일) — 상세 조건 토글 · 적용 조건 칩은 인사현황과 같음
+    $$("#searchForm select, #searchForm input, #detailRow select, #detailRow input").forEach(function (f) { f.addEventListener("input", function () { markStale(true); }); });
+    var wsDept = orgPicker($("#w-dept").closest("[data-org-picker]"), D.depts, function () { markStale(true); });
+    var wsEmp = empPicker($("[data-emp-picker]"), D.ws, function () { markStale(true); });
+    $$('[data-toggle="detail"]').forEach(function (b) {
+      b.addEventListener("click", function () { var row = $("#detailRow"); row.hidden = !row.hidden; b.setAttribute("aria-expanded", !row.hidden); });
+    });
+    var HIRE = ["1970-01-01", "2026-12-01"];
+    // 적용 조건 칩 — '전체'(걸러내지 않는 값)는 칩으로 그리지 않는다 (모두 해제 후 칩이 남지 않게)
+    function conds() {
+      var name = $("#w-name").value.trim(), v = function (id) { return $(id).value; };
+      var hire = v("#w-hire-from") !== HIRE[0] || v("#w-hire-to") !== HIRE[1];
+      return [].concat(v("#w-site") !== "전체" ? [["사업장", v("#w-site")]] : []).concat(wsDept.value() ? [["부서", wsDept.label()]] : [])
+        .concat(v("#w-grade") !== "전체" ? [["직급", v("#w-grade")]] : []).concat(name ? [["사원명", name]] : [])
+        .concat(v("#w-status") !== "전체" ? [["재직구분", v("#w-status")]] : []).concat(hire ? [["임용일", v("#w-hire-from") + " ~ " + v("#w-hire-to")]] : []);
+    }
+    function applied() { $("#appliedChips").innerHTML = conds().map(condChip).join(""); }
+    var setSel = function (id, v) { $(id).value = v; };
+    $("#appliedChips").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-rm]"); if (!b) return;
+      var k = b.dataset.rm;
+      if (k === "사업장") setSel("#w-site", "전체");
+      if (k === "부서") wsDept.set("", true);
+      if (k === "직급") setSel("#w-grade", "전체");
+      if (k === "사원명") wsEmp.clear();
+      if (k === "재직구분") setSel("#w-status", "전체");
+      if (k === "임용일") { $("#w-hire-from").value = HIRE[0]; $("#w-hire-to").value = HIRE[1]; }
+      b.parentElement.remove(); markStale(true);
+    });
+    $("#resetBtn").addEventListener("click", function () {
+      setSel("#w-site", "전체"); wsDept.set("", true); setSel("#w-grade", "전체"); wsEmp.clear(); setSel("#w-status", "재직");
+      $("#w-hire-from").value = HIRE[0]; $("#w-hire-to").value = HIRE[1]; markStale(true);
+    });
+    $("#clearAll").addEventListener("click", function () {
+      setSel("#w-site", "전체"); wsDept.set("", true); setSel("#w-grade", "전체"); wsEmp.clear(); setSel("#w-status", "전체"); markStale(true); applied();
+    });
+    applied();
 
     syncOt();
     $$("[data-time]").forEach(validate);

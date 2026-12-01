@@ -48,7 +48,7 @@
 <main>
   <a class="back" id="toIntro" hidden><i class="icon i-chevron-left" aria-hidden="true"></i>시안 선택으로</a>
   <p class="eyebrow">시안 1안 (KRDS) · Trust Blue 테마</p>
-  <h1>공공 신뢰감 · 표준 준수 · 학습 부담 최소. 테두리 중심 면과 명료한 최소 모션. (참고 · KRDS)</h1>
+  <h1>공공 표준을 지키며 업무 밀도를 높인 ‘정부 업무 시스템’</h1>
   <p class="lead">권장: Chrome 또는 Edge 최신 버전, 화면 1920×1080 (최소 1280)</p>
 
   <h2>화면</h2>
@@ -142,11 +142,13 @@
   </ul>
 </main>
 <script>
-  // 시안 선택(상위 prototype/index.html)으로 돌아가기 — 저장소 안에서 열었을 때만 보인다.
+  // 시안 선택(상위 prototype/index.html)으로 돌아가기 — 상위 페이지가 있다고 확인될 때만 보인다.
   // 이 폴더만 압축해 공유받은 사람에게는 상위 페이지가 없으므로 링크를 만들지 않는다 (깨진 링크 방지)
+  // 확인 방법: 인트로에서 들어옴(?from=intro — 상위 폴더 이름이 무엇이든 동작) 또는 저장소 경로(/prototype/)
   (function () {
     var back = document.getElementById("toIntro");
-    if (/\/prototype\/a-krds\/(index\.html)?$/.test(location.pathname)) { back.href = "../index.html"; back.hidden = false; }
+    var fromIntro = new URLSearchParams(location.search).get("from") === "intro";
+    if (fromIntro || /\/prototype\/a-krds\/(index\.html)?$/.test(location.pathname)) { back.href = "../index.html"; back.hidden = false; }
   })();
 </script>
 </body>

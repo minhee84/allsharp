@@ -12,34 +12,29 @@
 [data-scale="125"] .app { height: calc(100vh / 1.25); }
 
 /* ---------- 01 홈 ---------- */
-/* 좌우 열을 한 그리드의 2행으로 합쳐 위(처리할 일 · 근태)·아래(업무 현황 · 개인복무) 카드의 위·아래 끝선을 맞춘다.
-   열 래퍼는 display: contents 로 풀고 각 위젯을 칸에 배치. 아래 행은 내용 최소 ~ 640 사이에서 창 높이를 따른다 */
-.home-grid { flex: 1 1 auto; min-height: 0; display: grid; align-items: stretch; align-content: start; grid-template-columns: minmax(0, 1080fr) minmax(0, 528fr); grid-template-rows: auto minmax(auto, 640px); gap: var(--ds-space-4) var(--ds-space-5); }
-.home-col8, .home-col4 { display: contents; }
-.home-col8 > .widget-todo { grid-area: 1 / 1; }
-.home-col8 > .widget-work { grid-area: 2 / 1; }
-.home-col4 > .widget-att { grid-area: 1 / 2; }
-.home-col4 > .widget-cal { grid-area: 2 / 2; }
-.widget-todo { flex: none; display: flex; flex-direction: column; }
-/* 업무 현황 · 개인복무: 브라우저 높이에 맞춰 늘고 줄되, 내용이 겹치지 않는 최소(내용 최소 크기)와 너무 늘어지지 않는 최대(640)를 둔다.
-   최소보다 낮은 창에서는 본문(.page)이 스크롤된다. Figma 기준 높이: 업무 현황 516 · 개인복무 534 */
-.widget-work { min-height: 0; display: flex; flex-direction: column; }
-.todo-body { flex: 1; display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 0; }
-.todo-rail { display: flex; flex-direction: column; background: var(--ds-bg-surface-subtle); border-bottom-left-radius: var(--ds-radius-card); overflow: hidden; }
-.todo-rail li { flex: 1 1 0; min-height: 0; }
-.todo-rail li:last-child .rail-item { border-bottom: 0; }
-.todo-list { display: flex; flex-direction: column; min-width: 0; }
-.todo-list .table { flex: 1; }
-.work-body { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 388px; grid-template-rows: auto minmax(0, 1fr); gap: var(--ds-space-3) var(--ds-space-4); padding: var(--ds-space-3) var(--ds-space-5); min-height: 0; }
-/* Figma 640:24795 — 왼쪽 가변 · 오른쪽 388 고정, 두 줄 */
-.work-empty { display: grid; place-items: center; grid-template-columns: 1fr; color: var(--ds-text-tertiary); font-size: var(--ds-font-body-s-size); }
-.work-empty p { padding: var(--ds-space-5); border: 1px dashed var(--ds-border-default); border-radius: var(--ds-radius-card); }
-.cash { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--ds-space-4); }
-.cash small { display: block; font-size: var(--ds-font-caption-size); color: var(--ds-text-tertiary); }
-.cash b { font-size: var(--ds-font-h2-size); line-height: var(--ds-font-h2-line); font-weight: var(--ds-font-h2-weight); }
-.widget-att { flex: none; }
-.card-head-att { height: 48px; }
-.att-body { display: flex; flex-direction: column; gap: var(--ds-space-4); padding: var(--ds-space-4) var(--ds-space-5); }
+/* Figma 640:24566 — 12열 그리드(Grid 12 · S3/M6/L12) · 간격 24. S 위젯 4개 한 줄 → M 위젯 2개씩 3줄.
+   카드는 내용을 감싼다(HUG). 같은 줄 카드는 grid stretch 로 높이를 맞춘다. 창이 낮으면 본문(.page)이 스크롤된다 */
+/* 위젯 그리드 = GridStack (12열 · 행 94 · 칸 바깥 여백 12 → 위젯 사이 24). 그리드를 좌우 12 씩 넓혀 바깥 끝을 본문 끝에 맞춘다
+   S 2행 = 164 · M 4행 = 352 (Figma 640:24566). 크기 바꾸기 · 옮기기는 화면 편집에서만 */
+.home-body { flex: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-5); align-items: start; }
+.home-grid-wrap { position: relative; min-width: 0; }
+.home-grid.grid-stack { margin: -12px; }
+.home-grid > .grid-stack-item > .grid-stack-item-content { overflow: hidden; }
+.widget-stash { display: none; }
+
+/* ---------- 화면 편집 (Figma 632:21090 · 기준 사내 대시보드 샘플) ---------- */
+.is-editing .home-body { grid-template-columns: 288px minmax(0, 1fr); }
+/* 12열 가이드 — 열 88 · 간격 24 (Figma Column Guides 634:20936) */
+.is-editing .home-grid-wrap { --col: calc((100% + 24px) / 12); min-height: 352px; border-radius: var(--ds-radius-control);
+  background: repeating-linear-gradient(90deg, var(--ds-bg-surface-sunken) 0 calc(var(--col) - 24px), transparent calc(var(--col) - 24px) var(--col)); }
+.is-editing #homeMoreBtn { display: none; }
+.edit-bar { display: flex; align-items: center; gap: var(--ds-space-2); padding: var(--ds-space-3) var(--ds-space-3) var(--ds-space-3) var(--ds-space-4); border: 1px solid var(--ds-action-primary-border); border-radius: var(--ds-radius-card); background: var(--ds-action-primary-subtle); font-size: var(--ds-font-body-s-size); line-height: var(--ds-font-body-s-line); color: var(--ds-text-secondary); }
+.edit-bar[hidden] { display: none; }
+.edit-bar > b { font-weight: var(--ds-font-body-s-strong-weight); color: var(--ds-text-primary); }
+/* 오늘 근태 — Figma 위젯 본문(617:573) 위 10 · 아래 16 → 아래 24 (좌우 여백과 같게 · 2026-12-01)
+   늘린 8px 은 시간 막대 위아래 간격(16 → 12)에서 가져옴 — 위젯 높이(4칸) 그대로 */
+.widget-att .att-body { display: flex; flex-direction: column; gap: var(--ds-space-4); padding: 10px var(--ds-space-5) var(--ds-space-5); }
+.widget-att .att-body > .timeline { margin-block: calc(var(--ds-space-1) * -1); }
 .att-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--ds-space-2); }
 .att-tile { padding: var(--ds-space-2) var(--ds-space-3); border-radius: var(--ds-radius-control); background: var(--ds-bg-surface-subtle); }
 .att-tile small { display: flex; align-items: center; gap: var(--ds-space-1); font-size: var(--ds-font-caption-size); line-height: var(--ds-font-caption-line); color: var(--ds-text-tertiary); }
@@ -55,26 +50,59 @@
 .tl-plan { left: 10%; right: 0.1%; background: var(--ds-action-primary-subtle); box-shadow: inset 0 0 0 1px var(--ds-action-primary-border); }
 .tl-track.is-empty .tl-plan { display: none; }
 .tl-work { border-radius: 5px; background: var(--ds-status-success); }
-.tl-away { overflow: hidden; background: var(--ds-status-warning-bg); }
-.tl-away::after { content: ""; position: absolute; inset: 0; opacity: 0.35; background: repeating-linear-gradient(45deg, var(--ds-status-warning) 0 2px, transparent 2px 6px); }
+/* 외출 구간 = 중립 회색 빗금 (외출중 배지와 같은 중립 · 주황은 경고 전용) */
+.tl-away { overflow: hidden; background: var(--ds-bg-surface-sunken); }
+.tl-away::after { content: ""; position: absolute; inset: 0; opacity: 0.6; background: repeating-linear-gradient(45deg, var(--ds-text-tertiary) 0 2px, transparent 2px 6px); }
+/* 외출중 배지 — 안내 띠 대신 머리글 배지에 경과 시간 (카드 높이 고정 · 2026-12-01) */
+.widget-att .badge b { font-variant-numeric: tabular-nums; }
+/* 좁은 폭 (S 크기 · 작은 화면 · 편집 중) — 위젯 폭 기준 컨테이너 쿼리
+   · 머리글: 배지 · 날짜는 상태와 상관없이 항상 둘째 줄 (근무중 ↔ 외출중 전환에 높이 변화 없음)
+   · 기록 버튼: 한 줄 5개 → 3열 2줄 (글자 세로 끊김 방지 · 버튼 수가 고정이라 상태 전환에 높이 변화 없음) */
+.widget-att { container-type: inline-size; }
+@container (max-width: 459px) {
+  .widget-att .widget-head { flex-wrap: wrap; row-gap: var(--ds-space-1); }
+  .widget-att .widget-head::after { content: ""; order: 1; flex-basis: 100%; }
+  .widget-att .widget-head > .badge, .widget-att .widget-head > .card-sub { order: 2; }
+  .widget-att .widget-head > .badge { margin-left: 42px; } /* 아이콘 칩 32 + 간격 10 → 제목 첫 글자에 맞춤 */
+  .is-editing .widget-att .widget-head > .badge { margin-left: 64px; } /* + 끌기 손잡이 16 + 간격 10 − 4 */
+  .widget-att .att-actions { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* 기록 버튼 세로 정렬 (아이콘 위 · 글자 아래) — 가로 배치에서 '출근 (08:52)' 이 칸보다 넓어 아이콘이 버튼 밖으로 밀리던 문제 (2026-12-01)
+     높이 56 유지: 여백 8 + 아이콘 16 + 간격 4 + 글자 18(body-s) + 여백 8 = 54 */
+  .widget-att .att-btn { flex-direction: column; gap: var(--ds-space-1); padding: var(--ds-space-2) var(--ds-space-1); font-size: var(--ds-font-body-s-size); line-height: var(--ds-font-body-s-line); font-weight: var(--ds-font-body-s-strong-weight); }
+  .widget-att .att-btn .icon { flex: none; }
+  .widget-att .att-btn span { max-width: 100%; white-space: nowrap; font-variant-numeric: tabular-nums; }
+}
+@container (max-width: 279px) {
+  .widget-att .widget-head > .icon-chip { display: none; } /* 꾸밈 아이콘 — 제목 · 링크 자리 먼저 */
+  .widget-att .widget-head > .badge { margin-left: 0; }
+  .is-editing .widget-att .widget-head > .badge { margin-left: 22px; }
+  .widget-att .att-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .widget-att .att-tile { padding: var(--ds-space-2); }
+  .widget-att .att-tile b { font-size: var(--ds-font-h2-size); line-height: var(--ds-font-h2-line); }
+}
 .tl-line { width: 2px; margin-left: -1px; top: -4px !important; height: 18px !important; }
 .tl-now { background: var(--ds-action-primary); }
 .tl-end { margin-left: -2px; background: var(--ds-text-primary); }
 .att-warn { padding: 6px var(--ds-space-2); border-radius: var(--ds-radius-control); background: var(--ds-status-warning-bg); color: var(--ds-status-warning); font-size: var(--ds-font-caption-size); line-height: var(--ds-font-caption-line); }
 .tl-labels { display: flex; justify-content: space-between; font-size: var(--ds-font-caption-size); line-height: var(--ds-font-caption-line); color: var(--ds-text-tertiary); }
-.att-actions { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--ds-space-2); }
+/* 버튼 수만큼 한 줄 (Figma 홈: 출근 · 퇴근 · 외출 · 복귀) */
+.att-actions { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--ds-space-2); }
 .att-meters { display: flex; flex-direction: column; gap: var(--ds-space-1); padding-top: var(--ds-space-3); border-top: 1px solid var(--ds-border-default); }
 .att-meters .progress + .meter { margin-top: var(--ds-space-1); }
 .meter { display: flex; align-items: center; gap: var(--ds-space-2); font-size: var(--ds-font-body-s-size); line-height: var(--ds-font-body-s-line); color: var(--ds-text-secondary); }
 .meter b { font-weight: var(--ds-font-body-s-strong-weight); color: var(--ds-text-primary); }
 .meter small { font-size: var(--ds-font-caption-size); line-height: var(--ds-font-caption-line); color: var(--ds-text-tertiary); }
-.widget-cal { min-height: 0; display: flex; flex-direction: column; }
-.widget-cal .card-head, .widget-att .card-head { height: 48px; }
-.cal-body { flex: 1; display: flex; flex-direction: column; gap: var(--ds-space-2); padding: var(--ds-space-3) var(--ds-space-5); min-height: 0; }
+/* 개인복무 — Figma 1079:25077: 달력 400 | 간격 24 | 다가오는 일정 */
+.widget-cal .cal-body { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); /* 줄 높이 = 위젯 남은 높이 → 다가오는 일정이 넘치면 목록 안에서 스크롤 */ align-items: start; gap: var(--ds-space-5); padding: var(--ds-space-3) var(--ds-space-5); }
+.cal-main { display: flex; flex-direction: column; gap: var(--ds-space-2); min-width: 0; }
+/* 좁은 칸(편집 중 · S/M)에서도 한 줄 — 내용은 말줄임 (Figma 632:21090 "개인정…") */
+.widget-cal .upcoming { min-width: 0; min-height: 0; align-self: stretch; }
+.widget-cal .upcoming ul { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.widget-cal .upcoming li { gap: var(--ds-space-2); white-space: nowrap; }
+.widget-cal .upcoming li > .tag, .widget-cal .upcoming li > small { flex: none; }
+.widget-cal .upcoming li > span:nth-child(3) { overflow: hidden; text-overflow: ellipsis; }
 
 /* ---------- 02 인사현황 · 03 근무기준설정 공통 ---------- */
-.status-filter { display: flex; align-items: center; gap: var(--ds-space-2); flex: none; }
-.status-filter .label { font-size: var(--ds-font-body-s-size); line-height: var(--ds-font-body-s-line); font-weight: var(--ds-font-body-s-strong-weight); color: var(--ds-text-secondary); }
 .grid-card { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
 .grid-toolbar { flex: none; display: flex; align-items: center; gap: var(--ds-space-4); height: 44px; padding: 0 var(--ds-space-4) 0 var(--ds-space-5); border-bottom: 1px solid var(--ds-border-default); }
 .grid-total { font-size: var(--ds-font-body-s-size); color: var(--ds-text-secondary); white-space: nowrap; }
@@ -83,7 +111,6 @@
 .grid-hint { display: inline-flex; align-items: center; gap: var(--ds-space-1); font-size: var(--ds-font-caption-size); color: var(--ds-text-tertiary); white-space: nowrap; }
 .grid-hint .icon { width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); }
 /* 그리드 툴바 숨김 열 개수 칩 (개수 칩 countChip과 별도 · 높이 24 · 각진 모서리) */
-.hidden-chip { display: inline-grid; place-items: center; height: 24px; padding: 0 var(--ds-space-2); border-radius: var(--ds-radius-xs); background: var(--ds-bg-surface-sunken); font-size: var(--ds-font-caption-size); color: var(--ds-text-secondary); font-weight: var(--ds-font-body-s-strong-weight); }
 .grid-card .grid-foot { flex: none; }
 
 /* 목록 | 폭 조절 손잡이(= 간격 16) | 상세. 사용자가 끈 폭은 proto.js 가 grid-template-columns 로 넣는다 */
@@ -103,8 +130,9 @@ body.is-col-resizing { cursor: col-resize; user-select: none; }
 .ws-list-rail b { font-size: var(--ds-font-caption-size); color: var(--ds-text-tertiary); font-variant-numeric: tabular-nums; }
 .ws-list-rail[hidden] { display: none; }
 .ws-list, .ws-detail { display: flex; flex-direction: column; min-height: 0; }
-.ws-list-head { flex: none; display: flex; align-items: center; gap: var(--ds-space-2); height: 46px; padding: 0 var(--ds-space-3) 0 var(--ds-space-4); border-bottom: 1px solid var(--ds-border-default); }
-.ws-list-head .grid-total { margin-right: var(--ds-space-1); }
+/* 그리드 상단 없음: 머리줄이 카드 맨 위 → 36px, 스크롤 영역 위 모서리를 카드 안쪽 반경에 맞춰 자름 (Figma EmployeeList) */
+.ws-list .grid-scroll { border-radius: calc(var(--ds-radius-card) - 1px) calc(var(--ds-radius-card) - 1px) 0 0; }
+.grid-ws th { height: 36px; }
 .grid-ws tr.is-current td.is-modified { background: var(--ds-state-modified-bg); }
 .grid-ws tr.is-current td { background: var(--ds-bg-selected); }
 .grid-ws tr.is-current td:first-child { box-shadow: inset 3px 0 0 var(--ds-action-primary); }
@@ -186,23 +214,7 @@ body.is-col-resizing { cursor: col-resize; user-select: none; }
 .hero.calm .kw { animation-play-state: running, paused; }
 
 /* ---------- 낮은 화면 압축 (브라우저 보이는 높이 1000px 이하 — 예: 1080 화면 + 즐겨찾기 줄 ≈ 912px) ----------
- * 내용은 그대로 두고 여백 · 간격만 줄여 홈 위젯이 스크롤 없이 들어가게 한다. Figma 기준(1080)은 위 규칙 그대로 */
+ * 내용은 그대로 두고 여백 · 간격만 줄인다. 홈(Figma 1436 높이)은 본문 스크롤 — 위젯별 압축 규칙 없음. Figma 기준(1080)은 위 규칙 그대로 */
 @media (max-height: 1000px) {
   .page { padding-top: var(--ds-space-3); gap: var(--ds-space-3); }
-  .home-grid { gap: var(--ds-space-3) var(--ds-space-4); }
-  .widget-work .card-head-tabs { height: 40px; }
-  .widget-work .work-body { padding: var(--ds-space-2) var(--ds-space-4); gap: var(--ds-space-2) var(--ds-space-3); }
-  .widget-work .subcard { padding: var(--ds-space-2) var(--ds-space-3); gap: var(--ds-space-1); }
-  .widget-work .steps { min-height: 56px; }
-  .widget-work .steps li { padding-top: var(--ds-space-1); padding-bottom: var(--ds-space-1); }
-  .widget-work .cash b { line-height: 20px; }
-  .widget-work .bullet-list { padding: 2px 0; gap: 2px; }
-  .widget-work .bar-chart { min-height: 96px; }
-  .widget-cal .card-head { height: 40px; }
-  .widget-cal .cal-body { padding: var(--ds-space-2) var(--ds-space-5); gap: var(--ds-space-1); }
-  .widget-cal .cal-week { min-height: 26px; }
-  .widget-cal .cal-week .day { position: relative; height: 26px; }
-  .widget-cal .cal-week .ev::after { position: absolute; bottom: -1px; }
-  .widget-cal .upcoming { gap: 2px; padding-top: var(--ds-space-1); }
-  .widget-cal .upcoming ul { gap: 0; }
 }

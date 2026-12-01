@@ -39,7 +39,8 @@
       "legacyClass": "개발자 확인",
       "figma": null,
       "usedIn": {
-        "hr-status": 1
+        "hr-status": 1,
+        "work-standard": 1
       },
       "css": "assets/components.css#appliedFilters"
     },
@@ -63,7 +64,7 @@
       "legacyClass": "개발자 확인",
       "figma": "근태 / 버튼 · 근태 / 초기화 버튼 (02 Components '근태')",
       "usedIn": {
-        "home": 6
+        "home": 5
       },
       "css": "assets/components.css#attendanceButton"
     },
@@ -109,7 +110,7 @@
       "legacyClass": "개발자 확인",
       "figma": null,
       "usedIn": {
-        "home": 9,
+        "home": 5,
         "hr-status": 1,
         "work-standard": 5
       },
@@ -123,13 +124,13 @@
         "series"
       ],
       "variants": [
-        "current-vs-previous"
+        "budget-vs-expense"
       ],
       "states": [
-        "progress(점선)"
+        "값 없는 달 숨김"
       ],
       "legacyClass": "개발자 확인",
-      "figma": null,
+      "figma": "Chart · 월별 지출 (1104:38032)",
       "usedIn": {
         "home": 1
       },
@@ -152,26 +153,6 @@
         "hr-status": 1
       },
       "css": "assets/components.css#bulkBar"
-    },
-    {
-      "name": "bulletChart",
-      "tag": "ds:bulletChart",
-      "group": "data",
-      "props": [
-        "value",
-        "marker"
-      ],
-      "variants": [
-        "default",
-        "total"
-      ],
-      "states": [],
-      "legacyClass": "개발자 확인",
-      "figma": null,
-      "usedIn": {
-        "home": 1
-      },
-      "css": "assets/components.css#bulletChart"
     },
     {
       "name": "button",
@@ -208,9 +189,9 @@
       "note": "버튼 위계: primary(저장) > danger-outline(삭제 · Figma Danger) > secondary(조회·신규·더보기) > ghost(초기화·화면 도움말). primary 는 화면의 주 행동 1개만. State=Loading: 아이콘 → loader-circle 회전, 라벨 '~ 중', 폭 유지, aria-busy (Figma 설명)",
       "usedIn": {
         "login": 1,
-        "home": 10,
-        "hr-status": 13,
-        "work-standard": 14
+        "home": 19,
+        "hr-status": 19,
+        "work-standard": 22
       },
       "css": "assets/components.css#button"
     },
@@ -237,6 +218,32 @@
       "css": "assets/components.css#calendar"
     },
     {
+      "name": "catalogItem",
+      "tag": "ds:catalogItem",
+      "group": "data",
+      "props": [
+        "name",
+        "desc",
+        "sizes",
+        "used"
+      ],
+      "variants": [
+        "default",
+        "is-used",
+        "is-full"
+      ],
+      "states": [
+        "hover",
+        "dragging"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": "Catalog Item/* (634:20855)",
+      "usedIn": {
+        "home": 1
+      },
+      "css": "assets/components.css#catalogItem"
+    },
+    {
       "name": "checkbox",
       "tag": "ds:checkbox",
       "group": "input",
@@ -257,7 +264,6 @@
       "figma": null,
       "usedIn": {
         "login": 1,
-        "home": 7,
         "work-standard": 5
       },
       "css": "assets/components.css#checkbox"
@@ -282,10 +288,36 @@
       "legacyClass": "개발자 확인",
       "figma": null,
       "usedIn": {
-        "hr-status": 16,
-        "work-standard": 3
+        "hr-status": 11
       },
       "css": "assets/components.css#chip"
+    },
+    {
+      "name": "coachTour",
+      "tag": "ds:coachTour",
+      "group": "overlay",
+      "props": [
+        "step",
+        "total",
+        "title",
+        "text"
+      ],
+      "variants": [
+        "첫 단계(이전 없음)",
+        "중간 단계",
+        "마지막 단계(완료)"
+      ],
+      "states": [
+        "open",
+        "focus-visible"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": null,
+      "css": "assets/tour.css#coachTour",
+      "note": "화면 둘러보기(단계형 투어) 말풍선 + 스포트라이트 · 문구 = screens.json home interactions · 첫 방문 1회 자동 · 동작 assets/tour.js",
+      "usedIn": {
+        "home": 1
+      }
     },
     {
       "name": "commandPalette",
@@ -327,6 +359,7 @@
       "legacyClass": "개발자 확인",
       "figma": null,
       "usedIn": {
+        "home": 2,
         "hr-status": 1
       },
       "css": "assets/components.css#contextMenu"
@@ -376,25 +409,32 @@
       "css": "assets/components.css#dataGrid"
     },
     {
-      "name": "dataTable",
-      "tag": "ds:dataTable",
-      "group": "data",
+      "name": "deptPicker",
+      "tag": "ds:deptPicker",
+      "group": "feedback",
       "props": [
-        "columns",
-        "rows"
+        "query",
+        "rows",
+        "selected"
       ],
       "variants": [
-        "compact"
+        "modal"
       ],
       "states": [
-        "hover"
+        "open",
+        "row selected",
+        "row hover",
+        "row focus"
       ],
-      "legacyClass": "개발자 확인",
-      "figma": null,
+      "legacyClass": "개발자 확인 (AS-IS 부서팝업)",
+      "figma": "Popup/부서 선택 · Popup/부서 목록 행 (1130:40081)",
+      "note": "부서 선택 모달 — 검색어 · 조회 · 결과 수 · 부서코드/부서명 목록(role=grid) · 취소/선택. dim 검정 20% (--ds-overlay-scrim-subtle)",
       "usedIn": {
-        "home": 1
+        "home": 1,
+        "hr-status": 1,
+        "work-standard": 1
       },
-      "css": "assets/components.css#dataTable"
+      "css": "assets/components.css#deptPicker"
     },
     {
       "name": "detailForm",
@@ -441,6 +481,100 @@
       "css": "assets/components.css#dialog"
     },
     {
+      "name": "editBar",
+      "tag": "ds:editBar",
+      "group": "layout",
+      "props": [
+        "count",
+        "actions"
+      ],
+      "variants": [
+        "dashboard"
+      ],
+      "states": [
+        "hidden(보기)"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": "Edit Bar · 화면 편집 중 (634:20801)",
+      "usedIn": {
+        "home": 1
+      },
+      "css": "assets/components.css#editBar"
+    },
+    {
+      "name": "empLookup",
+      "tag": "ds:empLookup",
+      "group": "input",
+      "props": [
+        "value",
+        "code"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "focus",
+        "has value"
+      ],
+      "legacyClass": "개발자 확인 (AS-IS 사원명 입력 + 돋보기)",
+      "figma": "Input (State=Placeholder · Trailing icon=icon/search) · 조회 영역 사원명",
+      "note": "사원명 조회 필드 — 직접 입력 가능 + 돋보기 버튼(aria-label=사원 검색)으로 사원 선택 모달(empPicker)을 연다",
+      "css": "assets/components.css#empPicker",
+      "usedIn": {
+        "work-standard": 1
+      }
+    },
+    {
+      "name": "empPicker",
+      "tag": "ds:empPicker",
+      "group": "feedback",
+      "props": [
+        "status",
+        "query",
+        "rows",
+        "selected"
+      ],
+      "variants": [
+        "modal"
+      ],
+      "states": [
+        "open",
+        "row selected",
+        "row hover",
+        "row focus"
+      ],
+      "legacyClass": "개발자 확인 (AS-IS 사원조회 팝업)",
+      "figma": "Popup/사원 선택 · Popup/사원 목록 행 (1161:26489)",
+      "note": "사원 선택 모달 — 재직구분 · 검색어 · 조회 · 결과 수 · 부서코드/부서명/사원코드/사원명 목록(role=grid) · 취소/선택. 틀은 deptPicker 와 같음 (dim 검정 20%)",
+      "css": "assets/components.css#empPicker",
+      "usedIn": {
+        "home": 1,
+        "hr-status": 1,
+        "work-standard": 1
+      }
+    },
+    {
+      "name": "favoriteTile",
+      "tag": "ds:favoriteTile",
+      "group": "navigation",
+      "props": [
+        "label"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "hover"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": "Favorite · * (1111:24103)",
+      "usedIn": {
+        "home": 1
+      },
+      "css": "assets/components.css#favoriteTile"
+    },
+    {
       "name": "favoritesPanel",
       "tag": "ds:favoritesPanel",
       "group": "shell",
@@ -454,12 +588,10 @@
         "default"
       ],
       "states": [
-        "open",
-        "star-on",
-        "star-off"
+        "open"
       ],
       "legacyClass": "개발자 확인",
-      "figma": "774:31266 · 774:32446 (최종 ②③ · 384:15931)",
+      "figma": "774:31266 (최종 ② · 384:15931)",
       "usedIn": {
         "home": 1,
         "hr-status": 1,
@@ -492,7 +624,7 @@
       "usedIn": {
         "login": 2,
         "hr-status": 6,
-        "work-standard": 13
+        "work-standard": 15
       },
       "css": "assets/components.css#field"
     },
@@ -593,6 +725,51 @@
         "work-standard": 6
       },
       "css": "assets/components.css#iconButton"
+    },
+    {
+      "name": "kpiCard",
+      "tag": "ds:kpiCard",
+      "group": "data",
+      "props": [
+        "title",
+        "subtitle",
+        "count",
+        "chips",
+        "more"
+      ],
+      "variants": [
+        "primary",
+        "success"
+      ],
+      "states": [
+        "hover(카드 강조 · 더보기 화살표)"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": "Widget/* · S (1102:24016 결재대기함 등)",
+      "usedIn": {
+        "home": 4
+      },
+      "css": "assets/components.css#kpiCard"
+    },
+    {
+      "name": "lineChart",
+      "tag": "ds:lineChart",
+      "group": "data",
+      "props": [
+        "series"
+      ],
+      "variants": [
+        "cumulative(수입 면 + 지출 선)"
+      ],
+      "states": [
+        "hover 툴팁"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": "SplineChartPlot (1079:24874)",
+      "usedIn": {
+        "home": 1
+      },
+      "css": "assets/components.css#lineChart"
     },
     {
       "name": "lnb",
@@ -827,6 +1004,28 @@
       "css": "assets/components.css#newsCarousel"
     },
     {
+      "name": "noticeList",
+      "tag": "ds:noticeList",
+      "group": "data",
+      "props": [
+        "title",
+        "badge",
+        "date"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "hover"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": "Widget/공지사항 · M Body (1079:25034)",
+      "usedIn": {
+        "home": 1
+      },
+      "css": "assets/components.css#noticeList"
+    },
+    {
       "name": "orgMenu",
       "tag": "ds:orgMenu",
       "group": "overlay",
@@ -869,7 +1068,7 @@
       ],
       "legacyClass": "개발자 확인",
       "figma": null,
-      "note": "코드 조회 필드(Lookup Field) — 기획 화면구성요소_명칭및용도 w-lookup: 결과 칸 읽기 전용 + 지우기 버튼. 조직도 트리(전문용어집 tree: →펼치기 ←접기)에서 고르며 하위 부서 포함",
+      "note": "코드 조회 필드(Lookup Field) — 기획 화면구성요소_명칭및용도 w-lookup: 결과 칸 읽기 전용 + 지우기 버튼. 조직도 아이콘을 누르면 부서 선택 모달(deptPicker)에서 고른다 (Figma 확정 부서 검색 팝업 A안 1130:40081 · 2026-12-01)",
       "usedIn": {
         "hr-status": 1,
         "work-standard": 1
@@ -937,34 +1136,9 @@
       "legacyClass": "개발자 확인",
       "figma": null,
       "usedIn": {
-        "home": 3
+        "home": 2
       },
       "css": "assets/components.css#progress"
-    },
-    {
-      "name": "railItem",
-      "tag": "ds:railItem",
-      "group": "data",
-      "props": [
-        "label",
-        "count",
-        "note"
-      ],
-      "variants": [
-        "default",
-        "danger",
-        "warning"
-      ],
-      "states": [
-        "is-active",
-        "hover(이동 힌트)"
-      ],
-      "legacyClass": "개발자 확인",
-      "figma": null,
-      "usedIn": {
-        "home": 5
-      },
-      "css": "assets/components.css#railItem"
     },
     {
       "name": "saveStatus",
@@ -1107,6 +1281,30 @@
       "css": "assets/components.css#sidePanel"
     },
     {
+      "name": "sizeToggle",
+      "tag": "ds:sizeToggle",
+      "group": "input",
+      "props": [
+        "sizes",
+        "value"
+      ],
+      "variants": [
+        "S/M",
+        "M/L"
+      ],
+      "states": [
+        "pressed",
+        "hover",
+        "focus-visible"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": "Size S/M/L (1138:279)",
+      "usedIn": {
+        "home": 1
+      },
+      "css": "assets/components.css#sizeToggle"
+    },
+    {
       "name": "splitter",
       "tag": "ds:splitter",
       "group": "layout",
@@ -1133,44 +1331,29 @@
       "css": "assets/components.css#splitter"
     },
     {
-      "name": "stepFlow",
-      "tag": "ds:stepFlow",
+      "name": "statChip",
+      "tag": "ds:statChip",
       "group": "data",
       "props": [
-        "steps"
+        "label",
+        "value",
+        "tone"
       ],
       "variants": [
-        "default"
-      ],
-      "states": [
-        "is-warning"
-      ],
-      "legacyClass": "개발자 확인",
-      "figma": null,
-      "usedIn": {
-        "home": 1
-      },
-      "css": "assets/components.css#stepFlow"
-    },
-    {
-      "name": "subCard",
-      "tag": "ds:subCard",
-      "group": "layout",
-      "props": [
-        "title",
-        "unit",
-        "link"
-      ],
-      "variants": [
-        "default"
+        "primary",
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "neutral"
       ],
       "states": [],
       "legacyClass": "개발자 확인",
-      "figma": null,
+      "figma": "Chip · * (1102:24031)",
       "usedIn": {
-        "home": 4
+        "home": 9
       },
-      "css": "assets/components.css#subCard"
+      "css": "assets/components.css#statChip"
     },
     {
       "name": "tabs",
@@ -1191,7 +1374,6 @@
       "legacyClass": "개발자 확인",
       "figma": "Tab (02 Components)",
       "usedIn": {
-        "home": 1,
         "hr-status": 1
       },
       "css": "assets/components.css#tabs"
@@ -1386,9 +1568,31 @@
       "legacyClass": "개발자 확인",
       "figma": "Widget/* (03 화면)",
       "usedIn": {
-        "home": 4
+        "home": 6
       },
       "css": "assets/components.css#widget"
+    },
+    {
+      "name": "widgetCatalog",
+      "tag": "ds:widgetCatalog",
+      "group": "layout",
+      "props": [
+        "search",
+        "categories",
+        "items"
+      ],
+      "variants": [
+        "dashboard"
+      ],
+      "states": [
+        "hidden(보기)"
+      ],
+      "legacyClass": "개발자 확인",
+      "figma": "Widget Catalog · 위젯 목록 (634:20830)",
+      "usedIn": {
+        "home": 1
+      },
+      "css": "assets/components.css#widgetCatalog"
     }
   ]
 }

@@ -41,6 +41,13 @@ const CASES = [
     pro: "가리는 높이가 가장 작음", con: "식별자가 길어 도는 느낌이 약함",
     contrast: "라이트 3.7 · 4.0 / 다크 3.4 · 3.6",
   },
+  {
+    file: "04-skeleton.html", no: "4안", id: "4", style: "4", name: "스켈레톤", badge: "KRDS 밖",
+    desc: "오버레이(Scrim + 카드) 없이 그리드 본문 행을 막대로 바꿈. 헤더 · 툴바 · 페이징은 그대로, 행 막대 폭 3종(56 · 72 · 88%) · 높이 12 · 1.2초 깜빡임.",
+    pro: "표 구조가 그대로 보여 무엇이 올지 예상됨 · 화면을 덮지 않음",
+    con: "KRDS 에 스켈레톤 규정이 없음(스피너 페이지에도 언급 없음) · 막대가 연해 '불러오는 중'이 눈에 덜 띔 → 화면 낭독기용 상태 문구로 보완",
+    contrastRow: "막대 bg/border-default ↔ 셀 bg/surface — 장식 요소(의미는 상태 문구로 전달)라 비텍스트 3:1 대상 아님",
+  },
 ];
 // 예전 케이스 파일 정리
 for (const f of ["01-button.html", "02-overlay.html", "03-skeleton.html", "01-a-vertical.html", "02-b-chip.html", "03-c-dark.html"]) { const p = join(OUT, "loading", f); if (existsSync(p)) rmSync(p); }
@@ -84,9 +91,9 @@ const card = (c) => `    <section class="card" id="case-${c.id}">
       <div class="rows">
         <p class="row"><b>장점</b><span>${esc(c.pro)}</span></p>
         <p class="row"><b>주의</b><span>${esc(c.con)}</span></p>
-        <p class="row"><b>대비</b><span>배경↔경로 · 경로↔식별자 ${esc(c.contrast)} (KRDS 3:1 이상)</span></p>
+        <p class="row"><b>대비</b><span>${c.contrastRow ? esc(c.contrastRow) : `배경↔경로 · 경로↔식별자 ${esc(c.contrast)} (KRDS 3:1 이상)`}</span></p>
         <p class="row"><b>프로토타입</b>${MS.map((m) => `<a href="${c.file}?${qOf(m)}&auto=1" target="_blank" rel="noopener">${m.label}</a>`).join("")}<a href="${c.file}" target="_blank" rel="noopener">직접 조회</a><a href="${c.file}?mode=dark" target="_blank" rel="noopener">다크 모드</a></p>
-        <p class="row"><b>Figma</b><a class="fig-sec" href="${fig(c.node)}" target="_blank" rel="noopener">${c.no} ${esc(c.name)}</a><a href="${fig(c.comp)}" target="_blank" rel="noopener">Loading Card · ${c.no} ${esc(c.name)}</a></p>
+        <p class="row"><b>Figma</b>${c.node ? `<a class="fig-sec" href="${fig(c.node)}" target="_blank" rel="noopener">${c.no} ${esc(c.name)}</a><a href="${fig(c.comp)}" target="_blank" rel="noopener">Loading Card · ${c.no} ${esc(c.name)}</a>` : "<span>아직 없음 (HTML 케이스만)</span>"}</p>
       </div>
       <div class="zoom" aria-hidden="true"><iframe data-src="${c.file}" src="${c.file}?${START}" title="로딩 ${c.no} 카드 확대" tabindex="-1"></iframe></div>
       <div class="frame"><iframe data-src="${c.file}" src="${c.file}?${START}" title="로딩 ${c.no} ${esc(c.name)} 미리보기" tabindex="-1"></iframe></div>
@@ -160,14 +167,15 @@ const index = `<!doctype html>
 <body>
 <main>
   <a class="back" href="../index.html">← 화면 목록</a>
-  <h1>로딩 표시 케이스 비교 — KRDS 스피너 3안</h1>
-  <p class="lead">인사현황(재직기준일) '조회'의 그리드 영역 오버레이는 그대로 두고, 카드 안 스피너만 KRDS 규정에 맞춰 바꾼 3안입니다. 처음 열면 세 안이 함께 조회를 시작해 로딩 상태로 계속 머뭅니다. 응답 시간을 바꾸면 그 시간으로 바로 다시 조회하고, [세 안 다시 조회]로 같은 조건을 반복합니다. 카드 1:1 확대 띠와 아래 미리보기(1920×1080 축소)가 함께 움직입니다.</p>
+  <h1>로딩 표시 케이스 비교 — KRDS 스피너 3안 + 스켈레톤</h1>
+  <p class="lead">인사현황(재직기준일) '조회'의 그리드 영역 오버레이는 그대로 두고, 카드 안 스피너만 KRDS 규정에 맞춰 바꾼 1~3안과, 오버레이 대신 그리드 행을 스켈레톤으로 바꾼 4안입니다. 처음 열면 네 안이 함께 조회를 시작해 로딩 상태로 계속 머뭅니다. 응답 시간을 바꾸면 그 시간으로 바로 다시 조회하고, [모두 다시 조회]로 같은 조건을 반복합니다. 카드 1:1 확대 띠와 아래 미리보기(1920×1080 축소)가 함께 움직입니다.</p>
   <ul class="rules">
     <li>공통 (<a href="https://www.krds.go.kr/html/site/component/component_07_02.html" target="_blank" rel="noopener">KRDS 스피너</a>) — 로딩 시각 규정은 도넛형 스피너뿐 · 경로 + 식별자, 0도에서 시계 방향 무한 회전 · 콘텐츠 영역은 큰 크기 · 1초 미만이면 쓰지 않음 · 한 번에 하나 · 시작과 끝을 aria-live="polite" 로 알림</li>
     <li>배경↔경로 · 경로↔식별자 대비 3:1 이상 — 현재 확정 스피너는 경로가 너무 연해 약 1.1:1 로 미달이라 세 안 모두 색을 새로 맞춤 (Figma 변수 spinner/*)</li>
-    <li>문구 '조회 중입니다…'와 Scrim은 세 안 같음</li>
-    <li>0.6초를 고르면 세 안 모두 버튼 문구만 '조회 중'으로 바뀌고 오버레이는 나오지 않습니다</li>
-    <li>끝나면 세 안 모두 '조회 완료' 토스트 (현재 화면과 같음)</li>
+    <li>문구 '조회 중입니다…'와 Scrim은 1~3안 같음</li>
+    <li>4안 스켈레톤 — KRDS 에 스켈레톤 규정이 없어 스피너 규정(1초 미만이면 안 씀 · 시작과 끝을 polite 로 알림)을 그대로 적용. '조회 중입니다…'는 화면 낭독기로만 읽힘</li>
+    <li>0.6초를 고르면 네 안 모두 버튼 문구만 '조회 중'으로 바뀌고 오버레이는 나오지 않습니다</li>
+    <li>끝나면 네 안 모두 '조회 완료' 토스트 (현재 화면과 같음)</li>
   </ul>
   <div class="control" role="group" aria-label="비교 조작">
     <span class="control-label" id="msLabel">응답 시간</span>
@@ -175,7 +183,7 @@ const index = `<!doctype html>
 ${MS.map((m) => `      <label><input type="radio" name="ms" value="${qOf(m)}"${m.q ? " checked" : ""}>${m.label}<small>${m.note}</small></label>`).join("\n")}
     </div>
     <span class="spacer"></span>
-    <button type="button" class="run" id="runAll">세 안 다시 조회</button>
+    <button type="button" class="run" id="runAll">모두 다시 조회</button>
   </div>
   <ul class="toc">
 ${CASES.map((c) => `    <li><a href="#case-${c.id}"><b>${c.no}</b>${esc(c.name)}</a></li>`).join("\n")}

@@ -71,6 +71,23 @@
       ]
     },
     {
+      "id": "gnb-session-extend",
+      "name": "Shell/GNB › Session › 연장 (Button Secondary S · 2026-12-01)",
+      "page": "home.html",
+      "code": "#sessionExtend",
+      "figma": {
+        "node": "6:61",
+        "child": "Button/연장"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ]
+    },
+    {
       "id": "search-pop",
       "name": "Shell/메뉴 검색 팝업 · 결과 (바깥 틀)",
       "page": "home.html",
@@ -218,6 +235,511 @@
         "radius",
         "gap",
         "font:b"
+      ]
+    },
+    {
+      "id": "coach-tour",
+      "name": "Coach Tour · Step=첫 단계 (바깥 틀)",
+      "page": "home.html",
+      "setup": "tour",
+      "code": ".tour-pop",
+      "figma": {
+        "node": "994:1664"
+      },
+      "props": [
+        "width",
+        "inset",
+        "border",
+        "radius",
+        "gap"
+      ]
+    },
+    {
+      "id": "coach-tour-step",
+      "name": "Coach Tour › Step (1 / 5)",
+      "page": "home.html",
+      "setup": "tour",
+      "code": ".tour-pop .tour-step",
+      "figma": {
+        "node": "994:1664",
+        "child": "Step"
+      },
+      "props": [
+        "font"
+      ]
+    },
+    {
+      "id": "coach-tour-title",
+      "name": "Coach Tour › Title",
+      "page": "home.html",
+      "setup": "tour",
+      "code": ".tour-pop .tour-title",
+      "figma": {
+        "node": "994:1664",
+        "child": "Title"
+      },
+      "props": [
+        "font"
+      ]
+    },
+    {
+      "id": "coach-tour-text",
+      "name": "Coach Tour › Text",
+      "page": "home.html",
+      "setup": "tour",
+      "code": ".tour-pop .tour-text",
+      "figma": {
+        "node": "994:1664",
+        "child": "Text"
+      },
+      "props": [
+        "font"
+      ]
+    },
+    {
+      "id": "coach-tour-dots",
+      "name": "Coach Tour › Dots (진행 점)",
+      "page": "home.html",
+      "setup": "tour",
+      "code": ".tour-pop .tour-dots",
+      "figma": {
+        "node": "994:1664",
+        "child": "Dots"
+      },
+      "props": [
+        "inset",
+        "gap"
+      ]
+    },
+    {
+      "id": "coach-tour-foot",
+      "name": "Coach Tour › Foot (버튼 줄)",
+      "page": "home.html",
+      "setup": "tour",
+      "code": ".tour-pop .tour-foot",
+      "figma": {
+        "node": "994:1664",
+        "child": "Foot"
+      },
+      "props": [
+        "gap"
+      ]
+    },
+    {
+      "id": "coach-tour-next",
+      "name": "Coach Tour › Next (다음 · Button S Primary)",
+      "page": "home.html",
+      "setup": "tour",
+      "code": ".tour-pop [data-t=next]",
+      "figma": {
+        "node": "994:1664",
+        "child": "Next (다음)"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ]
+    },
+    {
+      "id": "button-primary-m",
+      "name": "Button · Variant=Primary, Size=M (코드 .btn-primary)",
+      "page": "home.html",
+      "sample": "<button type=\"button\" class=\"btn btn-primary\">저장</button>",
+      "figma": {
+        "node": "5:2"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ]
+    },
+    {
+      "id": "button-primary-s",
+      "name": "Button · Variant=Primary, Size=S (코드 .btn-primary.btn-sm)",
+      "page": "home.html",
+      "sample": "<button type=\"button\" class=\"btn btn-primary btn-sm\">저장</button>",
+      "figma": {
+        "node": "5:7"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ]
+    },
+    {
+      "id": "button-secondary-m",
+      "name": "Button · Variant=Secondary, Size=M (코드 .btn-secondary)",
+      "page": "home.html",
+      "sample": "<button type=\"button\" class=\"btn btn-secondary\">조회</button>",
+      "figma": {
+        "node": "5:12"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ]
+    },
+    {
+      "id": "button-secondary-s",
+      "name": "Button · Variant=Secondary, Size=S (코드 .btn-secondary.btn-sm)",
+      "page": "home.html",
+      "sample": "<button type=\"button\" class=\"btn btn-secondary btn-sm\">조회</button>",
+      "figma": {
+        "node": "5:17"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ]
+    },
+    {
+      "id": "button-subtle-m",
+      "name": "Button · Variant=Tertiary, Size=M (코드 .btn-subtle)",
+      "page": "home.html",
+      "sample": "<button type=\"button\" class=\"btn btn-subtle\">신규</button>",
+      "figma": {
+        "node": "5:22"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ]
+    },
+    {
+      "id": "button-subtle-s",
+      "name": "Button · Variant=Tertiary, Size=S (코드 .btn-subtle.btn-sm)",
+      "page": "home.html",
+      "sample": "<button type=\"button\" class=\"btn btn-subtle btn-sm\">신규</button>",
+      "figma": {
+        "node": "5:27"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ]
+    },
+    {
+      "id": "button-ghost-m",
+      "name": "Button · Variant=Ghost, Size=M (코드 .btn-ghost)",
+      "page": "home.html",
+      "sample": "<button type=\"button\" class=\"btn btn-ghost\">초기화</button>",
+      "figma": {
+        "node": "5:32"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ]
+    },
+    {
+      "id": "button-ghost-s",
+      "name": "Button · Variant=Ghost, Size=S (코드 .btn-ghost.btn-sm)",
+      "page": "home.html",
+      "sample": "<button type=\"button\" class=\"btn btn-ghost btn-sm\">초기화</button>",
+      "figma": {
+        "node": "5:37"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ]
+    },
+    {
+      "id": "button-danger-outline-m",
+      "name": "Button · Variant=Danger, Size=M (코드 .btn-danger-outline)",
+      "page": "home.html",
+      "sample": "<button type=\"button\" class=\"btn btn-danger-outline\">삭제</button>",
+      "figma": {
+        "node": "5:42"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ]
+    },
+    {
+      "id": "button-danger-outline-s",
+      "name": "Button · Variant=Danger, Size=S (코드 .btn-danger-outline.btn-sm)",
+      "page": "home.html",
+      "sample": "<button type=\"button\" class=\"btn btn-danger-outline btn-sm\">삭제</button>",
+      "figma": {
+        "node": "5:47"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ]
+    },
+    {
+      "id": "button-link-m",
+      "name": "Button · Variant=Link, Size=M (코드 .btn-link)",
+      "page": "home.html",
+      "sample": "<button type=\"button\" class=\"btn btn-link\">버튼</button>",
+      "figma": {
+        "node": "1004:1683"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ]
+    },
+    {
+      "id": "button-link-s",
+      "name": "Button · Variant=Link, Size=S (코드 .btn-link.btn-sm)",
+      "page": "home.html",
+      "sample": "<button type=\"button\" class=\"btn btn-link btn-sm\">버튼</button>",
+      "figma": {
+        "node": "1004:1693"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ]
+    },
+    {
+      "id": "button-danger-m",
+      "name": "Button · Variant=Danger Solid, Size=M (코드 .btn-danger)",
+      "page": "home.html",
+      "sample": "<button type=\"button\" class=\"btn btn-danger\">버튼</button>",
+      "figma": {
+        "node": "1004:1678"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ]
+    },
+    {
+      "id": "button-danger-s",
+      "name": "Button · Variant=Danger Solid, Size=S (코드 .btn-danger.btn-sm)",
+      "page": "home.html",
+      "sample": "<button type=\"button\" class=\"btn btn-danger btn-sm\">버튼</button>",
+      "figma": {
+        "node": "1004:1688"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ]
+    },
+    {
+      "id": "button-ghost-xs",
+      "name": "Button · Variant=Ghost, Size=XS (코드 .btn-ghost.btn-xs)",
+      "page": "home.html",
+      "sample": "<button type=\"button\" class=\"btn btn-ghost btn-xs\">버튼</button>",
+      "figma": {
+        "node": "1004:1698"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ]
+    },
+    {
+      "id": "button-primary-l",
+      "name": "Button · Variant=Primary, Size=L (코드 .btn-primary.btn-lg)",
+      "page": "home.html",
+      "sample": "<button type=\"button\" class=\"btn btn-primary btn-lg\">버튼</button>",
+      "figma": {
+        "node": "1004:1703"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ]
+    },
+    {
+      "id": "button-primary-m-disabled",
+      "name": "Button · Variant=Primary, Size=M, State=Disabled (코드 .btn-primary:disabled)",
+      "page": "home.html",
+      "sample": "<button type=\"button\" class=\"btn btn-primary\" disabled>버튼</button>",
+      "figma": {
+        "node": "1004:1725"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ]
+    },
+    {
+      "id": "button-secondary-m-disabled",
+      "name": "Button · Variant=Secondary, Size=M, State=Disabled (코드 .btn-secondary:disabled)",
+      "page": "home.html",
+      "sample": "<button type=\"button\" class=\"btn btn-secondary\" disabled>버튼</button>",
+      "figma": {
+        "node": "1004:1741"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ]
+    },
+    {
+      "id": "button-ghost-m-disabled",
+      "name": "Button · Variant=Ghost, Size=M, State=Disabled (코드 .btn-ghost:disabled)",
+      "page": "home.html",
+      "sample": "<button type=\"button\" class=\"btn btn-ghost\" disabled>버튼</button>",
+      "figma": {
+        "node": "1004:1787"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ]
+    },
+    {
+      "id": "tooltip-label",
+      "name": "Tooltip · Soft · Type=Label, Align=Center (코드 .tip · GNB 툴팁 이름만)",
+      "page": "home.html",
+      "sample": "<div class=\"tip is-open\" role=\"tooltip\"><span class=\"tip-name\">알림</span></div>",
+      "figma": {
+        "node": "1043:1764"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ]
+    },
+    {
+      "id": "tooltip-status",
+      "name": "Tooltip · Soft · Type=Status, Align=Center (코드 .tip · 이름 · 상태 점 · 상태)",
+      "page": "home.html",
+      "sample": "<div class=\"tip is-open\" role=\"tooltip\"><span class=\"tip-name\">알림</span> <span class=\"tip-sep\"></span><span class=\"tip-dot\"></span> <span class=\"tip-sub\">새 알림 있음</span></div>",
+      "figma": {
+        "node": "1043:1776"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "gap",
+        "font"
+      ]
+    },
+    {
+      "id": "lnb-bullet-default",
+      "name": "LNB Item Bullet · State=Default (펼침 블릿 · 2026-11-30 적용)",
+      "page": "hr-status.html",
+      "code": ".lnb-menu li:nth-child(3) .lnb-item",
+      "figma": {
+        "node": "680:25102"
+      },
+      "props": [
+        "height",
+        "inset",
+        "gap",
+        "radius",
+        "font:span"
+      ]
+    },
+    {
+      "id": "lnb-bullet-active",
+      "name": "LNB Item Bullet · State=Active (선택 · A안 소프트 필)",
+      "page": "home.html",
+      "code": ".lnb-item[aria-current=\"page\"]",
+      "figma": {
+        "node": "680:25118"
+      },
+      "props": [
+        "height",
+        "inset",
+        "gap",
+        "radius",
+        "font:span"
+      ]
+    },
+    {
+      "id": "lnb-abbr-default",
+      "name": "LNB Item Abbr · State=Default (접힘 약어)",
+      "page": "hr-status.html",
+      "setup": "collapsed",
+      "code": ".lnb-menu li:nth-child(3) .lnb-item",
+      "figma": {
+        "node": "670:24433"
+      },
+      "props": [
+        "size",
+        "radius",
+        "font:.lnb-abbr"
+      ]
+    },
+    {
+      "id": "lnb-abbr-active",
+      "name": "LNB Item Abbr · State=Active (접힘 약어 · 선택)",
+      "page": "hr-status.html",
+      "setup": "collapsed",
+      "code": ".lnb-item[aria-current=\"page\"]",
+      "figma": {
+        "node": "670:24440"
+      },
+      "props": [
+        "size",
+        "radius",
+        "font:.lnb-abbr"
       ]
     }
   ]

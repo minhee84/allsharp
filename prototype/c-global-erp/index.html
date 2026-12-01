@@ -50,7 +50,7 @@
 <main>
   <a class="back" id="toIntro" hidden><i class="icon i-chevron-left" aria-hidden="true"></i>시안 선택으로</a>
   <p class="eyebrow">시안 3안 (해외 ERP) · Trust Blue 테마</p>
-  <h1>업무 처리 속도 · 고밀도 · 전문가용. 예외 기반 지표와 분석형 워크스페이스.</h1>
+  <h1>토큰·테마가 정리된 ‘글로벌 엔터프라이즈’</h1>
   <p class="lead">권장: Chrome 또는 Edge 최신 버전, 화면 1920×1080 (최소 1280)</p>
 
   <h2>화면</h2>
@@ -59,17 +59,19 @@
       <span class="no">01</span>
       <div>
         <p class="name"><a href="home.html" target="_blank" rel="noopener">홈 · 대시보드</a></p>
-        <p class="file">home.html · Figma 3안 01 홈 (2125:4484)</p>
-        <p class="desc">근태 출근·퇴근·익일퇴근·외출·복귀·초기화 · KPI 카드 강조 · 지출진행 위젯 갱신(두 번 누르기 또는 R) · 월별/분기 전환 · 주제 탭</p>
+        <p class="file">home.html</p>
+        <p class="desc">근태 출근·퇴근·외출·복귀 · KPI 카드 강조 · 지출진행 위젯 갱신(두 번 누르기 또는 R) · 월별/분기 전환 · 주제 탭</p>
       </div>
       <a class="open" href="home.html" target="_blank" rel="noopener">열기</a>
     </li>
-    <li class="card todo">
-      <span class="no">—</span>
+    <li class="card">
+      <span class="no">02</span>
       <div>
-        <p class="name">로그인 · 인사현황 · 근무기준설정</p>
-        <p class="desc">아직 없음</p>
+        <p class="name"><a href="hr-status.html" target="_blank" rel="noopener">인사현황(재직기준일)</a></p>
+        <p class="file">hr-status.html</p>
+        <p class="desc">열린 화면 탭(3안 셀형) · 재직기준일 빠른 선택(오늘·월말·연말) · 적용 조건 칩 해제 · 행 선택(Shift+클릭 범위 · 전체 선택) · 헤더 눌러 정렬 · 헤더 우클릭 · 주민등록번호 표시 스위치 · 엑셀 다운로드</p>
       </div>
+      <a class="open" href="hr-status.html" target="_blank" rel="noopener">열기</a>
     </li>
   </ol>
 
@@ -83,11 +85,13 @@
   </ul>
 </main>
 <script>
-  // 시안 선택(상위 prototype/index.html)으로 돌아가기 — 저장소 안에서 열었을 때만 보인다.
+  // 시안 선택(상위 prototype/index.html)으로 돌아가기 — 상위 페이지가 있다고 확인될 때만 보인다.
   // 이 폴더만 압축해 공유받은 사람에게는 상위 페이지가 없으므로 링크를 만들지 않는다 (깨진 링크 방지)
+  // 확인 방법: 인트로에서 들어옴(?from=intro — 상위 폴더 이름이 무엇이든 동작) 또는 저장소 경로(/prototype/)
   (function () {
     var back = document.getElementById("toIntro");
-    if (/\/prototype\/c-global-erp\/(index\.html)?$/.test(location.pathname)) { back.href = "../index.html"; back.hidden = false; }
+    var fromIntro = new URLSearchParams(location.search).get("from") === "intro";
+    if (fromIntro || /\/prototype\/c-global-erp\/(index\.html)?$/.test(location.pathname)) { back.href = "../index.html"; back.hidden = false; }
   })();
 </script>
 </body>

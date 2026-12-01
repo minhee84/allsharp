@@ -1,6 +1,6 @@
 {
   "theme": "trust-blue",
-  "source": "Figma k8WVQaV1Ue7y1OpjWugkNM 4312:3828",
+  "source": "Figma k8WVQaV1Ue7y1OpjWugkNM 4312:3828 (홈) · 4006:329 (인사현황)",
   "components": [
     {
       "name": "lnb",
@@ -9,7 +9,8 @@
       "variants": [],
       "states": [],
       "usedIn": {
-        "home": 1
+        "home": 1,
+        "hr-status": 1
       },
       "legacyClass": null,
       "css": "assets/components.css#lnb",
@@ -20,13 +21,49 @@
       "tag": "ds:workplaceSelect",
       "props": [],
       "variants": [],
-      "states": [],
+      "states": [
+        "aria-expanded"
+      ],
       "usedIn": {
-        "home": 1
+        "home": 1,
+        "hr-status": 1
       },
       "legacyClass": null,
       "css": "assets/components.css#workplaceSelect",
-      "figma": null
+      "figma": "k8WVQaV1Ue7y1OpjWugkNM 4465:1299"
+    },
+    {
+      "name": "workplaceMenu",
+      "tag": "ds:workplaceMenu",
+      "props": [],
+      "variants": [],
+      "states": [
+        "hidden"
+      ],
+      "usedIn": {
+        "home": 1,
+        "hr-status": 1
+      },
+      "legacyClass": null,
+      "css": "assets/components.css#workplaceMenu",
+      "figma": "k8WVQaV1Ue7y1OpjWugkNM 4465:1265"
+    },
+    {
+      "name": "workplaceOption",
+      "tag": "ds:workplaceOption",
+      "props": [],
+      "variants": [],
+      "states": [
+        "hover",
+        "aria-selected"
+      ],
+      "usedIn": {
+        "home": 2,
+        "hr-status": 2
+      },
+      "legacyClass": null,
+      "css": "assets/components.css#workplaceOption",
+      "figma": "k8WVQaV1Ue7y1OpjWugkNM 4465:1264"
     },
     {
       "name": "lnbItem",
@@ -37,7 +74,8 @@
         "is-active"
       ],
       "usedIn": {
-        "home": 12
+        "home": 12,
+        "hr-status": 12
       },
       "legacyClass": null,
       "css": "assets/components.css#lnbItem",
@@ -50,7 +88,8 @@
       "variants": [],
       "states": [],
       "usedIn": {
-        "home": 1
+        "home": 1,
+        "hr-status": 1
       },
       "legacyClass": null,
       "css": "assets/components.css#gnb",
@@ -63,7 +102,8 @@
       "variants": [],
       "states": [],
       "usedIn": {
-        "home": 1
+        "home": 1,
+        "hr-status": 1
       },
       "legacyClass": null,
       "css": "assets/components.css#attendanceChip",
@@ -80,7 +120,8 @@
         "is-off"
       ],
       "usedIn": {
-        "home": 2
+        "home": 2,
+        "hr-status": 1
       },
       "legacyClass": null,
       "css": "assets/components.css#statusBadge",
@@ -93,7 +134,8 @@
       "variants": [],
       "states": [],
       "usedIn": {
-        "home": 2
+        "home": 2,
+        "hr-status": 5
       },
       "legacyClass": null,
       "css": "assets/components.css#field",
@@ -106,7 +148,8 @@
       "variants": [],
       "states": [],
       "usedIn": {
-        "home": 1
+        "home": 1,
+        "hr-status": 1
       },
       "legacyClass": null,
       "css": "assets/components.css#titleBar",
@@ -125,7 +168,8 @@
         "is-disabled"
       ],
       "usedIn": {
-        "home": 6
+        "home": 7,
+        "hr-status": 10
       },
       "legacyClass": null,
       "css": "assets/components.css#button",
@@ -150,9 +194,7 @@
       "props": [
         "act"
       ],
-      "variants": [
-        "reset"
-      ],
+      "variants": [],
       "states": [
         "is-primary",
         "is-recorded",
@@ -160,7 +202,7 @@
         "is-pulse"
       ],
       "usedIn": {
-        "home": 6
+        "home": 5
       },
       "legacyClass": null,
       "css": "assets/components.css#attendanceButton",
@@ -262,19 +304,6 @@
       "figma": null
     },
     {
-      "name": "confirmDialog",
-      "tag": "ds:confirmDialog",
-      "props": [],
-      "variants": [],
-      "states": [],
-      "usedIn": {
-        "home": 1
-      },
-      "legacyClass": null,
-      "css": "assets/components.css#confirmDialog",
-      "figma": null
-    },
-    {
       "name": "aiButton",
       "tag": "ds:aiButton",
       "props": [
@@ -283,11 +312,316 @@
       "variants": [],
       "states": [],
       "usedIn": {
-        "home": 1
+        "home": 1,
+        "hr-status": 1
       },
       "legacyClass": null,
       "css": "assets/components.css#aiButton",
       "figma": "4133:560"
+    },
+    {
+      "name": "coachTour",
+      "tag": "ds:coachTour",
+      "group": "overlay",
+      "props": [
+        "step",
+        "total",
+        "title",
+        "text"
+      ],
+      "variants": [
+        "첫 단계(이전 없음)",
+        "중간 단계",
+        "마지막 단계(완료)"
+      ],
+      "states": [
+        "open",
+        "focus-visible"
+      ],
+      "usedIn": {
+        "home": 1
+      },
+      "legacyClass": "개발자 확인",
+      "css": "assets/tour.css#coachTour",
+      "figma": null,
+      "note": "화면 둘러보기(단계형 투어) 말풍선 + 스포트라이트 · 문구 = screens.json home interactions · 첫 방문 1회 자동 · 다시 보기 = GNB 도움말 아이콘 · 동작 assets/tour.js"
+    },
+    {
+      "name": "settingsPanel",
+      "tag": "ds:settingsPanel",
+      "props": [
+        "theme",
+        "mode",
+        "scale"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "open"
+      ],
+      "usedIn": {
+        "home": 1,
+        "hr-status": 1
+      },
+      "legacyClass": "개발자 확인",
+      "css": "assets/components.css#settingsPanel",
+      "figma": "4416:1039 (C2 / 화면 설정 패널) · 열린 화면 4416:6062",
+      "note": "1안 방식 화면 설정 — GNB 화면 설정 버튼(sliders-horizontal) 아래 드롭다운 · 모달·dim 없음 · 틀만 글래스(surface-glass-panel + backdrop-filter) · Esc·바깥 클릭·닫기로 닫힘 · 테마/모드는 Trust Blue·밝게만 표시(안내 토스트) · 글자 크기는 body zoom 적용"
+    },
+    {
+      "name": "themeOption",
+      "tag": "ds:themeOption",
+      "props": [
+        "name",
+        "purpose",
+        "contrast"
+      ],
+      "variants": [
+        "trust-blue",
+        "calm-teal",
+        "graphite-indigo"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "selected",
+        "focus"
+      ],
+      "usedIn": {
+        "home": 3,
+        "hr-status": 3
+      },
+      "legacyClass": "개발자 확인",
+      "css": "assets/components.css#themeOption",
+      "figma": "4415:1078 (C2 / 화면 설정 · 테마 옵션)",
+      "note": "견본 색 = Figma theme 컬렉션 primary/600"
+    },
+    {
+      "name": "modeOption",
+      "tag": "ds:modeOption",
+      "props": [
+        "mode"
+      ],
+      "variants": [
+        "light",
+        "dark",
+        "system"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "selected",
+        "focus"
+      ],
+      "usedIn": {
+        "home": 3,
+        "hr-status": 3
+      },
+      "legacyClass": "개발자 확인",
+      "css": "assets/components.css#modeOption",
+      "figma": "4415:1195 (C2 / 화면 설정 · 화면 모드 옵션)",
+      "note": "미리보기 색 = semantic Light/Dark 값"
+    },
+    {
+      "name": "sizeOption",
+      "tag": "ds:sizeOption",
+      "props": [
+        "scale"
+      ],
+      "variants": [
+        "100",
+        "110",
+        "125"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "selected",
+        "focus"
+      ],
+      "usedIn": {
+        "home": 3,
+        "hr-status": 3
+      },
+      "legacyClass": "개발자 확인",
+      "css": "assets/components.css#modeOption",
+      "figma": "4415:1244 (C2 / 화면 설정 · 글자 크기 옵션)",
+      "note": "견본 글자 H3 · H2 · H3 L"
+    },
+    {
+      "name": "mdiTabs",
+      "tag": "ds:mdiTabs",
+      "props": [],
+      "variants": [],
+      "states": [],
+      "usedIn": {
+        "hr-status": 1
+      },
+      "legacyClass": null,
+      "css": "hr-status.css#mdiTabs",
+      "figma": "k8WVQaV1Ue7y1OpjWugkNM 4134:2716"
+    },
+    {
+      "name": "mdiTab",
+      "tag": "ds:mdiTab",
+      "props": [],
+      "variants": [],
+      "states": [
+        "aria-current",
+        "aria-pressed (즐겨찾기)"
+      ],
+      "usedIn": {
+        "hr-status": 3
+      },
+      "legacyClass": null,
+      "css": "hr-status.css#mdiTab",
+      "figma": "k8WVQaV1Ue7y1OpjWugkNM 4140:589"
+    },
+    {
+      "name": "searchSection",
+      "tag": "ds:searchSection",
+      "props": [],
+      "variants": [],
+      "states": [],
+      "usedIn": {
+        "hr-status": 1
+      },
+      "legacyClass": null,
+      "css": "hr-status.css#searchSection",
+      "figma": "k8WVQaV1Ue7y1OpjWugkNM 4006:483"
+    },
+    {
+      "name": "chip",
+      "tag": "ds:chip",
+      "props": [],
+      "variants": [],
+      "states": [
+        "aria-pressed"
+      ],
+      "usedIn": {
+        "hr-status": 3
+      },
+      "legacyClass": null,
+      "css": "hr-status.css#chip",
+      "figma": "k8WVQaV1Ue7y1OpjWugkNM 4142:3286"
+    },
+    {
+      "name": "appliedFilters",
+      "tag": "ds:appliedFilters",
+      "props": [],
+      "variants": [],
+      "states": [],
+      "usedIn": {
+        "hr-status": 1
+      },
+      "legacyClass": null,
+      "css": "hr-status.css#appliedFilters",
+      "figma": "k8WVQaV1Ue7y1OpjWugkNM 4142:3315"
+    },
+    {
+      "name": "summaryBand",
+      "tag": "ds:summaryBand",
+      "props": [],
+      "variants": [],
+      "states": [],
+      "usedIn": {
+        "hr-status": 1
+      },
+      "legacyClass": null,
+      "css": "hr-status.css#summaryBand",
+      "figma": "k8WVQaV1Ue7y1OpjWugkNM 4006:524"
+    },
+    {
+      "name": "dataGrid",
+      "tag": "ds:dataGrid",
+      "props": [],
+      "variants": [],
+      "states": [],
+      "usedIn": {
+        "hr-status": 1
+      },
+      "legacyClass": null,
+      "css": "hr-status.css#dataGrid",
+      "figma": "k8WVQaV1Ue7y1OpjWugkNM 4143:3323"
+    },
+    {
+      "name": "tabs",
+      "tag": "ds:tabs",
+      "props": [],
+      "variants": [],
+      "states": [
+        "aria-selected"
+      ],
+      "usedIn": {
+        "hr-status": 1
+      },
+      "legacyClass": null,
+      "css": "hr-status.css#tabs",
+      "figma": "k8WVQaV1Ue7y1OpjWugkNM 4143:3325"
+    },
+    {
+      "name": "toggle",
+      "tag": "ds:toggle",
+      "props": [],
+      "variants": [],
+      "states": [
+        "aria-checked"
+      ],
+      "usedIn": {
+        "hr-status": 1
+      },
+      "legacyClass": null,
+      "css": "hr-status.css#toggle",
+      "figma": "k8WVQaV1Ue7y1OpjWugkNM 4143:3352"
+    },
+    {
+      "name": "bulkBar",
+      "tag": "ds:bulkBar",
+      "props": [],
+      "variants": [],
+      "states": [
+        "hidden"
+      ],
+      "usedIn": {
+        "hr-status": 1
+      },
+      "legacyClass": null,
+      "css": "hr-status.css#bulkBar",
+      "figma": "k8WVQaV1Ue7y1OpjWugkNM 4143:3373"
+    },
+    {
+      "name": "grid",
+      "tag": "ds:grid",
+      "props": [],
+      "variants": [],
+      "states": [
+        "is-selected",
+        "is-modified",
+        "aria-sort"
+      ],
+      "usedIn": {
+        "hr-status": 1
+      },
+      "legacyClass": null,
+      "css": "hr-status.css#grid",
+      "figma": "k8WVQaV1Ue7y1OpjWugkNM 4143:3380"
+    },
+    {
+      "name": "pagination",
+      "tag": "ds:pagination",
+      "props": [],
+      "variants": [],
+      "states": [
+        "aria-current",
+        "disabled"
+      ],
+      "usedIn": {
+        "hr-status": 1
+      },
+      "legacyClass": null,
+      "css": "hr-status.css#pagination",
+      "figma": "k8WVQaV1Ue7y1OpjWugkNM 4143:3640"
     }
   ]
 }

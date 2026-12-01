@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="proto.css">
 <link rel="stylesheet" href="assets/c-shell.css">
 <link rel="stylesheet" href="assets/c-home.css">
+<link rel="stylesheet" href="assets/tour.css">
 </head>
 <body data-screen="home">
 <div class="app" id="app">
@@ -38,7 +39,7 @@
       </div>
     </div>
     <span class="spacer"></span>
-    <button type="button" class="alli-btn c3-gnb-ai" data-ds="alliButton" data-open="alli" data-ix="home-5" aria-haspopup="dialog" aria-keyshortcuts="Alt+I">
+    <button type="button" class="alli-btn c3-gnb-ai" data-ds="alliButton" data-open="alli" data-ix="home-5" aria-haspopup="dialog" aria-expanded="false" aria-controls="alli" aria-keyshortcuts="Alt+I">
       <span class="alli-mark"><i class="c3-art c3-ai" aria-hidden="true"></i></span><span class="alli-label">ALL#_i</span><kbd class="kbd kbd-ai">Alt+I</kbd>
     </button>
     <div class="gnb-attendance" data-ds="attendanceSummary">
@@ -46,7 +47,7 @@
       <span class="gnb-att-time"><small>출근</small><b>08:52</b></span>
       <button type="button" class="btn btn-secondary btn-sm" data-ds="button" data-ds-variant="secondary" data-ds-size="small" data-ds-icon="log-out" title="GNB 출퇴근 상태 연동은 시안 확정 뒤 작업 (홈 '오늘 근태'에서 동작)"><i class="c3-art c3-gnbOut" aria-hidden="true"></i>퇴근</button>
     </div>
-    <div class="gnb-session" title="자동 로그아웃까지 남은 시간"><i class="c3-art c3-clock" aria-hidden="true"></i><small>세션</small><b id="sessionLeft">59:40</b></div>
+    <div class="gnb-session"><span class="gnb-session-time" role="timer" title="자동 로그아웃까지 남은 시간"><i class="c3-art c3-clock" aria-hidden="true"></i><small>세션</small><b id="sessionLeft">59:40</b></span><button type="button" class="btn btn-secondary btn-sm" id="sessionExtend" data-ds="button" data-ds-variant="secondary" data-ds-size="small" aria-label="세션 시간 연장">연장</button></div>
     <span class="vr"></span>
     <div class="gnb-tools">
       <button type="button" class="icon-btn" data-ds="iconButton" aria-label="즐겨찾기"><i class="c3-art c3-star" aria-hidden="true"></i></button>
@@ -68,25 +69,22 @@
     <nav class="lnb" id="lnb" data-ds="lnb" aria-label="주 메뉴">
       <ul class="lnb-menu">
         <li><a class="lnb-item" href="home.html" data-ds="lnbItem" data-nav="home" data-for="home" aria-current="page"><i class="c3-art c3-dashboard" aria-hidden="true"></i><span>대시보드</span></a></li>
-        <li class="c3-lnb-group">인사 · 복무</li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem" data-drawer="mdrawer-hr" data-for="hr-status" aria-controls="mdrawer-hr" aria-expanded="false"><i class="c3-art c3-hr" aria-hidden="true"></i><span>인사관리</span></button></li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="c3-art c3-pay" aria-hidden="true"></i><span>급여관리</span></button></li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem" data-drawer="mdrawer-work" data-for="work-standard" aria-controls="mdrawer-work" aria-expanded="false"><i class="c3-art c3-duty" aria-hidden="true"></i><span>복무관리</span></button></li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="c3-art c3-review" aria-hidden="true"></i><span>평가관리</span></button></li>
-        <li class="c3-lnb-group">예산 · 재무 · 자산</li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="c3-art c3-budget" aria-hidden="true"></i><span>예산회계</span></button></li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="c3-art c3-finance" aria-hidden="true"></i><span>재무회계</span></button></li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="c3-art c3-closing" aria-hidden="true"></i><span>회계결산</span></button></li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="c3-art c3-assets" aria-hidden="true"></i><span>자산관리</span></button></li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="c3-art c3-supplies" aria-hidden="true"></i><span>물품관리</span></button></li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="c3-art c3-tax" aria-hidden="true"></i><span>세무관리</span></button></li>
-        <li class="c3-lnb-group">총무 · 시스템</li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="c3-art c3-admin" aria-hidden="true"></i><span>총무관리</span></button></li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="c3-art c3-grants" aria-hidden="true"></i><span>e나라도움연계</span></button></li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="c3-art c3-system" aria-hidden="true"></i><span>시스템관리</span></button></li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="c3-art c3-monitor" aria-hidden="true"></i><span>모니터링</span></button></li>
       </ul>
-      <button type="button" class="lnb-collapse" data-ds="lnbCollapse" id="lnbCollapse" aria-pressed="false"><i class="c3-art c3-collapse" aria-hidden="true"></i><span>메뉴 접기</span></button>
+      <button type="button" class="lnb-collapse" data-ds="lnbCollapse" id="lnbCollapse" aria-pressed="false"><i class="icon i-panel-left-close" aria-hidden="true"></i><span>메뉴 접기</span></button>
     </nav>
 
     <main class="main">
@@ -97,7 +95,11 @@
         <div class="c3-title-line"><h1 class="page-title">대시보드</h1><i class="c3-art c3-titleDot" aria-hidden="true"></i><p>2026년 11월 17일 (화) · 09:00 기준</p></div>
       </div>
       <span class="spacer"></span>
-      <button type="button" class="btn btn-secondary c3-help" data-ds="button" data-ds-variant="secondary" data-open="help" aria-haspopup="dialog"><i class="c3-art c3-help" aria-hidden="true"></i>화면 도움말</button>
+      <div class="c3-head-actions">
+        <!-- 위젯 관리 (2안 home.html 위젯 관리와 같은 기능 · 위젯 표시/숨김) -->
+        <button type="button" class="btn btn-secondary c3-help" id="c3WidgetBtn" data-ds="button" data-ds-variant="secondary" data-ds-icon="settings-2" data-ix="home-widget-manage" aria-haspopup="dialog" aria-controls="c3WidgetPanel"><i class="c3-art c3-widget" aria-hidden="true"></i>위젯 관리</button>
+        <button type="button" class="btn btn-secondary c3-help" data-ds="button" data-ds-variant="secondary" data-open="help" aria-haspopup="dialog"><i class="c3-art c3-help" aria-hidden="true"></i>화면 도움말</button>
+      </div>
     </header>
 
     <nav class="c3-tabs" data-ds="tabs" aria-label="대시보드 주제">
@@ -113,27 +115,27 @@
     </nav>
 
     <section class="c3-kpis" aria-label="핵심 지표">
-      <button type="button" class="c3-kpi" data-ds="kpiCard" data-ix="home-2" data-kpi="결재 대기 96건">
+      <button type="button" class="c3-kpi" data-ds="kpiCard" data-ix="home-2" data-kpi="결재 대기 96건" data-widget="kpi-approval">
         <span class="c3-kpi-head">결재대기<i class="c3-art c3-approval" aria-hidden="true"></i></span>
         <span class="c3-kpi-row"><span class="c3-kpi-value"><b data-count="pending">96</b><small>건</small></span><span class="c3-kpi-meta"><span class="c3-chip is-neutral">요청 23</span><span class="c3-chip is-danger">반려 5</span></span></span>
         <span class="c3-progress"><i class="c3-w78"></i></span>
       </button>
-      <button type="button" class="c3-kpi" data-ds="kpiCard" data-kpi="지출진행 대기 59건">
+      <button type="button" class="c3-kpi" data-ds="kpiCard" data-kpi="지출진행 대기 59건" data-widget="kpi-expense">
         <span class="c3-kpi-head">지출진행 대기<i class="c3-art c3-expense" aria-hidden="true"></i></span>
         <span class="c3-kpi-row"><span class="c3-kpi-value"><b>59</b><small>건</small></span><span class="c3-kpi-meta"><span class="c3-chip">결의 최다 20건</span></span></span>
         <span class="c3-progress"><i class="c3-w66"></i></span>
       </button>
-      <button type="button" class="c3-kpi" data-ds="kpiCard" data-kpi="잔여 연차 9.5일">
+      <button type="button" class="c3-kpi" data-ds="kpiCard" data-kpi="잔여 연차 9.5일" data-widget="kpi-leave">
         <span class="c3-kpi-head">잔여 연차<i class="c3-art c3-leave" aria-hidden="true"></i></span>
         <span class="c3-kpi-row"><span class="c3-kpi-value"><b>9.5</b><small>일</small></span><span class="c3-kpi-meta"><span class="c3-chip is-success">신청중 1건</span></span></span>
         <span class="c3-progress"><i class="c3-w44"></i></span>
       </button>
-      <button type="button" class="c3-kpi" data-ds="kpiCard" data-kpi="교육 달성률 80퍼센트">
+      <button type="button" class="c3-kpi" data-ds="kpiCard" data-kpi="교육 달성률 80퍼센트" data-widget="kpi-edu">
         <span class="c3-kpi-head">교육 달성률<i class="c3-art c3-education" aria-hidden="true"></i></span>
         <span class="c3-kpi-row"><span class="c3-kpi-value"><b>80</b><small>%</small></span><span class="c3-kpi-meta"><span class="c3-chip is-warning">목표 100%</span></span></span>
         <span class="c3-progress"><i class="c3-w80"></i></span>
       </button>
-      <article class="c3-att" data-ds="attendanceCard" aria-label="근태 기록">
+      <article class="c3-att" data-ds="attendanceCard" data-widget="attendance" aria-label="근태 기록"><!-- Figma 3안 Card/근태 · 출퇴근 (2169:732) — 출근·퇴근·익일퇴근 / 외출·복귀 -->
         <div class="c3-att-summary"><div class="c3-att-head">근태 <span class="c3-chip is-success" id="c3AttBadge"><i class="c3-art c3-successDot" aria-hidden="true"></i><span id="attBadge">근무중</span></span></div><p class="c3-att-time" id="c3AttTime">08:52:00</p><p class="c3-att-caption" id="c3AttCaption">출근 시각 · 정상 근무</p></div>
         <span class="c3-att-divider" aria-hidden="true"></span>
         <div class="c3-att-actions" data-ix="home-1">
@@ -142,7 +144,6 @@
           <button type="button" data-ds="attendanceButton" class="c3-att-btn" data-att="익일퇴근"><i class="c3-art c3-next" aria-hidden="true"></i>익일퇴근</button>
           <button type="button" data-ds="attendanceButton" class="c3-att-btn" data-att="외출"><i class="c3-art c3-away" aria-hidden="true"></i>외출</button>
           <button type="button" data-ds="attendanceButton" class="c3-att-btn" data-att="복귀" disabled><i class="c3-art c3-back" aria-hidden="true"></i>복귀</button>
-          <button type="button" data-ds="attendanceButton" class="c3-att-btn is-reset" data-att="초기화"><i class="c3-art c3-reset" aria-hidden="true"></i>초기화</button>
         </div>
       </article>
     </section>
@@ -153,7 +154,7 @@
     </section>
     <section class="c3-workspace" id="c3PanelFinance" role="tabpanel" aria-labelledby="c3TabFinance">
       <div class="c3-column c3-column-left">
-        <article class="c3-card" data-ds="dashboardCard" id="c3Pipeline" data-ix="home-3" tabindex="0" aria-describedby="c3RefreshHint">
+        <article class="c3-card" data-ds="dashboardCard" id="c3Pipeline" data-widget="stage" data-ix="home-3" tabindex="0" aria-describedby="c3RefreshHint">
           <header class="c3-card-head"><h2>지출진행 대기현황</h2><span class="c3-chip is-neutral"><span>총 <span data-stage-total>59</span>건</span></span><span class="spacer"></span><button type="button" class="c3-link" data-c3-expense>전체 보기 <i class="c3-art c3-more" aria-hidden="true"></i></button></header>
           <div class="c3-card-body c3-pipeline">
             <div class="c3-stage"><div class="c3-stage-head"><i class="c3-art c3-stage1" aria-hidden="true"></i>지출품의<span class="c3-stage-no">01</span></div><div class="c3-stage-value"><b data-stage="0">12</b><small>건</small><em data-stage-rate="0">20%</em></div><span class="c3-progress" aria-hidden="true"><i></i></span></div>
@@ -167,7 +168,7 @@
           <p class="sr-only" id="c3RefreshHint">위젯을 두 번 누르거나 R 키를 누르면 데이터를 갱신합니다</p>
         </article>
 
-        <article class="c3-card" data-ds="dashboardCard" id="c3Budget">
+        <article class="c3-card" data-ds="dashboardCard" id="c3Budget" data-widget="budget">
           <header class="c3-card-head"><h2>예산대비 지출</h2><small>비목별 집행 현황</small><span class="spacer"></span><span class="c3-baseline">경과율 기준선 88%</span></header>
           <div class="c3-card-body">
             <div class="c3-budget-top"><div class="c3-budget-rate"><b>62.9%</b><div><small>전체 예산 집행률</small><span class="c3-chip is-success">기준 대비 여유 25.1%p</span></div></div><p class="c3-budget-summary">집행액 / 총 예산액 (천원)<span><b>786,400</b> / 1,250,000</span></p></div>
@@ -183,7 +184,7 @@
       </div>
 
       <div class="c3-column c3-column-right">
-        <article class="c3-card" data-ds="dashboardCard" id="c3Monthly">
+        <article class="c3-card" data-ds="dashboardCard" id="c3Monthly" data-widget="monthly">
           <header class="c3-card-head"><h2>월별 지출현황</h2><small>전년 동월 비교</small><span class="spacer"></span><div class="c3-chart-legend"><span><i></i>2026년</span><span><i></i>2025년</span></div><div class="c3-segment" data-ds="segmented" role="group" aria-label="집계 단위"><button type="button" aria-pressed="true">월별</button><button type="button" aria-pressed="false">분기</button></div></header>
           <div class="c3-card-body"><div class="c3-bar-chart" role="img" aria-label="2025년과 2026년 월별 지출 비교 막대 차트">
               <div class="c3-axis c3-bar-axis" aria-hidden="true"><span>120k</span><span>90k</span><span>60k</span><span>30k</span><span>0</span></div>
@@ -206,7 +207,7 @@
           </div><p class="c3-chart-note">11월 집계 중 (11.17 기준) · 12월 집계 전<span class="spacer"></span><b>전년 동기 대비 누적 +6.4%</b></p></div>
         </article>
 
-        <article class="c3-card" data-ds="dashboardCard" id="c3Cash">
+        <article class="c3-card" data-ds="dashboardCard" id="c3Cash" data-widget="cash">
           <header class="c3-card-head"><h2>세입세출외 현금 수입·지출 누계</h2><small>1~11월 누적 추이</small><span class="spacer"></span><div class="c3-chart-legend"><span><i></i>수입</span><span><i></i>지출</span></div></header>
           <div class="c3-card-body"><div class="c3-line-wrap"><div class="c3-axis c3-cash-axis" aria-hidden="true"><span>1,200k</span><span>800k</span><span>400k</span><span>0</span></div>
             <div class="c3-cash-plot" role="img" aria-label="1월부터 11월까지 현금 수입과 지출 누계 추이. 11월 누적 수입 1,045,000천원, 지출 786,400천원">
@@ -233,7 +234,7 @@
   </div>
 </template>
 
-<!-- 메뉴 드로어 · 즐겨찾기 전체 보기 — Figma '최종 · 즐겨찾기' 384:15931 (최종 ① 774:30054 · ② 774:31266 · ③ 774:32446)
+<!-- 메뉴 드로어 · 즐겨찾기 전체 보기 — Figma '최종 · 즐겨찾기' 384:15931 (최종 ① 774:30054 · ② 774:31266)
      드로어 400px 는 LNB 오른쪽에 열리고, [전체 보기]를 누르면 오른쪽에 즐겨찾기 패널 400px 가 붙는다. 나머지 본문은 딤. 메뉴 트리는 proto.js 가 그린다 -->
 <div class="mdrawer-dim" id="mdrawerDim" hidden></div>
 <section class="mdrawer" id="mdrawer-hr" data-ds="menuDrawer" data-module="hr" role="dialog" aria-labelledby="mdrawerHrTitle" hidden>
@@ -276,7 +277,6 @@
     <div class="input-wrap"><input class="input" type="search" data-fav-search placeholder="즐겨찾기에서 메뉴 검색" aria-label="즐겨찾기에서 메뉴 검색"><i class="icon i-search suffix" aria-hidden="true"></i></div>
   </div>
   <div class="fav-tree" data-fav-tree></div>
-  <p class="fav-hint"><i class="icon i-star" aria-hidden="true"></i>별을 누르면 즐겨찾기를 추가하거나 해제할 수 있습니다</p>
 </section>
 
 <!-- 복무관리 메뉴 드로어 — 인사관리 드로어와 같은 구조. 메뉴는 사용자 제공 AS-IS 메뉴(복무관리 · 복무현황 · 개인복무관리, 2026-11-27).
@@ -327,7 +327,7 @@
   </div>
 </div>
 
-<!-- 화면 설정 — Figma 01 홈 · 화면 설정 열림 (210:12982) -->
+<!-- 화면 설정 — Figma 3안 Shell/화면 설정 패널 (ghq6W33n0kquNcdwkGQxtk 107:147) · 열린 화면 2243:2099 -->
 <div class="dropdown settings" id="settings" data-ds="settingsPanel" role="dialog" aria-modal="false" aria-labelledby="settingsTitle" hidden>
   <div class="settings-head"><h2 id="settingsTitle">화면 설정</h2><button type="button" class="icon-btn" data-close aria-label="화면 설정 닫기"><i class="icon i-x" aria-hidden="true"></i></button></div>
   <fieldset class="settings-group">
@@ -377,6 +377,31 @@
   <div class="side-body" id="helpBody"></div>
 </aside>
 
+<!-- 위젯 관리 패널 — 2안(b-commercial-erp/home.html) 위젯 관리와 같은 항목 · 같은 동작 (표시/숨김 · 초기화 · 취소 · 적용)
+     KRDS 모달(component_04_05): 열면 첫 요소로 초점 · 내부에서만 초점 이동 · Esc 닫기 · 닫으면 여는 버튼으로 초점 · 딤 · 닫기 버튼은 마지막 요소 -->
+<div class="c3-scrim" id="c3WidgetScrim" hidden></div>
+<aside class="c3-wpanel" id="c3WidgetPanel" data-ds="widgetPanel" role="dialog" aria-modal="true" aria-labelledby="c3WpTitle" hidden>
+  <header class="c3-wpanel-head"><h2 id="c3WpTitle">위젯 관리</h2></header>
+  <ul class="c3-wp-list" id="c3WpList">
+    <li><label><input type="checkbox" value="attendance" checked> 근태 · 출퇴근 기록</label></li>
+    <li><label><input type="checkbox" value="kpi-approval" checked> 결재대기</label></li>
+    <li><label><input type="checkbox" value="kpi-expense" checked> 지출진행 대기</label></li>
+    <li><label><input type="checkbox" value="kpi-leave" checked> 잔여 연차</label></li>
+    <li><label><input type="checkbox" value="kpi-edu" checked> 교육 달성률</label></li>
+    <li><label><input type="checkbox" value="stage" checked> 지출진행 대기현황</label></li>
+    <li><label><input type="checkbox" value="budget" checked> 예산대비 지출 (비목별)</label></li>
+    <li><label><input type="checkbox" value="monthly" checked> 월별 지출현황 (전년 동월 비교)</label></li>
+    <li><label><input type="checkbox" value="cash" checked> 세입세출외 현금 수입/지출 누계</label></li>
+  </ul>
+  <footer class="c3-wpanel-foot">
+    <button type="button" class="btn btn-ghost" data-ds="button" data-ds-variant="ghost" id="c3WpReset">초기화</button>
+    <span class="spacer"></span>
+    <button type="button" class="btn btn-secondary" data-ds="button" data-ds-variant="secondary" id="c3WpCancel">취소</button>
+    <button type="button" class="btn btn-primary" data-ds="button" data-ds-variant="primary" id="c3WpApply">적용</button>
+  </footer>
+  <button type="button" class="icon-btn c3-wpanel-close" id="c3WpClose" aria-label="위젯 관리 닫기"><i class="icon i-x" aria-hidden="true"></i></button>
+</aside>
+
 <!-- 확인창 — 미저장 이탈 -->
 <div class="modal-backdrop" id="confirm" data-ds="dialog" hidden>
   <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmDesc">
@@ -395,5 +420,8 @@
 <script src="assets/screens.js"></script>
 <script src="proto.js"></script>
 <script src="c-home.js"></script>
+<!-- 화면 둘러보기 말풍선 틀 (assets/tour.js 가 복제) -->
+<template id="tourTpl"><div class="tour-pop" data-ds="coachTour"></div></template>
+<script src="assets/tour.js" data-concept="c" data-entry="panel"></script>
 </body>
 </html>

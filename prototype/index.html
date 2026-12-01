@@ -152,10 +152,7 @@
   .v-b .tile { border: 0; border-radius: 5px; box-shadow: 0 2px 6px rgba(29,78,216,.12); height: 26px; }
   .v-b .tile.hi { background: linear-gradient(135deg, #3B6CF0, #1D4ED8); }
   .v-b .area { height: 34px; border-radius: 5px; box-shadow: 0 2px 6px rgba(29,78,216,.10); background: linear-gradient(180deg, rgba(29,78,216,.22), rgba(29,78,216,0)) bottom / 100% 70% no-repeat, #fff; }
-  /* 3안 해외 ERP: 어두운 GNB · LNB 3그룹 + 액센트 바 · 수평 KPI 스트립 · 병목 강조 · 스플라인 */
-  .v-c .screen .gnb { background: #1E293B; border-bottom-color: #1E293B; }
-  .v-c .screen .gnb i { background: #475569; }
-  .v-c .screen .gnb i:first-child { background: #60A5FA; }
+  /* 3안 해외 ERP: LNB 3그룹 + 액센트 바 · 수평 KPI 스트립 · 병목 강조 · 스플라인 (GNB 는 기본 밝은 배경 그대로) */
   .v-c .screen .lnb { gap: 3px; }
   .v-c .screen .lnb i:nth-child(2) { opacity: 1; background: #D7DEEA; box-shadow: -3px 0 0 #1D4ED8; }
   .v-c .screen .lnb i:nth-child(3), .v-c .screen .lnb i:nth-child(5) { margin-top: 4px; }
@@ -258,12 +255,12 @@
 
   /* ───────── 시안 목록 (링크 · 준비 상태는 여기서 고친다) ───────── */
   var CONCEPTS = [
-    { no: '1안', key: '1', name: 'KRDS', variant: 'v-a', href: 'a-krds/index.html', ready: true,
-      ref: '참고 · KRDS', goal: '공공 신뢰감 · 표준 준수 · 학습 부담 최소. 테두리 중심 면과 명료한 최소 모션.' },
-    { no: '2안', key: '2', name: '상용 ERP', variant: 'v-b', href: 'b-commercial-erp/index.html', ready: true,
-      ref: '참고 · 토스 · 플렉스 계열', goal: '친근함 · 개인화 · 상품성. 부드러운 그림자와 역할별 위젯 개인화.' },
-    { no: '3안', key: '3', name: '해외 ERP', variant: 'v-c', href: 'c-global-erp/index.html', ready: true,
-      ref: '참고 · Linear · SAP Horizon · Retool', goal: 'LNB 3개 업무 그룹 · 상단 수평 KPI 스트립 · 병목 중심 강조. 중립 화이트 카드와 슬림 바 · 스무스 스플라인 차트.' }
+    { no: '1안', key: '1', name: 'KRDS', variant: 'v-a', href: 'a-krds/index.html?from=intro', ready: true,
+      ref: '참고 · KRDS · 정부24+', goal: '공공 표준을 지키며 업무 밀도를 높인 ‘정부 업무 시스템’.' },
+    { no: '2안', key: '2', name: '상용 ERP', variant: 'v-b', href: 'b-commercial-erp/index.html?from=intro', ready: true,
+      ref: '참고 · 상용 ERP (3D·글래스)', goal: '3D 느낌의 오브젝트와 글래스 패널로 입체감을 준 ‘상용 SaaS’.' },
+    { no: '3안', key: '3', name: '해외 ERP', variant: 'v-c', href: 'c-global-erp/index.html?from=intro', ready: true,
+      ref: '참고 · Linear · SAP Horizon · Retool · CRM UI', goal: '토큰·테마가 정리된 ‘글로벌 엔터프라이즈’.' }
   ];
 
   var PREVIEW = {

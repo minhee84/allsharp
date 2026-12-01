@@ -20,7 +20,7 @@
   h2 { margin: 32px 0 12px; font-size: 18px; font-weight: 700; color: var(--ds-color-text-strong); }
   ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
   .card { display: grid; grid-template-columns: 56px 1fr auto; align-items: start; gap: 16px; padding: 20px 24px; background: var(--ds-color-white); border: 1px solid var(--ds-color-border-widget); border-radius: var(--ds-radius-widget); box-shadow: 0 4px 16px var(--ds-color-shadow-widget); }
-  .no { color: var(--ds-color-text-muted); font-weight: 700; font-size: 18px; }
+  .no { color: var(--ds-color-text-tertiary); font-weight: 700; font-size: 18px; }
   .name { margin: 0; font-size: 17px; font-weight: 700; color: var(--ds-color-text-strong); }
   .name a { color: inherit; text-decoration: none; }
   .name a:hover { color: var(--ds-color-primary); text-decoration: underline; }
@@ -46,7 +46,7 @@
 <main>
   <a class="back" id="toIntro" hidden>시안 선택으로</a>
   <p class="eyebrow">시안 2안 (상용 ERP) · Trust Blue 테마</p>
-  <h1>친근함 · 개인화 · 상품성. 부드러운 그림자와 역할별 위젯 개인화. (참고 · 토스 · 플렉스 계열)</h1>
+  <h1>3D 느낌의 오브젝트와 글래스 패널로 입체감을 준 ‘상용 SaaS’</h1>
   <p class="lead">권장: Chrome 또는 Edge 최신 버전, 화면 1920×1080 (최소 1280)</p>
 
   <h2>화면</h2>
@@ -56,16 +56,18 @@
       <div>
         <p class="name"><a href="home.html" target="_blank" rel="noopener">홈 · 대시보드</a></p>
         <p class="file">home.html</p>
-        <p class="desc">근태 카드 출근·퇴근·익일퇴근·외출·복귀·초기화(상단 출퇴근 칩 연동) · 주제 탭 · 예산 비목 표 호버 → 도넛 강조 · 월별 막대 호버 → 전년 대비 증감 · 지출진행 위젯 갱신(두 번 누르기 · R) · 위젯 관리(표시/숨김)</p>
+        <p class="desc">근태 카드 출근·퇴근·외출·복귀(상단 출퇴근 칩 연동) · 주제 탭 · 예산 비목 표 호버 → 도넛 강조 · 월별 막대 호버 → 전년 대비 증감 · 지출진행 위젯 갱신(두 번 누르기 · R) · 위젯 관리(표시/숨김)</p>
       </div>
       <a class="open" href="home.html" target="_blank" rel="noopener">열기</a>
     </li>
-    <li class="card todo">
-      <span class="no">—</span>
+    <li class="card">
+      <span class="no">02</span>
       <div>
-        <p class="name">로그인 · 인사현황 · 근무기준설정</p>
-        <p class="desc">아직 없음</p>
+        <p class="name"><a href="hr-status.html" target="_blank" rel="noopener">인사현황(재직기준일)</a></p>
+        <p class="file">hr-status.html</p>
+        <p class="desc">열린 화면 탭 · 재직기준일 빠른 선택(오늘·월말·연말) · 적용 조건 칩 해제 · 행 선택(Shift+클릭 범위 · 전체 선택) · 사원코드 정렬 · 주민등록번호 표시 스위치 · 그리드가 화면 아래까지 늘어남</p>
       </div>
+      <a class="open" href="hr-status.html" target="_blank" rel="noopener">열기</a>
     </li>
   </ol>
 
@@ -74,16 +76,19 @@
     <li><kbd>Ctrl</kbd>+<kbd>K</kbd> 검색 포커스 · 메뉴 접기 · 세션 타이머</li>
     <li>주제 탭 중 재무회계 외 탭은 2안 Figma 에 위젯이 없어 빈 화면입니다.</li>
     <li>위젯 표시/숨김은 이 브라우저에만 저장됩니다.</li>
+    <li>GNB ‘화면 설정’ — 테마 컬러 · 화면 모드 · 글자 크기(100 · 110 · 125%). 글자 크기만 적용되고, 테마는 Trust Blue · 화면 모드는 밝게만 들어 있습니다.</li>
     <li>그 밖의 메뉴·버튼은 “연결되지 않음” 안내 토스트가 뜹니다.</li>
     <li>서버 없이 흉내만 냅니다. 새로고침하면 처음으로 돌아갑니다.</li>
   </ul>
 </main>
 <script>
-  // 시안 선택(상위 prototype/index.html)으로 돌아가기 — 저장소 안에서 열었을 때만 보인다.
+  // 시안 선택(상위 prototype/index.html)으로 돌아가기 — 상위 페이지가 있다고 확인될 때만 보인다.
   // 이 폴더만 압축해 공유받은 사람에게는 상위 페이지가 없으므로 링크를 만들지 않는다 (깨진 링크 방지)
+  // 확인 방법: 인트로에서 들어옴(?from=intro — 상위 폴더 이름이 무엇이든 동작) 또는 저장소 경로(/prototype/)
   (function () {
     var back = document.getElementById("toIntro");
-    if (/\/prototype\/b-commercial-erp\/(index\.html)?$/.test(location.pathname)) { back.href = "../index.html"; back.hidden = false; }
+    var fromIntro = new URLSearchParams(location.search).get("from") === "intro";
+    if (fromIntro || /\/prototype\/b-commercial-erp\/(index\.html)?$/.test(location.pathname)) { back.href = "../index.html"; back.hidden = false; }
   })();
 </script>
 </body>

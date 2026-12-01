@@ -13,24 +13,40 @@ body .gnb > .icon-btn { width: 36px; height: 36px; color: var(--ds-text-secondar
 body .gnb-tools .c3-notice { padding: 0; }
 body .gnb-attendance { gap: 8px; padding-right: 6px; }
 body .gnb-attendance .badge { min-height: 22px; border-radius: 2px; }
-body .gnb-attendance .btn { min-height: 24px; height: 24px; padding-inline: 10px; }
+body .gnb-attendance .btn, body .gnb-session .btn { min-height: 24px; height: 24px; padding-inline: 10px; } /* 세션 연장 버튼도 GNB 퇴근 버튼과 같은 24px (Figma 3안 Shell/GNB) */
 body .gnb-session, body .gnb-user { color: var(--ds-text-secondary); }
-body .c3-gnb-ai { display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 140px; height: 36px; padding: 0 8px 0 6px; border: 1px solid var(--ds-border-default); border-radius: var(--ds-radius-card); background: var(--ds-bg-canvas); color: var(--ds-text-primary); font-size: var(--ds-font-body-s-size); }
-body .c3-gnb-ai .alli-mark { display: grid; place-items: center; width: 24px; height: 24px; background: var(--ds-bg-surface); color: var(--ds-text-link); }
-body .c3-gnb-ai .kbd-ai { padding-inline: 6px; margin: 0; background: var(--ds-bg-surface-sunken); color: var(--ds-text-secondary); }
+body .gnb-attendance .btn .c3-art { color: var(--ds-text-secondary); } /* 퇴근 아이콘 = Figma 원본 #4E5866 · 다른 GNB 아이콘과 같은 톤 (글자는 text-primary 유지) */
+/* LNB 접힘(.app.is-collapsed .alli-btn = 40px 원형, 1안 LNB 하단 버튼용)이 GNB 버튼에 걸리지 않게 같은 선택자로 덮는다 */
+/* 버튼 인식 개선 (12-01): 회색 면·옅은 테두리 = 검색 입력칸과 같아 보였음 → KRDS 윤곽선 버튼(component_05_02 "윤곽선 버튼은 기본 버튼으로…")
+   흰 면 + 진한 테두리(border-strong 3:1↑) + 얕은 그림자 + 굵은 글자 / 호버·눌림·열림 상태 구분 / 1안 디자인 C 와 같은 nav-ai 토큰 */
+body .c3-gnb-ai, body .app.is-collapsed .c3-gnb-ai { display: flex; align-items: center; justify-content: flex-start; gap: 8px; flex: none; width: auto; min-width: 140px; height: 36px; padding: 0 6px 0 6px; border: 1px solid var(--ds-nav-ai-border); border-radius: var(--ds-radius-card); background: var(--ds-nav-ai-bg); box-shadow: var(--ds-shadow-e1); color: var(--ds-nav-ai-text); font-size: var(--ds-font-body-s-size); font-weight: var(--ds-font-body-s-strong-weight); cursor: pointer; transition: background-color .12s, box-shadow .12s, border-color .12s; }
+body .c3-gnb-ai:hover { background: var(--ds-bg-hover); box-shadow: var(--ds-shadow-hover); }
+body .c3-gnb-ai:active { box-shadow: none; transform: translateY(1px); }
+body .c3-gnb-ai[aria-expanded="true"] { border-color: var(--ds-action-primary); background: var(--ds-action-primary-subtle); color: var(--ds-text-link); box-shadow: none; }
+body .c3-gnb-ai .alli-mark { display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--ds-radius-pill); background: var(--ds-nav-ai-mark-bg); color: var(--ds-nav-ai-icon); }
+body .c3-gnb-ai .alli-label { flex: 1; }
+body .c3-gnb-ai .kbd-ai { flex: none; white-space: nowrap; padding-inline: 6px; margin: 0; border: 0; background: var(--ds-nav-ai-kbd-bg); color: var(--ds-nav-ai-kbd-text); font-weight: var(--ds-font-body-weight); }
+@media (prefers-reduced-motion: reduce) { body .c3-gnb-ai { transition: none; } body .c3-gnb-ai:active { transform: none; } }
 body .app.is-collapsed .c3-gnb-ai :is(.alli-label, .kbd-ai) { display: inline-flex; }
 
 body .app { --ds-size-lnb: 228px; }
 body .lnb { padding: 14px 12px; background: var(--ds-bg-surface); border-color: var(--ds-border-default); }
 body .lnb-menu { gap: 2px; }
 body .lnb-menu > li { flex: none; }
-body .lnb .lnb-item { gap: 10px; height: 34px; padding-inline: 10px; border-radius: var(--ds-radius-card); background-image: none; color: var(--ds-text-secondary); font-size: var(--ds-font-body-s-size); }
+body .lnb .lnb-item { gap: 10px; height: 34px; padding-inline: 10px; border-radius: var(--ds-radius-card); background-image: none; color: var(--ds-text-secondary); font-size: var(--ds-font-body-size); }
+body .app.is-collapsed .lnb .lnb-item:is(:hover, :focus-visible) { font-size: var(--ds-font-body-size); }
 body .lnb .lnb-item:is([aria-current="page"], [aria-expanded="true"]) { background: var(--ds-action-primary-subtle); color: var(--ds-text-link); box-shadow: none; padding-left: 21px; }
 body .lnb .lnb-item:is([aria-current="page"], [aria-expanded="true"])::before { content: ""; position: absolute; inset: 9px auto 9px 8px; width: 3px; border-radius: 2px; background: var(--ds-action-primary); }
 body .lnb .lnb-item:not([aria-current="page"]):not([aria-expanded="true"]):hover { background: var(--ds-bg-hover); }
-body .c3-lnb-group { min-height: 32px; padding: 12px 10px 4px; color: var(--ds-text-tertiary); font-size: var(--ds-font-caption-size); line-height: 16px; }
-body .lnb-collapse { padding: 10px 10px 4px; gap: 10px; border-color: var(--ds-border-default); color: var(--ds-text-secondary); line-height: 18px; }
-body .app.is-collapsed .c3-lnb-group { display: none; }
+/* 메뉴 접기 — 구분선 아래 4px 띄우고 호버 면 = 메뉴 항목과 같은 크기(펼침 34 · 접힘 40×40), 아이콘은 면 안 상하 가운데 · 모서리도 메뉴 항목(radius-card)과 같게 */
+body .lnb-collapse { padding: 11px 10px 7px; gap: 10px; border-color: var(--ds-border-default); color: var(--ds-text-secondary); line-height: 18px; }
+body .lnb-collapse::before { inset: 4px 0 0; border-radius: var(--ds-radius-card); }
+body .app.is-collapsed .lnb-collapse { width: 40px; padding: 14px 10px 10px; } /* 폭 = 접힌 메뉴 항목 40 (100% 면 LNB 테두리 1px 만큼 39 가 돼 아이콘이 1px 치우침) */
+/* LNB 아이콘 = GNB 도구 아이콘과 같은 20px (같은 Phosphor 선이 20px에서 약 1.9px → GNB 와 같은 굵기·진하기) */
+body .lnb .lnb-item .c3-art { width: 20px; height: 20px; }
+body .lnb-collapse .icon { width: 20px; height: 20px; } /* 화살표 아이콘 선 굵기는 svg.css 의 .lnb-collapse 전용 정의(stroke 2.25) */
+/* 아이콘 색 = 버튼 글자색 (기본 회색 · 호버 시 글자와 함께 진해짐). 공용 nav-icon(파랑) 쓰지 않음 — 기존 3안 아이콘과 동일 */
+body .lnb-collapse .icon, body .lnb-collapse:hover .icon, body .lnb-collapse:focus-visible .icon { color: currentColor; }
 body .app.is-collapsed .lnb .lnb-item { padding-inline: 10px; }
 body .app.is-collapsed .lnb .lnb-item::before { inset-inline-start: 3px; }
 body .mdrawer { left: 228px; }

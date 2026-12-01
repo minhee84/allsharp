@@ -48,6 +48,7 @@ fieldset { border: 0; min-width: 0; }
   transition: background-color var(--ds-motion-duration-fast) var(--ds-motion-ease-standard), border-color var(--ds-motion-duration-fast) var(--ds-motion-ease-standard), color var(--ds-motion-duration-fast) var(--ds-motion-ease-standard);
 }
 .btn .icon { width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); }
+.btn-icon { width: var(--ds-size-control); padding: 0; } /* 아이콘만 (Figma 대시보드 더보기 640:24609 · 32×32) — aria-label 필수 */
 .btn-primary { background: var(--ds-action-primary); color: var(--ds-text-on-primary); }
 .btn-primary:hover:not(:disabled) { background: var(--ds-action-primary-hover); }
 .btn-secondary { background: var(--ds-bg-surface); border-color: var(--ds-border-strong); color: var(--ds-text-primary); }
@@ -63,7 +64,7 @@ fieldset { border: 0; min-width: 0; }
 .btn-danger-outline { background: var(--ds-bg-surface); border-color: var(--ds-status-danger); color: var(--ds-status-danger); }
 .btn-danger-outline:hover:not(:disabled) { background: var(--ds-status-danger-bg); }
 .btn-sm { height: 28px; padding: 0 var(--ds-space-3); font-size: var(--ds-font-body-s-size); line-height: var(--ds-font-body-s-line); font-weight: var(--ds-font-body-s-strong-weight); }
-.btn-xs { height: 24px; padding: 0 var(--ds-space-2); font-size: var(--ds-font-caption-size); font-weight: var(--ds-font-caption-medium-weight); }
+.btn-xs { height: 24px; padding: 0 var(--ds-space-2); font-size: var(--ds-font-caption-size); line-height: var(--ds-font-caption-line); font-weight: var(--ds-font-caption-medium-weight); }
 .btn-lg { height: 44px; font-size: 15px; font-weight: var(--ds-font-body-s-strong-weight); }
 .btn-block { width: 100%; }
 .btn:disabled:not(.is-loading) { background: var(--ds-bg-surface-sunken); border-color: var(--ds-border-default); color: var(--ds-text-disabled); }
@@ -104,6 +105,7 @@ fieldset { border: 0; min-width: 0; }
 .chip-count.is-selected b { color: var(--ds-text-link); }
 .chip-group { display: inline-flex; gap: var(--ds-space-1); }
 .chip-remove { display: inline-flex; align-items: center; gap: var(--ds-space-1); padding: var(--ds-space-1) var(--ds-space-2) var(--ds-space-1) var(--ds-space-3); border: 1px solid var(--ds-border-default); border-radius: var(--ds-radius-pill); background: var(--ds-bg-surface); font-size: var(--ds-font-caption-size); line-height: var(--ds-font-caption-line); color: var(--ds-text-secondary); white-space: nowrap; }
+.chip-remove.is-fixed { padding-right: var(--ds-space-3); } /* 필수 조건 — 해제 버튼 없음 */
 .chip-remove button { display: grid; place-items: center; width: 16px; height: 16px; border-radius: var(--ds-radius-pill); color: var(--ds-text-secondary); }
 .chip-remove button:hover { background: var(--ds-bg-hover); color: var(--ds-text-primary); }
 .chip-remove .icon { width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); }
@@ -131,24 +133,49 @@ fieldset { border: 0; min-width: 0; }
 .suffix-btn .icon { width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); }
 .suffix-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ds-border-focus); }
 
-/* @ds orgPicker — 코드 조회 필드 (기획 w-lookup: 결과 칸 읽기 전용 + 지우기 버튼) · 조직도 트리 (→ 펼치기 · ← 접기) */
+/* @ds orgPicker — 코드 조회 필드 (기획 w-lookup: 결과 칸 읽기 전용 + 지우기 버튼) · 조직도 아이콘을 누르면 부서 선택 모달 (@ds deptPicker) */
 .lookup .lookup-input { cursor: pointer; }
 .lookup.has-value .lookup-input { padding-right: 64px; color: var(--ds-text-primary); }
 .lookup .lookup-clear { right: 32px; }
-.org-pop { width: 280px; max-height: 360px; overflow: auto; }
-.org-tree { display: flex; flex-direction: column; gap: 2px; }
-.org-item { display: flex; align-items: center; gap: var(--ds-space-1); min-height: 32px; padding-right: var(--ds-space-2); border-radius: var(--ds-radius-control); font-size: var(--ds-font-body-s-size); cursor: pointer; }
-.org-item[hidden] { display: none; }
-.org-item:hover { background: var(--ds-bg-hover); }
-.org-item:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--ds-border-focus); }
-.org-item[aria-selected="true"] { background: var(--ds-bg-selected); color: var(--ds-text-link); font-weight: var(--ds-font-body-s-strong-weight); }
-.org-item[aria-level="1"] { padding-left: 0; }
-.org-item[aria-level="2"] { padding-left: var(--ds-space-4); }
-.org-item[aria-level="3"] { padding-left: calc(var(--ds-space-4) * 2); }
-.org-item[aria-level="4"] { padding-left: calc(var(--ds-space-4) * 3); }
-.org-twisty { display: grid; place-items: center; width: 24px; height: 24px; flex: none; color: var(--ds-text-tertiary); }
-.org-twisty .icon { width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); transition: transform var(--ds-motion-duration-fast) var(--ds-motion-ease-standard); }
-.org-item[aria-expanded="true"] > .org-twisty .icon { transform: rotate(90deg); }
+
+/* @ds deptPicker — Figma 확정 '부서 검색 팝업 A안 모달 대화상자' 1130:40081 (Popup/부서 선택 640 · Popup/부서 목록 행 36)
+   dim 검정 20% (확인 창보다 옅게) · 화면 가운데 · 머리 61 · 본문 20/24 · 목록 10행 보이고 세로 스크롤 · 버튼 영역 surface-subtle */
+.modal-backdrop.dept-backdrop { align-items: center; padding-top: 0; background: var(--ds-overlay-scrim-subtle); }
+.dialog.dept-dialog { display: flex; flex-direction: column; width: 640px; max-height: calc(100vh - 48px); padding: 0; overflow: hidden; }
+.dept-head { display: flex; align-items: center; justify-content: space-between; padding: 14px var(--ds-space-4) 14px var(--ds-space-5); border-bottom: 1px solid var(--ds-border-default); }
+.dept-head h2 { font-size: var(--ds-font-h2-size); line-height: var(--ds-font-h2-line); font-weight: var(--ds-font-h2-weight); color: var(--ds-text-primary); }
+.dept-body { display: flex; flex-direction: column; gap: var(--ds-space-3); min-height: 0; padding: 20px var(--ds-space-5); }
+.dept-search { display: flex; align-items: center; gap: var(--ds-space-2); }
+.dept-search label { flex: none; font-size: var(--ds-font-body-s-size); font-weight: var(--ds-font-body-s-strong-weight); color: var(--ds-text-primary); }
+.dept-search .input { flex: 1; min-width: 0; }
+.dept-meta { display: flex; align-items: center; justify-content: space-between; font-size: var(--ds-font-caption-size); line-height: var(--ds-font-caption-line); color: var(--ds-text-tertiary); }
+.dept-meta b { font-weight: var(--ds-font-body-s-strong-weight); color: var(--ds-text-secondary); }
+.dept-grid { display: flex; flex-direction: column; min-height: 0; border: 1px solid var(--ds-border-default); border-radius: var(--ds-radius-control); overflow: hidden; }
+.dept-rows { max-height: 360px; overflow-y: auto; }
+.dept-row { display: grid; grid-template-columns: 120px 1fr; align-items: stretch; min-height: 36px; border-bottom: 1px solid var(--ds-border-default); background: var(--ds-bg-surface); font-size: var(--ds-font-body-s-size); color: var(--ds-text-primary); cursor: pointer; }
+.dept-row > span { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-2); padding: 0 var(--ds-space-4); }
+.dept-row > span:first-child { justify-content: center; padding: 0; border-right: 1px solid var(--ds-border-default); font-weight: var(--ds-font-caption-medium-weight); font-variant-numeric: tabular-nums; }
+.dept-row .icon { flex: none; width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); }
+.dept-row-head { min-height: 32px; border-bottom-color: var(--ds-border-strong); background: var(--ds-bg-surface-subtle); font-size: var(--ds-font-caption-size); font-weight: var(--ds-font-body-s-strong-weight); color: var(--ds-text-secondary); cursor: default; }
+.dept-row-head > span:first-child { font-weight: var(--ds-font-body-s-strong-weight); }
+.dept-rows .dept-row:last-child { border-bottom: 0; }
+.dept-rows .dept-row:hover { background: var(--ds-bg-hover); }
+.dept-row:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--ds-border-focus); }
+.dept-rows .dept-row[aria-selected="true"] { background: var(--ds-bg-selected); color: var(--ds-text-link); }
+.dept-row[aria-selected="true"] > span:last-child { font-weight: var(--ds-font-body-s-strong-weight); }
+/* @ds empPicker — Figma '사원 검색 팝업' 1161:26489 (Popup/사원 선택 640 · Popup/사원 목록 행 36: 부서코드 104 · 부서명 1fr · 사원코드 120 · 사원명 148)
+   deptPicker 와 같은 틀 · 검색 줄에 재직구분(96) 추가 */
+.emp-search .select-wrap { flex: none; }
+.emp-search .select { width: 96px; }
+.emp-search label[for="empQuery"] { margin-left: var(--ds-space-2); }
+.emp-grid .dept-row { grid-template-columns: 104px 1fr 120px 148px; }
+/* 행이 10개를 넘으면 목록에 세로 스크롤바가 생긴다 — 헤더에도 같은 폭의 스크롤바 자리를 둬서 열을 맞춘다 */
+.emp-grid .dept-rows, .emp-grid .dept-row-head { scrollbar-gutter: stable; }
+.emp-grid .dept-row-head { overflow-y: hidden; }
+.emp-grid .dept-row > span:nth-child(-n+3) { border-right: 1px solid var(--ds-border-default); }
+.emp-grid .dept-row > span:nth-child(3) { justify-content: center; padding: 0; font-variant-numeric: tabular-nums; }
+.emp-grid .dept-row[aria-selected="true"] > span:last-child { font-weight: var(--ds-font-body-s-strong-weight); }
+.dept-foot { display: flex; justify-content: flex-end; gap: var(--ds-space-2); padding: var(--ds-space-4) var(--ds-space-5); border-top: 1px solid var(--ds-border-default); background: var(--ds-bg-surface-subtle); }
 .field-msg { display: none; align-items: center; gap: var(--ds-space-1); color: var(--ds-status-danger); font-size: var(--ds-font-caption-size); line-height: var(--ds-font-caption-line); font-weight: var(--ds-font-body-s-strong-weight); }
 .field-msg .icon { flex: none; width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); }
 .is-invalid .field-msg, .field-msg.is-shown { display: inline-flex; }
@@ -210,6 +237,106 @@ fieldset { border: 0; min-width: 0; }
 .card-head-tabs { height: 44px; gap: var(--ds-space-5); }
 .card-title { font-size: var(--ds-font-h2-size); line-height: var(--ds-font-h2-line); font-weight: var(--ds-font-h2-weight); white-space: nowrap; }
 .card-sub { font-size: var(--ds-font-caption-size); color: var(--ds-text-tertiary); white-space: nowrap; }
+/* 대시보드 위젯 머리글 (Figma Widget/* Header 1107:24160) — 아이콘 칩 · 제목 · 보조 글 · (범례) · 새로고침 · 더보기. 아래 구분선 없음 */
+.widget { display: flex; flex-direction: column; }
+.widget-head { flex: none; display: flex; align-items: center; gap: 10px; min-width: 0; padding: var(--ds-space-4) var(--ds-space-5) var(--ds-space-2); }
+.widget-head .card-sub { line-height: var(--ds-font-caption-line); }
+.widget-head .icon-btn-xs { color: var(--ds-text-tertiary); }
+.widget-head .link .icon { width: 14px; height: 14px; }
+.widget-head .link { gap: 2px; }
+.widget-body { flex: 1 1 auto; display: flex; flex-direction: column; gap: var(--ds-space-3); min-height: 0; padding: var(--ds-space-1) var(--ds-space-5) var(--ds-space-4); }
+.icon-chip { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--ds-radius-card); }
+.icon-chip .icon { width: 18px; height: 18px; }
+.icon-chip[data-tone="primary"] { background: var(--ds-action-primary-subtle); color: var(--ds-text-link); }
+.icon-chip[data-tone="success"] { background: var(--ds-status-success-bg); color: var(--ds-status-success); }
+.icon-chip[data-tone="info"] { background: var(--ds-status-info-bg); color: var(--ds-status-info); }
+.icon-chip[data-tone="neutral"] { background: var(--ds-bg-surface-sunken); color: var(--ds-text-secondary); }
+
+/* 편집 도구 (Figma Widget/* · 편집 1138:248): 끌기 손잡이 · S/M/L · 제거(✕)/고정(자물쇠) — 편집 중에만. 새로고침 · 더보기는 보기에서만 */
+.edit-only { display: none !important; }
+.is-editing .edit-only { display: inline-flex !important; }
+.is-editing .view-only { display: none !important; }
+.is-editing .widget-head { cursor: grab; }
+.widget-grip { align-items: center; justify-content: center; width: 16px; height: 24px; margin-right: -4px; border-radius: var(--ds-radius-xs); color: var(--ds-text-tertiary); cursor: grab; }
+.widget-grip .icon { width: 16px; height: 16px; }
+.widget-grip:focus-visible, .size-seg button:focus-visible { outline: 2px solid var(--ds-border-focus); outline-offset: 1px; }
+/* @ds sizeToggle — 24×24 · 선택 = action/primary 면 */
+.size-seg { gap: var(--ds-space-1); }
+.size-seg button { display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--ds-border-default); border-radius: var(--ds-radius-control); background: var(--ds-bg-surface); color: var(--ds-text-secondary); font-size: var(--ds-font-caption-size); line-height: var(--ds-font-caption-line); font-weight: var(--ds-font-body-s-strong-weight); }
+.size-seg button:hover { background: var(--ds-bg-hover); }
+.size-seg button[aria-pressed="true"] { border-color: var(--ds-action-primary); background: var(--ds-action-primary); color: var(--ds-text-on-primary); }
+.widget-remove { color: var(--ds-text-tertiary); }
+.widget-remove:disabled { cursor: default; background: none; }
+/* 끌기 중 놓일 자리 */
+.home-grid .grid-stack-placeholder > .placeholder-content { border: 2px dashed var(--ds-action-primary); border-radius: var(--ds-radius-card); background: var(--ds-action-primary-subtle); }
+
+/* @ds widgetCatalog — Figma 위젯 목록 634:20830 (폭 288) */
+.widget-catalog { position: sticky; top: 0; display: flex; flex-direction: column; gap: var(--ds-space-3); padding: var(--ds-space-4); border: 1px solid var(--ds-border-default); border-radius: var(--ds-radius-card); background: var(--ds-bg-surface); box-shadow: var(--ds-shadow-e1); }
+.widget-catalog[hidden] { display: none; }
+.widget-catalog .input-wrap { position: relative; }
+.widget-catalog .input-wrap .input { width: 100%; padding-right: 32px; }
+.widget-catalog .input-wrap > .icon { position: absolute; right: 8px; top: 50%; margin-top: -8px; width: 16px; height: 16px; color: var(--ds-text-secondary); pointer-events: none; }
+.cat-tabs { display: flex; flex-wrap: wrap; gap: var(--ds-space-1); }
+.cat-tabs .chip { height: 30px; padding: 0 var(--ds-space-3); border: 1px solid var(--ds-border-default); border-radius: var(--ds-radius-pill); background: var(--ds-bg-surface); color: var(--ds-text-secondary); font-size: var(--ds-font-body-s-size); line-height: var(--ds-font-body-s-line); }
+.cat-tabs .chip[aria-pressed="true"] { border-color: var(--ds-action-primary); background: var(--ds-action-primary-subtle); color: var(--ds-text-link); font-weight: var(--ds-font-body-s-strong-weight); }
+.cat-list { display: flex; flex-direction: column; gap: var(--ds-space-2); }
+/* @ds catalogItem — 사용 중 = 흐리게 + '사용 중' · 안 쓰는 위젯 = 끌어 넣기 · + */
+.cat-item { display: flex; align-items: center; gap: 10px; padding: 10px var(--ds-space-3); border: 1px solid var(--ds-border-default); border-radius: 6px; background: var(--ds-bg-surface-subtle); }
+.cat-item:not(.is-used):not(.is-full) { cursor: grab; background: var(--ds-bg-surface); }
+.cat-item:not(.is-used):not(.is-full):hover { border-color: var(--ds-action-primary-border); }
+.cat-item.is-used > .icon-chip { opacity: 0.7; }
+.cat-item.is-full { opacity: 0.55; }
+.icon-chip.icon-chip-sm { width: 28px; height: 28px; border-radius: 6px; }
+.icon-chip.icon-chip-sm .icon { width: 16px; height: 16px; }
+.cat-text { flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cat-text b { font-size: var(--ds-font-body-s-size); line-height: var(--ds-font-body-s-line); font-weight: var(--ds-font-body-s-strong-weight); }
+.cat-text small { font-size: var(--ds-font-caption-size); line-height: var(--ds-font-caption-line); color: var(--ds-text-tertiary); }
+.cat-add[hidden] { display: none; }
+.cat-empty { padding: var(--ds-space-4) 0; text-align: center; font-size: var(--ds-font-body-s-size); color: var(--ds-text-tertiary); }
+.cat-hint { display: flex; flex-direction: column; font-size: var(--ds-font-caption-size); line-height: var(--ds-font-caption-line); color: var(--ds-text-tertiary); }
+.cat-hint li::before { content: "· "; }
+/* 목록에서 끌고 가는 복제본 */
+body > .cat-item.ui-draggable-dragging { width: 254px; box-shadow: var(--ds-shadow-e2); z-index: 60; }
+
+/* @ds kpiCard — Figma Widget/* · S (1102:24016) 높이 164 · 머리글 위 · 건수와 칩은 아래 한 줄(칩 세로 가운데 · 좁으면 칩 줄바꿈) */
+.widget-kpi { justify-content: space-between; gap: var(--ds-space-4); min-height: 164px; padding: var(--ds-space-4) var(--ds-space-5); }
+.widget-kpi .widget-head { gap: var(--ds-space-2); padding: 0; }
+.kpi-body { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--ds-space-4); row-gap: var(--ds-space-2); }
+.kpi-value { display: flex; align-items: baseline; gap: var(--ds-space-1); }
+.kpi-value b { font-size: var(--ds-font-number-l-size); line-height: var(--ds-font-number-l-line); font-weight: var(--ds-font-number-l-weight); letter-spacing: var(--ds-font-number-l-tracking); }
+.kpi-value small { font-size: var(--ds-font-body-s-size); line-height: var(--ds-font-body-s-line); color: var(--ds-text-tertiary); }
+.kpi-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+/* @ds statChip — 둥근 개수 칩 (Figma Chip · 오늘 도착 1102:24031): 라벨 + 값(굵게). Figma 라벨 불투명도 85% 는 12px 글자 대비 4.5:1 미달(axe) → 100% */
+.stat-chip { display: inline-flex; align-items: center; gap: var(--ds-space-1); padding: var(--ds-space-1) 10px; border-radius: var(--ds-radius-pill); font-size: var(--ds-font-caption-size); line-height: var(--ds-font-caption-line); white-space: nowrap; }
+.stat-chip > b { font-weight: var(--ds-font-body-s-strong-weight); }
+.stat-chip[data-tone="primary"] { background: var(--ds-action-primary-subtle); color: var(--ds-text-link); }
+.stat-chip[data-tone="info"] { background: var(--ds-status-info-bg); color: var(--ds-status-info); }
+.stat-chip[data-tone="success"] { background: var(--ds-status-success-bg); color: var(--ds-status-success); }
+.stat-chip[data-tone="warning"] { background: var(--ds-status-warning-bg); color: var(--ds-status-warning); }
+.stat-chip[data-tone="danger"] { background: var(--ds-status-danger-bg); color: var(--ds-status-danger); }
+.stat-chip[data-tone="neutral"] { background: var(--ds-bg-surface-sunken); color: var(--ds-text-primary); }
+.stat-chip[data-tone="neutral"] > span { color: var(--ds-text-secondary); }
+
+/* @ds noticeList — Figma 공지사항 Body (1079:25034): 줄 높이 = 위아래 10 · 아래 구분선(마지막 줄 제외) */
+.notice-list { display: flex; flex-direction: column; padding: var(--ds-space-1) var(--ds-space-5) var(--ds-space-4); }
+.notice-list li + li { border-top: 1px solid var(--ds-border-default); }
+.notice-list a { display: flex; align-items: center; gap: var(--ds-space-2); padding: 10px 0; font-size: var(--ds-font-body-s-size); line-height: var(--ds-font-body-s-line); color: var(--ds-text-primary); }
+.notice-list a:hover .ellipsis { text-decoration: underline; }
+.notice-list .ellipsis { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.notice-list time { flex: none; font-size: var(--ds-font-caption-size); line-height: var(--ds-font-caption-line); color: var(--ds-text-tertiary); }
+
+/* @ds favoriteTile — Figma 내 즐겨찾기 Body (1111:24102): 최소 160 칸 균등 그리드 · 항목 많으면 세로 스크롤
+   KRDS 버튼(component_05_02) "그룹으로 제공될 때 모든 버튼의 크기를 동일하게" → 마지막 줄도 같은 폭(grid auto-fill)
+   이동이므로 링크(component_05_01) <a href> 유지 · 모양은 KRDS 윤곽선(기본) 버튼 · 높이 40(KRDS medium) */
+.fav-tiles { flex: 1 1 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); grid-auto-rows: 40px; align-content: start; gap: var(--ds-space-2); min-height: 0; overflow-y: auto; padding: var(--ds-space-2) var(--ds-space-5) var(--ds-space-4); }
+.fav-tiles li { min-width: 0; }
+.fav-tiles a { display: flex; align-items: center; gap: var(--ds-space-2); height: 100%; padding: 0 var(--ds-space-3); border: 1px solid var(--ds-border-default); border-radius: var(--ds-radius-control); background: var(--ds-bg-surface); box-shadow: var(--ds-shadow-e1); font-size: var(--ds-font-body-s-size); line-height: var(--ds-font-body-s-line); font-weight: var(--ds-font-body-s-strong-weight); color: var(--ds-text-primary); transition: border-color .15s, background-color .15s, box-shadow .15s; }
+.fav-tiles a:hover { border-color: var(--ds-border-strong); background: var(--ds-bg-hover); box-shadow: var(--ds-shadow-hover); }
+.fav-tiles a:active { background: var(--ds-bg-surface-sunken); box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .fav-tiles a { transition: none; } }
+.fav-tiles .icon { width: 14px; height: 14px; color: var(--ds-icon-favorite); }
+.fav-tiles .ellipsis { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* @ds subCard ------------------------------------------------------------- */
 .subcard { display: flex; flex-direction: column; gap: var(--ds-space-3); padding: var(--ds-space-3) var(--ds-space-4); border: 1px solid var(--ds-border-default); border-radius: var(--ds-radius-card); background: var(--ds-bg-surface); min-width: 0; overflow: hidden; }
@@ -267,6 +394,36 @@ fieldset { border: 0; min-width: 0; }
 .legend-item { display: inline-flex; align-items: center; gap: var(--ds-space-1); }
 .lg { display: inline-block; width: 10px; height: 10px; }
 .lg-cur { background: var(--ds-chart-current); } .lg-prev { background: var(--ds-chart-previous); } .lg-prog { background: var(--ds-chart-progress); }
+.lg-budget { background: var(--ds-chart-budget); }
+.lg-line { display: inline-block; width: 12px; height: 3px; border-radius: 2px; }
+.lg-inc { background: var(--ds-chart-current); } .lg-exp { background: var(--ds-chart-expense); }
+.legend:has(.lg-line) { gap: 14px; }
+.legend:has(.lg-line) .legend-item { gap: 6px; font-weight: var(--ds-font-caption-medium-weight); }
+/* 대시보드 차트 칸 — Figma 막대 248 · 누계 210 높이 (차트 viewport) */
+.chart-box.bar-chart { flex: none; height: 248px; min-height: 0; }
+.chart-box.line-chart { flex: none; height: 210px; }
+
+/* @ds lineChart — Figma 세입세출외 현금 누계 (1079:24874): 수입 = 곡선 + 옅은 면 · 지출 = 산호색 곡선 · 보조 격자 chart/grid · 축 글자 11 */
+.line-chart { position: relative; }
+.line-chart .dhx_chart { background: transparent; font-family: var(--ds-font-family); }
+.line-chart .dhx_chart .scale-text { font-family: var(--ds-font-family); font-size: var(--ds-font-caption-s-size); fill: var(--ds-text-tertiary); }
+.line-chart .dhx_chart g[aria-label="y-axis"] .scale-text { fill: var(--ds-text-disabled); }
+.line-chart .dhx_chart .scale-text[data-now] { fill: var(--ds-action-primary); font-weight: var(--ds-font-h1-weight); }
+.line-chart .dhx_chart .grid-line:not(.hidden-line) { stroke: var(--ds-chart-grid); stroke-dasharray: none; }
+.line-chart .dhx_chart .main-scale { stroke: var(--ds-border-default); stroke-width: 1px; }
+.line-chart .dhx_chart g[aria-label="y-axis"] > .main-scale { display: none; }
+.line-chart .dhx_chart path.chart.spline { stroke-linecap: round; }
+/* 현금 누계 요약 (Figma CashSummaryFooter 1079:24911) — 위 구분선 · 세 칸 사이 세로선 */
+.cash-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-top: var(--ds-space-3); border-top: 1px solid var(--ds-border-default); }
+.cash-sum > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 0 var(--ds-space-4) 0 20px; }
+.cash-sum > div:first-child { padding-left: var(--ds-space-1); }
+.cash-sum > div + div { border-left: 1px solid var(--ds-border-default); }
+.cash-sum dt { font-size: var(--ds-font-caption-s-size); line-height: var(--ds-font-caption-s-line); font-weight: var(--ds-font-caption-medium-weight); color: var(--ds-text-tertiary); }
+.cash-sum dd { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.cash-sum dd > b { font-size: var(--ds-font-number-s-size); line-height: var(--ds-font-number-s-line); font-weight: var(--ds-font-number-m-weight); }
+.cash-sum dd > b.is-link { color: var(--ds-text-link); }
+.cash-sum dd > small { font-size: var(--ds-font-caption-s-size); line-height: var(--ds-font-caption-line); color: var(--ds-text-tertiary); }
+.cash-sum .stat-chip { padding: 3px var(--ds-space-2); font-size: var(--ds-font-caption-s-size); line-height: var(--ds-font-caption-s-line); }
 /* @ds bulletChart --------------------------------------------------------- */
 /* 비목별 집행률 — 축 0~200% (Figma: 78.9% → 막대 39.45%, 경과율 88% → 기준선 44%) */
 .bullet-list { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; gap: var(--ds-space-2); padding: var(--ds-space-3) 0; }
@@ -429,8 +586,8 @@ fieldset { border: 0; min-width: 0; }
 .mode-system { background: linear-gradient(90deg, var(--ds-bg-surface) 50%, var(--ds-text-primary) 50%); }
 .mode-thumb i { position: absolute; left: 10px; top: 12px; width: 30px; height: 3px; background: var(--ds-text-tertiary); }
 .mode-thumb i + i { top: auto; bottom: 10px; left: auto; right: 10px; width: 14px; background: var(--ds-action-primary); }
-/* 글자 크기 카드 — Figma Shell/화면 설정 패널 › Size/* : 위아래 8 · 좌우 0 · 줄 간격 0 · 둥글기 4 · 높이는 내용만큼(위 정렬) */
-.font-opt { align-self: start; gap: 0; padding: var(--ds-space-2) 0; border-radius: var(--ds-radius-control); font-weight: var(--ds-font-body-weight); }
+/* 글자 크기 카드 — Figma Shell/화면 설정 패널 › Size/* : 위아래 8 · 좌우 0 · 줄 간격 0 · 둥글기 4 · 세 카드 높이 같게(가장 큰 카드 기준) · 내용 가운데 */
+.font-opt { justify-content: center; gap: 0; padding: var(--ds-space-2) 0; border-radius: var(--ds-radius-control); font-weight: var(--ds-font-body-weight); }
 .font-opt small { font-size: var(--ds-font-caption-size); line-height: var(--ds-font-caption-line); }
 .font-opt small:last-of-type { color: var(--ds-text-tertiary); }
 .font-opt:has(input:checked) { font-weight: var(--ds-font-body-weight); }
@@ -498,6 +655,15 @@ fieldset { border: 0; min-width: 0; }
 .menu-pop .menu-sep { margin: var(--ds-space-1) 0; border-top: 1px solid var(--ds-border-default); }
 .menu-pop .menu-title { padding: var(--ds-space-1) var(--ds-space-3); font-size: var(--ds-font-caption-size); color: var(--ds-text-tertiary); }
 .menu-pop label.menu-item { cursor: pointer; }
+/* 담당 권한 변경 펼침 (사용자 시안 이미지) — 제목 · 항목(이름 + 설명) · 지금 배치 = 연한 면 + '현재' 배지 */
+.preset-btn .icon { color: var(--ds-text-secondary); transition: transform var(--ds-motion-duration-fast) var(--ds-motion-ease-standard); }
+.preset-btn[aria-expanded="true"] .icon { transform: rotate(180deg); }
+.preset-menu { min-width: 256px; }
+.preset-menu .menu-item { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; height: auto; min-height: 36px; padding: var(--ds-space-2) var(--ds-space-3); }
+.preset-menu .menu-item b { display: inline-flex; align-items: center; gap: var(--ds-space-2); font-size: var(--ds-font-body-s-size); line-height: var(--ds-font-body-s-line); font-weight: var(--ds-font-body-s-strong-weight); color: var(--ds-text-primary); }
+.preset-menu .menu-item .badge { height: 20px; border: 1px solid var(--ds-action-primary); background: var(--ds-bg-surface); color: var(--ds-text-link); }
+.preset-menu .menu-item small { font-size: var(--ds-font-caption-size); line-height: var(--ds-font-caption-line); color: var(--ds-text-secondary); }
+.preset-menu .menu-item[aria-checked="true"] { background: var(--ds-action-primary-subtle); }
 
 /* @ds gnb ------------------------------------------------------------- */
 .gnb { flex: none; display: flex; align-items: center; gap: var(--ds-space-4); height: var(--ds-size-gnb); padding: 0 var(--ds-space-4) 0 var(--ds-space-3); background: var(--ds-bg-surface); border-bottom: 1px solid var(--ds-border-default); position: relative; z-index: 30; }
@@ -530,7 +696,31 @@ fieldset { border: 0; min-width: 0; }
 .gnb-att-time b, .gnb-session b { font-size: var(--ds-font-body-s-size); font-weight: var(--ds-font-caption-medium-weight); }
 .gnb-session .icon { width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); }
 .gnb-session.is-warning b { color: var(--ds-status-danger); }
+.gnb-session-time { display: inline-flex; align-items: center; gap: var(--ds-space-2); border-radius: var(--ds-radius-control); } /* 툴팁을 키보드로도 열도록 tabindex=0 — 초점 표시 모서리 */
+/* 세션 연장 버튼 — KRDS 헤더(component_02_03) 예시 '로그아웃까지 남은 시간 · 12:00 시간 연장' · WCAG 2.2.1 시간 조절 · Button Secondary S(28px · GNB 퇴근 버튼과 같음) */
+/* 간격은 .gnb-session gap(8px) 그대로 — Figma Shell/GNB > Session 프레임과 같음 */
 .gnb-tools { display: inline-flex; gap: var(--ds-space-1); }
+
+/* @ds tooltip ---------------------------------------------------------
+ * GNB 툴팁 D안 소프트 섀도 칩 (Figma 1009:11600 · 2026-11-30 확정)
+ * 밝은 면 + 연한 1px 선 + 테마 색 2겹 그림자(--ds-shadow-tooltip) · 위쪽 꼬리 · 글자 Caption Medium
+ * KRDS 툴팁(component_08_05) · WCAG 1.4.13 (Esc 닫기 · 툴팁 위로 마우스 이동 가능 · 떠날 때까지 유지) · role="tooltip" */
+.tip { --tip-x: 50%; /* 꼬리 위치 = 버튼 가운데 — proto.js 가 덮어쓴다 */ position: fixed; top: 0; left: 0; z-index: 65; /* 토스트(60) 위 · 대화상자(70) 아래 */ display: inline-flex; align-items: center; gap: 6px; max-width: 320px; padding: var(--ds-space-2) var(--ds-space-3);
+  border: 1px solid var(--ds-border-default); border-radius: var(--ds-radius-card); background: var(--ds-bg-surface); box-shadow: var(--ds-shadow-tooltip);
+  font-size: var(--ds-font-caption-size); line-height: var(--ds-font-caption-line); font-weight: var(--ds-font-caption-medium-weight); color: var(--ds-text-primary); white-space: nowrap;
+  opacity: 0; transform: translateY(-2px); transition: opacity 120ms var(--ds-motion-ease-standard), transform 120ms var(--ds-motion-ease-standard); }
+.tip.is-open { opacity: 1; transform: none; }
+.tip[hidden] { display: none; }
+/* 꼬리 12×6 — 회전한 정사각형의 위·왼쪽 선 = 빗변 두 개 (--tip-x = 버튼 가운데) */
+.tip::after { content: ""; position: absolute; top: -5px; left: calc(var(--tip-x) - 4px); width: 8px; height: 8px; border-top: 1px solid var(--ds-border-default); border-left: 1px solid var(--ds-border-default); background: var(--ds-bg-surface); transform: rotate(45deg); }
+/* 버튼과 툴팁 사이 틈을 메우는 보이지 않는 연결 영역 — 마우스를 툴팁으로 옮겨도 닫히지 않게 (WCAG 1.4.13 Hoverable) */
+.tip::before { content: ""; position: absolute; left: 0; right: 0; top: -11px; height: 11px; }
+.tip-sep { color: var(--ds-text-tertiary); font-weight: normal; }
+.tip-sep::before { content: "·"; content: "·" / ""; } /* 대체 텍스트 "" = 화면에만 보이고 접근 가능한 이름에는 안 들어감 */
+.tip-sub { color: var(--ds-text-secondary); font-weight: normal; }
+.tip-dot { width: 6px; height: 6px; border-radius: var(--ds-radius-pill); background: var(--ds-status-danger); flex: none; }
+@media (prefers-reduced-motion: reduce) { .tip { transition: none; transform: none; } }
+@media (forced-colors: active) { .tip, .tip::after { border-color: CanvasText; } }
 
 /* @ds userButton ------------------------------------------------------ */
 .gnb-user { display: inline-flex; align-items: center; gap: var(--ds-space-2); padding: 0 var(--ds-space-1); border-radius: var(--ds-radius-control); text-align: left; }
@@ -557,6 +747,13 @@ fieldset { border: 0; min-width: 0; }
 .lnb-item[aria-current="page"], .lnb-item[aria-expanded="true"] { background: var(--ds-nav-item-selected-bg); color: var(--ds-nav-selected-text); font-weight: var(--ds-font-body-strong-weight); }
 /* 다른 메뉴 드로어를 연 동안 현재 화면 메뉴는 굵은 파랑 글자만 남겨 선택이 둘로 보이지 않게 */
 .lnb-menu:has([aria-expanded="true"]) .lnb-item[aria-current="page"]:not([aria-expanded="true"]) { background: none; box-shadow: none; }
+/* 블릿 · 약어 (2026-11-30 적용 · Figma 668:22775 · LNB Item Bullet 680:25125 · LNB Item Abbr 670:24454)
+ * 펼침 = "·" 블릿 4 + 메뉴명 (왼쪽 14 · 간격 8) · 접힘 = 약어 2글자 (e나라 · 시스템 · 모니터 3글자). 메뉴 아이콘은 쓰지 않는다
+ * 기존 아이콘 스타일은 케이스 비교로만 남김 (lnb/01-icon.html · lnb/lnb-case.css 의 data-lnb-expanded/collapsed="icon") */
+.lnb-item > .icon:not(.chev), .lnb-abbr { display: none; }
+.lnb-item { gap: var(--ds-space-2); padding-left: 14px; }
+.lnb-dot { flex: none; width: 4px; height: 4px; border-radius: var(--ds-radius-pill); background: var(--ds-nav-icon); }
+.lnb-item[aria-current="page"] .lnb-dot, .lnb-item[aria-expanded="true"] .lnb-dot { background: var(--ds-nav-selected-text); }
 
 /* @ds lnbFlyout ------------------------------------------------------- */
 .flyout { position: fixed; z-index: 45; min-width: 220px; padding: var(--ds-space-2); border: 1px solid var(--ds-border-default); border-radius: var(--ds-radius-card); background: var(--ds-bg-surface); box-shadow: var(--ds-shadow-e2); animation: ds-pop var(--ds-motion-duration-fast) var(--ds-motion-ease-standard); }
@@ -632,12 +829,6 @@ fieldset { border: 0; min-width: 0; }
 .fav-item:hover { background: var(--ds-bg-hover); }
 .fav-item > a, .fav-item > span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ds-text-primary); font-size: var(--ds-font-body-s-size); line-height: var(--ds-font-body-s-line); }
 .fav-item > a:hover { color: var(--ds-text-link); }
-.fav-toggle { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; color: var(--ds-text-tertiary); }
-.fav-toggle:hover { background: var(--ds-bg-surface-sunken); }
-.fav-toggle[aria-pressed="true"] { color: var(--ds-icon-favorite); }
-.fav-toggle .icon { width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); }
-.fav-hint { display: flex; align-items: center; gap: 6px; padding: var(--ds-space-2) 20px var(--ds-space-4); color: var(--ds-text-tertiary); font-size: var(--ds-font-caption-size); line-height: var(--ds-font-caption-line); }
-.fav-hint .icon { width: 14px; height: 14px; }
 
 /* @ds alliButton ------------------------------------------------------ */
 .lnb-ai { padding: var(--ds-space-2) 0; }
@@ -651,14 +842,20 @@ fieldset { border: 0; min-width: 0; }
 /* @ds lnbCollapse ----------------------------------------------------- */
 .lnb-collapse { display: flex; align-items: center; gap: var(--ds-space-3); width: 100%; padding: var(--ds-space-2) 0 var(--ds-space-2) var(--ds-space-3); border-top: 1px solid var(--ds-nav-border); color: var(--ds-nav-icon-muted); font-size: var(--ds-font-body-s-size); white-space: nowrap; }
 .lnb-collapse .icon { color: var(--ds-nav-icon-muted); }
-/* 접힘 (64) — 아이콘만 + 호버 시 메뉴명 pill (B안 · 메모 lnb-collapsed-hover-pill) */
+/* 접힘 (64) — 약어 40×40 (Body S Strong 13/18 · nav/icon, 선택 nav/selected-text) + 호버 시 메뉴명 pill (B안 · 메모 lnb-collapsed-hover-pill) */
 .app.is-collapsed .lnb { width: var(--ds-size-lnb-collapsed); }
 .app.is-collapsed .lnb-menu { gap: var(--ds-space-1); overflow: visible; }
-.app.is-collapsed .lnb-item { width: 40px; height: 40px; padding: 0 10px; }
-.app.is-collapsed .lnb-item > span, .app.is-collapsed .lnb-item .chev, .app.is-collapsed .alli-label, .app.is-collapsed .kbd-ai, .app.is-collapsed .lnb-collapse span { display: none; }
-/* 드로어를 연 동안 현재 화면 메뉴(배경 none)도 호버 pill 은 배경·표시선을 갖도록 — 위 :has 규칙보다 우선 */
-.app.is-collapsed .lnb-item:hover, .app.is-collapsed .lnb-item:focus-visible, .app.is-collapsed .lnb-menu .lnb-item[aria-current="page"]:is(:hover, :focus-visible) { width: max-content; z-index: 46; /* 메뉴 드로어(45)·딤(44) 위 */ box-shadow: var(--ds-shadow-hover); background: var(--ds-nav-item-selected-bg); color: var(--ds-nav-selected-text); font-size: var(--ds-font-body-s-size); font-weight: var(--ds-font-body-s-strong-weight); padding-right: var(--ds-space-4); }
+.app.is-collapsed .lnb-item { width: 40px; height: 40px; padding: 0; justify-content: center; color: var(--ds-nav-icon); }
+.app.is-collapsed .lnb-item[aria-current="page"], .app.is-collapsed .lnb-item[aria-expanded="true"] { color: var(--ds-nav-selected-text); }
+.app.is-collapsed .lnb-abbr { display: block; font-size: var(--ds-font-body-s-size); line-height: var(--ds-font-body-s-line); font-weight: var(--ds-font-body-s-strong-weight); }
+.app.is-collapsed .lnb-item > span, .app.is-collapsed .lnb-dot, .app.is-collapsed .lnb-item .chev, .app.is-collapsed .alli-label, .app.is-collapsed .kbd-ai, .app.is-collapsed .lnb-collapse span { display: none; }
+/* 호버 메뉴명 B안 (Figma 668:25610 Hover pill · 2026-11-30): 흰 면 nav/selected-bg + 왼쪽 막대 3 nav/indicator + 그림자 Hover · Body S Strong nav/selected-text · 여백 왼쪽 10+3 오른쪽 16
+ * 드로어를 연 동안 현재 화면 메뉴(배경 none)도 호버 pill 은 배경·표시선을 갖도록 — 위 :has 규칙보다 우선 */
+.app.is-collapsed .lnb-item:hover, .app.is-collapsed .lnb-item:focus-visible, .app.is-collapsed .lnb-menu .lnb-item[aria-current="page"]:is(:hover, :focus-visible) { width: max-content; z-index: 46; /* 메뉴 드로어(45)·딤(44) 위 */ justify-content: flex-start; box-shadow: var(--ds-shadow-hover); background: var(--ds-nav-selected-bg); color: var(--ds-nav-selected-text); font-size: var(--ds-font-body-s-size); font-weight: var(--ds-font-body-s-strong-weight); padding: 0 var(--ds-space-4) 0 13px; }
+/* 호버 메뉴명 왼쪽 막대 = 글자 높이(Body S 줄높이 18)만큼 · 세로 가운데 (Figma Hover pill 668:25610 Indicator, 12-01) */
+html:not([data-lnb-pill="float"]) .app.is-collapsed .lnb-item:is(:hover, :focus-visible)::before { content: ""; position: absolute; left: 0; top: 50%; width: 3px; height: var(--ds-font-body-s-line); border-radius: 1.5px; background: var(--ds-nav-indicator); transform: translateY(-50%); }
 .app.is-collapsed .lnb-item:hover > span, .app.is-collapsed .lnb-item:focus-visible > span { display: inline; overflow: visible; }
+.app.is-collapsed .lnb-item:hover > .lnb-abbr, .app.is-collapsed .lnb-item:focus-visible > .lnb-abbr { display: none; }
 .app.is-collapsed .alli-btn { width: 40px; height: 40px; padding: 0; justify-content: center; }
 .app.is-collapsed .lnb-collapse { padding-left: 10px; }
 
@@ -699,8 +896,6 @@ fieldset { border: 0; min-width: 0; }
 .title-meta { font-size: var(--ds-font-body-s-size); color: var(--ds-text-secondary); }
 .title-asof { display: inline-flex; align-items: center; gap: var(--ds-space-1); font-size: var(--ds-font-caption-size); color: var(--ds-text-tertiary); }
 .title-desc { font-size: var(--ds-font-body-s-size); color: var(--ds-text-secondary); }
-.title-fav { display: inline-grid; color: var(--ds-text-tertiary); }
-.title-fav.is-on { color: var(--ds-icon-favorite); }
 .crumb { flex-basis: 100%; display: flex; align-items: center; gap: var(--ds-space-1); font-size: var(--ds-font-caption-size); color: var(--ds-text-tertiary); }
 .crumb .icon { width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); color: var(--ds-text-tertiary); }
 .crumb a .icon { width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); color: var(--ds-text-secondary); }
@@ -714,6 +909,10 @@ fieldset { border: 0; min-width: 0; }
 .search-actions { flex: none; display: flex; align-items: center; gap: var(--ds-space-5); margin-left: auto; }
 .search-detail { display: flex; flex-wrap: wrap; gap: var(--ds-space-3) var(--ds-space-5); padding: var(--ds-space-3) var(--ds-space-5); border-top: 1px dashed var(--ds-border-default); }
 .date-input .input { width: 152px; }
+/* 기간 입력 (KRDS 날짜 입력 component_09_01 "단일 입력 필드를 2개를 사용하여 시작일과 종료일") — 근무기준설정 임용일 */
+.date-range { gap: var(--ds-space-2); }
+.date-range > .label { margin-right: var(--ds-space-1); }
+.date-range-sep { color: var(--ds-text-secondary); }
 .date-weekday { position: absolute; left: 90px; font-size: var(--ds-font-body-s-size); color: var(--ds-text-primary); pointer-events: none; }
 .multi { display: inline-flex; flex-wrap: wrap; gap: var(--ds-space-1); }
 .field-inline .field-msg { position: absolute; left: 96px; top: 100%; margin-top: 2px; white-space: nowrap; }
@@ -724,7 +923,7 @@ fieldset { border: 0; min-width: 0; }
 .applied-chips { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); }
 /* @ds attendanceButton ------------------------------------------------ */
 /* 상태 (Figma 근태 / 버튼): Primary=지금 할 주 동작 · Enabled=Secondary · Recorded=기록됨(Tertiary, text/link) · Disabled */
-.att-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 56px; padding: var(--ds-space-2) var(--ds-space-1); border: 1px solid var(--ds-border-strong); border-radius: var(--ds-radius-control); background: var(--ds-bg-surface); color: var(--ds-text-primary); font-size: var(--ds-font-body-size); line-height: var(--ds-font-body-line); font-weight: var(--ds-font-body-strong-weight); }
+.att-btn { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 6px; height: 56px; padding: var(--ds-space-2) var(--ds-space-1); border: 1px solid var(--ds-border-strong); border-radius: var(--ds-radius-control); background: var(--ds-bg-surface); color: var(--ds-text-primary); font-size: var(--ds-font-body-size); line-height: var(--ds-font-body-line); font-weight: var(--ds-font-body-strong-weight); }
 .att-btn .icon { width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); }
 .att-btn:hover:not(:disabled) { background: var(--ds-bg-hover); }
 .att-btn.is-primary { background: var(--ds-action-primary); border-color: var(--ds-action-primary); color: var(--ds-text-on-primary); }
@@ -837,6 +1036,20 @@ fieldset { border: 0; min-width: 0; }
 .rail-item:hover > .icon { animation: ix-wiggle 520ms cubic-bezier(0.22, 1, 0.36, 1); }
 @keyframes ix-wiggle { 0%, 100% { rotate: 0deg; } 18% { rotate: -12deg; } 38% { rotate: 10deg; } 58% { rotate: -6deg; } 78% { rotate: 3deg; } }
 @media (prefers-reduced-motion: reduce) { .rail-item:hover > .icon { animation: none; } }
+/* 위젯 머리 아이콘 칩: 위젯에 마우스를 올리거나 키보드 포커스가 들어오면 칩 안 아이콘만 의미 동작 1회 (iconMotion 원칙: 칩·카드는 그대로, 크기 변화 없음)
+ * 결재 문서 = 콩 튀어오름 · 보냄 = 오른쪽으로 빠져나갔다 돌아옴 · 반려(되돌림) = 왼쪽으로 통과(근태 '복귀'와 같은 동작) · 시계 = 한 바퀴
+ * 달력 = 콩 · 계산기 = 통통 · 지갑·공지 = 흔들 · 별 = 까딱. 위젯 편집 중(끌기)에는 끔 */
+.widget:is(:hover, :focus-within) .widget-head > .icon-chip > .i-file-check,
+.widget:is(:hover, :focus-within) .widget-head > .icon-chip > .i-calendar { animation: ix-hop 600ms cubic-bezier(0.22, 1, 0.36, 1); }
+.widget:is(:hover, :focus-within) .widget-head > .icon-chip > .i-send { animation: ix-pass-r 560ms cubic-bezier(0.22, 1, 0.36, 1); }
+.widget:is(:hover, :focus-within) .widget-head > .icon-chip > .i-undo-2 { animation: ix-pass-l 560ms cubic-bezier(0.22, 1, 0.36, 1); }
+.widget:is(:hover, :focus-within) .widget-head > .icon-chip > .i-clock { animation: ix-turn-cw 650ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.widget:is(:hover, :focus-within) .widget-head > .icon-chip > .i-calculator { animation: ix-bounce 600ms cubic-bezier(0.22, 1, 0.36, 1); }
+.widget:is(:hover, :focus-within) .widget-head > .icon-chip > :is(.i-wallet, .i-newspaper) { animation: ix-wiggle 520ms cubic-bezier(0.22, 1, 0.36, 1); }
+.widget:is(:hover, :focus-within) .widget-head > .icon-chip > .i-star { animation: ix-rock 700ms cubic-bezier(0.22, 1, 0.36, 1); }
+.is-editing .widget .widget-head > .icon-chip > .icon { animation: none; }
+@keyframes ix-turn-cw { from { rotate: 0deg; } to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .widget .widget-head > .icon-chip > .icon { animation: none; } }
 /* @ds calendar ---------------------------------------------------------- */
 /* Figma Month — 요일 머리 Caption Strong (일 danger · 토 info · 평일 tertiary) · 주마다 위 경계선 · 날짜 칸 40, 숫자 원 24 + 일정 점 5 */
 .cal-nav { display: flex; align-items: center; gap: var(--ds-space-2); }
@@ -845,7 +1058,7 @@ fieldset { border: 0; min-width: 0; }
 .cal-nav .icon-btn .icon { width: 20px; height: 20px; }
 .cal-grid { flex: 1 1 auto; display: flex; flex-direction: column; min-height: auto; }
 .cal-head, .cal-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
-.cal-week { flex: 1 1 0; min-height: 34px; align-items: center; border-top: 1px solid var(--ds-border-default); }
+.cal-week { flex: 1 1 0; min-height: 41px; /* 날짜 칸 40 + 위 경계선 1 — 줄이 칸보다 낮으면 일정 점이 경계선에 걸린다 */align-items: center; border-top: 1px solid var(--ds-border-default); }
 .cal-head span { padding: var(--ds-space-1) 0; text-align: center; font-size: var(--ds-font-caption-size); line-height: var(--ds-font-caption-line); font-weight: var(--ds-font-body-s-strong-weight); color: var(--ds-text-tertiary); }
 .cal-head .sun, .cal-week .day.sun { color: var(--ds-status-danger); }
 .cal-head .sat, .cal-week .day.sat { color: var(--ds-status-info); }
@@ -875,7 +1088,7 @@ fieldset { border: 0; min-width: 0; }
 .toc-item.is-current { background: var(--ds-bg-selected); color: var(--ds-text-link); font-weight: var(--ds-font-body-s-strong-weight); }
 .toc-item .mod-dot { display: none; width: 6px; height: 6px; border-radius: var(--ds-radius-pill); background: var(--ds-state-modified-fg); }
 .toc-item.is-modified .mod-dot { display: inline-block; }
-.toc-err { display: none; margin-left: auto; width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); color: var(--ds-status-danger); }
+.toc-item .toc-err { display: none; margin-left: auto; width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); color: var(--ds-status-danger); }
 .toc-item.is-error .toc-err { display: inline-block; }
 /* @ds detailForm ---------------------------------------------------------- */
 /* Figma Detail/Header — 아바타 40 · 이름 H2 · 소속 Caption. Modified=On → '수정됨 N' 배지 */

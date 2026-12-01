@@ -36,21 +36,15 @@
 .ix-roll-col.d6 { transform: translateY(-60%); } .ix-roll-col.d7 { transform: translateY(-70%); } .ix-roll-col.d8 { transform: translateY(-80%); }
 .ix-roll-col.d9 { transform: translateY(-90%); }
 
-/* 막대 차오름 (11-C '왼쪽부터 차오름' 응용) — 처음 표시 때 1회. 비목 행마다 조금씩 늦게, 경과율 표시선은 막대 뒤에 */
-.ix-enter .progress > i, .ix-enter .bullet > i { transform-origin: left center; animation: ix-fill 800ms var(--ds-motion-ease-standard) both; }
-.ix-enter .bullet-list li:nth-child(2) .bullet > i { animation-delay: 60ms; }
-.ix-enter .bullet-list li:nth-child(3) .bullet > i { animation-delay: 120ms; }
-.ix-enter .bullet-list li:nth-child(4) .bullet > i { animation-delay: 180ms; }
-.ix-enter .bullet-list li:nth-child(5) .bullet > i { animation-delay: 240ms; }
-.ix-enter .bullet > em { animation: ix-fade var(--ds-motion-duration-slow) var(--ds-motion-ease-standard) 700ms both; }
+/* 막대 차오름 (11-C '왼쪽부터 차오름' 응용) — 처음 표시 때 1회 (오늘 근태 초과근무 · 연차 막대) */
+.ix-enter .progress > i { transform-origin: left center; animation: ix-fill 800ms var(--ds-motion-ease-standard) both; }
 @keyframes ix-fill { from { transform: scaleX(0); } }
-@keyframes ix-fade { from { opacity: 0; } }
 
-/* 예산 대비 지출 행 호버 — 행 강조 + 툴팁 (모양은 월별 지출 차트 툴팁과 같음) */
-.bullet-list li { margin: 0 calc(var(--ds-space-2) * -1); padding: 0 var(--ds-space-2); border-radius: var(--ds-radius-xs); transition: background var(--ds-motion-duration-fast) var(--ds-motion-ease-standard); }
-.bullet-list li:hover { background: var(--ds-bg-hover); }
-.ix-tip { position: fixed; z-index: 50; padding: var(--ds-space-1) var(--ds-space-2); border-radius: var(--ds-radius-control); background: var(--ds-bg-inverse); box-shadow: var(--ds-shadow-e2);
-  color: var(--ds-text-on-inverse); font-family: var(--ds-font-family); font-size: var(--ds-font-caption-size); line-height: var(--ds-font-caption-line); font-weight: var(--ds-font-caption-medium-weight); white-space: nowrap; pointer-events: none; }
+/* KPI 위젯 호버 (home-2 'KPI 카드 호버·클릭 → 카드 강조 + 이동 힌트') — 카드 테두리 · 그림자 강조, 더보기 화살표가 앞으로 */
+.widget-kpi { transition: box-shadow var(--ds-motion-duration-fast) var(--ds-motion-ease-standard), border-color var(--ds-motion-duration-fast) var(--ds-motion-ease-standard); }
+.widget-kpi:hover, .widget-kpi:focus-within { border-color: var(--ds-action-primary-border); box-shadow: var(--ds-shadow-hover); }
+.widget-head .link .icon { transition: translate var(--ds-motion-duration-fast) var(--ds-motion-ease-standard); }
+.widget-kpi:hover .widget-head .link .icon, .widget-head .link:hover .icon { translate: 2px 0; }
 
 /* 실시간 검증 (01-B) · 수정됨 (03-C 응용) */
 .field.is-invalid > .input, .field.is-invalid > .input-wrap > .input, .input.is-invalid { border-color: var(--ds-status-danger); }

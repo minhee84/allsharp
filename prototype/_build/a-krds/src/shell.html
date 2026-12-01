@@ -1,6 +1,7 @@
 <div class="app" id="app">
+  <!-- GNB 툴팁 (D안 소프트 섀도 칩 · Figma 1009:11600 · 2026-11-30 확정): data-tip = 이름 · data-tip-sub = 상태·설명 · data-tip-type="desc" = 설명형(aria-describedby). 툴팁 요소는 proto.js 가 만든다 -->
   <header class="gnb" data-ds="gnb">
-    <a class="gnb-brand" href="home.html" data-nav="home" aria-label="ALL# 대시보드로 이동">
+    <a class="gnb-brand" href="home.html" data-nav="home" aria-label="ALL# 대시보드로 이동" data-tip="ALL#" data-tip-sub="대시보드로 이동">
       <span class="bi" role="img" aria-label="ALL#(올샵)"></span>
     </a>
     <button type="button" class="gnb-org" data-ds="orgSwitcher" data-open="orgmenu" aria-haspopup="menu" aria-expanded="false" aria-controls="orgmenu" aria-label="기관 선택: 충남도립대학교"><i data-lucide="building-2"></i><span>충남도립대학교</span><i data-lucide="chevron-down"></i></button>
@@ -25,14 +26,14 @@
       <span class="gnb-att-time"><small>출근</small><b>08:52</b></span>
       <button type="button" class="btn btn-secondary btn-sm" data-ds="button" data-ds-variant="secondary" data-ds-size="small" data-ds-icon="log-out" title="GNB 출퇴근 상태 연동은 시안 확정 뒤 작업 (홈 '오늘 근태'에서 동작)"><i data-lucide="log-out"></i>퇴근</button>
     </div>
-    <div class="gnb-session" title="자동 로그아웃까지 남은 시간"><i data-lucide="clock-3"></i><small>세션</small><b id="sessionLeft">59:40</b></div>
+    <div class="gnb-session"><span class="gnb-session-time" role="timer" tabindex="0" aria-label="세션" data-tip="세션" data-tip-sub="자동 로그아웃까지 남은 시간" data-tip-type="desc"><i data-lucide="clock-3"></i><small>세션</small><b id="sessionLeft">59:40</b></span><button type="button" class="btn btn-secondary btn-sm" id="sessionExtend" data-ds="button" data-ds-variant="secondary" data-ds-size="small" aria-label="세션 시간 연장">연장</button></div>
     <span class="vr"></span>
     <div class="gnb-tools">
-      <button type="button" class="icon-btn" data-ds="iconButton" aria-label="즐겨찾기"><i data-lucide="star"></i></button>
-      <button type="button" class="icon-btn has-dot" data-ds="iconButton" aria-label="알림 (새 알림 있음)"><i data-lucide="bell"></i></button>
-      <button type="button" class="icon-btn" data-ds="iconButton" aria-label="매뉴얼"><i data-lucide="book-open"></i></button>
-      <button type="button" class="icon-btn" data-ds="iconButton" aria-label="지원요청"><i data-lucide="headphones"></i></button>
-      <button type="button" class="icon-btn" data-ds="iconButton" data-open="settings" aria-haspopup="dialog" aria-expanded="false" aria-label="화면 설정"><i data-lucide="sliders-horizontal"></i></button>
+      <button type="button" class="icon-btn" data-ds="iconButton" aria-label="즐겨찾기" data-tip="즐겨찾기"><i data-lucide="star"></i></button>
+      <button type="button" class="icon-btn has-dot" data-ds="iconButton" aria-label="알림 (새 알림 있음)" data-tip="알림" data-tip-sub="새 알림 있음" data-tip-dot><i data-lucide="bell"></i></button>
+      <button type="button" class="icon-btn" data-ds="iconButton" aria-label="매뉴얼" data-tip="매뉴얼"><i data-lucide="book-open"></i></button>
+      <button type="button" class="icon-btn" data-ds="iconButton" aria-label="지원요청" data-tip="지원요청"><i data-lucide="headphones"></i></button>
+      <button type="button" class="icon-btn" data-ds="iconButton" data-open="settings" aria-haspopup="dialog" aria-expanded="false" aria-label="화면 설정" data-tip="화면 설정"><i data-lucide="sliders-horizontal"></i></button>
     </div>
     <span class="vr"></span>
     <button type="button" class="gnb-user" data-ds="userButton" data-open="usermenu" aria-haspopup="menu" aria-expanded="false">
@@ -40,27 +41,27 @@
       <span class="gnb-user-name"><b>관리자3</b><small>사업기획팀</small></span>
       <i data-lucide="chevron-down" class="chev"></i>
     </button>
-    <a class="icon-btn" href="login.html" data-nav="login" data-ds="iconButton" aria-label="로그아웃"><i data-lucide="power"></i></a>
+    <a class="icon-btn" href="login.html" data-nav="login" data-ds="iconButton" aria-label="로그아웃" data-tip="로그아웃"><i data-lucide="power"></i></a>
   </header>
 
   <div class="body">
     <nav class="lnb" id="lnb" data-ds="lnb" aria-label="주 메뉴">
       <ul class="lnb-menu">
-        <li><a class="lnb-item" href="home.html" data-ds="lnbItem" data-nav="home" data-for="home"><i data-lucide="house"></i><span>대시보드</span></a></li>
-        <li><button type="button" class="lnb-item" data-ds="lnbItem" data-drawer="mdrawer-hr" data-for="hr-status" aria-controls="mdrawer-hr" aria-expanded="false"><i data-lucide="users"></i><span>인사관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
-        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="wallet"></i><span>급여관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
-        <li><button type="button" class="lnb-item" data-ds="lnbItem" data-drawer="mdrawer-work" data-for="work-standard" aria-controls="mdrawer-work" aria-expanded="false"><i data-lucide="clock"></i><span>복무관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
-        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="chart-pie"></i><span>예산회계</span><i data-lucide="chevron-right" class="chev"></i></button></li>
-        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="calculator"></i><span>재무회계</span><i data-lucide="chevron-right" class="chev"></i></button></li>
-        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="file-check"></i><span>회계결산</span><i data-lucide="chevron-right" class="chev"></i></button></li>
-        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="box"></i><span>자산관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
-        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="briefcase"></i><span>물품관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
-        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="file-text"></i><span>세무관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
-        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="building"></i><span>총무관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
-        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="network"></i><span>e나라도움연계</span><i data-lucide="chevron-right" class="chev"></i></button></li>
-        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="settings-2"></i><span>시스템관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
-        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="monitor"></i><span>모니터링</span><i data-lucide="chevron-right" class="chev"></i></button></li>
-        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="award"></i><span>평가관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
+        <li><a class="lnb-item" href="home.html" data-ds="lnbItem" data-nav="home" data-for="home"><i data-lucide="house"></i><i class="lnb-dot" aria-hidden="true"></i><b class="lnb-abbr" aria-hidden="true">홈</b><span>대시보드</span></a></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem" data-drawer="mdrawer-hr" data-for="hr-status" aria-controls="mdrawer-hr" aria-expanded="false"><i data-lucide="users"></i><i class="lnb-dot" aria-hidden="true"></i><b class="lnb-abbr" aria-hidden="true">인사</b><span>인사관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="wallet"></i><i class="lnb-dot" aria-hidden="true"></i><b class="lnb-abbr" aria-hidden="true">급여</b><span>급여관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem" data-drawer="mdrawer-work" data-for="work-standard" aria-controls="mdrawer-work" aria-expanded="false"><i data-lucide="clock"></i><i class="lnb-dot" aria-hidden="true"></i><b class="lnb-abbr" aria-hidden="true">복무</b><span>복무관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="chart-pie"></i><i class="lnb-dot" aria-hidden="true"></i><b class="lnb-abbr" aria-hidden="true">예산</b><span>예산회계</span><i data-lucide="chevron-right" class="chev"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="calculator"></i><i class="lnb-dot" aria-hidden="true"></i><b class="lnb-abbr" aria-hidden="true">재무</b><span>재무회계</span><i data-lucide="chevron-right" class="chev"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="file-check"></i><i class="lnb-dot" aria-hidden="true"></i><b class="lnb-abbr" aria-hidden="true">회계</b><span>회계결산</span><i data-lucide="chevron-right" class="chev"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="box"></i><i class="lnb-dot" aria-hidden="true"></i><b class="lnb-abbr" aria-hidden="true">자산</b><span>자산관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="briefcase"></i><i class="lnb-dot" aria-hidden="true"></i><b class="lnb-abbr" aria-hidden="true">물품</b><span>물품관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="file-text"></i><i class="lnb-dot" aria-hidden="true"></i><b class="lnb-abbr" aria-hidden="true">세무</b><span>세무관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="building"></i><i class="lnb-dot" aria-hidden="true"></i><b class="lnb-abbr" aria-hidden="true">총무</b><span>총무관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="network"></i><i class="lnb-dot" aria-hidden="true"></i><b class="lnb-abbr" aria-hidden="true">e나라</b><span>e나라도움연계</span><i data-lucide="chevron-right" class="chev"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="settings-2"></i><i class="lnb-dot" aria-hidden="true"></i><b class="lnb-abbr" aria-hidden="true">시스템</b><span>시스템관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="monitor"></i><i class="lnb-dot" aria-hidden="true"></i><b class="lnb-abbr" aria-hidden="true">모니터</b><span>모니터링</span><i data-lucide="chevron-right" class="chev"></i></button></li>
+        <li><button type="button" class="lnb-item" data-ds="lnbItem"><i data-lucide="award"></i><i class="lnb-dot" aria-hidden="true"></i><b class="lnb-abbr" aria-hidden="true">평가</b><span>평가관리</span><i data-lucide="chevron-right" class="chev"></i></button></li>
       </ul>
       <div class="lnb-ai">
         <button type="button" class="alli-btn" data-ds="alliButton" data-open="alli" data-ix-shell="alli" aria-haspopup="dialog" aria-keyshortcuts="Alt+I">

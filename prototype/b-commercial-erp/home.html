@@ -10,15 +10,17 @@
 <link rel="stylesheet" href="assets/svg.css">
 <link rel="stylesheet" href="assets/components.css">
 <link rel="stylesheet" href="proto.css">
+<link rel="stylesheet" href="assets/tour.css">
 </head>
-<body>
+<body data-page="home">
 <div class="shell" id="shell">
 
   <!-- ───────── 고정 내비게이션 (LNB) ───────── -->
   <aside class="lnb" data-ds="lnb" aria-label="업무 메뉴">
     <a class="lnb-logo" href="home.html" aria-label="ALL# 홈"><span class="art a-logo logo-mark"></span></a>
 
-    <button class="workplace" type="button" data-ds="workplaceSelect" data-ix="home-workplace" aria-haspopup="listbox">
+    <!-- 사업장 선택 (Figma 02 Components › 2안 · 사업장 선택 4465:1251 — 버튼 4465:1299 · 목록 4465:1265 · 항목 4465:1264) -->
+    <button class="workplace" type="button" id="wpBtn" data-ds="workplaceSelect" data-ix="home-workplace" aria-haspopup="listbox" aria-expanded="false" aria-controls="wpMenu">
       <span class="bldg" aria-hidden="true">
         <span class="bldg-back"></span><span class="bldg-win w1"></span><span class="bldg-win w2"></span>
         <span class="bldg-front"></span><span class="bldg-fwin f1"></span><span class="bldg-fwin f2"></span>
@@ -26,11 +28,16 @@
       <span class="workplace-name">충남도립대학교</span>
       <i class="icon i-chevron-down" aria-hidden="true"></i>
     </button>
+    <!-- 항목 = 기존 시안 사업장 값 (1안 인사현황 '사업장' 선택값과 같음) -->
+    <ul class="wp-menu" id="wpMenu" role="listbox" aria-label="사업장" data-ds="workplaceMenu" hidden>
+      <li class="wp-option" role="option" id="wpOpt1" tabindex="-1" aria-selected="true" data-ds="workplaceOption"><span class="wp-option-name">충남도립대학교</span><i class="icon i-check" aria-hidden="true"></i></li>
+      <li class="wp-option" role="option" id="wpOpt2" tabindex="-1" aria-selected="false" data-ds="workplaceOption"><span class="wp-option-name">평생교육원</span><i class="icon i-check" aria-hidden="true"></i></li>
+    </ul>
 
     <p class="lnb-label">업무 메뉴</p>
     <nav class="lnb-list">
       <a class="lnb-item is-active" href="home.html" data-ds="lnbItem" aria-current="page"><span class="ico28"><span class="art a-m-home-back ins-home"></span><span class="glass g-m-home ins-home"></span><span class="art a-m-home-front ins-home"></span></span><span class="lnb-text">홈</span></a>
-      <a class="lnb-item" href="#" data-ds="lnbItem" data-todo="인사관리"><span class="ico28"><span class="art a-m-hr-back ins-hr"></span><span class="glass g-m-hr ins-hr"></span><span class="art a-m-hr-front ins-hr"></span></span><span class="lnb-text">인사관리</span></a>
+      <a class="lnb-item" href="hr-status.html" data-ds="lnbItem"><span class="ico28"><span class="art a-m-hr-back ins-hr"></span><span class="glass g-m-hr ins-hr"></span><span class="art a-m-hr-front ins-hr"></span></span><span class="lnb-text">인사관리</span></a>
       <a class="lnb-item" href="#" data-ds="lnbItem" data-todo="급여관리"><span class="ico28"><span class="art a-m-pay-back ins-pay"></span><span class="glass g-m-pay ins-pay"></span><span class="art a-m-pay-front ins-pay"></span></span><span class="lnb-text">급여관리</span></a>
       <a class="lnb-item" href="#" data-ds="lnbItem" data-todo="복무관리"><span class="ico28"><span class="art a-m-duty-back ins-duty"></span><span class="glass g-m-duty ins-duty"></span><span class="art a-m-duty-front ins-duty"></span></span><span class="lnb-text">복무관리</span></a>
       <a class="lnb-item" href="#" data-ds="lnbItem" data-todo="교육관리"><span class="ico28"><span class="art a-m-edu-back ins-edu"></span><span class="glass g-m-edu ins-edu"></span><span class="art a-m-edu-front ins-edu"></span></span><span class="lnb-text">교육관리</span></a>
@@ -44,7 +51,7 @@
     </nav>
 
     <!-- C2 / ALL#_i 버튼 (Figma 4133:560) — AI 도우미 호출, 단축키 Alt+I -->
-    <button class="ai-btn" type="button" id="aiBtn" data-ds="aiButton" data-ix="home-5" aria-keyshortcuts="Alt+I" aria-label="ALL#_i 물어보기 Alt+I">
+    <button class="ai-btn" type="button" id="aiBtn" data-ds="aiButton" data-ix="home-5" aria-keyshortcuts="Alt+I" aria-haspopup="dialog" aria-expanded="false" aria-controls="alli" aria-label="ALL#_i 물어보기 Alt+I">
       <span class="ai-orb" aria-hidden="true"><i class="icon i-sparkles" aria-hidden="true"></i></span>
       <span class="lnb-text ai-label">ALL#_i 물어보기</span>
       <kbd class="lnb-text ai-kbd">Alt+I</kbd>
@@ -67,10 +74,9 @@
     </div>
 
     <div class="session" title="자동 로그아웃까지 남은 시간">
-      <i class="icon i-clock" aria-hidden="true"></i><span class="session-label">세션</span><span class="session-time" id="sessionTime">59:40</span>
+      <i class="icon i-clock" aria-hidden="true"></i><span class="session-label">세션</span><span class="session-time" id="sessionTime" role="timer">59:40</span>
+      <button type="button" class="session-extend" id="sessionExtend" data-ds="button" aria-label="세션 시간 연장">연장</button>
     </div>
-
-    <button class="mode-btn" type="button" aria-label="다크 모드로 전환" data-todo="다크 모드"><i class="icon i-moon-hdr" aria-hidden="true"></i></button>
 
     <!-- 메뉴 검색 (1안 확정 A안과 통일 · GNB 인라인 콤보박스 · WAI-ARIA APG Combobox) — 모달·dim 없음 -->
     <div class="gsearch" role="search" data-ds="field" data-ix="home-4">
@@ -92,7 +98,9 @@
       <button class="gnb-ico" type="button" aria-label="알림" data-todo="알림"><i class="icon i-bell" aria-hidden="true"></i></button>
       <button class="gnb-ico" type="button" aria-label="매뉴얼" data-todo="매뉴얼"><i class="icon i-book-open" aria-hidden="true"></i></button>
       <button class="gnb-ico" type="button" aria-label="지원요청" data-todo="지원요청"><i class="icon i-headphones" aria-hidden="true"></i></button>
-      <button class="gnb-ico" type="button" aria-label="도움말" data-todo="도움말"><i class="icon i-circle-help" aria-hidden="true"></i></button>
+      <button class="gnb-ico" type="button" id="tourStart" aria-label="도움말 · 화면 둘러보기" aria-haspopup="dialog"><i class="icon i-circle-help" aria-hidden="true"></i></button>
+      <!-- 화면 설정 (1안 방식 · Figma 2안 C2 / 공통 상단 바 4003:157 · 아이콘 sliders-horizontal) -->
+      <button class="gnb-ico" type="button" id="settingsBtn" aria-label="화면 설정" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings"><i class="icon i-sliders-horizontal" aria-hidden="true"></i></button>
     </div>
 
     <span class="gnb-divider" aria-hidden="true"></span>
@@ -138,7 +146,6 @@
           <button class="att-btn" type="button" data-ds="attendanceButton" data-act="next" data-ix="home-att-next"><i class="icon i-att-moon" aria-hidden="true"></i><b>익일퇴근</b><small data-time>--:--:--</small></button>
           <button class="att-btn" type="button" data-ds="attendanceButton" data-act="away" data-ix="home-att-away"><i class="icon i-att-away" aria-hidden="true"></i><b>외출</b><small data-time>--:--:--</small></button>
           <button class="att-btn" type="button" data-ds="attendanceButton" data-act="back" data-ix="home-att-back"><i class="icon i-att-back" aria-hidden="true"></i><b>복귀</b><small data-time>--:--:--</small></button>
-          <button class="att-btn att-reset" type="button" data-ds="attendanceButton" data-ds-variant="reset" data-act="reset" data-ix="home-att-reset" aria-label="근태 기록 초기화"><i class="icon i-att-reset" aria-hidden="true"></i><small>초기화</small></button>
         </div>
       </article>
 
@@ -336,9 +343,9 @@
     </div>
 
     <!-- 나머지 탭: 2안 Figma 에 아직 화면이 없다 -->
-    <div class="tabpanel" role="tabpanel" id="panel-my" aria-labelledby="tab-my" hidden><div class="empty-panel" data-ds="emptyState">‘나의 업무’ 탭 위젯은 2안 Figma 에 아직 없습니다.</div></div>
-    <div class="tabpanel" role="tabpanel" id="panel-apply" aria-labelledby="tab-apply" hidden><div class="empty-panel" data-ds="emptyState">‘나의 신청·복무’ 탭 위젯은 2안 Figma 에 아직 없습니다.</div></div>
-    <div class="tabpanel" role="tabpanel" id="panel-hr" aria-labelledby="tab-hr" hidden><div class="empty-panel" data-ds="emptyState">‘인사·조직’ 탭 위젯은 2안 Figma 에 아직 없습니다.</div></div>
+    <div class="tabpanel" role="tabpanel" id="panel-my" aria-labelledby="tab-my" hidden><div class="empty-panel" data-ds="emptyState">‘나의 업무’ 탭 위젯은 준비중입니다.</div></div>
+    <div class="tabpanel" role="tabpanel" id="panel-apply" aria-labelledby="tab-apply" hidden><div class="empty-panel" data-ds="emptyState">‘나의 신청·복무’ 탭 위젯은 준비중입니다.</div></div>
+    <div class="tabpanel" role="tabpanel" id="panel-hr" aria-labelledby="tab-hr" hidden><div class="empty-panel" data-ds="emptyState">‘인사·조직’ 탭 위젯은 준비중입니다.</div></div>
   </main>
 </div>
 
@@ -365,19 +372,57 @@
   </footer>
 </aside>
 
-<!-- 근태 기록 초기화 확인 (1안과 같은 흐름) -->
-<div class="scrim" id="confirmScrim" hidden></div>
-<div class="confirm" id="attConfirm" data-ds="confirmDialog" role="alertdialog" aria-modal="true" aria-labelledby="acTitle" aria-describedby="acDesc" hidden>
-  <h2 id="acTitle">근태 기록 초기화</h2>
-  <p id="acDesc">오늘 기록한 출근·퇴근·외출 시각을 모두 지웁니다. 계속할까요?</p>
-  <div class="confirm-foot">
-    <button class="btn" type="button" data-ds="button" data-ds-variant="secondary" id="acCancel">취소</button>
-    <button class="btn" type="button" data-ds="button" data-ds-variant="primary" id="acOk">초기화</button>
+<!-- 화면 설정 — 1안 방식 (GNB 버튼 아래 드롭다운 · 모달·dim 없음) · Figma 2안 C2 / 화면 설정 패널 (k8WVQaV1Ue7y1OpjWugkNM 4416:1039) · 열린 화면 4416:6062 -->
+<div class="settings" id="settings" data-ds="settingsPanel" role="dialog" aria-modal="false" aria-labelledby="settingsTitle" hidden>
+  <div class="settings-head"><h2 id="settingsTitle">화면 설정</h2><button class="gnb-ico settings-close" type="button" data-settings="close" aria-label="화면 설정 닫기"><i class="icon i-x" aria-hidden="true"></i></button></div>
+  <fieldset class="settings-group">
+    <legend>테마 컬러</legend>
+    <label class="theme-card" data-ds="themeOption"><span class="swatch swatch-trust-blue" aria-hidden="true"></span><span class="theme-text"><b>A. Trust Blue</b><small>표준형 — 회계 · 재무</small><small class="theme-ratio">대비 6.7 : 1 · WCAG AA</small></span><input type="radio" name="theme" value="trust-blue" checked></label>
+    <label class="theme-card" data-ds="themeOption"><span class="swatch swatch-calm-teal" aria-hidden="true"></span><span class="theme-text"><b>B. Calm Teal</b><small>장시간형 — 시각 피로 감소</small><small class="theme-ratio">대비 5.5 : 1 · WCAG AA</small></span><input type="radio" name="theme" value="calm-teal"></label>
+    <label class="theme-card" data-ds="themeOption"><span class="swatch swatch-graphite-indigo" aria-hidden="true"></span><span class="theme-text"><b>C. Graphite Indigo</b><small>고대비형 — 관리자 화면</small><small class="theme-ratio">대비 7.9 : 1 · WCAG AA</small></span><input type="radio" name="theme" value="graphite-indigo"></label>
+  </fieldset>
+  <fieldset class="settings-group">
+    <legend>화면 모드</legend>
+    <div class="option-row">
+      <label class="option-card" data-ds="modeOption"><input type="radio" name="mode" value="light" checked><span class="mode-thumb mode-light" aria-hidden="true"><i></i><i></i></span><span>밝게</span></label>
+      <label class="option-card" data-ds="modeOption"><input type="radio" name="mode" value="dark"><span class="mode-thumb mode-dark" aria-hidden="true"><i></i><i></i></span><span>어둡게</span></label>
+      <label class="option-card" data-ds="modeOption"><input type="radio" name="mode" value="system"><span class="mode-thumb mode-system" aria-hidden="true"><i></i><i></i></span><span>시스템 설정</span></label>
+    </div>
+  </fieldset>
+  <fieldset class="settings-group">
+    <legend>글자 크기</legend>
+    <div class="option-row">
+      <label class="option-card font-opt" data-ds="sizeOption"><input type="radio" name="scale" value="100" checked><b class="fs-100">가</b><small>보통</small><small>100%</small></label>
+      <label class="option-card font-opt" data-ds="sizeOption"><input type="radio" name="scale" value="110"><b class="fs-110">가</b><small>크게</small><small>110%</small></label>
+      <label class="option-card font-opt" data-ds="sizeOption"><input type="radio" name="scale" value="125"><b class="fs-125">가</b><small>가장 크게</small><small>125%</small></label>
+    </div>
+  </fieldset>
+  <div class="settings-foot">
+    <button class="btn" type="button" data-ds="button" data-ds-variant="secondary" data-settings="reset">초기화</button>
+    <button class="btn" type="button" data-ds="button" data-ds-variant="primary" data-settings="apply">적용</button>
   </div>
 </div>
+
+<!-- ALL#_i 패널 — 3안(c-global-erp) 오른쪽 패널(360)과 같은 구성 · 같은 동작
+     비모달(aria-modal=false · 딤 없음) · 열면 입력칸으로 초점 · Esc · 닫기 버튼 · Alt+I 다시 누르면 닫힘 → 여는 버튼으로 초점 -->
+<aside class="ai-panel" id="alli" data-ds="sidePanel" data-ds-variant="alli" role="dialog" aria-modal="false" aria-labelledby="alliTitle" hidden>
+  <header class="ai-panel-head"><span class="ai-orb" aria-hidden="true"><i class="icon i-sparkles" aria-hidden="true"></i></span><h2 id="alliTitle">ALL#_i</h2><kbd class="ai-kbd">Alt+I</kbd><button class="gnb-ico" type="button" data-alli-close aria-label="ALL#_i 닫기"><i class="icon i-x" aria-hidden="true"></i></button></header>
+  <div class="ai-panel-body">
+    <p class="ai-panel-label">현재 화면 데이터 참조</p>
+    <div class="ref-chips" id="alliRefs"></div>
+    <div class="alli-log" id="alliLog" aria-live="polite"></div>
+  </div>
+  <form class="alli-input" id="alliForm">
+    <input type="text" id="alliText" placeholder="ALL#_i 물어보기" aria-label="ALL#_i 에게 질문">
+    <button type="submit" class="gnb-ico" aria-label="보내기"><i class="icon i-send" aria-hidden="true"></i></button>
+  </form>
+</aside>
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <script src="assets/search-index.js"></script>
 <script src="proto.js"></script>
+<!-- 화면 둘러보기 말풍선 틀 (assets/tour.js 가 복제) -->
+<template id="tourTpl"><div class="tour-pop" data-ds="coachTour"></div></template>
+<script src="assets/tour.js" data-concept="b" data-entry="#tourStart"></script>
 </body>
 </html>

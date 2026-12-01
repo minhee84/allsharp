@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "icon-tile-stack",
+        "value": "*",
+        "files": [
+          "prototype/a-krds/home.html"
+        ],
+        "createdAt": "2026-12-01T01:36:54.971Z",
+        "reason": "Figma 640:24566 위젯 머리글(Icon Chip 32 + 제목 가로 배치)을 그대로 옮김 — 아이콘은 제목 옆(flex 행)이지 위가 아님, 프로젝트 규칙: 코드=Figma 일치"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "prototype/_build/a-krds/src/pages/home.html"
+        ],
+        "createdAt": "2026-12-01T01:36:55.296Z",
+        "reason": "빌드 전 템플릿(셸·CSS 미연결) — 연결된 stylesheet 를 못 읽어 기본 글자 크기로 판정한 오탐, 실제 h1 20px · h2 16px · 본문 13~14px"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "prototype/a-krds/fav/0*.html"
+        ],
+        "createdAt": "2026-12-01T05:24:48.402Z",
+        "reason": "Claude triage 2026-12-01: <base href=../> 케이스 페이지라 감지기가 CSS를 못 읽어 전부 16px로 계산 — 원본 work-standard.html은 해당 없음"
+      }
+    ]
+  }
+}

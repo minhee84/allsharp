@@ -5,8 +5,6 @@
   "use strict";
   var root = document.documentElement;
   var q = new URLSearchParams(location.search);
-  var ABBR = { "대시보드": "홈", "인사관리": "인사", "급여관리": "급여", "복무관리": "복무", "예산회계": "예산", "재무회계": "재무", "회계결산": "회계",
-    "자산관리": "자산", "물품관리": "물품", "세무관리": "세무", "총무관리": "총무", "e나라도움연계": "e나라", "시스템관리": "시스템", "모니터링": "모니터", "평가관리": "평가" };
 
   // <base href="../"> 때문에 href="#" 가 상위 폴더로 가지 않게
   document.addEventListener("click", function (e) {
@@ -14,15 +12,12 @@
     if (a) e.preventDefault();
   }, true);
 
-  // 항목마다 블릿 · 약어 · 아이콘 원을 넣는다 (CSS 가 케이스별로 보이고 숨긴다)
+  // 블릿 · 약어는 home.html 마크업에 이미 있다 (2026-11-30 본 화면 적용). D안용 아이콘 원만 넣는다 (CSS 가 케이스별로 보이고 숨긴다)
   Array.prototype.forEach.call(document.querySelectorAll(".lnb-item"), function (it) {
-    var label = it.querySelector("span"), ic = it.querySelector(".icon:not(.chev)");
-    if (!label || !ic) return;
-    var name = label.textContent.trim();
-    var dot = document.createElement("i"); dot.className = "lnb-dot"; dot.setAttribute("aria-hidden", "true");
+    var ic = it.querySelector(".icon:not(.chev)"), ab = it.querySelector(".lnb-abbr");
+    if (!ic || !ab) return;
     var circle = document.createElement("i"); circle.className = "lnb-circle"; circle.setAttribute("aria-hidden", "true"); circle.appendChild(ic.cloneNode(true));
-    var ab = document.createElement("b"); ab.className = "lnb-abbr"; ab.setAttribute("aria-hidden", "true"); ab.textContent = ABBR[name] || name.slice(0, 2);
-    ic.after(dot, circle, ab);
+    ab.before(circle);
   });
 
   // 화면 모드 · 글자 크기 · LNB 스타일 (미리보기가 늘 같게 보이도록 주소 값으로 정한다)

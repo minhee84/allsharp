@@ -50,7 +50,7 @@
       "widget_padding": "space-3 (12)",
       "radius": { "control": 2, "card": 4 },
       "elevation": ["E0"],
-      "surface": "평면·구분선 중심, 어두운 GNB",
+      "surface": "평면·구분선 중심",
       "icons": "Lucide 라인, 장식 없음",
       "chart": "스파크라인·불릿 차트, 기준선 중심",
       "dashboard": "예외 기반(기준 벗어난 지표만 상단) + 목록·상세",

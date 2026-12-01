@@ -105,6 +105,14 @@
         "type": "color",
         "value": "#c6cdd6ff"
       },
+      "chart/grid": {
+        "type": "color",
+        "value": "#eef1f5ff"
+      },
+      "chart/expense": {
+        "type": "color",
+        "value": "#fb6572ff"
+      },
       "icon/favorite": {
         "type": "color",
         "value": "#fbbf24ff"
@@ -140,6 +148,10 @@
       "overlay/scrim": {
         "type": "color",
         "value": "#1018283d"
+      },
+      "overlay/scrim-subtle": {
+        "type": "color",
+        "value": "#00000033"
       },
       "login/panel": {
         "type": "color",
@@ -349,6 +361,34 @@
         "type": "number",
         "value": 700
       },
+      "font/number-l/size": {
+        "type": "number",
+        "value": 28
+      },
+      "font/number-l/line": {
+        "type": "number",
+        "value": 36
+      },
+      "font/number-l/weight": {
+        "type": "number",
+        "value": 700
+      },
+      "font/number-s/size": {
+        "type": "number",
+        "value": 17
+      },
+      "font/number-s/line": {
+        "type": "number",
+        "value": 22
+      },
+      "font/caption-s/size": {
+        "type": "number",
+        "value": 11
+      },
+      "font/caption-s/line": {
+        "type": "number",
+        "value": 15
+      },
       "font/login-hero/size": {
         "type": "number",
         "value": 44
@@ -424,6 +464,10 @@
       "chart/progress": {
         "type": "color",
         "value": "#60a5faff"
+      },
+      "chart/budget": {
+        "type": "color",
+        "value": "#bfdbfeff"
       },
       "nav/bg": {
         "type": "color",
@@ -599,6 +643,14 @@
         "type": "color",
         "value": "#3a4350ff"
       },
+      "chart/grid": {
+        "type": "color",
+        "value": "#1b2129ff"
+      },
+      "chart/expense": {
+        "type": "color",
+        "value": "#fb7185ff"
+      },
       "icon/favorite": {
         "type": "color",
         "value": "#fbbf24ff"
@@ -634,6 +686,10 @@
       "overlay/scrim": {
         "type": "color",
         "value": "#1018283d"
+      },
+      "overlay/scrim-subtle": {
+        "type": "color",
+        "value": "#00000033"
       },
       "login/panel": {
         "type": "color",
@@ -843,6 +899,34 @@
         "type": "number",
         "value": 700
       },
+      "font/number-l/size": {
+        "type": "number",
+        "value": 28
+      },
+      "font/number-l/line": {
+        "type": "number",
+        "value": 36
+      },
+      "font/number-l/weight": {
+        "type": "number",
+        "value": 700
+      },
+      "font/number-s/size": {
+        "type": "number",
+        "value": 17
+      },
+      "font/number-s/line": {
+        "type": "number",
+        "value": 22
+      },
+      "font/caption-s/size": {
+        "type": "number",
+        "value": 11
+      },
+      "font/caption-s/line": {
+        "type": "number",
+        "value": 15
+      },
       "font/login-hero/size": {
         "type": "number",
         "value": 44
@@ -918,6 +1002,10 @@
       "chart/progress": {
         "type": "color",
         "value": "#93c5fdff"
+      },
+      "chart/budget": {
+        "type": "color",
+        "value": "#1e40afff"
       },
       "nav/bg": {
         "type": "color",
@@ -1018,6 +1106,12 @@
           1,
           1
         ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
         "radius": 2,
         "gap": null,
         "fontSize": 12,
@@ -1052,6 +1146,12 @@
           1,
           1,
           1
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
         ],
         "radius": 4,
         "gap": 8,
@@ -1089,8 +1189,55 @@
           1,
           1
         ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
         "radius": 4,
         "gap": 8,
+        "fontSize": 13,
+        "lineHeight": 18
+      }
+    },
+    {
+      "id": "gnb-session-extend",
+      "name": "Shell/GNB › Session › 연장 (Button Secondary S · 2026-12-01)",
+      "figma": {
+        "node": "6:61",
+        "child": "Button/연장"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ],
+      "code": {
+        "w": 48.48,
+        "h": 28,
+        "pad": [
+          0,
+          12,
+          0,
+          12
+        ],
+        "border": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 4,
+        "gap": null,
         "fontSize": 13,
         "lineHeight": 18
       }
@@ -1121,6 +1268,12 @@
           1,
           1,
           1
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
         ],
         "radius": 8,
         "gap": 0,
@@ -1154,6 +1307,12 @@
           0,
           0
         ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
         "radius": 0,
         "gap": null,
         "fontSize": 12,
@@ -1186,6 +1345,12 @@
           0,
           0
         ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
         "radius": 0,
         "gap": 407.37,
         "fontSize": 12,
@@ -1216,6 +1381,12 @@
           0,
           0,
           0
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
         ],
         "radius": 0,
         "gap": 0,
@@ -1252,6 +1423,12 @@
           0,
           0
         ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
         "radius": 4,
         "gap": 12,
         "fontSize": 14,
@@ -1284,6 +1461,12 @@
           0,
           0
         ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
         "radius": 0,
         "gap": null,
         "fontSize": 12,
@@ -1307,7 +1490,7 @@
       ],
       "code": {
         "w": 98,
-        "h": 70,
+        "h": 76,
         "pad": [
           8,
           0,
@@ -1319,6 +1502,12 @@
           1,
           1,
           1
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
         ],
         "radius": 4,
         "gap": 0,
@@ -1343,7 +1532,7 @@
       ],
       "code": {
         "w": 98,
-        "h": 74,
+        "h": 76,
         "pad": [
           8,
           0,
@@ -1355,6 +1544,12 @@
           1,
           1,
           1
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
         ],
         "radius": 4,
         "gap": 0,
@@ -1392,12 +1587,1282 @@
           1,
           1
         ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
         "radius": 4,
         "gap": 0,
         "fontSize": 18,
         "lineHeight": 26
       }
+    },
+    {
+      "id": "coach-tour",
+      "name": "Coach Tour · Step=첫 단계 (바깥 틀)",
+      "figma": {
+        "node": "994:1664"
+      },
+      "props": [
+        "width",
+        "inset",
+        "border",
+        "radius",
+        "gap"
+      ],
+      "code": {
+        "w": 320,
+        "h": 180,
+        "pad": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "border": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 8,
+        "gap": 8,
+        "fontSize": 14,
+        "lineHeight": 20
+      }
+    },
+    {
+      "id": "coach-tour-step",
+      "name": "Coach Tour › Step (1 / 5)",
+      "figma": {
+        "node": "994:1664",
+        "child": "Step"
+      },
+      "props": [
+        "font"
+      ],
+      "code": {
+        "w": 286,
+        "h": 16,
+        "pad": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "border": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 0,
+        "gap": null,
+        "fontSize": 12,
+        "lineHeight": 16
+      }
+    },
+    {
+      "id": "coach-tour-title",
+      "name": "Coach Tour › Title",
+      "figma": {
+        "node": "994:1664",
+        "child": "Title"
+      },
+      "props": [
+        "font"
+      ],
+      "code": {
+        "w": 286,
+        "h": 20,
+        "pad": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "border": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 0,
+        "gap": null,
+        "fontSize": 14,
+        "lineHeight": 20
+      }
+    },
+    {
+      "id": "coach-tour-text",
+      "name": "Coach Tour › Text",
+      "figma": {
+        "node": "994:1664",
+        "child": "Text"
+      },
+      "props": [
+        "font"
+      ],
+      "code": {
+        "w": 286,
+        "h": 36,
+        "pad": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "border": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 0,
+        "gap": null,
+        "fontSize": 13,
+        "lineHeight": 18
+      }
+    },
+    {
+      "id": "coach-tour-dots",
+      "name": "Coach Tour › Dots (진행 점)",
+      "figma": {
+        "node": "994:1664",
+        "child": "Dots"
+      },
+      "props": [
+        "inset",
+        "gap"
+      ],
+      "code": {
+        "w": 286,
+        "h": 14,
+        "pad": [
+          4,
+          0,
+          4,
+          0
+        ],
+        "border": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 0,
+        "gap": 4,
+        "fontSize": 14,
+        "lineHeight": 20
+      }
+    },
+    {
+      "id": "coach-tour-foot",
+      "name": "Coach Tour › Foot (버튼 줄)",
+      "figma": {
+        "node": "994:1664",
+        "child": "Foot"
+      },
+      "props": [
+        "gap"
+      ],
+      "code": {
+        "w": 286,
+        "h": 28,
+        "pad": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "border": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 0,
+        "gap": 8,
+        "fontSize": 14,
+        "lineHeight": 20
+      }
+    },
+    {
+      "id": "coach-tour-next",
+      "name": "Coach Tour › Next (다음 · Button S Primary)",
+      "figma": {
+        "node": "994:1664",
+        "child": "Next (다음)"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ],
+      "code": {
+        "w": 48.48,
+        "h": 28,
+        "pad": [
+          0,
+          12,
+          0,
+          12
+        ],
+        "border": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "borderVisible": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "radius": 4,
+        "gap": null,
+        "fontSize": 13,
+        "lineHeight": 18
+      }
+    },
+    {
+      "id": "button-primary-m",
+      "name": "Button · Variant=Primary, Size=M (코드 .btn-primary)",
+      "figma": {
+        "node": "5:2"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ],
+      "code": {
+        "w": 50.2,
+        "h": 32,
+        "pad": [
+          0,
+          12,
+          0,
+          12
+        ],
+        "border": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "borderVisible": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "radius": 4,
+        "gap": null,
+        "fontSize": 14,
+        "lineHeight": 20
+      }
+    },
+    {
+      "id": "button-primary-s",
+      "name": "Button · Variant=Primary, Size=S (코드 .btn-primary.btn-sm)",
+      "figma": {
+        "node": "5:7"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ],
+      "code": {
+        "w": 48.48,
+        "h": 28,
+        "pad": [
+          0,
+          12,
+          0,
+          12
+        ],
+        "border": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "borderVisible": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "radius": 4,
+        "gap": null,
+        "fontSize": 13,
+        "lineHeight": 18
+      }
+    },
+    {
+      "id": "button-secondary-m",
+      "name": "Button · Variant=Secondary, Size=M (코드 .btn-secondary)",
+      "figma": {
+        "node": "5:12"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ],
+      "code": {
+        "w": 50.2,
+        "h": 32,
+        "pad": [
+          0,
+          12,
+          0,
+          12
+        ],
+        "border": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 4,
+        "gap": null,
+        "fontSize": 14,
+        "lineHeight": 20
+      }
+    },
+    {
+      "id": "button-secondary-s",
+      "name": "Button · Variant=Secondary, Size=S (코드 .btn-secondary.btn-sm)",
+      "figma": {
+        "node": "5:17"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ],
+      "code": {
+        "w": 48.48,
+        "h": 28,
+        "pad": [
+          0,
+          12,
+          0,
+          12
+        ],
+        "border": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 4,
+        "gap": null,
+        "fontSize": 13,
+        "lineHeight": 18
+      }
+    },
+    {
+      "id": "button-subtle-m",
+      "name": "Button · Variant=Tertiary, Size=M (코드 .btn-subtle)",
+      "figma": {
+        "node": "5:22"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ],
+      "code": {
+        "w": 50.2,
+        "h": 32,
+        "pad": [
+          0,
+          12,
+          0,
+          12
+        ],
+        "border": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 4,
+        "gap": null,
+        "fontSize": 14,
+        "lineHeight": 20
+      }
+    },
+    {
+      "id": "button-subtle-s",
+      "name": "Button · Variant=Tertiary, Size=S (코드 .btn-subtle.btn-sm)",
+      "figma": {
+        "node": "5:27"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ],
+      "code": {
+        "w": 48.48,
+        "h": 28,
+        "pad": [
+          0,
+          12,
+          0,
+          12
+        ],
+        "border": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 4,
+        "gap": null,
+        "fontSize": 13,
+        "lineHeight": 18
+      }
+    },
+    {
+      "id": "button-ghost-m",
+      "name": "Button · Variant=Ghost, Size=M (코드 .btn-ghost)",
+      "figma": {
+        "node": "5:32"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ],
+      "code": {
+        "w": 62.31,
+        "h": 32,
+        "pad": [
+          0,
+          12,
+          0,
+          12
+        ],
+        "border": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "borderVisible": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "radius": 4,
+        "gap": null,
+        "fontSize": 14,
+        "lineHeight": 20
+      }
+    },
+    {
+      "id": "button-ghost-s",
+      "name": "Button · Variant=Ghost, Size=S (코드 .btn-ghost.btn-sm)",
+      "figma": {
+        "node": "5:37"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ],
+      "code": {
+        "w": 59.72,
+        "h": 28,
+        "pad": [
+          0,
+          12,
+          0,
+          12
+        ],
+        "border": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "borderVisible": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "radius": 4,
+        "gap": null,
+        "fontSize": 13,
+        "lineHeight": 18
+      }
+    },
+    {
+      "id": "button-danger-outline-m",
+      "name": "Button · Variant=Danger, Size=M (코드 .btn-danger-outline)",
+      "figma": {
+        "node": "5:42"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ],
+      "code": {
+        "w": 50.2,
+        "h": 32,
+        "pad": [
+          0,
+          12,
+          0,
+          12
+        ],
+        "border": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 4,
+        "gap": null,
+        "fontSize": 14,
+        "lineHeight": 20
+      }
+    },
+    {
+      "id": "button-danger-outline-s",
+      "name": "Button · Variant=Danger, Size=S (코드 .btn-danger-outline.btn-sm)",
+      "figma": {
+        "node": "5:47"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ],
+      "code": {
+        "w": 48.48,
+        "h": 28,
+        "pad": [
+          0,
+          12,
+          0,
+          12
+        ],
+        "border": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 4,
+        "gap": null,
+        "fontSize": 13,
+        "lineHeight": 18
+      }
+    },
+    {
+      "id": "button-link-m",
+      "name": "Button · Variant=Link, Size=M (코드 .btn-link)",
+      "figma": {
+        "node": "1004:1683"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ],
+      "code": {
+        "w": 42.2,
+        "h": 32,
+        "pad": [
+          0,
+          8,
+          0,
+          8
+        ],
+        "border": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "borderVisible": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "radius": 4,
+        "gap": null,
+        "fontSize": 14,
+        "lineHeight": 20
+      }
+    },
+    {
+      "id": "button-link-s",
+      "name": "Button · Variant=Link, Size=S (코드 .btn-link.btn-sm)",
+      "figma": {
+        "node": "1004:1693"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ],
+      "code": {
+        "w": 48.48,
+        "h": 28,
+        "pad": [
+          0,
+          12,
+          0,
+          12
+        ],
+        "border": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "borderVisible": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "radius": 4,
+        "gap": null,
+        "fontSize": 13,
+        "lineHeight": 18
+      }
+    },
+    {
+      "id": "button-danger-m",
+      "name": "Button · Variant=Danger Solid, Size=M (코드 .btn-danger)",
+      "figma": {
+        "node": "1004:1678"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ],
+      "code": {
+        "w": 50.2,
+        "h": 32,
+        "pad": [
+          0,
+          12,
+          0,
+          12
+        ],
+        "border": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "borderVisible": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "radius": 4,
+        "gap": null,
+        "fontSize": 14,
+        "lineHeight": 20
+      }
+    },
+    {
+      "id": "button-danger-s",
+      "name": "Button · Variant=Danger Solid, Size=S (코드 .btn-danger.btn-sm)",
+      "figma": {
+        "node": "1004:1688"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ],
+      "code": {
+        "w": 48.48,
+        "h": 28,
+        "pad": [
+          0,
+          12,
+          0,
+          12
+        ],
+        "border": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "borderVisible": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "radius": 4,
+        "gap": null,
+        "fontSize": 13,
+        "lineHeight": 18
+      }
+    },
+    {
+      "id": "button-ghost-xs",
+      "name": "Button · Variant=Ghost, Size=XS (코드 .btn-ghost.btn-xs)",
+      "figma": {
+        "node": "1004:1698"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ],
+      "code": {
+        "w": 38.75,
+        "h": 24,
+        "pad": [
+          0,
+          8,
+          0,
+          8
+        ],
+        "border": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "borderVisible": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "radius": 4,
+        "gap": null,
+        "fontSize": 12,
+        "lineHeight": 16
+      }
+    },
+    {
+      "id": "button-primary-l",
+      "name": "Button · Variant=Primary, Size=L (코드 .btn-primary.btn-lg)",
+      "figma": {
+        "node": "1004:1703"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ],
+      "code": {
+        "w": 51.94,
+        "h": 44,
+        "pad": [
+          0,
+          12,
+          0,
+          12
+        ],
+        "border": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "borderVisible": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "radius": 4,
+        "gap": null,
+        "fontSize": 15,
+        "lineHeight": 20
+      }
+    },
+    {
+      "id": "button-primary-m-disabled",
+      "name": "Button · Variant=Primary, Size=M, State=Disabled (코드 .btn-primary:disabled)",
+      "figma": {
+        "node": "1004:1725"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ],
+      "code": {
+        "w": 50.2,
+        "h": 32,
+        "pad": [
+          0,
+          12,
+          0,
+          12
+        ],
+        "border": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 4,
+        "gap": null,
+        "fontSize": 14,
+        "lineHeight": 20
+      }
+    },
+    {
+      "id": "button-secondary-m-disabled",
+      "name": "Button · Variant=Secondary, Size=M, State=Disabled (코드 .btn-secondary:disabled)",
+      "figma": {
+        "node": "1004:1741"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ],
+      "code": {
+        "w": 50.2,
+        "h": 32,
+        "pad": [
+          0,
+          12,
+          0,
+          12
+        ],
+        "border": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 4,
+        "gap": null,
+        "fontSize": 14,
+        "lineHeight": 20
+      }
+    },
+    {
+      "id": "button-ghost-m-disabled",
+      "name": "Button · Variant=Ghost, Size=M, State=Disabled (코드 .btn-ghost:disabled)",
+      "figma": {
+        "node": "1004:1787"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ],
+      "code": {
+        "w": 50.2,
+        "h": 32,
+        "pad": [
+          0,
+          12,
+          0,
+          12
+        ],
+        "border": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 4,
+        "gap": null,
+        "fontSize": 14,
+        "lineHeight": 20
+      }
+    },
+    {
+      "id": "tooltip-label",
+      "name": "Tooltip · Soft · Type=Label, Align=Center (코드 .tip · GNB 툴팁 이름만)",
+      "figma": {
+        "node": "1043:1764"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "font"
+      ],
+      "code": {
+        "w": 46.75,
+        "h": 34,
+        "pad": [
+          8,
+          12,
+          8,
+          12
+        ],
+        "border": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 8,
+        "gap": null,
+        "fontSize": 12,
+        "lineHeight": 16
+      }
+    },
+    {
+      "id": "tooltip-status",
+      "name": "Tooltip · Soft · Type=Status, Align=Center (코드 .tip · 이름 · 상태 점 · 상태)",
+      "figma": {
+        "node": "1043:1776"
+      },
+      "props": [
+        "height",
+        "inset",
+        "border",
+        "radius",
+        "gap",
+        "font"
+      ],
+      "code": {
+        "w": 132.58,
+        "h": 34,
+        "pad": [
+          8,
+          12,
+          8,
+          12
+        ],
+        "border": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 8,
+        "gap": 6,
+        "fontSize": 12,
+        "lineHeight": 16
+      }
+    },
+    {
+      "id": "lnb-bullet-default",
+      "name": "LNB Item Bullet · State=Default (펼침 블릿 · 2026-11-30 적용)",
+      "figma": {
+        "node": "680:25102"
+      },
+      "props": [
+        "height",
+        "inset",
+        "gap",
+        "radius",
+        "font:span"
+      ],
+      "code": {
+        "w": 215,
+        "h": 36,
+        "pad": [
+          0,
+          12,
+          0,
+          14
+        ],
+        "border": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 4,
+        "gap": 8,
+        "fontSize": 14,
+        "lineHeight": 20
+      }
+    },
+    {
+      "id": "lnb-bullet-active",
+      "name": "LNB Item Bullet · State=Active (선택 · A안 소프트 필)",
+      "figma": {
+        "node": "680:25118"
+      },
+      "props": [
+        "height",
+        "inset",
+        "gap",
+        "radius",
+        "font:span"
+      ],
+      "code": {
+        "w": 215,
+        "h": 36,
+        "pad": [
+          0,
+          12,
+          0,
+          14
+        ],
+        "border": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 4,
+        "gap": 8,
+        "fontSize": 14,
+        "lineHeight": 20
+      }
+    },
+    {
+      "id": "lnb-abbr-default",
+      "name": "LNB Item Abbr · State=Default (접힘 약어)",
+      "figma": {
+        "node": "670:24433"
+      },
+      "props": [
+        "size",
+        "radius",
+        "font:.lnb-abbr"
+      ],
+      "code": {
+        "w": 40,
+        "h": 40,
+        "pad": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "border": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 4,
+        "gap": null,
+        "fontSize": 13,
+        "lineHeight": 18
+      }
+    },
+    {
+      "id": "lnb-abbr-active",
+      "name": "LNB Item Abbr · State=Active (접힘 약어 · 선택)",
+      "figma": {
+        "node": "670:24440"
+      },
+      "props": [
+        "size",
+        "radius",
+        "font:.lnb-abbr"
+      ],
+      "code": {
+        "w": 40,
+        "h": 40,
+        "pad": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "border": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 4,
+        "gap": null,
+        "fontSize": 13,
+        "lineHeight": 18
+      }
     }
   ],
-  "hash": "fe2f09070d9afd20"
+  "hash": "d8c579287e4bf0b2"
 }

@@ -16,9 +16,9 @@
   },
   "sources": {
     "prototype/a-krds/login-visual/v3-recommended.html": "3859848de37c9372ecfd0fb1a29ee7ac8b315064cd388c173a9f06ac6e290921",
-    "prototype/a-krds/login-visual/login-common.css": "8a1528e7146b20e692bf3706241dd39abf3134d2c2a8e416102aafa611f8e6a7",
-    "prototype/a-krds/login-visual/login-form.js": "15e0d9f093793776ece4b54bc829e50958b0e984b3007769d22bb5bd1865be59",
-    "design/00-spec/screens.json": "8587a47912413943446bbfa0c47f04d3a24010e751aeb5c2d9b225e4b69f8e85"
+    "prototype/a-krds/login-visual/login-common.css": "b90b6b48026414ee8446acbb0f8edc2029df36baf80d146a2e6c7dccc33a0f58",
+    "prototype/a-krds/login-visual/login-form.js": "6cb6a7b1b2b59c5eaaf1b8fb064c3c27098ce11bfe140d4ee3945183cc6b41f9",
+    "design/00-spec/screens.json": "9e691e3e467011770538b2605a7027022abfb05cfdb01645650f5ba9724142bf"
   },
   "explore": {
     "login-visual": "로그인 비주얼 3안 비교 (login.html 의 원본 시안)",

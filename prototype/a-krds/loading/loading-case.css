@@ -25,9 +25,25 @@
 [data-loading-style="3"] .loading-card { flex-direction: row; width: auto; height: auto; gap: var(--ds-space-4); padding: 20px 28px 20px var(--ds-space-5); }
 [data-loading-style="3"] .loading-card .spinner { --lc-d: 40px; --lc-w: 4px; --lc-arc: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2040%2040%27%3E%3Cpath%20d%3D%27M20%202C29.94%202%2038%2010.06%2038%2020C38%2029.94%2029.94%2038%2020%2038%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%274%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E"); }
 
+/* 4안 스켈레톤 — 오버레이(Scrim + 카드) 대신 그리드 본문 행을 막대로. 헤더 · 툴바 · 페이징은 그대로
+ * 기존 값은 숨기고 셀마다 막대 하나. 막대 = 셀 배경 그라디언트라 틀 고정(sticky) 열 배치가 그대로 유지된다
+ * 막대는 장식 — 상태는 sr-only role=status '조회 중입니다…' 로 알린다 (loading-case.js). 1초 미만(lc-quick)이면 나오지 않음 */
+[data-loading-style="4"] .grid-loading { display: none !important; }
+[data-loading-style="4"]:not(.lc-quick) .grid-scroll[aria-busy="true"] .grid tbody { animation: lc-sk-pulse 1.2s ease-in-out infinite; pointer-events: none; }
+[data-loading-style="4"]:not(.lc-quick) .grid-scroll[aria-busy="true"] .grid tbody td {
+  --lc-sk-w: 72%;
+  color: transparent !important;
+  background: linear-gradient(var(--ds-border-default), var(--ds-border-default)) var(--ds-space-2) 50% / calc(var(--lc-sk-w) - var(--ds-space-2)) 12px no-repeat, var(--ds-bg-surface) !important;
+}
+[data-loading-style="4"]:not(.lc-quick) .grid-scroll[aria-busy="true"] .grid tbody td > * { visibility: hidden; }
+[data-loading-style="4"]:not(.lc-quick) .grid-scroll[aria-busy="true"] .grid tbody td::after { display: none; }
+[data-loading-style="4"]:not(.lc-quick) .grid-scroll[aria-busy="true"] .grid tbody tr:nth-child(3n+2) td { --lc-sk-w: 56%; }
+[data-loading-style="4"]:not(.lc-quick) .grid-scroll[aria-busy="true"] .grid tbody tr:nth-child(3n) td { --lc-sk-w: 88%; }
+@keyframes lc-sk-pulse { 50% { opacity: .55; } }
+
 /* KRDS: 1초 미만이면 스피너를 쓰지 않음 — 버튼 문구만 '조회 중' */
 .lc-quick .btn.is-loading .icon:first-child { animation: none; visibility: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
-  .loading-card .spinner { animation: none !important; }
+  .loading-card .spinner, [data-loading-style="4"] .grid tbody { animation: none !important; }
 }

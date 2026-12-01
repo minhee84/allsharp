@@ -20,6 +20,7 @@ const ADD = {
       'coral-chart': c('#fb6572', 'Figma accent/coral-chart · 현금 지출 선'),
     },
     chart: { grid: c('#eef1f5', 'Figma 차트 눈금선 (#eef1f5)') },
+    border: { medium: c('#838d9b', 'Figma border/medium (gray/450) · 3안 MDI 탭 Default 윤곽 (탭 면 대비 3.24:1)') },
   },
   'mode/dark': {
     accent: {
@@ -27,6 +28,7 @@ const ADD = {
       'honey-subtle': c('#3a2e17'), 'coral-chart': c('#fb7185'),
     },
     chart: { grid: c('#262d36') },
+    border: { medium: c('#6a7480', 'Figma border/medium Dark (gray/d-border-strong)') },
   },
 };
 for (const [set, groups] of Object.entries(ADD)) {

@@ -83,7 +83,8 @@ for (const c of EXP.components) {
     if (key === "size" || key === "height") { checked.push("높이"); if (!near(node.height, code.h, 0.5)) diffs.push(`높이 코드 ${code.h} ≠ Figma ${node.height}`); }
     if (key === "border") {
       checked.push("테두리");
-      for (let i = 0; i < 4; i++) if (!near(st[i], code.border[i], 0.01)) diffs.push(`테두리 ${side[i]} 코드 ${code.border[i]} ≠ Figma ${st[i]}`);
+      const seen = code.border.map((w, i) => (code.borderVisible && !code.borderVisible[i] ? 0 : w)); // 투명 테두리 = 보이는 테두리 0
+      for (let i = 0; i < 4; i++) if (!near(st[i], seen[i], 0.01)) diffs.push(`테두리 ${side[i]} 코드 ${seen[i]}${seen[i] !== code.border[i] ? " (투명 " + code.border[i] + ")" : ""} ≠ Figma ${st[i]}`);
       if (st.some((x) => x > 0)) {
         if (node.strokesIncludedInLayout) diffs.push("strokesIncludedInLayout=true (규칙: false)");
         if (node.strokeAlign !== "INSIDE") diffs.push(`strokeAlign ${node.strokeAlign} (규칙: INSIDE)`);

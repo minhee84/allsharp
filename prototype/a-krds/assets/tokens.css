@@ -1,6 +1,6 @@
 /* 자동 생성 — 직접 고치지 말 것. 원본: ds/tokens.json · 빌드: prototype/_build/a-krds/build.mjs */
 
-/* base (105) */
+/* base (116) */
 :root {
   --ds-bg-canvas: #f4f6f9;
   --ds-bg-surface: #ffffff;
@@ -28,6 +28,8 @@
   --ds-status-info-bg: #ecfeff;
   --ds-chart-track: #ebeef2;
   --ds-chart-previous: #c6cdd6;
+  --ds-chart-grid: #eef1f5;
+  --ds-chart-expense: #fb6572;
   --ds-icon-favorite: #fbbf24;
   --ds-logo-letter: #ce1b22;
   --ds-logo-swoosh: #28aae1;
@@ -37,6 +39,7 @@
   --ds-swatch-calm-teal: #0f766e;
   --ds-swatch-graphite-indigo: #4338ca;
   --ds-overlay-scrim: rgba(16, 24, 40, 0.24);
+  --ds-overlay-scrim-subtle: rgba(0, 0, 0, 0.2);
   --ds-shadow-e1: 0 1px 3px rgba(16, 24, 40, 0.06);
   --ds-shadow-e2: 0 2px 8px rgba(16, 24, 40, 0.12);
   --ds-shadow-hover: 0 2px 6px rgba(16, 24, 40, 0.08);
@@ -95,6 +98,14 @@
   --ds-font-number-m-size: 19px;
   --ds-font-number-m-line: 22px;
   --ds-font-number-m-weight: 700;
+  --ds-font-number-l-size: 28px;
+  --ds-font-number-l-line: 36px;
+  --ds-font-number-l-weight: 700;
+  --ds-font-number-l-tracking: -0.01em;
+  --ds-font-number-s-size: 17px;
+  --ds-font-number-s-line: 22px;
+  --ds-font-caption-s-size: 11px;
+  --ds-font-caption-s-line: 15px;
   --ds-font-login-hero-size: 44px;
   --ds-font-login-hero-line: 56px;
   --ds-font-login-lead-size: 17px;
@@ -110,7 +121,7 @@
   color-scheme: light;
 }
 
-/* mode/dark (34) */
+/* mode/dark (36) */
 [data-mode="dark"] {
   --ds-logo-hash: #ffffff;
   --ds-bg-canvas: #0d1116;
@@ -138,6 +149,8 @@
   --ds-status-info-bg: #0a2830;
   --ds-chart-track: #232a33;
   --ds-chart-previous: #3a4350;
+  --ds-chart-grid: #1b2129;
+  --ds-chart-expense: #fb7185;
   --ds-login-panel: #0e1724;
   --ds-login-panel-line: #1f2b3b;
   --ds-login-dot: rgba(147, 197, 253, 0.55);
@@ -149,7 +162,7 @@
   color-scheme: dark;
 }
 
-/* theme/trust-blue (28) */
+/* theme/trust-blue (30) */
 [data-dhx-theme="trust-blue"] {
   --ds-action-primary: #1d4ed8;
   --ds-action-primary-hover: #1e40af;
@@ -162,6 +175,7 @@
   --ds-state-modified-bg: #dbeafe;
   --ds-chart-current: #1d4ed8;
   --ds-chart-progress: #60a5fa;
+  --ds-chart-budget: #bfdbfe;
   --ds-nav-bg: #eff6ff;
   --ds-nav-border: #dbeafe;
   --ds-nav-text: #1e3a8a;
@@ -179,9 +193,10 @@
   --ds-nav-ai-icon: #1d4ed8;
   --ds-nav-ai-kbd-bg: #ebeef2;
   --ds-nav-ai-kbd-text: #4e5866;
+  --ds-shadow-tooltip: 0 3px 8px -2px rgba(30, 58, 138, 0.08), 0 8px 24px -4px rgba(30, 58, 138, 0.16);
 }
 
-/* theme/trust-blue/dark (28) */
+/* theme/trust-blue/dark (30) */
 [data-dhx-theme="trust-blue"][data-mode="dark"] {
   --ds-action-primary: #2563eb;
   --ds-action-primary-hover: #1e40af;
@@ -194,6 +209,7 @@
   --ds-state-modified-bg: var(--ds-nav-border);
   --ds-chart-current: #60a5fa;
   --ds-chart-progress: #93c5fd;
+  --ds-chart-budget: #1e40af;
   --ds-nav-bg: #172554;
   --ds-nav-border: #1e3a8a;
   --ds-nav-text: #dbeafe;
@@ -211,4 +227,5 @@
   --ds-nav-ai-icon: #93c5fd;
   --ds-nav-ai-kbd-bg: #172554;
   --ds-nav-ai-kbd-text: #bfdbfe;
+  --ds-shadow-tooltip: 0 3px 8px -2px rgba(0, 0, 0, 0.32), 0 8px 24px -4px rgba(0, 0, 0, 0.48);
 }

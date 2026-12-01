@@ -26,20 +26,57 @@
     });
   });
 
-  /* ── ALL#_i (Alt+I) — 2안 Figma 에 패널 화면이 아직 없어 안내만 ── */
-  function openAi() { toast('ALL#_i 패널은 2안 Figma 에 아직 화면이 없어 연결되지 않았습니다.'); }
-  $('#aiBtn').addEventListener('click', openAi);
+  /* ── ALL#_i (Alt+I) — 3안(c-global-erp)과 같은 오른쪽 패널 ──
+     버튼 · Alt+I 로 열고 닫음(토글) · 열면 입력칸에 초점 · Esc · 닫기 버튼 → 닫고 여는 버튼으로 초점
+     비모달: 딤 없음 · 바깥 클릭으로 닫지 않음 (3안과 같음) */
+  var aiBtn = $('#aiBtn'), alli = $('#alli');
+  function fillAlli() {
+    var txt = function (s) { var el = $(s); return el ? el.textContent.trim() : ''; };
+    var refs = [];
+    if ($('[data-widget="kpi-approval"]')) refs = ['홈 대시보드', '결재대기 ' + txt('[data-widget="kpi-approval"] .kpi-num') + '건', '지출진행 대기 ' + txt('[data-widget="kpi-expense"] .kpi-num') + '건', '근태 · ' + txt('#attBadge')];
+    else refs = [txt('.page-title'), '조회 ' + txt('.grid-total b') + '명', '선택 ' + $$('tr.is-selected').length + '명'];
+    var box = $('#alliRefs'); box.textContent = '';
+    refs.filter(Boolean).forEach(function (r) {
+      var c = document.createElement('span'); c.className = 'ref-chip';
+      c.innerHTML = '<i class="icon i-check" aria-hidden="true"></i>'; c.appendChild(document.createTextNode(r));
+      box.appendChild(c);
+    });
+  }
+  function openAlli() {
+    fillAlli();
+    alli.hidden = false; aiBtn.setAttribute('aria-expanded', 'true');
+    setTimeout(function () { $('#alliText').focus(); }, 0);
+  }
+  function closeAlli(back) {
+    if (alli.hidden) return;
+    alli.hidden = true; aiBtn.setAttribute('aria-expanded', 'false');
+    if (back !== false) aiBtn.focus();
+  }
+  function toggleAlli() { if (alli.hidden) openAlli(); else closeAlli(); }
+  aiBtn.addEventListener('click', toggleAlli);
+  $('[data-alli-close]', alli).addEventListener('click', function () { closeAlli(); });
+  alli.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeAlli(); } });
   document.addEventListener('keydown', function (e) {
-    if (e.altKey && (e.key === 'i' || e.key === 'I' || e.code === 'KeyI')) { e.preventDefault(); openAi(); }
+    if (e.altKey && (e.key === 'i' || e.key === 'I' || e.code === 'KeyI')) { e.preventDefault(); toggleAlli(); }
+  });
+  $('#alliForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var t = $('#alliText'), q = t.value.trim(); if (!q) return;
+    var log = $('#alliLog'), me = document.createElement('p');
+    me.className = 'bubble me'; me.textContent = q; log.appendChild(me);
+    t.value = '';
+    setTimeout(function () { log.insertAdjacentHTML('beforeend', '<p class="bubble ai">프로토타입이라 답변은 만들지 않습니다. 실제 ALL#_i 는 위 참조 데이터를 바탕으로 답합니다.</p>'); }, 500);
   });
 
   /* ── 세션 타이머 ── */
   var sessionLeft = 59 * 60 + 40, sessionEl = $('#sessionTime');
-  setInterval(function () {
-    if (sessionLeft > 0) sessionLeft--;
+  function paintSession() {
     var m = Math.floor(sessionLeft / 60), s = sessionLeft % 60;
     sessionEl.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
-  }, 1000);
+  }
+  setInterval(function () { if (sessionLeft > 0) sessionLeft--; paintSession(); }, 1000);
+  // 연장 — 60:00 으로 되돌리고 토스트(aria-live)로 알림 (WCAG 2.2.1 · 4.1.3)
+  $('#sessionExtend').addEventListener('click', function () { sessionLeft = 60 * 60; paintSession(); toast('세션 시간이 연장되었습니다 (남은 시간 60:00)'); });
 
   /* ── LNB 접기 ── */
   var shell = $('#shell'), collapseBtn = $('#lnbCollapse');
@@ -54,6 +91,49 @@
     setCollapsed(on); store.set('lnb', on);
   });
   if (store.get('lnb')) setCollapsed(true);
+
+  /* ── 사업장 선택 (Figma 02 Components › 2안 · 사업장 선택 4465:1251) ──
+     버튼 누름 → 바로 아래 목록(listbox) 열림 · 항목 누름 → 사업장 바뀌고 닫힘
+     키보드: 버튼에서 Enter · Space · ↓ 로 열기(현재 사업장에 초점) · ↑↓ Home End 이동 · Enter Space 선택 · Esc 닫기(버튼으로 초점) · Tab 닫기
+     바깥 누름 → 닫힘. 이 프로토타입은 사업장별 데이터가 없어 이름만 바꾼다 (이 브라우저에 저장) */
+  var wpBtn = $('#wpBtn'), wpMenu = $('#wpMenu'), wpName = $('.workplace-name', wpBtn), wpOpts = $$('.wp-option', wpMenu);
+  function wpSelected() { return wpOpts.filter(function (o) { return o.getAttribute('aria-selected') === 'true'; })[0] || wpOpts[0]; }
+  function wpMark(opt) {
+    wpOpts.forEach(function (o) { o.setAttribute('aria-selected', String(o === opt)); });
+    wpName.textContent = $('.wp-option-name', opt).textContent;
+  }
+  function wpOpen() {
+    if (!wpMenu.hidden) return;
+    wpMenu.hidden = false; wpBtn.setAttribute('aria-expanded', 'true');
+    wpSelected().focus();
+  }
+  function wpClose(back) {
+    if (wpMenu.hidden) return;
+    wpMenu.hidden = true; wpBtn.setAttribute('aria-expanded', 'false');
+    if (back !== false) wpBtn.focus();
+  }
+  function wpChoose(opt) {
+    var changed = opt !== wpSelected();
+    wpMark(opt); store.set('workplace', opt.id); wpClose();
+    if (changed) toast('사업장을 ‘' + wpName.textContent + '’(으)로 바꿨습니다. 이 프로토타입은 사업장별 화면 데이터가 없어 이름만 바뀝니다.');
+  }
+  wpBtn.addEventListener('click', function () { if (wpMenu.hidden) wpOpen(); else wpClose(); });
+  wpBtn.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); wpOpen(); }
+  });
+  wpOpts.forEach(function (o) { o.addEventListener('click', function () { wpChoose(o); }); });
+  wpMenu.addEventListener('keydown', function (e) {
+    var i = wpOpts.indexOf(document.activeElement), n = wpOpts.length;
+    if (e.key === 'ArrowDown') { e.preventDefault(); wpOpts[(i + 1) % n].focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); wpOpts[(i - 1 + n) % n].focus(); }
+    else if (e.key === 'Home') { e.preventDefault(); wpOpts[0].focus(); }
+    else if (e.key === 'End') { e.preventDefault(); wpOpts[n - 1].focus(); }
+    else if ((e.key === 'Enter' || e.key === ' ') && i > -1) { e.preventDefault(); wpChoose(wpOpts[i]); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); wpClose(); }
+    else if (e.key === 'Tab') { wpClose(false); }
+  });
+  document.addEventListener('mousedown', function (e) { if (!wpMenu.hidden && !wpMenu.contains(e.target) && !wpBtn.contains(e.target)) wpClose(false); });
+  (function () { var saved = store.get('workplace'), o = saved && document.getElementById(saved); if (o && wpOpts.indexOf(o) > -1) wpMark(o); })();
 
   /* ── 메뉴 검색 (1안 확정 A안과 통일 · GNB 인라인 콤보박스 · WAI-ARIA APG Combobox · 목록 팝업 · 자동 선택) ──
      초점은 입력창에 둔 채 aria-activedescendant 로 선택 항목을 알린다. 모달·dim 없음 → Tab 으로 빠져나감.
@@ -106,12 +186,15 @@
     var recent = (store.get('recent') || []).filter(function (r) { return r.t !== it.t; });
     recent.unshift({ t: it.t, path: it.path, nav: it.nav }); store.set('recent', recent.slice(0, 5));
     popClose();
-    if (it.nav === 'home') { search.value = ''; pClear.hidden = true; return; } // 2안은 홈 화면뿐 — 이미 홈
+    if (it.nav) { // 2안 화면 = 홈 · 인사현황. 지금 화면이면 그대로, 아니면 그 화면으로 이동
+      if (document.body.getAttribute('data-page') === it.nav) { search.value = ''; pClear.hidden = true; return; }
+      location.href = it.nav + '.html'; return;
+    }
     toast('‘' + it.t + '’ 화면은 이 프로토타입에 없습니다.');
   }
   document.addEventListener('keydown', function (e) {
     if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); search.focus(); search.select(); popOpen(); }
-    if (e.key === 'Escape') { if (!panel.hidden) closePanel(false); else if (document.activeElement === search) search.blur(); }
+    if (e.key === 'Escape') { var wp = $('#widgetPanel'); if (wp && !wp.hidden) $('#wpClose').click(); else if (document.activeElement === search) search.blur(); }
   });
   search.addEventListener('click', popOpen);
   search.addEventListener('input', function () { popOpen(); render(search.value.trim()); });
@@ -138,10 +221,14 @@
   sWrap.addEventListener('focusout', function (e) { if (!e.relatedTarget || !sWrap.contains(e.relatedTarget)) popClose(); });
 
   /* ── 근태 (Figma C2 / 근태 카드 설명의 로직) ──
-     활성: 출근=출근 전 · 퇴근·익일퇴근·외출=근무중 · 복귀=외출중 · 초기화 항상
+     버튼 5개 (Figma 2안 근태 카드 4312:3857 · 윗줄 3 + 아랫줄 2): 출근 · 퇴근 · 익일퇴근 · 외출 · 복귀
+     익일퇴근: 근무중에만 누를 수 있음(주 버튼 아님) · 누르면 퇴근과 같은 '퇴근' 상태
+     활성: 출근=출근 전 · 퇴근·외출=근무중 · 복귀=외출중
      주 버튼: 출근 전→출근, 근무중→퇴근, 외출중→복귀. 기록된 버튼=Recorded. 외출 재기록 시 복귀 비움 */
   var INITIAL = { in: '08:52:00', out: null, next: null, away: null, back: null, last: 'in' };
-  var att = store.get('att') || JSON.parse(JSON.stringify(INITIAL));
+  // 근태 기록은 저장하지 않는다 — 새로고침하면 처음 상태(근무중 · 출근 08:52:00)로 돌아간다
+  var att = JSON.parse(JSON.stringify(INITIAL));
+  try { localStorage.removeItem('b-erp:att'); } catch (e) { /* 예전 저장값 정리 · 막혀도 동작 */ }
   var LABEL = { in: '출근', out: '퇴근', next: '익일퇴근', away: '외출', back: '복귀' };
   function now() {
     var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
@@ -163,11 +250,10 @@
     var st = status();
     $$('.att-btn').forEach(function (b) {
       var a = b.getAttribute('data-act');
-      if (a === 'reset') return;
       var t = att[a], enabled, primary = false, recorded = false;
       if (a === 'in') { enabled = st === 'before'; primary = enabled; recorded = !!t; }
       else if (a === 'out') { enabled = st === 'working'; primary = enabled; recorded = !!t; }
-      else if (a === 'next') { enabled = st === 'working'; recorded = !!t; }
+      else if (a === 'next') { enabled = st === 'working'; recorded = !!t; } // Figma: 근무중=Enabled · 익일퇴근=Recorded
       else if (a === 'away') { enabled = st === 'working'; recorded = !!t && !enabled; }
       else if (a === 'back') { enabled = st === 'away'; primary = enabled; recorded = !!t && !enabled; }
       b.classList.toggle('is-primary', primary && enabled);
@@ -178,9 +264,11 @@
     });
     var s = STATUS[st];
     var badge = $('#attBadge');
-    badge.textContent = s.badge; badge.className = 'badge ' + s.cls;
-    $('#attTime').textContent = att.last ? att[att.last] : '--:--:--';
-    $('#attCaption').textContent = att.last ? LABEL[att.last] + ' 시각' : '출근 기록 없음';
+    if (badge) { // 근태 카드는 홈에만 있다 (다른 화면은 GNB 칩만)
+      badge.textContent = s.badge; badge.className = 'badge ' + s.cls;
+      $('#attTime').textContent = att.last ? att[att.last] : '--:--:--';
+      $('#attCaption').textContent = att.last ? LABEL[att.last] + ' 시각' : '출근 기록 없음';
+    }
     // GNB 출퇴근 상시 칩
     $('#gnbBadge').className = 'status-badge ' + s.cls;
     $('#gnbBadgeText').textContent = s.gnb;
@@ -190,21 +278,16 @@
     if (next) { gb.setAttribute('data-act', next); $('#gnbAttBtnText').textContent = LABEL[next]; }
   }
   function record(a) {
-    if (a === 'reset') att = { in: null, out: null, next: null, away: null, back: null, last: null };
-    else {
-      att[a] = now(); att.last = a;
-      if (a === 'away') att.back = null; // 외출 재기록 시 복귀 비움
-    }
-    store.set('att', att);
+    att[a] = now(); att.last = a;
+    if (a === 'away') att.back = null; // 외출 재기록 시 복귀 비움
     renderAtt();
   }
 
   /* ── 근태 버튼 마이크로 인터랙션 (1안 a-krds 와 같은 흐름) ──
      호버 = 아이콘 의미 동작 1회(끝까지 재생) · 누름 = 누른 자리 물결
-     클릭 = 처리 중('OO 중' + 스피너) → 기록 시각 표시 → 아이콘 튀어오름 + 다음 차례 버튼 빛 2회 → 토스트
-     초기화 = 확인 대화상자 → 비우고 출근 버튼에 빛 */
+     클릭 = 처리 중('OO 중' + 스피너) → 기록 시각 표시 → 아이콘 튀어오름 + 다음 차례 버튼 빛 2회 → 토스트 */
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var attCard = $('.att-card');
+  var attCard = $('.att-card') || document.createElement('div'); // 홈 밖에서는 빈 요소 (GNB 칩만 동작)
   var ixOff = function (b) { return !b || b.disabled || b.classList.contains('is-loading') || reduce; };
   attCard.addEventListener('pointerover', function (e) {
     var b = e.target.closest('.att-btn'); if (ixOff(b) || b.contains(e.relatedTarget) || b.classList.contains('is-hover')) return;
@@ -228,7 +311,8 @@
   var attBtn = function (a) { return $('.att-btn[data-act="' + a + '"]', attCard); };
   function process(a, src) {
     var b = attBtn(a);
-    if (!b || b.classList.contains('is-loading')) return;
+    if (!b) { record(a); toast(LABEL[a] + ' 처리되었습니다. 기록 시각 ' + att[a]); return; } // 홈 밖: 근태 카드 없이 GNB 칩만 갱신
+    if (b.classList.contains('is-loading')) return;
     var lb = $('b', b), prev = lb.textContent;
     b.classList.add('is-loading'); b.setAttribute('aria-busy', 'true'); lb.textContent = LABEL[a] + ' 중';
     if (src && src !== b) src.disabled = true;
@@ -242,35 +326,13 @@
     }, reduce ? 50 : 550);
   }
 
-  // 초기화 확인 대화상자
-  var cf = $('#attConfirm'), cfScrim = $('#confirmScrim'), cfReturn = null;
-  function openConfirm(from) { cfReturn = from; cf.hidden = false; cfScrim.hidden = false; $('#acCancel').focus(); }
-  function closeConfirm(ok) {
-    cf.hidden = true; cfScrim.hidden = true;
-    if (ok) { record('reset'); flash(attBtn('in'), 'is-cue', 2250); toast('근태 기록이 초기화되었습니다.'); }
-    if (cfReturn) cfReturn.focus();
-  }
-  $('#acOk').addEventListener('click', function () { closeConfirm(true); });
-  $('#acCancel').addEventListener('click', function () { closeConfirm(false); });
-  cfScrim.addEventListener('click', function () { closeConfirm(false); });
-  cf.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeConfirm(false); }
-    if (e.key === 'Tab') { // 포커스 가두기
-      var f = $$('button', cf), first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    }
-  });
-
   $$('.att-btn').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var a = b.getAttribute('data-act');
-      if (a === 'reset') openConfirm(b); else process(a, b);
-    });
+    b.addEventListener('click', function () { process(b.getAttribute('data-act'), b); });
   });
   $('#gnbAttBtn').addEventListener('click', function () { process(this.getAttribute('data-act'), this); });
   renderAtt();
 
+  if (document.body.getAttribute('data-page') === 'home') (function () { // ── 홈 전용 (주제 탭 · 회계연도 · 도넛 · 막대 · 위젯) ──
   /* ── 주제 탭 ── */
   var tabs = $$('.tab');
   function selectTab(tab) {
@@ -381,5 +443,61 @@
   }
   stageW.addEventListener('dblclick', function (e) { if (!e.target.closest('a, button')) refreshStage(); });
   stageW.addEventListener('keydown', function (e) { if (e.target === stageW && (e.key === 'r' || e.key === 'R')) { e.preventDefault(); refreshStage(); } });
+  })();
+  /* ── 화면 설정 (1안 방식 · 3안과 같은 동작) — GNB 버튼 아래 드롭다운, 모달·dim 없음.
+     테마는 이 HTML 에 Trust Blue 만 들어 있어 고르면 안내만 한다. 화면 모드(밝게 · 어둡게 · 시스템 설정)와 글자 크기는 바로 적용한다 ── */
+  var PREF_DEFAULT = { theme: 'trust-blue', mode: 'light', scale: '100' };
+  var setPanel = $('#settings'), setBtn = $('#settingsBtn');
+  function prefs() { var p = store.get('prefs') || {}; return { theme: p.theme || PREF_DEFAULT.theme, mode: p.mode || PREF_DEFAULT.mode, scale: p.scale || PREF_DEFAULT.scale }; }
+  function applyPrefs() {
+    var root = document.documentElement, p = prefs();
+    var dark = p.mode === 'dark' || (p.mode === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-dhx-theme', 'trust-blue'); // 이 프로토타입에 들어 있는 테마
+    root.dataset.mode = dark ? 'dark' : 'light';
+    root.dataset.scale = p.scale;
+  }
+  function syncSettings() {
+    var p = prefs();
+    ['theme', 'mode', 'scale'].forEach(function (n) { $$('#settings input[name="' + n + '"]').forEach(function (i) { i.checked = i.value === p[n]; }); });
+  }
+  function placeSettings() {
+    var z = (+prefs().scale || 100) / 100, r = setBtn.getBoundingClientRect(), w = setPanel.offsetWidth;
+    var left = Math.min(r.right / z + 46 - w, window.innerWidth / z - 16 - w);
+    setPanel.style.top = Math.round(r.bottom / z + 8) + 'px';
+    setPanel.style.left = Math.round(Math.max(16, left)) + 'px';
+  }
+  function openSettings() {
+    syncSettings(); setPanel.hidden = false; placeSettings();
+    setBtn.setAttribute('aria-expanded', 'true');
+    var c = $('#settings input:checked'); if (c) c.focus();
+  }
+  function closeSettings(back) {
+    if (setPanel.hidden) return;
+    setPanel.hidden = true; setBtn.setAttribute('aria-expanded', 'false');
+    if (back !== false) setBtn.focus();
+  }
+  setBtn.addEventListener('click', function () { if (setPanel.hidden) openSettings(); else closeSettings(); });
+  $$('[data-settings]', setPanel).forEach(function (b) {
+    b.addEventListener('click', function () {
+      var act = b.getAttribute('data-settings');
+      if (act === 'close') { closeSettings(); return; }
+      if (act === 'reset') { store.set('prefs', PREF_DEFAULT); syncSettings(); applyPrefs(); return; }
+      var v = function (n) { var i = $('#settings input[name="' + n + '"]:checked'); return i ? i.value : PREF_DEFAULT[n]; };
+      var p = { theme: v('theme'), mode: v('mode'), scale: v('scale') };
+      store.set('prefs', { theme: 'trust-blue', mode: p.mode, scale: p.scale });
+      applyPrefs(); closeSettings();
+      if (p.theme !== 'trust-blue') toast('이 프로토타입에는 Trust Blue 테마만 들어 있어 그대로 표시합니다. 화면 모드와 글자 크기는 적용했습니다.');
+    });
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !setPanel.hidden) { e.stopPropagation(); closeSettings(); } });
+  document.addEventListener('mousedown', function (e) { if (!setPanel.hidden && !setPanel.contains(e.target) && !setBtn.contains(e.target)) closeSettings(false); });
+  window.addEventListener('resize', function () { if (!setPanel.hidden) placeSettings(); });
+  // 시스템 설정 모드 — OS 다크 모드가 바뀌면 바로 따라간다
+  if (window.matchMedia) {
+    var mq = matchMedia('(prefers-color-scheme: dark)'), onMq = function () { if (prefs().mode === 'system') applyPrefs(); };
+    if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
+  }
+  applyPrefs();
+
   requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.add('is-ready'); }); });
 })();

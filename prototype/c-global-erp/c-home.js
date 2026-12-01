@@ -52,11 +52,13 @@
   });
 
   /* ---------- home-1 근태 — 처리 중 → 기록 시각 → 토스트 ----------
-   * 상태: 출근 전 → 근무중 → (외출중 ↔ 근무중) → 퇴근 · 기록 시각은 1안과 같은 시연 값 */
+   * 상태: 출근 전 → 근무중 → (외출중 ↔ 근무중) → 퇴근 · 기록 시각은 1안과 같은 시연 값
+   * 버튼: Figma 3안 Card/근태 · 출퇴근(2169:732) — 출근·퇴근·익일퇴근 / 외출·복귀 (초기화 버튼 없음)
+   * 익일퇴근: 근무중에만 누를 수 있음(주 버튼 아님) · 누르면 퇴근 상태 · 시각은 자정을 넘긴 값 */
   var att = $('.c3-att', page);
   var DEMO = { 출근: '08:52:00', 외출: '13:10:00', 복귀: '14:02:00', 퇴근: '18:05:00', 익일퇴근: '01:20:00' };
   var STATE = {
-    before: { label: '출근 전', chip: 'is-neutral', caption: '근태 기록 없음' },
+    before: { label: '출근 전', chip: 'is-neutral' },
     working: { label: '근무중', chip: 'is-success' },
     away: { label: '외출중', chip: 'is-warning' },
     done: { label: '퇴근', chip: 'is-info' },
@@ -80,14 +82,21 @@
     var text = b.lastChild;
     if (text && text.nodeType === 3) { var s = document.createElement('span'); s.className = 'c3-att-label'; s.textContent = text.textContent; b.replaceChild(s, text); }
   });
-  function renderAtt(last) {
+  function sec(t) { var p = t.split(':'); return +p[0] * 3600 + +p[1] * 60 + +p[2]; }
+  function hm(v) { var m = Math.floor(v / 60); return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); }
+  function renderAtt() {
     var s = stateOf(), st = STATE[s], map = buttonStates(s);
     var chip = $('#c3AttBadge');
     chip.className = 'c3-chip ' + st.chip;
     $('.c3-successDot', chip).hidden = s !== 'working';
     $('#attBadge').textContent = st.label;
-    $('#c3AttTime').textContent = last ? rec[last] : (rec.출근 || '--:--:--');
-    $('#c3AttCaption').textContent = st.caption || ((last || '출근') + ' 시각' + (s === 'working' && !last ? ' · 정상 근무' : ''));
+    // 큰 시각·캡션 = Figma 2169:732 변형: 출근 전·근무중·외출중=출근 시각, 퇴근=퇴근 시각 · 근무 시간(외출 시간 제외)
+    //  익일퇴근 = 익일퇴근 시각 · 캡션 '익일퇴근 · 근무 h:mm'(Figma 상태=익일퇴근 · 자정 넘김 +24시간)
+    var endK = rec.익일퇴근 ? '익일퇴근' : '퇴근', endS = s === 'done' ? sec(rec[endK]) + (endK === '익일퇴근' ? 86400 : 0) : 0;
+    $('#c3AttTime').textContent = s === 'done' ? rec[endK] : (rec.출근 || '--:--:--');
+    $('#c3AttCaption').textContent = s === 'before' ? '출근 시각' : s === 'working' ? '출근 시각 · 정상 근무'
+      : s === 'away' ? '출근 시각 · 근무 ' + hm(sec(rec.외출) - sec(rec.출근))
+      : (endK === '익일퇴근' ? '익일퇴근' : '퇴근 시각') + ' · 근무 ' + hm(endS - sec(rec.출근) - (rec.외출 && rec.복귀 ? sec(rec.복귀) - sec(rec.외출) : 0));
     Object.keys(map).forEach(function (k) {
       var b = $('[data-att="' + k + '"]', att), m = map[k];
       b.classList.remove('is-primary', 'is-subtle');
@@ -123,17 +132,16 @@
     var k = b.getAttribute('data-att'), lab = $('.c3-att-label', b), prev = lab.textContent;
     b.classList.add('is-loading'); b.setAttribute('aria-busy', 'true');
     var spin = document.createElement('i'); spin.className = 'icon i-loader-circle c3-att-spin'; spin.setAttribute('aria-hidden', 'true'); b.insertBefore(spin, lab);
-    lab.textContent = k === '초기화' ? '초기화 중' : k + ' 중';
+    lab.textContent = k + ' 중';
     wait(600, function () {
       b.classList.remove('is-loading'); b.removeAttribute('aria-busy'); lab.textContent = prev; spin.remove();
-      if (k === '초기화') { rec = {}; renderAtt(); flash($('[data-att="출근"]', att), 'is-cue', 2250); toast('근태 기록을 초기화했습니다'); $('[data-att="출근"]', att).focus(); return; }
       rec[k] = DEMO[k];
-      renderAtt(k);
+      renderAtt();
       flash(b, 'is-done', 650);
       $$('.c3-att-btn.is-primary', att).forEach(function (n) { flash(n, 'is-cue', 2250); });
       toast(k + ' 처리되었습니다', k + ' 시각 ' + rec[k]);
-      var next = $('.c3-att-btn.is-primary', att) || $('[data-att="초기화"]', att);
-      if (document.activeElement === b || b.disabled) next.focus();
+      var next = $('.c3-att-btn.is-primary', att);
+      if (next && (document.activeElement === b || b.disabled)) next.focus();
     });
   });
   renderAtt();
@@ -206,5 +214,51 @@
      ['.c3-budget-rate > b', 250, 0], ['.c3-budget-summary b', 250, 0], ['.c3-budget-value b', 300, 80], ['.c3-cash-metric b', 400, 80]]
       .forEach(function (g) { $$(g[0], page).forEach(function (el, i) { countUp(el, g[1] + i * g[2]); }); });
   }
+
+  /* ---------- 위젯 관리 (2안 b-commercial-erp 위젯 관리와 같은 기능 · 위젯 표시/숨김) ----------
+   * KRDS 모달(component_04_05): 열면 첫 체크박스로 초점 · 패널 안에서만 Tab 이동 · Esc/취소/닫기/딤 = 적용 안 함
+   * 닫으면 위젯 관리 버튼으로 초점 · 저장은 이 브라우저(localStorage) — 2안과 같다 */
+  (function () {
+    var btn = $('#c3WidgetBtn'), panel = $('#c3WidgetPanel'), scrim = $('#c3WidgetScrim');
+    if (!btn || !panel || !scrim) return;
+    var KEY = 'allsharp.c.hiddenWidgets';
+    var hidden = [];
+    try { hidden = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { hidden = []; }
+    var checks = $$('#c3WpList input', panel);
+    function apply() {
+      $$('[data-widget]', page).forEach(function (w) { w.hidden = hidden.indexOf(w.getAttribute('data-widget')) >= 0; });
+      $$('.c3-column', page).forEach(function (c) { c.hidden = !$$('.c3-card', c).some(function (w) { return !w.hidden; }); });
+    }
+    function open() {
+      checks.forEach(function (c) { c.checked = hidden.indexOf(c.value) < 0; });
+      panel.hidden = false; scrim.hidden = false; btn.setAttribute('aria-expanded', 'true');
+      checks[0].focus();
+    }
+    function close(save) {
+      if (save) {
+        hidden = checks.filter(function (c) { return !c.checked; }).map(function (c) { return c.value; });
+        try { localStorage.setItem(KEY, JSON.stringify(hidden)); } catch (e) { /* 저장 못 해도 화면은 동작 */ }
+        apply();
+        toast('위젯 구성을 적용했습니다.', '', 'success');
+      }
+      panel.hidden = true; scrim.hidden = true; btn.setAttribute('aria-expanded', 'false');
+      btn.focus();
+    }
+    btn.setAttribute('aria-expanded', 'false');
+    btn.addEventListener('click', open);
+    $('#c3WpClose').addEventListener('click', function () { close(false); });
+    $('#c3WpCancel').addEventListener('click', function () { close(false); });
+    $('#c3WpApply').addEventListener('click', function () { close(true); });
+    $('#c3WpReset').addEventListener('click', function () { checks.forEach(function (c) { c.checked = true; }); });
+    scrim.addEventListener('click', function () { close(false); });
+    panel.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(false); return; }
+      if (e.key !== 'Tab') return;
+      var f = $$('button, input', panel), first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    apply();
+  })();
 })();
 

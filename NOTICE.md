@@ -47,6 +47,7 @@
 | 이름 | 버전 | 출처 | 라이선스 | 사용처 |
 |---|---|---|---|---|
 | DHTMLX Suite (`suite.js` · `suite.css`, dhx.Chart) | 9.4.3 Professional | 사내 개발 서버 `scripts/lib-v2/dhtmlx/suite/codebase/` (대시보드 샘플 `tools/dashboard_sample.html` 이 쓰는 파일) · XB Software | DHTMLX Ultimate License (상용 · 회사 보유) | `prototype/a-krds/assets/vendor/dhtmlx/` → 홈 월별 지출현황 막대 차트 · 호버 툴팁. suite.css 는 오프라인 실행을 위해 외부 `@import`(dhx-icons) 와 Roboto `@font-face` 만 지움. 회사 밖 배포 시 라이선스 범위 확인 필요 |
+| GridStack.js (`gridstack-all.js` · `gridstack.min.css`) | 14.1.1 | https://gridstackjs.com · npm `gridstack@14.1.1` dist (jsDelivr) | MIT (상업적 이용 허용) | `prototype/a-krds/assets/vendor/gridstack/` → 홈 대시보드 12열 위젯 그리드 · 화면 편집(끌어 옮기기 · 위젯 목록에서 끌어 넣기). 기준: 사내 대시보드 샘플 `tools/dashboard_sample.html` 과 같은 버전 (2026-12-01) |
 
 ## 개발 도구 (검사용 · 산출물에 포함되지 않음)
 

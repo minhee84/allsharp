@@ -39,7 +39,8 @@
       "legacyClass": "개발자 확인",
       "figma": null,
       "usedIn": {
-        "hr-status": 1
+        "hr-status": 1,
+        "work-standard": 1
       },
       "css": "assets/components.css#appliedFilters"
     },
@@ -63,7 +64,7 @@
       "legacyClass": "개발자 확인",
       "figma": "근태 / 버튼 · 근태 / 초기화 버튼 (02 Components '근태')",
       "usedIn": {
-        "home": 6
+        "home": 5
       },
       "css": "assets/components.css#attendanceButton"
     },
@@ -192,9 +193,9 @@
       "note": "버튼 위계: primary(저장) > danger-outline(삭제 · Figma Danger) > secondary(조회·신규·더보기) > ghost(초기화·화면 도움말). primary 는 화면의 주 행동 1개만. State=Loading: 아이콘 → loader-circle 회전, 라벨 '~ 중', 폭 유지, aria-busy (Figma 설명)",
       "usedIn": {
         "login": 1,
-        "home": 6,
+        "home": 11,
         "hr-status": 13,
-        "work-standard": 14
+        "work-standard": 19
       },
       "css": "assets/components.css#button"
     },
@@ -243,10 +244,36 @@
       "legacyClass": "개발자 확인",
       "figma": null,
       "usedIn": {
-        "hr-status": 16,
-        "work-standard": 3
+        "hr-status": 11
       },
       "css": "assets/components.css#chip"
+    },
+    {
+      "name": "coachTour",
+      "group": "overlay",
+      "props": [
+        "step",
+        "total",
+        "title",
+        "text"
+      ],
+      "variants": [
+        "첫 단계(이전 없음)",
+        "중간 단계",
+        "마지막 단계(완료)"
+      ],
+      "states": [
+        "open",
+        "focus-visible"
+      ],
+      "figma": null,
+      "css": "assets/tour.css#coachTour",
+      "note": "화면 둘러보기(단계형 투어) 말풍선 + 스포트라이트 · 문구 = screens.json home interactions · 첫 방문 1회 자동 · 동작 assets/tour.js",
+      "tag": "ds:coachTour",
+      "legacyClass": "개발자 확인",
+      "usedIn": {
+        "home": 1
+      }
     },
     {
       "name": "commandPalette",
@@ -400,6 +427,57 @@
       "css": "assets/components.css#dialog"
     },
     {
+      "name": "empLookup",
+      "tag": "ds:empLookup",
+      "group": "input",
+      "props": [
+        "value",
+        "code"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "focus",
+        "has value"
+      ],
+      "legacyClass": "개발자 확인 (AS-IS 사원명 입력 + 돋보기)",
+      "figma": "Input (State=Placeholder · Trailing icon=icon/search) · 조회 영역 사원명",
+      "note": "사원명 조회 필드 — 직접 입력 가능 + 돋보기 버튼(aria-label=사원 검색)으로 사원 선택 모달(empPicker)을 연다",
+      "css": "assets/components.css#empPicker",
+      "usedIn": {
+        "work-standard": 1
+      }
+    },
+    {
+      "name": "empPicker",
+      "tag": "ds:empPicker",
+      "group": "feedback",
+      "props": [
+        "status",
+        "query",
+        "rows",
+        "selected"
+      ],
+      "variants": [
+        "modal"
+      ],
+      "states": [
+        "open",
+        "row selected",
+        "row hover",
+        "row focus"
+      ],
+      "legacyClass": "개발자 확인 (AS-IS 사원조회 팝업)",
+      "figma": "Popup/사원 선택 · Popup/사원 목록 행 (1161:26489)",
+      "note": "사원 선택 모달 — 재직구분 · 검색어 · 조회 · 결과 수 · 부서코드/부서명/사원코드/사원명 목록(role=grid) · 취소/선택. 틀은 deptPicker 와 같음 (1안에서 가져옴 · 3안 토큰 · dim = 3안 overlay-scrim)",
+      "css": "assets/components.css#empPicker",
+      "usedIn": {
+        "work-standard": 1
+      }
+    },
+    {
       "name": "favoritesPanel",
       "tag": "ds:favoritesPanel",
       "group": "shell",
@@ -413,12 +491,10 @@
         "default"
       ],
       "states": [
-        "open",
-        "star-on",
-        "star-off"
+        "open"
       ],
       "legacyClass": "개발자 확인",
-      "figma": "774:31266 · 774:32446 (최종 ②③ · 384:15931)",
+      "figma": "774:31266 (최종 ② · 384:15931)",
       "usedIn": {
         "home": 1,
         "hr-status": 1,
@@ -451,7 +527,7 @@
       "usedIn": {
         "login": 2,
         "hr-status": 6,
-        "work-standard": 13
+        "work-standard": 15
       },
       "css": "assets/components.css#field"
     },
@@ -1007,7 +1083,7 @@
         "open"
       ],
       "legacyClass": "개발자 확인",
-      "figma": "210:12982 (화면 설정 열림)",
+      "figma": "107:147 (3안 Shell/화면 설정 패널) · 열린 화면 2243:2099",
       "usedIn": {
         "home": 1,
         "hr-status": 1,
@@ -1262,6 +1338,27 @@
         "work-standard": 1
       },
       "css": "assets/components.css#userMenu"
+    },
+    {
+      "name": "widgetPanel",
+      "group": "overlay",
+      "props": [
+        "title",
+        "items"
+      ],
+      "variants": [],
+      "states": [
+        "open",
+        "focus-visible"
+      ],
+      "figma": null,
+      "css": "assets/c-home.css#widgetPanel",
+      "note": "위젯 관리 — 2안 위젯 관리(b-commercial-erp sidePanel #widgetPanel)와 같은 항목·동작 · 위젯 표시/숨김 · 초기화/취소/적용 · 모달(딤 · 포커스 가둠 · Esc) · 동작 c-home.js",
+      "tag": "ds:widgetPanel",
+      "legacyClass": "개발자 확인",
+      "usedIn": {
+        "home": 1
+      }
     }
   ]
 }

@@ -86,8 +86,17 @@ async function measureComponents() {
         await page.click("#gnbSearchInput");
         await page.waitForTimeout(200);
       }
+      if (item.setup === "tour") { // 화면 둘러보기 첫 단계 (첫 방문 상태로 다시 연다)
+        await page.goto(pathToFileURL(join(ROOT, MAP.prototype, item.page)).href + "?tour=reset");
+        await page.waitForSelector(".tour-pop", { timeout: 5000 });
+        await page.waitForTimeout(500);
+      }
       if (item.setup === "settings") { // 화면 설정 패널을 연 상태 (위치는 재지 않으므로 hidden 만 푼다)
         await page.evaluate(() => { document.getElementById("settings").hidden = false; });
+      }
+      if (item.setup === "collapsed") { // LNB 접힘 (64 · 약어) — 홈 둘러보기 덮개를 피해 버튼을 스크립트로 누른다
+        await page.evaluate(() => document.getElementById("lnbCollapse").click());
+        await page.waitForTimeout(400);
       }
       if (item.setup && item.setup.startsWith("search:")) {
         await page.click("#gnbSearchInput");
@@ -115,6 +124,8 @@ async function measureComponents() {
           w: Math.round(r.width * 100) / 100, h: Math.round(r.height * 100) / 100,
           pad: [px(cs.paddingTop), px(cs.paddingRight), px(cs.paddingBottom), px(cs.paddingLeft)],
           border: [px(cs.borderTopWidth), px(cs.borderRightWidth), px(cs.borderBottomWidth), px(cs.borderLeftWidth)],
+          // 투명 테두리(transparent · 알파 0)는 자리만 차지하고 보이지 않는다 → 테두리 비교는 0, 여백 비교에는 폭을 더한다
+          borderVisible: ["Top", "Right", "Bottom", "Left"].map((s) => { const c = cs[`border${s}Color`]; return !(c === "transparent" || /rgba\([^)]*,\s*0\)$/.test(c)); }),
           radius: px(cs.borderTopLeftRadius), gap,
           fontSize: px(fs.fontSize), lineHeight: fs.lineHeight === "normal" ? null : px(fs.lineHeight),
         };

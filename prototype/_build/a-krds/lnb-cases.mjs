@@ -20,21 +20,21 @@ const fig = (id) => FIGMA + id.replace(":", "-");
 /* 케이스 — 이름 · 설명은 Figma 섹션 · 프레임 이름에서 가져온다 */
 const CASES = [
   {
-    file: "01-icon.html", no: "01", name: "아이콘 + 호버 메뉴명 B안", badge: "현재 적용",
-    desc: "접힘 64 · 아이콘만 표시, 아이콘에 마우스를 올리면 메뉴명이 버튼 확장(B안)으로 나타남. 펼침은 기준 화면 그대로.",
+    file: "01-icon.html", no: "01", name: "아이콘 + 호버 메뉴명 B안", badge: "기존 · 비교",
+    desc: "2026-11-30 까지 적용하던 기존 스타일. 펼침 = 아이콘 + 메뉴명, 접힘 64 = 아이콘만 표시, 아이콘에 마우스를 올리면 메뉴명이 버튼 확장(B안)으로 나타남.",
     attrs: { "data-lnb-expanded": "icon", "data-lnb-collapsed": "icon", "data-lnb-pill": "css", "data-lnb-default": "collapsed" },
-    section: ["476:14616", "LNB 접힘 · 호버 메뉴명 B안"],
+    section: ["1069:24902", "케이스 비교 · 기존 LNB 아이콘 스타일"],
     links: [["펼침", "?state=expanded"], ["접힘", "?state=collapsed"], ["다크 모드", "?state=collapsed&mode=dark"], ["어두운 배경", "?state=collapsed&lnb=dark"], ["125%", "?state=collapsed&scale=125"]],
-    nodes: [["640:24566", "펼침 · 기준"], ["438:14997", "접힘 · 밝은 배경"], ["478:15713", "호버 예시 (인사관리)"], ["210:18270", "접힘 · 다크 모드"],
+    nodes: [["1069:24903", "펼침 · 기존 01 홈"], ["1069:25477", "펼침 · 기존 02 인사현황"], ["1069:26124", "펼침 · 기존 03 근무기준설정"], ["438:14997", "접힘 · 밝은 배경"], ["478:15713", "호버 예시 (인사관리)"], ["210:18270", "접힘 · 다크 모드"],
       ["430:14245", "접힘 · 어두운 배경"], ["478:16806", "호버 예시 · 어두운 배경"], ["210:17599", "125% · 1536×864"], ["210:15527", "섹션 · LNB 접힘 (64)"]],
   },
   {
-    file: "02-blit-abbr.html", no: "02", name: "블릿 · 약어",
-    desc: "펼침 \"·\" 블릿 ↔ 접힘 약어 2글자 (e나라 · 시스템 · 모니터 3글자). 접힘 호버는 메뉴명 B안.",
+    file: "02-blit-abbr.html", no: "02", name: "블릿 · 약어", badge: "현재 적용",
+    desc: "펼침 \"·\" 블릿 ↔ 접힘 약어 2글자 (e나라 · 시스템 · 모니터 3글자). 접힘 호버는 메뉴명 B안. 2026-11-30 대표 화면(home · hr-status · work-standard)에 적용.",
     attrs: { "data-lnb-expanded": "blit", "data-lnb-collapsed": "abbr", "data-lnb-pill": "float", "data-lnb-default": "expanded" },
     section: ["668:22775", "LNB 블릿·약어"],
     links: [["펼침", "?state=expanded"], ["접힘", "?state=collapsed"], ["다크 모드", "?state=expanded&mode=dark"], ["어두운 배경 · 접힘", "?state=collapsed&lnb=dark"]],
-    nodes: [["677:26003", "펼침 · 블릿"], ["668:22777", "접힘 · 약어"], ["668:25023", "호버 예시 (인사관리)"], ["677:27072", "펼침 · 다크 모드"],
+    nodes: [["640:24566", "대표 01 홈"], ["790:30890", "대표 02 인사현황"], ["790:31788", "대표 03 근무기준설정"], ["677:26003", "펼침 · 블릿"], ["668:22777", "접힘 · 약어"], ["668:25023", "호버 예시 (인사관리)"], ["677:27072", "펼침 · 다크 모드"],
       ["668:23900", "접힘 · 다크 모드"], ["668:26150", "호버 예시 · 어두운 배경"]],
   },
   {
@@ -67,7 +67,7 @@ const CASES = [
   {
     file: "06-abbr-d.html", no: "06", name: "약어 D · 아이콘 + 약어",
     desc: "흰 배경 · 포인트 컬러 아이콘. 아이콘 원(32) 아래 약어(40×58). 125%(1536×864)에서는 메뉴가 넘쳐 스크롤.",
-    expandedNote: "펼침 모양은 Figma에 없어 01 기준 펼침을 씀 (확인 필요)",
+    expandedNote: "펼침 모양은 Figma에 없어 01 기존 아이콘 펼침을 씀 (확인 필요)",
     attrs: { "data-lnb-expanded": "icon", "data-lnb-collapsed": "d", "data-lnb-pill": "float", "data-lnb-default": "collapsed" },
     section: ["688:25047", "LNB 접힘 · 약어 스타일 4안"],
     links: [["접힘", "?state=collapsed"], ["다크 모드", "?state=collapsed&mode=dark"], ["125% 메뉴 넘침", "?state=collapsed&scale=125"], ["125% · 다크", "?state=collapsed&scale=125&mode=dark"], ["펼침", "?state=expanded"]],
@@ -75,7 +75,7 @@ const CASES = [
   },
   {
     file: "07-dark-bg.html", no: "07", name: "LNB 어두운 배경", badge: "제안",
-    desc: "선택안 · LNB 스타일 모드 \"제안 · 어두운 배경\". 모양은 01과 같고 색만 다름 (밝은 화면 모드에서만).",
+    desc: "선택안 · LNB 스타일 모드 \"제안 · 어두운 배경\". 모양은 01 기존 아이콘과 같고 색만 다름 (밝은 화면 모드에서만).",
     attrs: { "data-lnb-expanded": "icon", "data-lnb-collapsed": "icon", "data-lnb-pill": "css", "data-lnb-default": "expanded", "data-lnb-style": "dark" },
     section: ["425:11522", "제안 · LNB 어두운 배경"],
     links: [["펼침", "?state=expanded&lnb=dark"], ["접힘", "?state=collapsed&lnb=dark"]],

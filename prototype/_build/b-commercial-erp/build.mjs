@@ -18,10 +18,16 @@ fs.mkdirSync(path.join(out, 'ds'), { recursive: true });
 // 단색 아이콘 = mask-image + currentColor, 여러 색(프로스트 아이콘 · 도넛 · 차트) = background-image
 const MONO = new Set([
   'sparkles', 'search', 'bell', 'circle-help', 'chevron-down', 'star', 'book-open', 'headphones', 'power', 'clock',
-  'logout-sm', 'moon-hdr', 'att-in', 'att-out', 'att-moon', 'att-away', 'att-back', 'att-reset',
+  'logout-sm', 'att-in', 'att-out', 'att-moon', 'att-away', 'att-back', 'att-reset',
   'alert', 'settings', 'bc-house', 'bc-chevron', 'collapse',
   // 메뉴 검색 (1안과 통일) — lucide-static 0.460.0 (ISC) · _build/icons 에서 복사
   'file-text', 'history', 'user', 'circle-x',
+  // 화면 설정 (1안 방식 · Figma 2안 C2 / 화면 설정 패널 4416:1039) — lucide-static 0.460.0 (ISC)
+  'sliders-horizontal', 'x',
+  // 사업장 선택 목록 (Figma 2안 C2 / 사업장 선택 · 항목 4465:1264 Selected) — lucide-static 0.460.0 (ISC)
+  'check',
+  // 02 인사현황 (Figma 2안 4006:329) — lucide-static 0.460.0 (ISC) · _build/icons 에서 복사 · star-fill = star 채움
+  'calendar', 'rotate-ccw', 'info', 'lock', 'download', 'chevron-right', 'chevron-left', 'users', 'briefcase', 'network', 'copy', 'arrow-up-down', 'minus', 'star-fill',
 ]);
 
 function clean(svg) {
@@ -231,6 +237,15 @@ for (const f of files) {
     if (g.plateCss) plates.push(name);
   } else {
     css += MONO.has(name) ? `.i-${name} { --i: ${uriOf(src)}; }\n` : `.a-${name} { --a: ${uriOf(src)}; }\n`;
+    // 다크 모드 로고 — 1안 다크(prototype/a-krds svg.css [data-mode="dark"] .bi)와 같게 글자 · # 은 흰색, 스우시 색은 그대로
+    if (name === 'logo') css += `[data-mode="dark"] .a-logo { --a: ${uriOf(src.replace(/#CE1B22|#005395/gi, '#FFFFFF'))}; }\n`;
+    // 다크 모드 도넛 — 바탕 판 · 가운데 메달 · 하이라이트 링의 밝은 면을 다크 카드 단계로 바꾼다 (값 = tokens.mjs mode/dark 의 surface · border 와 같음)
+    const DARK_ART = {
+      'dn-base': [[/stop-color="white"/g, 'stop-color="#1B2129"'], [/#E9F0FD/gi, '#13181E'], [/stroke="white"/g, 'stroke="#2A323D"']],
+      'dn-medal': [[/stop-color="white"/g, 'stop-color="#1B2129"'], [/#EEF3FD/gi, '#172038'], [/stroke="white"/g, 'stroke="#2A323D"']],
+      'dn-rim': [[/stop-opacity="0.55"/g, 'stop-opacity="0.1"']],
+    };
+    if (DARK_ART[name]) css += `[data-mode="dark"] .a-${name} { --a: ${uriOf(DARK_ART[name].reduce((s, [re, to]) => s.replace(re, to), src))}; }\n`;
   }
 }
 console.log('glass split:', glassNames.join(' '));
@@ -250,8 +265,11 @@ for (const [set, body] of Object.entries(tokens)) {
   sets[set] = body;
   const lines = [];
   toCss(body, [], lines);
-  const sel = set === 'base' ? ':root' : set.startsWith('theme/') ? `[data-dhx-theme="${set.slice(6)}"]` : '[data-mode="dark"]';
-  tcss += `${sel} {\n${lines.join('\n')}\n}\n`;
+  // base → :root · theme/x → [data-dhx-theme] · mode/dark → [data-mode="dark"] · theme/x/dark → 둘 다
+  const parts = set.split('/');
+  const sel = set === 'base' ? ':root'
+    : parts[0] === 'theme' ? `[data-dhx-theme="${parts[1]}"]${parts[2] === 'dark' ? '[data-mode="dark"]' : ''}`
+      : '[data-mode="dark"]';  tcss += `${sel} {\n${lines.join('\n')}\n}\n`;
 }
 fs.writeFileSync(path.join(out, 'ds/tokens.json'), JSON.stringify(sets, null, 2));
 if (glassVars.size) {

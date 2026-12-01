@@ -1,0 +1,39 @@
+/* @ds coachTour — 3안 해외 ERP(Linear · SAP Horizon · Retool 계열): 중립 화이트 · 촘촘함 · 얇은 선 · 빠른 모션 · 키보드 힌트 */
+.tour-shade { position: fixed; inset: 0; z-index: 9000; }
+.tour-spot {
+  --tour-pad: 4px;
+  position: fixed; z-index: 9001; pointer-events: none;
+  border-radius: var(--ds-radius-card);
+  box-shadow: 0 0 0 1px var(--ds-action-primary), 0 0 0 4px var(--ds-action-primary-subtle), 0 0 0 9999px var(--ds-overlay-scrim);
+  transition: top var(--ds-motion-duration-fast) var(--ds-motion-ease-standard), left var(--ds-motion-duration-fast) var(--ds-motion-ease-standard), width var(--ds-motion-duration-fast) var(--ds-motion-ease-standard), height var(--ds-motion-duration-fast) var(--ds-motion-ease-standard);
+}
+.tour-pop {
+  position: fixed; z-index: 9002; width: 296px; padding: var(--ds-space-3);
+  background: var(--ds-bg-surface); color: var(--ds-text-primary);
+  border: 1px solid var(--ds-border-strong); border-radius: var(--ds-radius-card);
+  box-shadow: var(--ds-shadow-e2); font-family: var(--ds-font-family);
+}
+.tour-pop.is-in { animation: tour-fade var(--ds-motion-duration-fast) var(--ds-motion-ease-standard); }
+@keyframes tour-fade { from { opacity: 0; } to { opacity: 1; } }
+.tour-pop:focus { outline: none; }
+.tour-progress, .tour-dots { display: none; }
+.tour-step { font-size: var(--ds-font-caption-size); line-height: var(--ds-font-caption-line); color: var(--ds-text-tertiary); font-variant-numeric: tabular-nums; }
+.tour-title { margin: var(--ds-space-1) 0; font-size: var(--ds-font-body-size); line-height: var(--ds-font-body-line); font-weight: var(--ds-font-body-strong-weight); }
+.tour-text { margin: 0; font-size: var(--ds-font-body-s-size); line-height: var(--ds-font-body-s-line); color: var(--ds-text-secondary); }
+.tour-keys { display: flex; align-items: center; gap: var(--ds-space-1); margin: var(--ds-space-3) 0 0; padding-top: var(--ds-space-2); border-top: 1px solid var(--ds-border-default); font-size: var(--ds-font-caption-size); line-height: var(--ds-font-caption-line); color: var(--ds-text-tertiary); }
+.tour-keys kbd { padding: 0 var(--ds-space-1); border: 1px solid var(--ds-border-gnb-box); border-radius: var(--ds-radius-xs); background: var(--ds-bg-surface-sunken); font: inherit; }
+.tour-keys kbd + kbd { margin-left: 0; }
+.tour-foot { display: flex; align-items: center; gap: var(--ds-space-1); margin-top: var(--ds-space-2); }
+.tour-spacer { flex: 1; }
+.tour-btn {
+  height: 28px; padding: 0 var(--ds-space-2); border-radius: var(--ds-radius-control);
+  border: 1px solid transparent; background: transparent; color: var(--ds-text-secondary);
+  font: inherit; font-size: var(--ds-font-body-s-size); font-weight: var(--ds-font-body-strong-weight); cursor: pointer;
+}
+.tour-btn:focus-visible { outline: 2px solid var(--ds-border-focus); outline-offset: 1px; }
+.tour-btn-ghost:hover, .tour-btn-secondary:hover { background: var(--ds-bg-surface-subtle); }
+.tour-btn-secondary { border-color: var(--ds-border-default); color: var(--ds-text-primary); }
+.tour-btn-primary { background: var(--ds-action-primary); border-color: var(--ds-action-primary); color: var(--ds-text-on-primary); }
+.tour-btn-primary:hover { background: var(--ds-action-primary-hover); }
+.tour-help-start { width: 100%; height: 32px; margin-bottom: var(--ds-space-3); }
+@media (prefers-reduced-motion: reduce) { .tour-spot { transition: none; } .tour-pop.is-in { animation: none; } }

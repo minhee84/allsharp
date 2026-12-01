@@ -73,8 +73,6 @@
 .cal-body { flex: 1; display: flex; flex-direction: column; gap: var(--ds-space-2); padding: var(--ds-space-3) var(--ds-space-5); min-height: 0; }
 
 /* ---------- 02 인사현황 · 03 근무기준설정 공통 ---------- */
-.status-filter { display: flex; align-items: center; gap: var(--ds-space-2); flex: none; }
-.status-filter .label { font-size: var(--ds-font-body-s-size); line-height: var(--ds-font-body-s-line); font-weight: var(--ds-font-body-s-strong-weight); color: var(--ds-text-secondary); }
 .grid-card { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
 .grid-toolbar { flex: none; display: flex; align-items: center; gap: var(--ds-space-4); height: 44px; padding: 0 var(--ds-space-4) 0 var(--ds-space-5); border-bottom: 1px solid var(--ds-border-default); }
 .grid-total { font-size: var(--ds-font-body-s-size); color: var(--ds-text-secondary); white-space: nowrap; }
@@ -82,8 +80,6 @@
 .grid-total b { color: var(--ds-text-primary); font-weight: var(--ds-font-body-s-strong-weight); }
 .grid-hint { display: inline-flex; align-items: center; gap: var(--ds-space-1); font-size: var(--ds-font-caption-size); color: var(--ds-text-tertiary); white-space: nowrap; }
 .grid-hint .icon { width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); }
-/* 그리드 툴바 숨김 열 개수 칩 (개수 칩 countChip과 별도 · 높이 24 · 각진 모서리) */
-.hidden-chip { display: inline-grid; place-items: center; height: 24px; padding: 0 var(--ds-space-2); border-radius: var(--ds-radius-xs); background: var(--ds-bg-surface-sunken); font-size: var(--ds-font-caption-size); color: var(--ds-text-secondary); font-weight: var(--ds-font-body-s-strong-weight); }
 .grid-card .grid-foot { flex: none; }
 
 /* 목록 | 폭 조절 손잡이(= 간격 16) | 상세. 사용자가 끈 폭은 proto.js 가 grid-template-columns 로 넣는다 */
@@ -103,8 +99,8 @@ body.is-col-resizing { cursor: col-resize; user-select: none; }
 .ws-list-rail b { font-size: var(--ds-font-caption-size); color: var(--ds-text-tertiary); font-variant-numeric: tabular-nums; }
 .ws-list-rail[hidden] { display: none; }
 .ws-list, .ws-detail { display: flex; flex-direction: column; min-height: 0; }
-.ws-list-head { flex: none; display: flex; align-items: center; gap: var(--ds-space-2); height: 46px; padding: 0 var(--ds-space-3) 0 var(--ds-space-4); border-bottom: 1px solid var(--ds-border-default); }
-.ws-list-head .grid-total { margin-right: var(--ds-space-1); }
+/* 그리드 상단 없음: 머리줄이 카드 맨 위 → 스크롤 영역 위 모서리를 카드 안쪽 반경에 맞춰 자름 (1안과 같음) */
+.ws-list .grid-scroll { border-radius: calc(var(--ds-radius-card) - 1px) calc(var(--ds-radius-card) - 1px) 0 0; }
 .grid-ws tr.is-current td.is-modified { background: var(--ds-state-modified-bg); }
 .grid-ws tr.is-current td { background: var(--ds-bg-selected); }
 .grid-ws tr.is-current td:first-child { box-shadow: inset 3px 0 0 var(--ds-action-primary); }

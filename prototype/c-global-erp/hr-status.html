@@ -35,7 +35,7 @@
       </div>
     </div>
     <span class="spacer"></span>
-    <button type="button" class="alli-btn c3-gnb-ai" data-ds="alliButton" data-open="alli" data-ix="home-5" aria-haspopup="dialog" aria-keyshortcuts="Alt+I">
+    <button type="button" class="alli-btn c3-gnb-ai" data-ds="alliButton" data-open="alli" data-ix="home-5" aria-haspopup="dialog" aria-expanded="false" aria-controls="alli" aria-keyshortcuts="Alt+I">
       <span class="alli-mark"><i class="c3-art c3-ai" aria-hidden="true"></i></span><span class="alli-label">ALL#_i</span><kbd class="kbd kbd-ai">Alt+I</kbd>
     </button>
     <div class="gnb-attendance" data-ds="attendanceSummary">
@@ -43,7 +43,7 @@
       <span class="gnb-att-time"><small>출근</small><b>08:52</b></span>
       <button type="button" class="btn btn-secondary btn-sm" data-ds="button" data-ds-variant="secondary" data-ds-size="small" data-ds-icon="log-out" title="GNB 출퇴근 상태 연동은 시안 확정 뒤 작업 (홈 '오늘 근태'에서 동작)"><i class="c3-art c3-gnbOut" aria-hidden="true"></i>퇴근</button>
     </div>
-    <div class="gnb-session" title="자동 로그아웃까지 남은 시간"><i class="c3-art c3-clock" aria-hidden="true"></i><small>세션</small><b id="sessionLeft">59:40</b></div>
+    <div class="gnb-session"><span class="gnb-session-time" role="timer" title="자동 로그아웃까지 남은 시간"><i class="c3-art c3-clock" aria-hidden="true"></i><small>세션</small><b id="sessionLeft">59:40</b></span><button type="button" class="btn btn-secondary btn-sm" id="sessionExtend" data-ds="button" data-ds-variant="secondary" data-ds-size="small" aria-label="세션 시간 연장">연장</button></div>
     <span class="vr"></span>
     <div class="gnb-tools">
       <button type="button" class="icon-btn" data-ds="iconButton" aria-label="즐겨찾기"><i class="c3-art c3-star" aria-hidden="true"></i></button>
@@ -65,25 +65,22 @@
     <nav class="lnb" id="lnb" data-ds="lnb" aria-label="주 메뉴">
       <ul class="lnb-menu">
         <li><a class="lnb-item" href="home.html" data-ds="lnbItem" data-nav="home" data-for="home"><i class="c3-art c3-dashboard" aria-hidden="true"></i><span>대시보드</span></a></li>
-        <li class="c3-lnb-group">인사 · 복무</li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem" data-drawer="mdrawer-hr" data-for="hr-status" aria-current="page" aria-controls="mdrawer-hr" aria-expanded="false"><i class="c3-art c3-hr" aria-hidden="true"></i><span>인사관리</span></button></li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="c3-art c3-pay" aria-hidden="true"></i><span>급여관리</span></button></li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem" data-drawer="mdrawer-work" data-for="work-standard" aria-controls="mdrawer-work" aria-expanded="false"><i class="c3-art c3-duty" aria-hidden="true"></i><span>복무관리</span></button></li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="c3-art c3-review" aria-hidden="true"></i><span>평가관리</span></button></li>
-        <li class="c3-lnb-group">예산 · 재무 · 자산</li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="c3-art c3-budget" aria-hidden="true"></i><span>예산회계</span></button></li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="c3-art c3-finance" aria-hidden="true"></i><span>재무회계</span></button></li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="c3-art c3-closing" aria-hidden="true"></i><span>회계결산</span></button></li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="c3-art c3-assets" aria-hidden="true"></i><span>자산관리</span></button></li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="c3-art c3-supplies" aria-hidden="true"></i><span>물품관리</span></button></li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="c3-art c3-tax" aria-hidden="true"></i><span>세무관리</span></button></li>
-        <li class="c3-lnb-group">총무 · 시스템</li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="c3-art c3-admin" aria-hidden="true"></i><span>총무관리</span></button></li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="c3-art c3-grants" aria-hidden="true"></i><span>e나라도움연계</span></button></li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="c3-art c3-system" aria-hidden="true"></i><span>시스템관리</span></button></li>
         <li><button type="button" class="lnb-item" data-ds="lnbItem"><i class="c3-art c3-monitor" aria-hidden="true"></i><span>모니터링</span></button></li>
       </ul>
-      <button type="button" class="lnb-collapse" data-ds="lnbCollapse" id="lnbCollapse" aria-pressed="false"><i class="c3-art c3-collapse" aria-hidden="true"></i><span>메뉴 접기</span></button>
+      <button type="button" class="lnb-collapse" data-ds="lnbCollapse" id="lnbCollapse" aria-pressed="false"><i class="icon i-panel-left-close" aria-hidden="true"></i><span>메뉴 접기</span></button>
     </nav>
 
     <main class="main">
@@ -112,7 +109,6 @@
   <nav class="crumb" aria-label="현재 위치"><a href="home.html" data-nav="home" aria-label="홈"><i class="icon i-house" aria-hidden="true"></i></a><i class="icon i-chevron-right" aria-hidden="true"></i><span>인사관리</span><i class="icon i-chevron-right" aria-hidden="true"></i><span>인사현황/통계관리</span><i class="icon i-chevron-right" aria-hidden="true"></i><span>인사현황(재직기준일)</span></nav>
   <div class="title-main">
     <h1 class="page-title">인사현황(재직기준일)</h1>
-    <span class="title-fav" data-fav-for="hr-status" role="img" aria-label="즐겨찾기 미등록"><i class="icon i-star" aria-hidden="true"></i></span>
   </div>
   <span class="spacer"></span>
   <button type="button" class="btn btn-ghost" data-ds="button" data-ds-variant="ghost" data-ds-icon="circle-help" data-open="help"><i class="icon i-circle-help" aria-hidden="true"></i>화면 도움말</button>
@@ -143,9 +139,9 @@
       <label for="f-dept">부서</label>
       <div class="input-wrap lookup" data-ds="orgPicker" data-org-picker><input id="f-dept" class="input lookup-input w-180" placeholder="전체 (하위 포함)" readonly data-cond="부서"><button type="button" class="suffix-btn lookup-clear" data-org-clear aria-label="부서 선택 지우기" hidden><i class="icon i-x" aria-hidden="true"></i></button><button type="button" class="suffix-btn" data-org-open aria-label="조직도에서 부서 선택" aria-haspopup="tree" aria-expanded="false"><i class="icon i-network" aria-hidden="true"></i></button></div>
     </div>
-    <div class="field field-inline" data-ds="field" data-ds-label="사원명/사번">
-      <label for="f-name">사원명/사번</label>
-      <input id="f-name" class="input w-160" placeholder="이름 또는 사번">
+    <div class="field field-inline" data-ds="field" data-ds-label="사원/사번">
+      <label for="f-name">사원/사번</label>
+      <input id="f-name" class="input w-180">
     </div>
     </div>
     <div class="search-actions">
@@ -176,15 +172,6 @@
   </div>
 </section>
 
-<div class="status-filter" role="radiogroup" aria-label="재직구분">
-  <span class="label">재직구분</span>
-  <button type="button" class="chip chip-count is-selected" data-ds="chip" data-status="전체" aria-pressed="true">전체 <b>266</b></button>
-  <button type="button" class="chip chip-count" data-ds="chip" data-status="재직" aria-pressed="false">재직 <b>248</b></button>
-  <button type="button" class="chip chip-count" data-ds="chip" data-status="휴직" aria-pressed="false">휴직 <b>12</b></button>
-  <button type="button" class="chip chip-count" data-ds="chip" data-status="파견" aria-pressed="false">파견 <b>6</b></button>
-  <button type="button" class="chip chip-count" data-ds="chip" data-status="퇴직 예정" aria-pressed="false">퇴직 예정 <b>3</b></button>
-</div>
-
 <section class="card grid-card" data-ds="dataGrid" aria-label="인사현황 목록">
   <div class="grid-toolbar">
     <div class="tabs" role="tablist" data-ds="tabs" aria-label="정보 구분">
@@ -194,8 +181,6 @@
     <span class="grid-hint"><i class="icon i-info" aria-hidden="true"></i>헤더 우클릭: 정렬·틀 고정·숨기기</span>
     <span class="spacer"></span>
     <label class="toggle" data-ds="toggle"><input type="checkbox" id="rrnToggle" role="switch"><span class="toggle-track"></span><i class="icon i-lock" aria-hidden="true"></i>주민등록번호 표시</label>
-    <button type="button" class="btn btn-secondary btn-sm" data-ds="button" data-ds-variant="secondary" data-ds-size="small" data-ds-icon="columns-3" id="colBtn" aria-haspopup="menu" aria-expanded="false" data-ix="hr-status-5"><i class="icon i-columns-3" aria-hidden="true"></i>컬럼 설정</button>
-    <span class="hidden-chip" id="hiddenCount">숨김 2</span>
     <button type="button" class="btn btn-secondary btn-sm" data-ds="button" data-ds-variant="secondary" data-ds-size="small" data-ds-icon="download" id="excelBtn" data-ix="hr-status-6"><i class="icon i-download" aria-hidden="true"></i><span class="btn-label">엑셀 다운로드</span></button>
   </div>
   <div class="bulk-bar" id="bulkBar" data-ds="bulkBar" hidden>
@@ -206,7 +191,7 @@
   <div class="grid-scroll" id="gridScroll">
     <table class="grid" id="grid" data-ds="grid" data-ix="hr-status-4">
       <colgroup id="gridCols"></colgroup>
-      <thead><tr id="gridHead"></tr></thead>
+      <thead data-ix="hr-status-5"><tr id="gridHead"></tr></thead>
       <tbody id="gridBody"></tbody>
     </table>
     <div class="grid-loading" id="gridLoading" hidden><div class="loading-card" data-ds="loadingOverlay" role="status" aria-live="polite"><span class="spinner" aria-hidden="true"></span><span>조회 중입니다…</span></div></div>
@@ -236,7 +221,7 @@
   </div>
 </template>
 
-<!-- 메뉴 드로어 · 즐겨찾기 전체 보기 — Figma '최종 · 즐겨찾기' 384:15931 (최종 ① 774:30054 · ② 774:31266 · ③ 774:32446)
+<!-- 메뉴 드로어 · 즐겨찾기 전체 보기 — Figma '최종 · 즐겨찾기' 384:15931 (최종 ① 774:30054 · ② 774:31266)
      드로어 400px 는 LNB 오른쪽에 열리고, [전체 보기]를 누르면 오른쪽에 즐겨찾기 패널 400px 가 붙는다. 나머지 본문은 딤. 메뉴 트리는 proto.js 가 그린다 -->
 <div class="mdrawer-dim" id="mdrawerDim" hidden></div>
 <section class="mdrawer" id="mdrawer-hr" data-ds="menuDrawer" data-module="hr" role="dialog" aria-labelledby="mdrawerHrTitle" hidden>
@@ -279,7 +264,6 @@
     <div class="input-wrap"><input class="input" type="search" data-fav-search placeholder="즐겨찾기에서 메뉴 검색" aria-label="즐겨찾기에서 메뉴 검색"><i class="icon i-search suffix" aria-hidden="true"></i></div>
   </div>
   <div class="fav-tree" data-fav-tree></div>
-  <p class="fav-hint"><i class="icon i-star" aria-hidden="true"></i>별을 누르면 즐겨찾기를 추가하거나 해제할 수 있습니다</p>
 </section>
 
 <!-- 복무관리 메뉴 드로어 — 인사관리 드로어와 같은 구조. 메뉴는 사용자 제공 AS-IS 메뉴(복무관리 · 복무현황 · 개인복무관리, 2026-11-27).
@@ -330,7 +314,7 @@
   </div>
 </div>
 
-<!-- 화면 설정 — Figma 01 홈 · 화면 설정 열림 (210:12982) -->
+<!-- 화면 설정 — Figma 3안 Shell/화면 설정 패널 (ghq6W33n0kquNcdwkGQxtk 107:147) · 열린 화면 2243:2099 -->
 <div class="dropdown settings" id="settings" data-ds="settingsPanel" role="dialog" aria-modal="false" aria-labelledby="settingsTitle" hidden>
   <div class="settings-head"><h2 id="settingsTitle">화면 설정</h2><button type="button" class="icon-btn" data-close aria-label="화면 설정 닫기"><i class="icon i-x" aria-hidden="true"></i></button></div>
   <fieldset class="settings-group">

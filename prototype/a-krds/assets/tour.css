@@ -1,0 +1,31 @@
+/* @ds coachTour — 1안 KRDS: 테두리 중심 면 · 명료한 최소 모션 · 점 진행 표시
+ * 구조 = Figma 'Coach Tour' 컴포넌트와 같다: 세로 쌓기 · 간격 space/2 하나 (Step · Title · Text · Dots · Foot)
+ * 버튼은 디자인시스템 Button(btn btn-sm) — home.html 의 data-btn-* 로 지정 */
+.tour-shade { position: fixed; inset: 0; z-index: 9000; }
+.tour-spot {
+  --tour-pad: 6px;
+  position: fixed; z-index: 9001; pointer-events: none;
+  border-radius: var(--ds-radius-card);
+  box-shadow: 0 0 0 9999px var(--ds-overlay-scrim);
+  outline: 2px solid var(--ds-border-focus); outline-offset: 2px;
+  transition: top var(--ds-motion-duration-base) var(--ds-motion-ease-standard), left var(--ds-motion-duration-base) var(--ds-motion-ease-standard), width var(--ds-motion-duration-base) var(--ds-motion-ease-standard), height var(--ds-motion-duration-base) var(--ds-motion-ease-standard);
+}
+.tour-pop {
+  position: fixed; z-index: 9002; width: 320px; padding: var(--ds-space-4);
+  display: flex; flex-direction: column; gap: var(--ds-space-2);
+  background: var(--ds-bg-surface); color: var(--ds-text-primary);
+  border: 1px solid var(--ds-border-default); border-radius: var(--ds-radius-card);
+  box-shadow: var(--ds-shadow-e3); font-family: var(--ds-font-family);
+}
+.tour-pop:focus { outline: none; }
+.tour-progress, .tour-keys { display: none; }
+.tour-step { font-size: var(--ds-font-caption-size); line-height: var(--ds-font-caption-line); font-weight: var(--ds-font-caption-medium-weight); color: var(--ds-action-primary); }
+.tour-title { margin: 0; font-size: var(--ds-font-h3-size); line-height: var(--ds-font-h3-line); font-weight: var(--ds-font-h3-weight); }
+.tour-text { margin: 0; font-size: var(--ds-font-body-s-size); line-height: var(--ds-font-body-s-line); color: var(--ds-text-secondary); }
+.tour-dots { display: flex; gap: var(--ds-space-1); padding: var(--ds-space-1) 0; }
+.tour-dots i { width: 6px; height: 6px; border-radius: var(--ds-radius-pill); background: var(--ds-border-default); }
+.tour-dots i.on { width: 18px; background: var(--ds-action-primary); }
+.tour-foot { display: flex; align-items: center; gap: var(--ds-space-2); }
+.tour-spacer { flex: 1; }
+.tour-help-start { width: 100%; margin-bottom: var(--ds-space-4); }
+@media (prefers-reduced-motion: reduce) { .tour-spot { transition: none; } }

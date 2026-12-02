@@ -2,11 +2,11 @@
  * 방식은 확정안 그대로(그리드 본문 위 Scrim + 가운데 Loading Card), 카드 안 스피너만 바꾼다.
  * 원본: Figma 02 Components › Feedback › Spinner · KRDS 847:952 (Style=1안 · 2안 · 3안) · Loading Card 841:29865
  * KRDS 스피너(component_07_02): 도넛형 경로(Track) + 식별자(Indicator) · 0도(12시)에서 시계 방향 무한 회전 · 콘텐츠 영역은 큰 크기
- *   · 배경↔경로 · 경로↔식별자 대비 3:1 이상 (--ds-spinner-* 토큰, 값 근거는 ds/tokens.json) · reduced-motion 시 정지
+ *   · 배경↔경로 · 경로↔식별자 대비 3:1 이상 (--allsharp-spinner-* 토큰, 값 근거는 ds/tokens.json) · reduced-motion 시 정지
  * 경로 = 테두리, 식별자 = 둥근 끝 호를 mask 로 (SVG 는 CSS 코드 · Figma 와 같은 좌표로 계산: _build 없이 node 로 만든 값) */
-.loading-card { box-shadow: var(--ds-shadow-e3); border: 1px solid var(--ds-border-default); padding: var(--ds-space-3) 40px; height: 120px; justify-content: center; font-size: var(--ds-font-body-size); line-height: var(--ds-font-body-line); font-weight: var(--ds-font-body-strong-weight); color: var(--ds-text-primary); }
+.loading-card { box-shadow: var(--allsharp-shadow-e3); border: 1px solid var(--allsharp-border-default); padding: var(--allsharp-space-3) 40px; height: 120px; justify-content: center; font-size: var(--allsharp-font-body-size); line-height: var(--allsharp-font-body-line); font-weight: var(--allsharp-font-body-strong-weight); color: var(--allsharp-text-primary); }
 .loading-card .spinner {
-  --lc-d: 48px; --lc-w: 6px; --lc-track: var(--ds-spinner-track); --lc-ind: var(--ds-spinner-indicator); --lc-arc: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2048%2048%27%3E%3Cpath%20d%3D%27M24%203C35.6%203%2045%2012.4%2045%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E");
+  --lc-d: 48px; --lc-w: 6px; --lc-track: var(--allsharp-spinner-track); --lc-ind: var(--allsharp-spinner-indicator); --lc-arc: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2048%2048%27%3E%3Cpath%20d%3D%27M24%203C35.6%203%2045%2012.4%2045%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E");
   position: relative; width: var(--lc-d); height: var(--lc-d); border-radius: 50%;
   background: none; -webkit-mask: none; mask: none;
   box-shadow: inset 0 0 0 var(--lc-w) var(--lc-track);
@@ -19,10 +19,10 @@
 @keyframes lc-spin { to { transform: rotate(360deg); } }
 
 /* 2안 가는 링 — 40 · 선 3 · 식별자 3/4 · 무채색 */
-[data-loading-style="2"] .loading-card .spinner { --lc-d: 40px; --lc-w: 3px; --lc-track: var(--ds-spinner-track-neutral); --lc-ind: var(--ds-spinner-indicator-neutral); --lc-arc: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2040%2040%27%3E%3Cpath%20d%3D%27M20%201.5C30.22%201.5%2038.5%209.78%2038.5%2020C38.5%2030.22%2030.22%2038.5%2020%2038.5C9.78%2038.5%201.5%2030.22%201.5%2020%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E"); }
+[data-loading-style="2"] .loading-card .spinner { --lc-d: 40px; --lc-w: 3px; --lc-track: var(--allsharp-spinner-track-neutral); --lc-ind: var(--allsharp-spinner-indicator-neutral); --lc-arc: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2040%2040%27%3E%3Cpath%20d%3D%27M20%201.5C30.22%201.5%2038.5%209.78%2038.5%2020C38.5%2030.22%2030.22%2038.5%2020%2038.5C9.78%2038.5%201.5%2030.22%201.5%2020%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E"); }
 
 /* 3안 가로 반 호 — 40 · 선 4 · 식별자 1/2 · 브랜드, 스피너 왼쪽 · 문구 오른쪽 · 내용 폭 */
-[data-loading-style="3"] .loading-card { flex-direction: row; width: auto; height: auto; gap: var(--ds-space-4); padding: 20px 28px 20px var(--ds-space-5); }
+[data-loading-style="3"] .loading-card { flex-direction: row; width: auto; height: auto; gap: var(--allsharp-space-4); padding: 20px 28px 20px var(--allsharp-space-5); }
 [data-loading-style="3"] .loading-card .spinner { --lc-d: 40px; --lc-w: 4px; --lc-arc: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2040%2040%27%3E%3Cpath%20d%3D%27M20%202C29.94%202%2038%2010.06%2038%2020C38%2029.94%2029.94%2038%2020%2038%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%274%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E"); }
 
 /* 4안 스켈레톤 — 오버레이(Scrim + 카드) 대신 그리드 본문 행을 막대로. 헤더 · 툴바 · 페이징은 그대로
@@ -33,7 +33,7 @@
 [data-loading-style="4"]:not(.lc-quick) .grid-scroll[aria-busy="true"] .grid tbody td {
   --lc-sk-w: 72%;
   color: transparent !important;
-  background: linear-gradient(var(--ds-border-default), var(--ds-border-default)) var(--ds-space-2) 50% / calc(var(--lc-sk-w) - var(--ds-space-2)) 12px no-repeat, var(--ds-bg-surface) !important;
+  background: linear-gradient(var(--allsharp-border-default), var(--allsharp-border-default)) var(--allsharp-space-2) 50% / calc(var(--lc-sk-w) - var(--allsharp-space-2)) 12px no-repeat, var(--allsharp-bg-surface) !important;
 }
 [data-loading-style="4"]:not(.lc-quick) .grid-scroll[aria-busy="true"] .grid tbody td > * { visibility: hidden; }
 [data-loading-style="4"]:not(.lc-quick) .grid-scroll[aria-busy="true"] .grid tbody td::after { display: none; }

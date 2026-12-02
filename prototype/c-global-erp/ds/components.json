@@ -194,8 +194,8 @@
       "usedIn": {
         "login": 1,
         "home": 11,
-        "hr-status": 13,
-        "work-standard": 19
+        "hr-status": 16,
+        "work-standard": 22
       },
       "css": "assets/components.css#button"
     },
@@ -381,6 +381,33 @@
         "work-standard": 1
       },
       "css": "assets/components.css#dataGrid"
+    },
+    {
+      "name": "deptPicker",
+      "tag": "ds:deptPicker",
+      "group": "feedback",
+      "props": [
+        "query",
+        "rows",
+        "selected"
+      ],
+      "variants": [
+        "modal"
+      ],
+      "states": [
+        "open",
+        "row selected",
+        "row hover",
+        "row focus"
+      ],
+      "legacyClass": "개발자 확인 (AS-IS 부서팝업)",
+      "figma": "Popup/부서 선택 · Popup/부서 목록 행 (1130:40081)",
+      "note": "부서 선택 모달 — 검색어 · 조회 · 결과 수 · 부서코드/부서명 목록(role=grid) · 취소/선택. 1안에서 가져옴 · 3안 토큰 · dim = 3안 overlay-scrim (empPicker 와 같음)",
+      "usedIn": {
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "css": "assets/components.css#deptPicker"
     },
     {
       "name": "detailForm",
@@ -593,7 +620,7 @@
       ],
       "legacyClass": "개발자 확인 (dhtmlx)",
       "figma": null,
-      "note": "행 높이 --ds-size-row(28)",
+      "note": "행 높이 --allsharp-size-row(28)",
       "usedIn": {
         "hr-status": 1,
         "work-standard": 1
@@ -733,7 +760,7 @@
       "states": [],
       "legacyClass": "개발자 확인",
       "figma": "345:14426 (확정 · C안 그리드 영역 오버레이) · 스피너 로딩 1안 굵은 링 847:953",
-      "note": "인사현황 · 근무기준설정 조회. 카드 안 .spinner (48 · 선 6 · 식별자 1/4 · --ds-spinner-*), role=status aria-live=polite, 처리 중 그리드에 aria-busy",
+      "note": "인사현황 · 근무기준설정 조회. 카드 안 .spinner (48 · 선 6 · 식별자 1/4 · --allsharp-spinner-*), role=status aria-live=polite, 처리 중 그리드에 aria-busy",
       "usedIn": {
         "hr-status": 1,
         "work-standard": 1
@@ -923,7 +950,7 @@
       ],
       "legacyClass": "개발자 확인",
       "figma": null,
-      "note": "코드 조회 필드(Lookup Field) — 기획 화면구성요소_명칭및용도 w-lookup: 결과 칸 읽기 전용 + 지우기 버튼. 조직도 트리(전문용어집 tree: →펼치기 ←접기)에서 고르며 하위 부서 포함",
+      "note": "코드 조회 필드(Lookup Field) — 기획 화면구성요소_명칭및용도 w-lookup: 결과 칸 읽기 전용 + 지우기 버튼. 조직도 아이콘을 누르면 부서 선택 모달(deptPicker)에서 고른다 (Figma 확정 부서 검색 팝업 A안 1130:40081 · 2026-12-01) · 3안도 1안과 같은 팝업 (2026-12-01 · 조직도 트리 대체)",
       "usedIn": {
         "hr-status": 1,
         "work-standard": 1
@@ -1285,8 +1312,9 @@
       "legacyClass": "개발자 확인",
       "figma": null,
       "usedIn": {
-        "hr-status": 1,
-        "work-standard": 1
+        "home": 2,
+        "hr-status": 3,
+        "work-standard": 3
       },
       "css": "assets/components.css#toggle"
     },

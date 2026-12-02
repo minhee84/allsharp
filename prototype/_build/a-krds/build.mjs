@@ -24,7 +24,7 @@ const sha = (p) => createHash("sha256").update(readFileSync(p)).digest("hex");
 
 /* ---------- 1. 토큰 ---------- */
 const tokens = JSON.parse(read(join(OUT, "ds/tokens.json")));
-const cssName = (path) => `--ds-${path.join("-")}`;
+const cssName = (path) => `--allsharp-${path.join("-")}`;
 const resolveValue = (v) =>
   typeof v === "string" ? v.replace(/\{([^}]+)\}/g, (_, ref) => `var(${cssName(ref.split("."))})`) : String(v);
 function flatten(node, path = [], out = []) {
@@ -37,6 +37,7 @@ function flatten(node, path = [], out = []) {
   return out;
 }
 const SELECTOR = {
+  primitive: ":root",
   base: ":root",
   "mode/dark": '[data-mode="dark"]',
   "theme/trust-blue": '[data-dhx-theme="trust-blue"]',
@@ -95,7 +96,7 @@ const dataUri = (svg) => `url("data:image/svg+xml,${encodeSvg(svg)}")`;
 const used = new Set(["star-fill", "search", "clock-3", "layers", "circle-help", "sun-moon", "sparkles", "circle-dashed", "file-text", "lock"]); // file-text · lock: 홈 위젯 편집(proto.js)이 이름을 변수로 넘김
 // 화면 도움말 패널이 쓰는 인터랙션 목록 (design/00-spec/screens.json 그대로)
 const screensSpec = JSON.parse(read(join(REPO, "design/00-spec/screens.json"))).screens;
-writeFileSync(join(OUT, "assets/screens.js"), `/* 자동 생성 — design/00-spec/screens.json 의 interactions */\nwindow.SCREENS = ${JSON.stringify(Object.fromEntries(screensSpec.map((s) => [s.id, (s.interactions || []).map((i) => ({ trigger: i.trigger, feedback: i.feedback }))])), null, 1)};\n`);
+writeFileSync(join(OUT, "assets/screens.js"), `/* 자동 생성 — design/00-spec/screens.json 의 interactions */\nwindow.SCREENS = ${JSON.stringify(Object.fromEntries(screensSpec.map((s) => [s.id, (s.interactions || []).map((i) => ({ trigger: i.trigger, feedback: i.feedback }))])), null, 1)};\n/* 화면 둘러보기 전용 문구 — screens.json 의 tour (assets/tour.js) */\nwindow.TOURS = ${JSON.stringify(Object.fromEntries(screensSpec.filter((s) => s.tour).map((s) => [s.id, s.tour])), null, 1)};\n`);
 for (const s of Object.values(SCREENS)) {
   const p = join(OUT, s.file);
   const html = read(p).replace(/<i data-lucide="([a-z0-9-]+)"((?:\s+[a-z-]+="[^"]*")*)\s*><\/i>/g, (_, n, attrs) => {
@@ -117,7 +118,7 @@ const missing = [];
 let svgCss = `/* 자동 생성 — 직접 고치지 말 것. SVG 를 CSS 코드(URL 인코딩 data URI)로 바꾼 것.
  * 아이콘: Lucide v0.460.0 (ISC, 상업적 이용 가능) · 로고: ALL# BI (Figma Logo/ALL# Mark 30:1942 · 182:35)
  * 빌드: prototype/_build/a-krds/build.mjs */
-.icon { display: inline-block; flex: none; width: var(--ds-size-icon); height: var(--ds-size-icon); background-color: currentColor; vertical-align: middle;
+.icon { display: inline-block; flex: none; width: var(--allsharp-size-icon); height: var(--allsharp-size-icon); background-color: currentColor; vertical-align: middle;
   -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 `;
 const iconSvg = (n) => {
@@ -201,6 +202,7 @@ const manifest = {
     lnb: "LNB 케이스 비교 (_build/a-krds/lnb-cases.mjs)",
     fav: "화면 즐겨찾기 케이스 비교 (_build/a-krds/fav-cases.mjs)",
     drawer: "메뉴 드로어 케이스 비교 (_build/a-krds/drawer-cases.mjs)",
+    newwin: "메뉴 드로어 새 창 열기 케이스 비교 (_build/a-krds/newwin-cases.mjs)",
     loading: "로딩 표시 케이스 비교 (_build/a-krds/loading-cases.mjs)",
   },
 };

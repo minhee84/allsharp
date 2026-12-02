@@ -76,7 +76,7 @@ Layer 3: 스크립트 (자동) → "안 하면 진행 안 됨"
 우리 하네스의 4개 게이트:
 
 - 게이트 1: 레퍼런스 3장+ / analysis.md 완성
-- 게이트 2: 화면 5개+ / 레퍼런스 매칭 / 상태별 주 행동 계약(single/collection/none)
+- 게이트 2: 기획서로 대체(2026-12-02) — 기획서 접근 / screens.json 화면 수 = 계약 / 화면별 기획서 근거 / 상태별 주 행동 계약(single/collection/none)
 - 게이트 3: `status: confirmed` (핵심!) / 토큰 primitive → semantic 2계층 / §I 이미지 표 ↔ 라이브러리 일치
 - 게이트 4 (`check-phase.mjs` 기준): 3 STAGE 완료 · 스냅샷 스키마 PASS · 토큰 문서 규격 PASS ·
   레이아웃 거동 PASS · 이미지 슬롯 전부 채움 · audit 9항목 PASS (입력 해시 일치) · 캡처/시각 검수 PASS · audit-report.md

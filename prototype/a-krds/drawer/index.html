@@ -9,36 +9,36 @@
 <link rel="stylesheet" href="../assets/tokens.css">
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--ds-bg-canvas); color: var(--ds-text-primary); font-family: var(--ds-font-family); font-size: var(--ds-font-body-size); line-height: var(--ds-font-body-line); }
+  body { margin: 0; background: var(--allsharp-bg-canvas); color: var(--allsharp-text-primary); font-family: var(--allsharp-font-family); font-size: var(--allsharp-font-body-size); line-height: var(--allsharp-font-body-line); }
   main { max-width: 1280px; margin: 0 auto; padding: 40px 24px 64px; }
-  .back { color: var(--ds-text-link); font-size: var(--ds-font-body-s-size); }
-  h1 { margin: var(--ds-space-2) 0; font-size: 24px; line-height: 32px; }
-  .lead { margin: 0; color: var(--ds-text-secondary); font-size: var(--ds-font-body-s-size); line-height: var(--ds-font-body-s-line); }
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-space-5); margin-top: var(--ds-space-5); align-items: start; }
-  .card { display: flex; flex-direction: column; background: var(--ds-bg-surface); border: 1px solid var(--ds-border-default); border-radius: var(--ds-radius-card); overflow: hidden; }
-  .card-head { display: flex; align-items: flex-start; gap: var(--ds-space-4); padding: var(--ds-space-4) 20px var(--ds-space-3); }
+  .back { color: var(--allsharp-text-link); font-size: var(--allsharp-font-body-s-size); }
+  h1 { margin: var(--allsharp-space-2) 0; font-size: 24px; line-height: 32px; }
+  .lead { margin: 0; color: var(--allsharp-text-secondary); font-size: var(--allsharp-font-body-s-size); line-height: var(--allsharp-font-body-s-line); }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--allsharp-space-5); margin-top: var(--allsharp-space-5); align-items: start; }
+  .card { display: flex; flex-direction: column; background: var(--allsharp-bg-surface); border: 1px solid var(--allsharp-border-default); border-radius: var(--allsharp-radius-card); overflow: hidden; }
+  .card-head { display: flex; align-items: flex-start; gap: var(--allsharp-space-4); padding: var(--allsharp-space-4) 20px var(--allsharp-space-3); }
   .title { flex: 1; min-width: 0; }
-  h2 { display: flex; align-items: center; gap: var(--ds-space-2); margin: 0; font-size: var(--ds-font-h2-size); line-height: var(--ds-font-h2-line); }
-  .no { color: var(--ds-text-tertiary); font-weight: 700; }
-  .badge { padding: 0 6px; border-radius: var(--ds-radius-xs); background: var(--ds-action-primary-subtle); color: var(--ds-text-link); font-size: var(--ds-font-caption-size); line-height: 20px; font-weight: 600; }
-  .desc, .note { margin: 4px 0 0; font-size: var(--ds-font-body-s-size); line-height: var(--ds-font-body-s-line); color: var(--ds-text-secondary); }
-  .note { color: var(--ds-status-warning); }
-  .open { flex: none; display: inline-flex; align-items: center; height: 36px; padding: 0 var(--ds-space-4); border-radius: var(--ds-radius-control); background: var(--ds-action-primary); color: var(--ds-text-on-primary); font-weight: var(--ds-font-body-strong-weight); text-decoration: none; white-space: nowrap; }
-  .open:hover { background: var(--ds-action-primary-hover); }
-  .rows { padding: 0 20px var(--ds-space-3); }
-  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--ds-space-3); margin: 0; padding: 6px 0; border-top: 1px solid var(--ds-border-default); font-size: var(--ds-font-body-s-size); }
-  .row b { width: 72px; flex: none; color: var(--ds-text-tertiary); font-weight: 600; }
-  .row a { color: var(--ds-text-link); }
+  h2 { display: flex; align-items: center; gap: var(--allsharp-space-2); margin: 0; font-size: var(--allsharp-font-h2-size); line-height: var(--allsharp-font-h2-line); }
+  .no { color: var(--allsharp-text-tertiary); font-weight: 700; }
+  .badge { padding: 0 6px; border-radius: var(--allsharp-radius-xs); background: var(--allsharp-action-primary-subtle); color: var(--allsharp-text-link); font-size: var(--allsharp-font-caption-size); line-height: 20px; font-weight: 600; }
+  .desc, .note { margin: 4px 0 0; font-size: var(--allsharp-font-body-s-size); line-height: var(--allsharp-font-body-s-line); color: var(--allsharp-text-secondary); }
+  .note { color: var(--allsharp-status-warning); }
+  .open { flex: none; display: inline-flex; align-items: center; height: 36px; padding: 0 var(--allsharp-space-4); border-radius: var(--allsharp-radius-control); background: var(--allsharp-action-primary); color: var(--allsharp-text-on-primary); font-weight: var(--allsharp-font-body-strong-weight); text-decoration: none; white-space: nowrap; }
+  .open:hover { background: var(--allsharp-action-primary-hover); }
+  .rows { padding: 0 20px var(--allsharp-space-3); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--allsharp-space-3); margin: 0; padding: 6px 0; border-top: 1px solid var(--allsharp-border-default); font-size: var(--allsharp-font-body-s-size); }
+  .row b { width: 72px; flex: none; color: var(--allsharp-text-tertiary); font-weight: 600; }
+  .row a { color: var(--allsharp-text-link); }
   .row .fig-sec { font-weight: 600; }
-  a:focus-visible { outline: 2px solid var(--ds-border-focus); outline-offset: 2px; border-radius: var(--ds-radius-xs); }
+  a:focus-visible { outline: 2px solid var(--allsharp-border-focus); outline-offset: 2px; border-radius: var(--allsharp-radius-xs); }
   /* 드로어 영역만 (화면 왼쪽 680 × 1080) */
-  .frame { position: relative; aspect-ratio: 680 / 1080; overflow: hidden; border-top: 1px solid var(--ds-border-default); }
+  .frame { position: relative; aspect-ratio: 680 / 1080; overflow: hidden; border-top: 1px solid var(--allsharp-border-default); }
   .frame iframe { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; border: 0; transform-origin: 0 0; pointer-events: none; }
   @media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 600px) {
     main { padding: 32px 16px 48px; }
-    .card-head { flex-direction: column; padding: var(--ds-space-4); }
-    .rows { padding: 0 var(--ds-space-4) var(--ds-space-3); }
+    .card-head { flex-direction: column; padding: var(--allsharp-space-4); }
+    .rows { padding: 0 var(--allsharp-space-4) var(--allsharp-space-3); }
     .row b { width: 100%; }
   }
 </style>

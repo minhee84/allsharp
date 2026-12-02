@@ -102,6 +102,8 @@
         <div class="mdi-actions">
           <span class="mdi-count" title="열린 화면 2개"><i class="icon i-copy" aria-hidden="true"></i><b id="tabCount">2</b></span>
           <button type="button" class="mdi-settings" aria-label="탭 설정"><i class="icon i-settings-2" aria-hidden="true"></i></button>
+          <!-- 전체화면 (2026-12-02 사용자 요청): GNB·LNB 숨김 + 탭 영역 꽉 차게 (브라우저 전체화면은 쓰지 않음 · 탭 이동해도 유지). 아이콘만 있는 버튼 → 툴팁 필수 (KRDS 툴팁 component_08_05) · 눌림 상태 = aria-pressed -->
+          <button type="button" class="mdi-fullscreen" id="mdiFullscreen" aria-pressed="false" data-tip="전체화면"><i class="icon i-maximize" aria-hidden="true"></i><i class="icon i-minimize" aria-hidden="true"></i></button>
         </div>
       </div>
       <div class="page" id="page">
@@ -229,6 +231,8 @@
     <h2 id="mdrawerHrTitle">인사관리</h2>
     <span class="count-chip" data-ds="countChip" data-menu-summary></span>
     <span class="spacer"></span>
+    <!-- 새 창 토글 (B안 확정 2026-12-02 · Figma 보관용 1217:15692 · KRDS 토글 스위치 component_06_07) — 켜면 드로어 메뉴 · 최근 사용 칩이 새 창으로 열림 -->
+    <label class="toggle mdrawer-newwin" data-ds="toggle">새 창<span class="sr-only">으로 메뉴 열기</span><input type="checkbox" role="switch" data-newwin><span class="toggle-track"></span></label>
     <kbd class="kbd">Esc</kbd>
     <button type="button" class="icon-btn icon-btn-xs" data-drawer-close aria-label="메뉴 드로어 닫기"><i class="icon i-x" aria-hidden="true"></i></button>
   </header>
@@ -273,6 +277,8 @@
     <h2 id="mdrawerWorkTitle">복무관리</h2>
     <span class="count-chip" data-ds="countChip" data-menu-summary></span>
     <span class="spacer"></span>
+    <!-- 새 창 토글 (B안 확정 2026-12-02 · Figma 보관용 1217:15692 · KRDS 토글 스위치 component_06_07) — 켜면 드로어 메뉴 · 최근 사용 칩이 새 창으로 열림 -->
+    <label class="toggle mdrawer-newwin" data-ds="toggle">새 창<span class="sr-only">으로 메뉴 열기</span><input type="checkbox" role="switch" data-newwin><span class="toggle-track"></span></label>
     <kbd class="kbd">Esc</kbd>
     <button type="button" class="icon-btn icon-btn-xs" data-drawer-close aria-label="메뉴 드로어 닫기"><i class="icon i-x" aria-hidden="true"></i></button>
   </header>

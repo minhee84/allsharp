@@ -145,87 +145,93 @@
     else { el.style.left = r.left / z + "px"; el.style.right = "auto"; }
   }
 
-  /* ---------- 부서 조회 필드 · 조직도 트리 (@ds orgPicker) ----------
+  /* ---------- 부서 조회 필드 · 부서 선택 모달 (@ds orgPicker · @ds deptPicker) ----------
    * 기획: 화면구성요소_명칭및용도 w-lookup — 부서처럼 코드로 관리되는 값은 별도 창에서 골라 넣고, 결과 칸은 읽기 전용 + 지우기 버튼
-   *       전문용어집 tree — 조직도 부서 선택 · 방향키 → 펼치기 ← 접기
-   * 트리는 화면 데이터의 부서명만 쓴다. 띄어 쓴 부서명(예: '서비스혁신본부 디지털전환추진단 데이터관리파트')은 상위→하위 경로로 본다.
-   * 고른 부서는 하위 부서를 포함한다 (자리표시 '전체 (하위 포함)'). */
+   * Figma 확정 '부서 검색 팝업 A안 모달 대화상자' 1130:40081 (2026-12-01) — AS-IS 부서팝업과 같은 구성:
+   *   검색어 · 조회 · 결과 수 · 부서코드/부서명 목록(role=grid · 선택 행 aria-selected · 색 + 체크) · 취소/선택
+   * 접근성: 열리면 검색어 입력창 초점 · Tab 은 창 안에서만 순환 · 뒤 화면 inert · Esc/닫기/취소로 닫고 초점은 부서 필드로 복귀
+   * 목록 데이터는 D.depts (Figma 목록 그대로)
+   * 3안: 1안(a-krds) 코드 그대로 — 인사현황 · 근무기준설정 모두 팝업 (2026-12-01 사용자 지시 · 이전 조직도 트리 대체) */
   function orgPicker(wrap, depts, onChange) {
     var input = $(".lookup-input", wrap), openBtn = $("[data-org-open]", wrap), clearBtn = $("[data-org-clear]", wrap);
-    var root = { name: "전체", path: "", kids: [] }, map = { "": root };
-    depts.forEach(function (d) {
-      var path = "";
-      d.split(" ").forEach(function (part) {
-        var parent = map[path]; path = path ? path + " " + part : part;
-        if (!map[path]) { map[path] = { name: part, path: path, kids: [] }; parent.kids.push(map[path]); }
-      });
-    });
-    var flat = [];
-    (function walk(n, lv, parent) { n.level = lv; n.parent = parent; flat.push(n); n.kids.forEach(function (k) { walk(k, lv + 1, n); }); })(root, 1, null);
-    var value = "", expanded = { "": true };
-    var pop = document.createElement("div");
-    pop.className = "dropdown org-pop"; pop.id = input.id + "-org"; pop.hidden = true;
-    pop.innerHTML = '<div class="org-tree" role="tree" aria-label="조직도"></div>';
-    document.body.appendChild(pop);
-    openBtn.setAttribute("aria-controls", pop.id);
-    var tree = $(".org-tree", pop);
-    var items = function () { return $$(".org-item:not([hidden])", tree); };
-    var item = function (path) { return $$(".org-item", tree).filter(function (e) { return e.dataset.path === path; })[0]; };
-    var shown = function (n) { for (var p = n.parent; p; p = p.parent) if (!expanded[p.path]) return false; return true; };
-    function render(focusPath) {
-      tree.innerHTML = flat.map(function (n) {
-        var has = n.kids.length;
-        return '<div class="org-item" role="treeitem" tabindex="-1" aria-level="' + n.level + '" data-path="' + n.path + '" aria-selected="' + (n.path === value) + '"' +
-          (has ? ' aria-expanded="' + !!expanded[n.path] + '"' : "") + (shown(n) ? "" : " hidden") + '><span class="org-twisty">' + (has ? icon("chevron-right") : "") + "</span><span>" + n.name + "</span></div>";
+    var dlg = $("#deptDialog"), box = $(".dept-dialog", dlg), rowsEl = $("#deptRows"), q = $("#deptQuery"), count = $("#deptCount");
+    var value = null, pick = null, list = depts;
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    function render(focusCode) {
+      rowsEl.innerHTML = list.map(function (d) {
+        var on = pick && pick.code === d.code;
+        return '<div class="dept-row" role="row" tabindex="-1" data-code="' + d.code + '" aria-selected="' + !!on + '">' +
+          '<span role="gridcell" class="num">' + d.code + '</span><span role="gridcell">' + esc(d.name) + (on ? icon("check") : "") + "</span></div>";
       }).join("");
-      var f = item(focusPath) || item(value) || items()[0];
-      f.tabIndex = 0; return f;
+      count.textContent = "결과 " + list.length + "건";
+      var rs = $$(".dept-row", rowsEl);
+      var f = rs.filter(function (r) { return r.dataset.code === focusCode; })[0] || rs.filter(function (r) { return r.getAttribute("aria-selected") === "true"; })[0] || rs[0];
+      if (f) f.tabIndex = 0;
+      return f;
+    }
+    function search() {
+      var k = q.value.trim();
+      list = depts.filter(function (d) { return !k || d.name.indexOf(k) >= 0 || d.code.indexOf(k) >= 0; });
+      render();
+    }
+    function select(code) {
+      pick = depts.filter(function (d) { return d.code === code; })[0] || null;
+      var f = render(code); if (f) f.focus();
     }
     function open() {
-      for (var p = map[value]; p; p = p.parent) expanded[p.path] = true;
-      var f = render(value);
-      placeBelow(pop, wrap);
-      openLayer(pop, openBtn, { focus: false });
-      f.focus();
+      pick = value; q.value = ""; list = depts; render();
+      dlg.dataset.owner = input.id;
+      $("#app").inert = true;
+      openLayer(dlg, openBtn, { focus: "#deptQuery", onClose: function () { $("#app").inert = false; } });
     }
-    function close(restore) { closeLayer(pop, restore); }
-    function set(path, silent) {
-      value = path;
-      var n = map[path];
-      input.value = path ? n.name + (n.kids.length ? " (하위 포함)" : "") : "";
-      input.title = path;
-      wrap.classList.toggle("has-value", !!path); clearBtn.hidden = !path;
-      if (!silent && onChange) onChange(path);
+    function close() { closeLayer(dlg); }
+    function set(d, silent) {
+      value = d || null;
+      input.value = value ? value.name : "";
+      input.title = value ? value.code + " " + value.name : "";
+      wrap.classList.toggle("has-value", !!value); clearBtn.hidden = !value;
+      if (!silent && onChange) onChange(value ? value.name : "");
     }
-    function toggle(path, on) { expanded[path] = on; render(path).focus(); }
-    openBtn.addEventListener("click", function () { if (pop.hidden) open(); else close(); });
-    // 결과 칸을 눌러도 연다 (바깥 클릭 닫기보다 먼저 처리해 열고 닫기가 번갈아 되게)
-    input.addEventListener("mousedown", function (e) { e.stopPropagation(); e.preventDefault(); if (pop.hidden) open(); else close(); });
+    function confirm() { if (pick) set(pick); close(); }
+    openBtn.addEventListener("click", open);
+    input.addEventListener("click", open);
     input.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " " || e.key === "ArrowDown") { e.preventDefault(); open(); } });
-    clearBtn.addEventListener("click", function () { set(""); input.focus(); });
-    tree.addEventListener("click", function (e) {
-      var it = e.target.closest(".org-item"); if (!it) return;
-      if (e.target.closest(".org-twisty") && it.hasAttribute("aria-expanded")) toggle(it.dataset.path, it.getAttribute("aria-expanded") !== "true");
-      else { set(it.dataset.path); close(); }
-    });
-    tree.addEventListener("keydown", function (e) {
-      var it = e.target.closest(".org-item"); if (!it) return;
-      var list = items(), i = list.indexOf(it), n = map[it.dataset.path], ex = it.getAttribute("aria-expanded");
-      var go = function (el) { if (!el) return; it.tabIndex = -1; el.tabIndex = 0; el.focus(); };
-      if (e.key === "ArrowDown") go(list[i + 1]);
-      else if (e.key === "ArrowUp") go(list[i - 1]);
-      else if (e.key === "Home") go(list[0]);
-      else if (e.key === "End") go(list[list.length - 1]);
-      else if (e.key === "ArrowRight") { if (ex === "false") toggle(n.path, true); else if (ex === "true") go(list[i + 1]); }
-      else if (e.key === "ArrowLeft") { if (ex === "true") toggle(n.path, false); else if (n.parent) go(item(n.parent.path)); }
-      else if (e.key === "Enter" || e.key === " ") { set(n.path); close(); }
-      else if (e.key === "Tab") close();
+    clearBtn.addEventListener("click", function () { set(null); input.focus(); });
+    // 모달 하나를 여러 부서 필드가 같이 쓴다 — 지금 연 필드(owner)만 반응
+    var mine = function () { return dlg.dataset.owner === input.id && !dlg.hidden; };
+    $("#deptSearch").addEventListener("submit", function (e) { if (!mine()) return; e.preventDefault(); search(); });
+    rowsEl.addEventListener("click", function (e) { if (!mine()) return; var r = e.target.closest(".dept-row"); if (r) select(r.dataset.code); });
+    rowsEl.addEventListener("dblclick", function (e) { if (!mine()) return; var r = e.target.closest(".dept-row"); if (r) { select(r.dataset.code); confirm(); } });
+    rowsEl.addEventListener("keydown", function (e) {
+      if (!mine()) return;
+      var r = e.target.closest(".dept-row"); if (!r) return;
+      var rs = $$(".dept-row", rowsEl), i = rs.indexOf(r);
+      var go = function (el) { if (!el) return; r.tabIndex = -1; el.tabIndex = 0; el.focus(); };
+      if (e.key === "ArrowDown") go(rs[i + 1]);
+      else if (e.key === "ArrowUp") go(rs[i - 1]);
+      else if (e.key === "Home") go(rs[0]);
+      else if (e.key === "End") go(rs[rs.length - 1]);
+      else if (e.key === " ") select(r.dataset.code);
+      else if (e.key === "Enter") { select(r.dataset.code); confirm(); }
       else return;
       e.preventDefault();
     });
-    return { value: function () { return value; }, label: function () { return input.value; }, set: set };
+    $$("[data-dept-cancel]", dlg).forEach(function (b) { b.addEventListener("click", function () { if (mine()) close(); }); });
+    $("[data-dept-ok]", dlg).addEventListener("click", function () { if (mine()) confirm(); });
+    // Tab 은 창 안에서만 순환
+    box.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab" || !mine()) return;
+      var fs = $$("input, button:not([disabled]), [tabindex='0']", box).filter(function (el) { return el.offsetParent !== null; });
+      var first = fs[0], last = fs[fs.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    return {
+      value: function () { return value ? value.name : ""; },
+      label: function () { return input.value; },
+      set: function (v, silent) { set(v ? depts.filter(function (d) { return d.name === v || d.code === v; })[0] : null, silent); }
+    };
   }
-  var uniq = function (a) { return a.filter(function (v, i) { return a.indexOf(v) === i; }); };
 
   /* ---------- 사원명 조회 필드 · 사원 선택 모달 (@ds empLookup · @ds empPicker) ----------
    * AS-IS 사원명: 직접 입력 + 돋보기 버튼으로 사원조회 팝업. Figma '사원 검색 팝업' 1161:26489 (2026-12-01)
@@ -535,6 +541,25 @@
   renderTabs();
   favListeners.push(renderTabs);
 
+  // 전체화면 (2026-12-02): GNB·LNB 를 숨기고 탭 + 화면 본문이 창 전체를 쓴다 (.app.is-fullscreen) · 1·2·3안 같은 방식
+  //  - 브라우저 전체화면(Fullscreen API)은 쓰지 않는다 (2026-12-02 사용자 결정 · 탭 이동 때마다 브라우저가 풀어 버림)
+  //  - 탭(화면)을 옮겨도 유지: 켜짐 상태를 store("fullscreen") 에 두고 새 화면에서 바로 GNB·LNB 를 숨긴다
+  //  - 끄기: 버튼 다시 누르기 또는 Esc (열린 레이어가 없을 때만 — 레이어가 Esc 를 먼저 쓴다)
+  (function () {
+    var btn = $("#mdiFullscreen"), app = $("#app"); if (!btn || !app) return;
+    function set(on) {
+      app.classList.toggle("is-fullscreen", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      store.set("fullscreen", on);
+      if (on) $$(".lnb-item[aria-expanded='true']").forEach(function (b) { b.click(); }); // 숨는 LNB 의 메뉴 드로어는 닫는다
+    }
+    btn.addEventListener("click", function () { set(btn.getAttribute("aria-pressed") !== "true"); });
+    if (store.get("fullscreen", false)) set(true);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !e.defaultPrevented && app.classList.contains("is-fullscreen")) set(false);
+    });
+  })();
+
   /* ---------- 메뉴 드로어 · 즐겨찾기 전체 보기 (Figma 384:15931 최종 ①②③) ----------
    * LNB 모듈 → 드로어 400(LNB 오른쪽) · [전체 보기] → 오른쪽에 즐겨찾기 패널 400 · 나머지 본문 딤 · Esc/[닫기]/딤 클릭으로 닫힘
    * 메뉴: 사용자 제공 AS-IS 메뉴(인사관리 · 복무관리, 2026-11-27). 그룹·메뉴 순서는 주신 메뉴 HTML 순서, 개수는 실제 메뉴 수로 계산 (인사관리 9개 그룹 · 91개 = Figma 값과 같음) */
@@ -560,6 +585,8 @@
   MENU.forEach(function (m) { m.groups.forEach(function (g) { g.items = g.items.map(function (it) { it = typeof it === "string" ? { label: it } : it; it.key = m.title + "›" + g.name + "›" + it.label; return it; }); }); });
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var favCount = function () { return Object.keys(favs).filter(isFav).length; };
+  // 새 창 표시 — 드로어 새 창 토글이 켜졌을 때만 보임 (components.css html[data-newwin-on])
+  var NW_MARK = '<span class="nw-sr sr-only">(새 창)</span>' + icon("external-link", "nw-mark");
   var menuLink = function (it, cls, inner) {
     // 지금 화면의 메뉴는 aria-current="page" (LNB 모듈 표시와 같은 방식)
     return it.nav ? '<a class="' + cls + '" href="' + it.nav + '.html" data-nav="' + it.nav + '"' + (it.nav === screen ? ' aria-current="page"' : "") + ">" + inner + "</a>"
@@ -582,7 +609,7 @@
       // 닫힌 그룹도 항목을 그려 두고 접는다 — 접기·펼치기 전환(높이·투명도)이 보이게. 닫힌 쪽은 inert 로 포커스 제외
       if (items.length) {
         h += '<div class="mdrawer-fold' + (open ? " is-open" : "") + '"' + (open ? "" : " inert") + '><div class="mdrawer-items" id="' + gid + '">' + items.map(function (it) {
-          return menuLink(it, "mdrawer-link", "<span>" + esc(it.label) + "</span>" + (isFav(it.key) ? '<i class="icon i-star-fill" role="img" aria-label="즐겨찾기 등록됨"></i>' : ""));
+          return menuLink(it, "mdrawer-link", "<span>" + esc(it.label) + "</span>" + (isFav(it.key) ? '<i class="icon i-star-fill" role="img" aria-label="즐겨찾기 등록됨"></i>' : "") + NW_MARK);
         }).join("") + "</div></div>";
       }
     });
@@ -598,19 +625,21 @@
       }).filter(function (x) { return x.items.length; });
       if (!groups.length) return;
       var mk = "m" + mi, mOpen = !favClosed[mk];
-      h += '<div class="fav-module"><button type="button" class="fav-row" aria-expanded="' + mOpen + '" data-fold="' + mk + '">' + icon("chevron-right") + "<span>" + esc(m.title) + "</span></button>";
-      if (mOpen) groups.forEach(function (x, gi) {
+      // 접기: 드로어 메뉴(.mdrawer-fold)와 같은 높이·투명도 전환 — 다시 그리지 않고 클래스만 바꾼다
+      h += '<div class="fav-module"><button type="button" class="fav-row" aria-expanded="' + mOpen + '" aria-controls="favf-' + mk + '" data-fold="' + mk + '">' + icon("chevron-right") + "<span>" + esc(m.title) + "</span></button>" + favFold(mOpen) + '<div class="fav-fold-body" id="favf-' + mk + '">';
+      groups.forEach(function (x, gi) {
         var gk = mk + "g" + gi, gOpen = !favClosed[gk];
-        h += '<div class="fav-group"><button type="button" class="fav-row" aria-expanded="' + gOpen + '" data-fold="' + gk + '">' + icon("chevron-right") + "<span>" + esc(x.g.name) + "</span></button>";
-        if (gOpen) h += '<div class="fav-items">' + x.items.map(function (it) {
+        h += '<div class="fav-group"><button type="button" class="fav-row" aria-expanded="' + gOpen + '" aria-controls="favf-' + gk + '" data-fold="' + gk + '">' + icon("chevron-right") + "<span>" + esc(x.g.name) + "</span></button>";
+        h += favFold(gOpen) + '<div class="fav-items" id="favf-' + gk + '">' + x.items.map(function (it) {
           return '<div class="fav-item">' + (it.nav ? '<a href="' + it.nav + '.html" data-nav="' + it.nav + '"' + (it.nav === screen ? ' aria-current="page"' : "") + ">" + esc(it.label) + "</a>" : "<span>" + esc(it.label) + "</span>") + "</div>";
-        }).join("") + "</div>";
+        }).join("") + "</div></div>";
         h += "</div>";
       });
-      h += "</div>";
+      h += "</div></div></div>";
     });
     $("[data-fav-tree]", favPanel).innerHTML = h;
   }
+  function favFold(open) { return '<div class="mdrawer-fold fav-fold' + (open ? " is-open" : "") + '"' + (open ? "" : " inert") + ">"; }
   function renderFavCounts() { $$("[data-fav-count]").forEach(function (c) { c.textContent = favCount(); }); }
   // 위치는 CSS 가 LNB 폭(펼침 240 · 접힘 64)을 따라 정한다 — 열린 채로 LNB 를 접고 펴도 붙어서 움직인다. 딤은 패널이 열리면 한 칸 더 오른쪽부터
   function placeDim() { dim.classList.toggle("is-wide", !!(favPanel && !favPanel.hidden)); }
@@ -670,12 +699,39 @@
     $("[data-fav-search]", favPanel).addEventListener("input", renderFavPanel);
     $("[data-fav-tree]", favPanel).addEventListener("click", function (e) {
       var fold = e.target.closest("[data-fold]");
-      if (fold) { favClosed[fold.dataset.fold] = fold.getAttribute("aria-expanded") === "true"; renderFavPanel(); var f = $('[data-fold="' + fold.dataset.fold + '"]', favPanel); if (f) f.focus(); return; }
+      if (fold) {
+        var open = fold.getAttribute("aria-expanded") !== "true", box = fold.nextElementSibling;
+        favClosed[fold.dataset.fold] = !open;
+        fold.setAttribute("aria-expanded", String(open));
+        if (box && box.classList.contains("fav-fold")) { box.classList.toggle("is-open", open); box.inert = !open; }
+        return;
+      }
     });
   }
   if (dim) dim.addEventListener("click", function () { if (openDrawer) closeLayer(openDrawer, false); });
   favListeners.push(function () { renderFavCounts(); if (favPanel && !favPanel.hidden) renderFavPanel(); if (openDrawer) renderDrawer(openDrawer); });
   renderFavCounts();
+
+  /* ---------- 메뉴 드로어 새 창 토글 (1안 B안 확정 2026-12-02 · KRDS 토글 스위치 component_06_07) ----------
+   * 켜면 드로어의 메뉴 · 최근 사용 칩을 새 브라우저 창으로 연다 (드로어는 열어 둔다 → 여러 화면을 이어서 열 수 있음)
+   * 두 드로어(인사관리 · 복무관리)의 스위치는 같은 설정 · 기억(store) · Ctrl/⌘ + 클릭 · 가운데 클릭은 브라우저 기본 동작 */
+  (function () {
+    var boxes = $$("[data-newwin]"); if (!boxes.length) return;
+    var on = false;
+    function apply(v) { on = v; document.documentElement.dataset.newwinOn = String(v); boxes.forEach(function (b) { b.checked = v; }); }
+    boxes.forEach(function (b) { b.addEventListener("change", function () { apply(b.checked); store.set("newwin", b.checked); }); });
+    $$(".mdrawer .menu-chip").forEach(function (c) { c.insertAdjacentHTML("beforeend", NW_MARK); });
+    window.addEventListener("click", function (e) {
+      if (!on || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      var el = e.target.closest && e.target.closest(".mdrawer[data-module] .mdrawer-link, .mdrawer[data-module] .menu-chip");
+      if (!el) return;
+      e.preventDefault(); e.stopPropagation();
+      if (el.matches("a[href]")) { window.open(el.href, "_blank", "noopener,popup"); return; }
+      var label = (el.querySelector("span:not(.nw-sr)") || el).textContent.replace("(새 창)", "").trim();
+      toast("시안 범위 밖 메뉴입니다", label + " 화면은 이 프로토타입에 없습니다.", "info");
+    }, true);
+    apply(!!store.get("newwin", false));
+  })();
 
   // 저장 안 됨 점 다시 알리기: 새로 입력하거나 브라우저 탭으로 돌아오면 3번 깜빡임을 처음부터 다시 (화면 이동은 페이지가 새로 열려 자동 · 움직임 줄이기면 애니메이션이 없어 그대로)
   function pingDirty(sel) { $$(sel).forEach(function (d) { if (d.getAnimations) d.getAnimations().forEach(function (a) { a.cancel(); a.play(); }); }); }
@@ -894,7 +950,7 @@
     //  · 축 0~120 · 격자 30 간격 · 0 기준선 진하게 · 11월 진행 중 = chart/progress 채움 · 12월 당년 값 없음 = 높이 0 (아래 설명 문구로 안내)
     //  · 막대 위 값 라벨 없음 → 막대에 마우스를 올리면 그 막대가 흐려지고(라이브러리 기본) 툴팁
     //    툴팁 내용 '{월} · {연도} : {값}백만원' = 대시보드 샘플(dashboard_sample.html) tooltipTemplate 형식 그대로
-    //  · 색은 토큰(--ds-chart-*)을 읽어 넣고, 화면 모드가 바뀌면 다시 그린다
+    //  · 색은 토큰(--allsharp-chart-*)을 읽어 넣고, 화면 모드가 바뀌면 다시 그린다
     var chartEl = $("#monthChart");
     if (chartEl && window.dhx && dhx.Chart) {
       var tok = function (n) { return getComputedStyle(chartEl).getPropertyValue(n).trim(); };
@@ -913,8 +969,8 @@
           left: { min: 0, max: 120, maxTicks: 4, grid: true }
         },
         series: [
-          { id: "prev", value: "prev", barWidth: BAR, fill: function () { return tok("--ds-chart-previous"); }, tooltipTemplate: tip("2025") },
-          { id: "cur", value: "cur", barWidth: BAR, fill: function (r) { return tok(r.progress ? "--ds-chart-progress" : "--ds-chart-current"); }, tooltipTemplate: tip("2026") }
+          { id: "prev", value: "prev", barWidth: BAR, fill: function () { return tok("--allsharp-chart-previous"); }, tooltipTemplate: tip("2025") },
+          { id: "cur", value: "cur", barWidth: BAR, fill: function (r) { return tok(r.progress ? "--allsharp-chart-progress" : "--allsharp-chart-current"); }, tooltipTemplate: tip("2026") }
         ]
       });
       monthChart.data.parse(rows);
@@ -1257,7 +1313,7 @@
     $$(".multi .chip").forEach(function (c) { c.addEventListener("click", function () { c.classList.toggle("is-selected"); c.setAttribute("aria-pressed", c.classList.contains("is-selected")); stale(); }); });
     $("#f-site").addEventListener("change", stale);
     $("#f-name").addEventListener("input", stale);
-    var dept = orgPicker($("#f-dept").closest("[data-org-picker]"), uniq(D.hr.map(function (p) { return p.dept; })), function () { stale(); });
+    var dept = orgPicker($("#f-dept").closest("[data-org-picker]"), D.depts, function () { stale(); });
     function conds() {
       var multi = function (n) { var s = $$('[data-multi="' + n + '"] .chip.is-selected').map(function (c) { return c.textContent; }); return s.length ? s.join("·") : "전체"; };
       return [["재직기준일", dateIn.value + " " + wd.textContent], ["사업장", $("#f-site").value]].concat(dept.value() ? [["부서", dept.label()]] : []).concat([["직급", multi("직급")], ["직종", multi("직종")]]).concat($("#f-name").value.trim() ? [["사원/사번", $("#f-name").value.trim()]] : []);
@@ -1494,7 +1550,7 @@
     });
     // 조회 조건 = AS-IS (사업장 · 부서 · 직급 · 사원명 / 상세 조건: 재직구분 · 임용일) — 상세 조건 토글 · 적용 조건 칩은 인사현황과 같음
     $$("#searchForm select, #searchForm input, #detailRow select, #detailRow input").forEach(function (f) { f.addEventListener("input", function () { markStale(true); }); });
-    var wsDept = orgPicker($("#w-dept").closest("[data-org-picker]"), uniq(D.ws.map(function (p) { return p.dept; })), function () { markStale(true); });
+    var wsDept = orgPicker($("#w-dept").closest("[data-org-picker]"), D.depts, function () { markStale(true); });
     var wsEmp = empPicker($("[data-emp-picker]"), D.ws, function () { markStale(true); });
     $$('[data-toggle="detail"]').forEach(function (b) {
       b.addEventListener("click", function () { var row = $("#detailRow"); row.hidden = !row.hidden; b.setAttribute("aria-expanded", !row.hidden); });

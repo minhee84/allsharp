@@ -298,8 +298,6 @@ function evidenceProject(t) {
   for (const file of [
     "PRD.md",
     "design/01-references/analysis.md",
-    "design/02-structure/screens.md",
-    "design/02-structure/flows.md",
     "design/03-design-rules/design-direction.md",
     "design/03-design-rules/preview.html",
   ])

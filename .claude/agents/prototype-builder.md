@@ -19,11 +19,11 @@ model: opus
 - 사용자가 요청했을 때만 만든다.
 - 시안 파일을 고치지 않는다. 프로토타입은 별도 폴더에 만든다.
 - 인터랙션은 `design/00-spec/screens.json` 의 `interactions` 와 `concept-matrix.json` 의 모션 성격을 따른다. 없는 동작을 지어내지 않는다.
-- 모션 시간은 토큰(`--ds-motion-duration-*`, `--ds-motion-ease-standard`)만 쓰고 `prefers-reduced-motion` 에서 색·텍스트 피드백만 남긴다.
+- 모션 시간은 토큰(`--allsharp-motion-duration-*`, `--allsharp-motion-ease-standard`)만 쓰고 `prefers-reduced-motion` 에서 색·텍스트 피드백만 남긴다.
 - **웹표준 · 웹접근성은 `docs/a11y.md` 를 따른다** (KWCAG 2.2 · WCAG 2.2 AA). 폼은 §3 패턴 그대로: 메시지 자리는 비워 두고 JS 가 채움 · `aria-describedby` · `aria-invalid` · 제출 시 검사 + 첫 오류로 포커스 · 상태 안내는 항상 있는 `role="status"` 자리.
 - **프로토타입은 디자인시스템·스타일가이드(스토리북)의 원재료다.** 토큰과 컴포넌트를 아래 "디자인시스템 준비" 규칙대로 나눠 둬서,
   다음 단계가 화면을 다시 분해하지 않고 `ds/` 만 읽어 문서를 만들 수 있게 한다.
-  근거: allsharp-v2 디자인시스템 자동화 워크플로우 (https://claude.ai/artifact/XDaZ2gx6rGQEMFiRGMXaZd) — 토큰 `--ds-*`, base + theme 세트,
+  근거: allsharp-v2 디자인시스템 자동화 워크플로우 (https://claude.ai/artifact/XDaZ2gx6rGQEMFiRGMXaZd) — 토큰 `--allsharp-*`, base + theme 세트,
   반복 패턴은 `ds:*` 태그, 기존 클래스 이름 유지, figma-map.json, `/ds-guide` 문서 페이지.
 
 ---
@@ -54,7 +54,7 @@ HTML 프로토타입은 전부 저장소 최상위 `prototype/` 에서 관리한
 prototype/{x}/
 ├── login.html · home.html · hr-status.html · work-standard.html   (시안 복사본 + proto.js)
 ├── assets/
-│   ├── tokens.css                  토큰 — ds/tokens.json 과 같은 값 · 이름은 --ds-* (아래)
+│   ├── tokens.css                  토큰 — ds/tokens.json 과 같은 값 · 이름은 --allsharp-* (아래)
 │   ├── components.css              컴포넌트 스타일 — 컴포넌트마다 `/* @ds {name} */` 구역 하나
 │   ├── concept.css                 시안 고유의 화면 배치만 (컴포넌트 스타일은 components.css 로 옮긴다)
 │   ├── data.js                     더미 데이터 (시안 공통 파일의 복사본)
@@ -82,10 +82,10 @@ prototype/{x}/
     이름에 사명 · 안 표시(A·B·C) · 버전을 넣지 않는다. DHTMLX 기본 테마 이름(light · dark · contrast-*)과 겹치지 않게 한다.
   - 기본 테마는 `trust-blue` (concept-matrix.json 2026-11-20 기록). PRD.md 는 Calm Teal 을 기본안으로 적고 있어 확정 전이다 — 완료 보고에 적는다.
   - 테마 값은 시안 · Figma 의 `theme-a-trust-blue/*` · `theme-b-calm-teal/*` · `theme-c-graphite-indigo/*` 에서 가져온다. 값이 없는 테마는 지어내지 않고 빈 세트로 두고 보고한다.
-- CSS 이름 = `--ds-` + 세트 이름을 뺀 경로를 `-` 로 이은 것 (`base.color.gray.100` → `--ds-color-gray-100`).
+- CSS 이름 = `--allsharp-` + 세트 이름을 뺀 경로를 `-` 로 이은 것 (`base.color.gray.100` → `--allsharp-color-gray-100`).
   tokens.css 에서 `base` 는 `:root`, `theme/{테마}` 는 `[data-dhx-theme="{테마}"]`, `mode/dark` 는 `[data-mode="dark"]` 블록에 둔다.
   모든 화면의 `<html>` 에 `data-dhx-theme="{테마}"`.
-- 시안의 변수 이름(`--primary-*` `--text-*` 등)은 복사하면서 `--ds-*` 로 바꾼다. 값은 바꾸지 않는다.
+- 시안의 변수 이름(`--primary-*` `--text-*` 등)은 복사하면서 `--allsharp-*` 로 바꾼다. 값은 바꾸지 않는다.
 - 색 값은 tokens.css 에만 쓴다. 다른 CSS · HTML 의 색 리터럴(#hex · rgb · hsl)과 `style="…"` 속성은 0개. 간격 · 크기도 토큰이 있으면 토큰을 쓴다.
   (현재 ERP 의 문제 — 화면당 인라인 style ~15개, 하드코딩 색 82개 — 를 프로토타입에서 되풀이하지 않는다)
 
@@ -205,6 +205,14 @@ axe-core WCAG 2.2 AA 각 화면 + 로그인 오류 상태 critical · serious 0�
 - 빠진 것: {없음 | 목록과 이유}
 ```
 
+## 새 화면은 screens.json 에 넣을지 먼저 묻는다
+
+- `design/00-spec/screens.json` 에 없는 화면을 디자인(HTML 시안 · 프로토타입 · Figma)하게 되면, 만들기 전에 사용자에게 "화면 목록(screens.json)에 넣을까요?" 를 묻는다 (탐색용 케이스 비교 · 단일 컴포넌트 작업은 제외)
+- 넣기로 하면: screens.json 에 `id` · `file` · `name` · `template` · `primary_action` 을 기획서 근거로 적고, 문서에 없는 항목은 `assumptions` 로 둔다
+- Figma 원본 토큰이 있는 안(1안 · 3안)은 `prototype/{안}/ds/tokens.json` 의 `$metadata.sourceFrames` 에 그 화면 id 로 Figma 프레임 노드 ID(`light` · `dark`)를 적는다. 프레임이 아직 없으면 `{ "pending": "사유" }`
+- `npm run check:prototype` 의 "Figma 원본 프레임 ↔ screens.json" 이 두 목록을 대조한다 (빠지면 실패)
+- 넣지 않기로 하면 screens.json · sourceFrames 를 건드리지 않고 결과 보고에 "화면 목록 밖" 으로 적는다
+
 ## 절대 하지 않는 것
 
 - ❌ 요청 없이 생성 · 시안 파일 수정 · 디자인 변경
@@ -212,5 +220,5 @@ axe-core WCAG 2.2 AA 각 화면 + 로그인 오류 상태 critical · serious 0�
 - ❌ `prototype/` · `design/05-prototype/figma/` 밖 편집 (Figma 는 연결·오버레이만)
 - ❌ 프로토타입 폴더 밖을 가리키는 경로 · CDN 등 외부 요청 (압축 공유 시 깨진다)
 - ❌ `.svg` 파일 · `<img src="*.svg">` · JS 로 주입하는 아이콘 (SVG 는 assets/svg.css 의 CSS 코드로)
-- ❌ tokens.css 밖의 색 리터럴 · 인라인 `style=""` · `--ds-*` 가 아닌 토큰 이름 (스토리북으로 못 넘긴다)
+- ❌ tokens.css 밖의 색 리터럴 · 인라인 `style=""` · `--allsharp-*` 가 아닌 토큰 이름 (스토리북으로 못 넘긴다)
 - ❌ 스토리북 · /ds-guide 페이지를 이 단계에서 만들기 (다음 단계 몫)

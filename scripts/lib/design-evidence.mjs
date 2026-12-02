@@ -47,8 +47,6 @@ export function inputHashes(root) {
   const paths = [
     "PRD.md",
     "design/01-references/analysis.md",
-    "design/02-structure/screens.md",
-    "design/02-structure/flows.md",
     "design/02-structure/screen-contract.json",
     "design/03-design-rules/design-rules.md",
     "design/03-design-rules/design-direction.md",

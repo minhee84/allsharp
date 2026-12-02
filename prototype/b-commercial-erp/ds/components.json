@@ -1,6 +1,6 @@
 {
   "theme": "trust-blue",
-  "source": "Figma k8WVQaV1Ue7y1OpjWugkNM 4312:3828 (홈) · 4006:329 (인사현황)",
+  "source": "Figma k8WVQaV1Ue7y1OpjWugkNM 4312:3828 (홈) · 4006:329 (인사현황) · 근무기준설정 = 1안 구성 (2안 Figma 없음)",
   "components": [
     {
       "name": "lnb",
@@ -10,7 +10,8 @@
       "states": [],
       "usedIn": {
         "home": 1,
-        "hr-status": 1
+        "hr-status": 1,
+        "work-standard": 1
       },
       "legacyClass": null,
       "css": "assets/components.css#lnb",
@@ -26,7 +27,8 @@
       ],
       "usedIn": {
         "home": 1,
-        "hr-status": 1
+        "hr-status": 1,
+        "work-standard": 1
       },
       "legacyClass": null,
       "css": "assets/components.css#workplaceSelect",
@@ -42,7 +44,8 @@
       ],
       "usedIn": {
         "home": 1,
-        "hr-status": 1
+        "hr-status": 1,
+        "work-standard": 1
       },
       "legacyClass": null,
       "css": "assets/components.css#workplaceMenu",
@@ -59,7 +62,8 @@
       ],
       "usedIn": {
         "home": 2,
-        "hr-status": 2
+        "hr-status": 2,
+        "work-standard": 2
       },
       "legacyClass": null,
       "css": "assets/components.css#workplaceOption",
@@ -75,7 +79,8 @@
       ],
       "usedIn": {
         "home": 12,
-        "hr-status": 12
+        "hr-status": 12,
+        "work-standard": 12
       },
       "legacyClass": null,
       "css": "assets/components.css#lnbItem",
@@ -89,7 +94,8 @@
       "states": [],
       "usedIn": {
         "home": 1,
-        "hr-status": 1
+        "hr-status": 1,
+        "work-standard": 1
       },
       "legacyClass": null,
       "css": "assets/components.css#gnb",
@@ -103,7 +109,8 @@
       "states": [],
       "usedIn": {
         "home": 1,
-        "hr-status": 1
+        "hr-status": 1,
+        "work-standard": 1
       },
       "legacyClass": null,
       "css": "assets/components.css#attendanceChip",
@@ -121,7 +128,8 @@
       ],
       "usedIn": {
         "home": 2,
-        "hr-status": 1
+        "hr-status": 1,
+        "work-standard": 2
       },
       "legacyClass": null,
       "css": "assets/components.css#statusBadge",
@@ -135,7 +143,8 @@
       "states": [],
       "usedIn": {
         "home": 2,
-        "hr-status": 5
+        "hr-status": 7,
+        "work-standard": 16
       },
       "legacyClass": null,
       "css": "assets/components.css#field",
@@ -149,7 +158,8 @@
       "states": [],
       "usedIn": {
         "home": 1,
-        "hr-status": 1
+        "hr-status": 1,
+        "work-standard": 1
       },
       "legacyClass": null,
       "css": "assets/components.css#titleBar",
@@ -168,8 +178,9 @@
         "is-disabled"
       ],
       "usedIn": {
-        "home": 7,
-        "hr-status": 10
+        "home": 8,
+        "hr-status": 13,
+        "work-standard": 21
       },
       "legacyClass": null,
       "css": "assets/components.css#button",
@@ -297,7 +308,9 @@
       "variants": [],
       "states": [],
       "usedIn": {
-        "home": 1
+        "home": 2,
+        "hr-status": 1,
+        "work-standard": 1
       },
       "legacyClass": null,
       "css": "assets/components.css#sidePanel",
@@ -313,7 +326,8 @@
       "states": [],
       "usedIn": {
         "home": 1,
-        "hr-status": 1
+        "hr-status": 1,
+        "work-standard": 1
       },
       "legacyClass": null,
       "css": "assets/components.css#aiButton",
@@ -344,7 +358,7 @@
       "legacyClass": "개발자 확인",
       "css": "assets/tour.css#coachTour",
       "figma": null,
-      "note": "화면 둘러보기(단계형 투어) 말풍선 + 스포트라이트 · 문구 = screens.json home interactions · 첫 방문 1회 자동 · 다시 보기 = GNB 도움말 아이콘 · 동작 assets/tour.js"
+      "note": "화면 둘러보기(단계형 투어) 말풍선 + 스포트라이트 · 문구 = screens.json home interactions · 첫 방문 1회 자동 · 다시 보기 = 홈 화면 도움말 버튼 · 동작 assets/tour.js"
     },
     {
       "name": "settingsPanel",
@@ -362,7 +376,8 @@
       ],
       "usedIn": {
         "home": 1,
-        "hr-status": 1
+        "hr-status": 1,
+        "work-standard": 1
       },
       "legacyClass": "개발자 확인",
       "css": "assets/components.css#settingsPanel",
@@ -390,7 +405,8 @@
       ],
       "usedIn": {
         "home": 3,
-        "hr-status": 3
+        "hr-status": 3,
+        "work-standard": 3
       },
       "legacyClass": "개발자 확인",
       "css": "assets/components.css#themeOption",
@@ -416,7 +432,8 @@
       ],
       "usedIn": {
         "home": 3,
-        "hr-status": 3
+        "hr-status": 3,
+        "work-standard": 3
       },
       "legacyClass": "개발자 확인",
       "css": "assets/components.css#modeOption",
@@ -442,7 +459,8 @@
       ],
       "usedIn": {
         "home": 3,
-        "hr-status": 3
+        "hr-status": 3,
+        "work-standard": 3
       },
       "legacyClass": "개발자 확인",
       "css": "assets/components.css#modeOption",
@@ -456,7 +474,8 @@
       "variants": [],
       "states": [],
       "usedIn": {
-        "hr-status": 1
+        "hr-status": 1,
+        "work-standard": 1
       },
       "legacyClass": null,
       "css": "hr-status.css#mdiTabs",
@@ -472,7 +491,8 @@
         "aria-pressed (즐겨찾기)"
       ],
       "usedIn": {
-        "hr-status": 3
+        "hr-status": 2,
+        "work-standard": 2
       },
       "legacyClass": null,
       "css": "hr-status.css#mdiTab",
@@ -485,7 +505,8 @@
       "variants": [],
       "states": [],
       "usedIn": {
-        "hr-status": 1
+        "hr-status": 1,
+        "work-standard": 1
       },
       "legacyClass": null,
       "css": "hr-status.css#searchSection",
@@ -500,11 +521,45 @@
         "aria-pressed"
       ],
       "usedIn": {
-        "hr-status": 3
+        "hr-status": 11
       },
       "legacyClass": null,
       "css": "hr-status.css#chip",
       "figma": "k8WVQaV1Ue7y1OpjWugkNM 4142:3286"
+    },
+    {
+      "name": "orgPicker",
+      "tag": "ds:orgPicker",
+      "props": [],
+      "variants": [],
+      "states": [
+        "has-value"
+      ],
+      "usedIn": {
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "legacyClass": null,
+      "css": "hr-status.css#orgPicker",
+      "figma": null,
+      "source": "1안 a-krds orgPicker 동작"
+    },
+    {
+      "name": "deptPicker",
+      "tag": "ds:deptPicker",
+      "props": [],
+      "variants": [],
+      "states": [
+        "aria-selected"
+      ],
+      "usedIn": {
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "legacyClass": null,
+      "css": "hr-status.css#deptPicker",
+      "figma": null,
+      "source": "1안 Figma 1130:40081 (부서 검색 팝업 A안) 구성"
     },
     {
       "name": "appliedFilters",
@@ -513,7 +568,8 @@
       "variants": [],
       "states": [],
       "usedIn": {
-        "hr-status": 1
+        "hr-status": 1,
+        "work-standard": 1
       },
       "legacyClass": null,
       "css": "hr-status.css#appliedFilters",
@@ -539,7 +595,8 @@
       "variants": [],
       "states": [],
       "usedIn": {
-        "hr-status": 1
+        "hr-status": 1,
+        "work-standard": 1
       },
       "legacyClass": null,
       "css": "hr-status.css#dataGrid",
@@ -569,7 +626,9 @@
         "aria-checked"
       ],
       "usedIn": {
-        "hr-status": 1
+        "home": 2,
+        "hr-status": 3,
+        "work-standard": 3
       },
       "legacyClass": null,
       "css": "hr-status.css#toggle",
@@ -601,7 +660,8 @@
         "aria-sort"
       ],
       "usedIn": {
-        "hr-status": 1
+        "hr-status": 1,
+        "work-standard": 1
       },
       "legacyClass": null,
       "css": "hr-status.css#grid",
@@ -617,11 +677,214 @@
         "disabled"
       ],
       "usedIn": {
-        "hr-status": 1
+        "hr-status": 1,
+        "work-standard": 1
       },
       "legacyClass": null,
       "css": "hr-status.css#pagination",
       "figma": "k8WVQaV1Ue7y1OpjWugkNM 4143:3640"
+    },
+    {
+      "name": "menuDrawer",
+      "tag": "ds:menuDrawer",
+      "props": [],
+      "variants": [],
+      "states": [
+        "hidden"
+      ],
+      "usedIn": {
+        "home": 2,
+        "hr-status": 2,
+        "work-standard": 2
+      },
+      "legacyClass": null,
+      "css": "proto.css#menuDrawer",
+      "figma": "1안 384:15931 (1안 메뉴 드로어와 같은 구성)"
+    },
+    {
+      "name": "favoritesPanel",
+      "tag": "ds:favoritesPanel",
+      "props": [],
+      "variants": [],
+      "states": [
+        "hidden"
+      ],
+      "usedIn": {
+        "home": 1,
+        "hr-status": 1,
+        "work-standard": 1
+      },
+      "legacyClass": null,
+      "css": "proto.css#favoritesPanel",
+      "figma": "1안 384:15931 (1안 즐겨찾기 전체 보기와 같은 구성)"
+    },
+    {
+      "name": "countChip",
+      "tag": "ds:countChip",
+      "props": [],
+      "variants": [],
+      "states": [],
+      "usedIn": {
+        "home": 6,
+        "hr-status": 6,
+        "work-standard": 6
+      },
+      "legacyClass": null,
+      "css": "proto.css#countChip",
+      "figma": null
+    },
+    {
+      "name": "saveStatus",
+      "tag": "ds:saveStatus",
+      "props": [
+        "errors",
+        "changes"
+      ],
+      "variants": [],
+      "states": [
+        "hidden"
+      ],
+      "usedIn": {
+        "work-standard": 1
+      },
+      "legacyClass": null,
+      "css": "work-standard.css#saveStatus",
+      "figma": null,
+      "note": "오류 · 변경 건수 배지 (1안 saveStatus 구성 · 변경 = 파랑) · 2안 Figma 없음 — 1안 구성을 2안 부품으로 (2026-12-02)"
+    },
+    {
+      "name": "empLookup",
+      "tag": "ds:empLookup",
+      "props": [
+        "value"
+      ],
+      "variants": [],
+      "states": [
+        "focus-visible"
+      ],
+      "usedIn": {
+        "work-standard": 1
+      },
+      "legacyClass": null,
+      "css": "work-standard.css#searchSection",
+      "figma": null,
+      "note": "사원명 직접 입력 + 돋보기로 사원 선택 팝업 (1안 empLookup) · 2안 Figma 없음 — 1안 구성을 2안 부품으로 (2026-12-02)"
+    },
+    {
+      "name": "empPicker",
+      "tag": "ds:empPicker",
+      "props": [
+        "status",
+        "query",
+        "rows"
+      ],
+      "variants": [],
+      "states": [
+        "open",
+        "aria-selected",
+        "focus-visible"
+      ],
+      "usedIn": {
+        "work-standard": 1
+      },
+      "legacyClass": null,
+      "css": "work-standard.css#empPicker",
+      "figma": null,
+      "note": "사원 선택 모달 — 부서 선택(deptPicker)과 같은 틀 · 열 4개 (1안 Figma 1161:26489 구성) · 2안 Figma 없음 — 1안 구성을 2안 부품으로 (2026-12-02)"
+    },
+    {
+      "name": "loadingOverlay",
+      "tag": "ds:loadingOverlay",
+      "props": [
+        "label"
+      ],
+      "variants": [],
+      "states": [
+        "hidden"
+      ],
+      "usedIn": {
+        "work-standard": 1
+      },
+      "legacyClass": null,
+      "css": "work-standard.css#loadingOverlay",
+      "figma": null,
+      "note": "조회 중 — 목록 위 오버레이 · 굵은 링 (1안 확정 로딩 1안) · 2안 Figma 없음 — 1안 구성을 2안 부품으로 (2026-12-02)"
+    },
+    {
+      "name": "splitter",
+      "tag": "ds:splitter",
+      "props": [],
+      "variants": [],
+      "states": [
+        "hover",
+        "focus-visible",
+        "is-dragging",
+        "aria-disabled"
+      ],
+      "usedIn": {
+        "work-standard": 1
+      },
+      "legacyClass": null,
+      "css": "work-standard.css#ws-resizer",
+      "figma": null,
+      "note": "목록 폭 조절 (role=separator · ←→ Home End · 더블클릭 기본 폭) · 2안 Figma 없음 — 1안 구성을 2안 부품으로 (2026-12-02)"
+    },
+    {
+      "name": "detailForm",
+      "tag": "ds:detailForm",
+      "props": [
+        "person",
+        "sections"
+      ],
+      "variants": [],
+      "states": [],
+      "usedIn": {
+        "work-standard": 1
+      },
+      "legacyClass": null,
+      "css": "work-standard.css#detailForm",
+      "figma": null,
+      "note": "레코드 헤더 + 섹션 목차 + 폼 (P5-FRM0) · 2안 Figma 없음 — 1안 구성을 2안 부품으로 (2026-12-02)"
+    },
+    {
+      "name": "sectionNav",
+      "tag": "ds:sectionNav",
+      "props": [
+        "items"
+      ],
+      "variants": [],
+      "states": [
+        "is-current",
+        "is-error"
+      ],
+      "usedIn": {
+        "work-standard": 1
+      },
+      "legacyClass": null,
+      "css": "work-standard.css#sectionNav",
+      "figma": null,
+      "note": "이 화면의 섹션 — 누르면 섹션으로 스크롤 · 오류 섹션 표시 · 2안 Figma 없음 — 1안 구성을 2안 부품으로 (2026-12-02)"
+    },
+    {
+      "name": "dialog",
+      "tag": "ds:dialog",
+      "props": [
+        "title",
+        "desc"
+      ],
+      "variants": [
+        "danger"
+      ],
+      "states": [
+        "open"
+      ],
+      "usedIn": {
+        "work-standard": 1
+      },
+      "legacyClass": null,
+      "css": "work-standard.css#dialog",
+      "figma": null,
+      "note": "저장 안 하고 이동 확인 (alertdialog · 계속 편집 / 저장하지 않고 이동) · 2안 Figma 없음 — 1안 구성을 2안 부품으로 (2026-12-02)"
     }
   ]
 }

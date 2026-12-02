@@ -101,6 +101,8 @@
         <div class="mdi-actions">
           <span class="mdi-count" title="열린 화면 2개"><i class="icon i-copy" aria-hidden="true"></i><b id="tabCount">2</b></span>
           <button type="button" class="mdi-settings" aria-label="탭 설정"><i class="icon i-settings-2" aria-hidden="true"></i></button>
+          <!-- 전체화면 (2026-12-02 · 1안과 같은 방식): GNB·LNB 숨김 → 탭 + 화면이 창 전체 · 탭 이동해도 유지 · 브라우저 전체화면은 쓰지 않음. 3안은 툴팁 스크립트가 없어 title 로 이름 표시 -->
+          <button type="button" class="mdi-fullscreen" id="mdiFullscreen" aria-pressed="false" aria-label="전체화면" title="전체화면"><i class="icon i-maximize" aria-hidden="true"></i><i class="icon i-minimize" aria-hidden="true"></i></button>
         </div>
       </div>
       <!--/mdi-->
@@ -131,14 +133,14 @@
   <form class="search-row" id="searchForm" autocomplete="off" novalidate>
     <div class="search-fields">
     <!-- 조회 조건 = AS-IS 그대로 (2026-12-01 사용자 제공 AS-IS 캡처): 1줄 사업장 · 부서 · 직급 · 사원명 / 상세 조건 재직구분 · 임용일
-         구성은 1안(a-krds) 조회 영역과 같음 · 스타일은 3안 · 부서 선택은 3안 조직도 트리 (2026-12-01 사용자 결정) -->
+         구성은 1안(a-krds) 조회 영역과 같음 · 스타일은 3안 · 부서 선택은 1안과 같은 팝업 (2026-12-01 사용자 지시 · 조직도 트리 대체) -->
     <div class="field field-inline" data-ds="field" data-ds-label="사업장">
       <label for="w-site">사업장</label>
       <div class="select-wrap"><select id="w-site" class="select w-168" data-cond="사업장"><option>전체</option><option>충남도립대학교</option><option>평생교육원</option></select><i class="icon i-chevron-down suffix" aria-hidden="true"></i></div>
     </div>
     <div class="field field-inline" data-ds="field" data-ds-label="부서">
       <label for="w-dept">부서</label>
-      <div class="input-wrap lookup" data-ds="orgPicker" data-org-picker><input id="w-dept" class="input lookup-input w-180" placeholder="전체 (하위 포함)" readonly data-cond="부서"><button type="button" class="suffix-btn lookup-clear" data-org-clear aria-label="부서 선택 지우기" hidden><i class="icon i-x" aria-hidden="true"></i></button><button type="button" class="suffix-btn" data-org-open aria-label="조직도에서 부서 선택" aria-haspopup="tree" aria-expanded="false"><i class="icon i-network" aria-hidden="true"></i></button></div>
+      <div class="input-wrap lookup" data-ds="orgPicker" data-org-picker><input id="w-dept" class="input lookup-input w-180" placeholder="전체 (하위 포함)" readonly data-cond="부서"><button type="button" class="suffix-btn lookup-clear" data-org-clear aria-label="부서 선택 지우기" hidden><i class="icon i-x" aria-hidden="true"></i></button><button type="button" class="suffix-btn" data-org-open aria-label="부서 선택" aria-haspopup="dialog" aria-expanded="false"><i class="icon i-network" aria-hidden="true"></i></button></div>
     </div>
     <div class="field field-inline" data-ds="field" data-ds-label="직급">
       <label for="w-grade">직급</label>
@@ -246,7 +248,7 @@
             <div class="ot-row">
               <span class="ot-label">월 한도</span>
               <input class="input input-num" data-time="h" value="60" aria-label="월 한도 시간"><span class="unit">시간</span>
-              <input class="input input-num input-min" data-time="m" value="75" aria-label="월 한도 분"><span class="unit">분</span>
+              <input class="input input-num input-min" data-time="m" value="00" aria-label="월 한도 분"><span class="unit">분</span>
               <label class="check" data-ds="checkbox"><input type="checkbox" class="checkbox">제한 없음</label>
               <p class="field-msg inline-msg" role="alert"></p>
             </div>
@@ -286,6 +288,8 @@
     <h2 id="mdrawerHrTitle">인사관리</h2>
     <span class="count-chip" data-ds="countChip" data-menu-summary></span>
     <span class="spacer"></span>
+    <!-- 새 창 토글 (1안 B안 확정 2026-12-02 · KRDS 토글 스위치 component_06_07) — 켜면 드로어 메뉴 · 최근 사용 칩이 새 창으로 열림 · 동작은 proto.js -->
+    <label class="toggle mdrawer-newwin" data-ds="toggle">새 창<span class="sr-only">으로 메뉴 열기</span><input type="checkbox" role="switch" data-newwin><span class="toggle-track"></span></label>
     <kbd class="kbd">Esc</kbd>
     <button type="button" class="icon-btn icon-btn-xs" data-drawer-close aria-label="메뉴 드로어 닫기"><i class="icon i-x" aria-hidden="true"></i></button>
   </header>
@@ -330,6 +334,8 @@
     <h2 id="mdrawerWorkTitle">복무관리</h2>
     <span class="count-chip" data-ds="countChip" data-menu-summary></span>
     <span class="spacer"></span>
+    <!-- 새 창 토글 (1안 B안 확정 2026-12-02 · KRDS 토글 스위치 component_06_07) — 켜면 드로어 메뉴 · 최근 사용 칩이 새 창으로 열림 · 동작은 proto.js -->
+    <label class="toggle mdrawer-newwin" data-ds="toggle">새 창<span class="sr-only">으로 메뉴 열기</span><input type="checkbox" role="switch" data-newwin><span class="toggle-track"></span></label>
     <kbd class="kbd">Esc</kbd>
     <button type="button" class="icon-btn icon-btn-xs" data-drawer-close aria-label="메뉴 드로어 닫기"><i class="icon i-x" aria-hidden="true"></i></button>
   </header>
@@ -420,6 +426,37 @@
   <div class="side-head"><i class="icon i-circle-help" aria-hidden="true"></i><h2 id="helpTitle">화면 도움말</h2><button type="button" class="icon-btn" data-close aria-label="화면 도움말 닫기"><i class="icon i-x" aria-hidden="true"></i></button></div>
   <div class="side-body" id="helpBody"></div>
 </aside>
+
+<!-- 부서 선택 — 1안(a-krds)과 같은 모달 · Figma 확정 '부서 검색 팝업 A안 모달 대화상자' 1130:40081 (컴포넌트 Popup/부서 선택 · Popup/부서 목록 행 · 2026-12-01)
+     구성은 AS-IS 부서팝업과 같음: 검색어 · 조회 · 결과 수 · 부서코드/부서명 목록 · 취소/선택. dim 검정 20%(확인 창보다 옅게).
+     열리면 검색어 입력창에 초점 · Tab 은 창 안에서만 순환 · 뒤 화면 inert · Esc/닫기/취소로 닫고 초점은 부서 필드로 복귀. 목록 행은 proto.js 가 그린다 -->
+<div class="modal-backdrop dept-backdrop" id="deptDialog" data-ds="deptPicker" hidden>
+  <div class="dialog dept-dialog" role="dialog" aria-modal="true" aria-labelledby="deptDialogTitle">
+    <div class="dept-head">
+      <h2 id="deptDialogTitle">부서 선택</h2>
+      <button type="button" class="icon-btn" data-dept-cancel aria-label="부서 선택 닫기"><i class="icon i-x" aria-hidden="true"></i></button>
+    </div>
+    <div class="dept-body">
+      <form class="dept-search" role="search" id="deptSearch" autocomplete="off">
+        <label for="deptQuery">검색어</label>
+        <input type="text" id="deptQuery" class="input" placeholder="부서명 또는 부서코드">
+        <button type="submit" class="btn btn-secondary" data-ds="button" data-ds-variant="secondary" data-ds-icon="search"><i class="icon i-search" aria-hidden="true"></i>조회</button>
+      </form>
+      <div class="dept-meta">
+        <b id="deptCount" aria-live="polite">결과 0건</b>
+        <span>부서명 · 부서코드로 찾을 수 있습니다</span>
+      </div>
+      <div class="dept-grid" role="grid" aria-label="부서 목록">
+        <div class="dept-row dept-row-head" role="row"><span role="columnheader">부서코드</span><span role="columnheader">부서명</span></div>
+        <div class="dept-rows" id="deptRows" role="rowgroup"></div>
+      </div>
+    </div>
+    <div class="dept-foot">
+      <button type="button" class="btn btn-secondary" data-ds="button" data-ds-variant="secondary" data-dept-cancel>취소</button>
+      <button type="button" class="btn btn-primary" data-ds="button" data-ds-variant="primary" data-dept-ok>선택</button>
+    </div>
+  </div>
+</div>
 
 <!-- 확인창 — 미저장 이탈 -->
 <div class="modal-backdrop dept-backdrop" id="empDialog" data-ds="empPicker" hidden>

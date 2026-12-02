@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { checkScreenHtml, findColorLiterals, SHELL_REGIONS } from "../scripts/lib/concept-rules.mjs";
-import { navGraph, reachable, checkPrototypeStatic } from "../scripts/check-prototype.mjs";
+import { navGraph, reachable, checkPrototypeStatic, checkSourceFrames } from "../scripts/check-prototype.mjs";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -56,4 +56,18 @@ test("프로토타입 · 도달성·인터랙션 수·manifest 검사", () => {
   assert.match(r["인터랙션 연결 (data-ix)"].detail, /home 1\/2/);
   assert.equal(r["manifest.json"].pass, false);
   assert.deepEqual([...reachable(navGraph({ a: 'data-nav="b"', b: 'data-nav="a"' }), "a")].sort(), ["a", "b"]);
+});
+
+test("sourceFrames: screens.json 화면이 늘었는데 Figma 프레임을 안 적으면 실패", () => {
+  const screens = [{ id: "home" }, { id: "hr-status" }, { id: "new-screen" }];
+  const meta = (sourceFrames) => ({ $metadata: { source: "Figma abc", sourceFrames } });
+  const ok = { home: { light: "1:2", dark: "1:3" }, "hr-status": { light: "4:5" }, "new-screen": { pending: "시안 작업 중" } };
+  assert.equal(checkSourceFrames(meta(ok), screens).pass, true);
+  const missing = checkSourceFrames(meta({ home: { light: "1:2" }, "hr-status": { light: "4:5" } }), screens);
+  assert.equal(missing.pass, false);
+  assert.match(missing.detail, /new-screen/);
+  assert.equal(checkSourceFrames(meta({ ...ok, gone: { light: "9:9" } }), screens).pass, false); // screens.json 에 없는 화면
+  assert.equal(checkSourceFrames(meta({ ...ok, home: { light: "홈" } }), screens).pass, false); // 노드 ID 형식 오류
+  assert.equal(checkSourceFrames(meta(undefined), screens).pass, false); // Figma 원본인데 sourceFrames 없음
+  assert.equal(checkSourceFrames({ $metadata: {} }, screens).pass, true); // Figma 원본 아님 → 생략
 });

@@ -27,8 +27,8 @@ background: false
 ## 사전 조건
 
 - `design/01-references/analysis.md` 존재
-- `design/02-structure/screens.md` 존재
-- `design/02-structure/flows.md` 존재
+- 기획서 접근 가능 (`design/00-spec/local-sources.json` 의 `planning_docs` · 게이트 2 = 기획서)
+- `design/02-structure/screen-contract.json` 존재
 - `scripts/default-tokens.md` 존재 (기본값 세트)
 
 없으면 중단하고 이전 Phase 먼저 완료 안내.

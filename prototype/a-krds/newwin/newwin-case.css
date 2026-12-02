@@ -1,0 +1,18 @@
+/* 메뉴 드로어 새 창 열기 케이스 (비교 기록) — Figma 보관용 · 제안 · 메뉴 드로어 새 창 열기 3안 (1217:15692)
+ * html[data-newwin="check|switch|row"] = 케이스. B안(토글)은 확정돼 기본 스타일(assets/components.css .mdrawer-newwin · .nw-mark)에 들어 있다 */
+
+/* ---------- A 헤더 체크박스 (레이블까지 누르는 영역 · 높이 24) ---------- */
+.mdrawer-head .check.nw-ctrl { gap: var(--allsharp-space-1); min-height: 24px; margin-right: var(--allsharp-space-1); }
+
+/* ---------- C 메뉴별 새 창 버튼 ---------- */
+.nw-row { position: relative; }
+.nw-row > .mdrawer-link { padding-right: 36px; }
+.nw-row:hover > .mdrawer-link, .nw-row.is-demo > .mdrawer-link { background: var(--allsharp-bg-hover); color: var(--allsharp-text-link); }
+.nw-btn { position: absolute; top: 3px; right: 4px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--allsharp-radius-xs); color: var(--allsharp-text-secondary); opacity: 0; }
+.nw-btn .icon { width: var(--allsharp-size-icon-sm); height: var(--allsharp-size-icon-sm); }
+/* 행에 마우스 · 행(메뉴 또는 버튼)에 키보드 포커스가 오면 보임 — 자리는 늘 비워 둬 글자가 밀리지 않음 */
+.nw-row:hover > .nw-btn, .nw-row:focus-within > .nw-btn, .nw-row.is-demo > .nw-btn { opacity: 1; }
+.nw-btn:hover, .nw-row.is-demo > .nw-btn { background: var(--allsharp-border-default); color: var(--allsharp-text-primary); }
+.nw-btn:focus-visible { opacity: 1; outline: 2px solid var(--allsharp-border-focus); outline-offset: 1px; }
+@media (hover: none) { .nw-btn { opacity: 1; } } /* 터치 화면은 호버가 없어 늘 보임 */
+@media (forced-colors: active) { .nw-btn { opacity: 1; } }

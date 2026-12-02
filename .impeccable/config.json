@@ -29,6 +29,98 @@
         ],
         "createdAt": "2026-12-01T05:24:48.402Z",
         "reason": "Claude triage 2026-12-01: <base href=../> 케이스 페이지라 감지기가 CSS를 못 읽어 전부 16px로 계산 — 원본 work-standard.html은 해당 없음"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "prototype/a-krds/home.html",
+          "prototype/a-krds/hr-status.html",
+          "prototype/a-krds/login.html",
+          "prototype/a-krds/work-standard.html"
+        ],
+        "createdAt": "2026-12-02T02:26:35.763Z",
+        "reason": "Agent: .mdi-tab 의 inset shadow 는 위·왼쪽·오른쪽 3면 탭 테두리(한쪽 강조선 아님). Figma MDI 탭과 parity 대조 대상 (design/02b-concepts/A-krds/README.md)"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "prototype/a-krds/home.html",
+          "prototype/a-krds/hr-status.html",
+          "prototype/a-krds/login.html",
+          "prototype/a-krds/work-standard.html"
+        ],
+        "createdAt": "2026-12-02T02:26:36.014Z",
+        "reason": "Agent: 장식 아님 — 화면 편집 12열 가이드(Figma Column Guides 634:20936)와 근태 타임라인 '외출' 구간 빗금(상태 구분)"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "prototype/a-krds/home.html"
+        ],
+        "createdAt": "2026-12-02T02:26:36.264Z",
+        "reason": "Agent: DHTMLX vendor .dhx_spinner 로딩 회전 — 스크롤 마키 아님, 로딩 중에만 도는 literal motion"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "prototype/a-krds/home.html"
+        ],
+        "createdAt": "2026-12-02T02:26:36.496Z",
+        "reason": "User confirmed (2026-12-01 GNB 툴팁 D안 소프트 섀도 칩 확정): 밝은 모드 navy 8·16% 그림자, 다크 모드는 검정 그림자로 덮어씀"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototype/a-krds/home.html",
+          "prototype/a-krds/hr-status.html",
+          "prototype/a-krds/login.html",
+          "prototype/a-krds/work-standard.html"
+        ],
+        "createdAt": "2026-12-02T02:26:36.730Z",
+        "reason": "Agent: 22건 확인 — 고정 높이 한 줄 컨트롤(GNB 검색 36 · MDI 탭 30 · 일괄 바 40 · 배지 22)의 세로 가운데 정렬, 셀마다 여백을 가진 표 틀(dept-grid), sr-only 글자를 담은 6px 점(dirty-dot). 가로 여백은 8~24px 토큰"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "prototype/c-global-erp/assets/components.css"
+        ],
+        "createdAt": "2026-12-02T02:50:20.895Z",
+        "reason": "Agent: L322 는 둥근 카드의 강조선이 아니라 그리드 틀 고정 경계선(2px border-right) — screens.json hr-status '고정 경계선' 근거"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "prototype/a-krds/assets/concept.css",
+          "prototype/c-global-erp/assets/concept.css"
+        ],
+        "createdAt": "2026-12-02T02:50:21.130Z",
+        "reason": "Agent: 근무기준설정 그리드 현재 행 표시 — 행 배경(bg-selected) + 첫 칸 3px 선. 카드 강조선이 아니고 색 외에 면 단서도 있음"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototype/b-commercial-erp/hr-status.html",
+          "prototype/b-commercial-erp/work-standard.html"
+        ],
+        "createdAt": "2026-12-02T07:38:30.006Z",
+        "reason": "Agent: 1안과 같은 판정 — 고정 높이 한 줄 컨트롤(입력 42 · MDI 탭 30 · 배지 24)의 세로 가운데 정렬, 셀마다 여백을 가진 표 틀(dept-grid · grid-scroll), 내부 칸에 여백이 있는 요약 띠. 가로 여백 12~24px"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "prototype/b-commercial-erp/work-standard.css"
+        ],
+        "createdAt": "2026-12-02T07:38:30.254Z",
+        "reason": "Agent: 근무기준설정 그리드 현재 행 표시 — 1안 concept.css 와 같은 행 배경(surface-chip) + 첫 칸 3px 선. 둥근 카드 강조선 아님"
       }
     ]
   }

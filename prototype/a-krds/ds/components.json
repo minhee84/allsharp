@@ -428,7 +428,7 @@
       ],
       "legacyClass": "개발자 확인 (AS-IS 부서팝업)",
       "figma": "Popup/부서 선택 · Popup/부서 목록 행 (1130:40081)",
-      "note": "부서 선택 모달 — 검색어 · 조회 · 결과 수 · 부서코드/부서명 목록(role=grid) · 취소/선택. dim 검정 20% (--ds-overlay-scrim-subtle)",
+      "note": "부서 선택 모달 — 검색어 · 조회 · 결과 수 · 부서코드/부서명 목록(role=grid) · 취소/선택. dim 검정 20% (--allsharp-overlay-scrim-subtle)",
       "usedIn": {
         "home": 1,
         "hr-status": 1,
@@ -695,7 +695,7 @@
       ],
       "legacyClass": "개발자 확인 (dhtmlx)",
       "figma": null,
-      "note": "행 높이 --ds-size-row(28)",
+      "note": "행 높이 --allsharp-size-row(28)",
       "usedIn": {
         "hr-status": 1,
         "work-standard": 1
@@ -856,7 +856,7 @@
       "states": [],
       "legacyClass": "개발자 확인",
       "figma": "345:14426 (확정 · C안 그리드 영역 오버레이) · 스피너 로딩 1안 굵은 링 847:953",
-      "note": "인사현황 · 근무기준설정 조회. 카드 안 .spinner (48 · 선 6 · 식별자 1/4 · --ds-spinner-*), role=status aria-live=polite, 처리 중 그리드에 aria-busy",
+      "note": "인사현황 · 근무기준설정 조회. 카드 안 .spinner (48 · 선 6 · 식별자 1/4 · --allsharp-spinner-*), role=status aria-live=polite, 처리 중 그리드에 aria-busy",
       "usedIn": {
         "hr-status": 1,
         "work-standard": 1
@@ -1497,8 +1497,9 @@
       "legacyClass": "개발자 확인",
       "figma": null,
       "usedIn": {
-        "hr-status": 1,
-        "work-standard": 1
+        "home": 2,
+        "hr-status": 3,
+        "work-standard": 3
       },
       "css": "assets/components.css#toggle"
     },

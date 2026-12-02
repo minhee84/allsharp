@@ -46,19 +46,25 @@ const toHex = (s) => {
 function tokenExpect() {
   const tj = JSON.parse(readFileSync(join(ROOT, MAP.prototype, "ds/tokens.json"), "utf8"));
   const res = {};
+  // primitive 세트는 참조 해석에만 쓴다 (Figma 대조 대상은 semantic 이름)
+  const prim = flatten(tj.primitive || {}, [], {});
   for (const modeName of ["light", "dark"]) {
     const merged = {};
     for (const set of MAP.tokens[modeName]) Object.assign(merged, flatten(tj[set] || {}, [], {}));
     const vals = {};
     for (const [name, t] of Object.entries(merged)) {
       let v = String(t.value);
-      if (/\{[^}]+\}/.test(v)) { // 다른 토큰 참조 {a.b} → 해석
+      // 다른 토큰 참조 {a.b} → 해석 (semantic → semantic → primitive 처럼 여러 단계일 수 있다)
+      let hops = 0;
+      while (/\{[^}]+\}/.test(v) && hops++ < 8) {
         const ref = v.match(/^\{([^}]+)\}$/);
-        if (!ref) continue;
-        const r = merged[ref[1].split(".").join("/")];
-        if (!r) continue;
+        if (!ref) break;
+        const key = ref[1].split(".").join("/");
+        const r = merged[key] || prim[key];
+        if (!r) break;
         v = String(r.value);
       }
+      if (/\{[^}]+\}/.test(v)) continue;
       if (t.type === "color") { const h = toHex(v); if (h) vals[name] = { type: "color", value: h }; }
       else if (/^-?\d+(\.\d+)?(px)?$/.test(v)) vals[name] = { type: "number", value: parseFloat(v) };
     }
@@ -97,6 +103,15 @@ async function measureComponents() {
       if (item.setup === "collapsed") { // LNB 접힘 (64 · 약어) — 홈 둘러보기 덮개를 피해 버튼을 스크립트로 누른다
         await page.evaluate(() => document.getElementById("lnbCollapse").click());
         await page.waitForTimeout(400);
+      }
+      if (item.setup === "drawer") { // 인사관리 메뉴 드로어를 연 상태 — 홈 둘러보기 덮개를 피해 버튼을 스크립트로 누른다
+        await page.evaluate(() => document.querySelector('.lnb-item[data-drawer="mdrawer-hr"]').click());
+        await page.waitForTimeout(400);
+      }
+      if (item.setup === "att-away") { // 오늘 근태 위젯 외출중 (근무중에서 외출 기록) — 홈 둘러보기 덮개를 피해 버튼을 스크립트로 누른다
+        await page.evaluate(() => document.querySelector('#attWidget [data-att="away"]').click());
+        await page.waitForSelector('#attWidget[data-state="away"]', { timeout: 5000 }); // 처리 중 550ms 뒤 기록
+        await page.waitForTimeout(200);
       }
       if (item.setup && item.setup.startsWith("search:")) {
         await page.click("#gnbSearchInput");

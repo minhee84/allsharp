@@ -32,7 +32,12 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { getArg, hasFlag, createLog } from "./lib/cli.mjs";
 import { parseImageSlots } from "./lib/layout-rules.mjs";
 import { checkReferenceRaw } from "./lib/reference-rules.mjs";
-import { checkConceptsStatic, loadScreens } from "./lib/concept-rules.mjs";
+import {
+  checkConceptsStatic,
+  loadScreens,
+  checkPlanningDocs,
+  loadPlanningDocs,
+} from "./lib/concept-rules.mjs";
 import { join } from "node:path";
 import {
   CONTRACT_PATH,
@@ -219,90 +224,13 @@ function checkReferences() {
   };
 }
 
-// ==================== 게이트 2: 화면 구조 ====================
+// ==================== 게이트 2: 화면 구조 = 기획서 ====================
+// 2026-12-02: screens.md · flows.md 를 따로 만들지 않고 기획서(local-sources.json planning_docs)로 대체.
+// screen-contract.json 은 게이트 4(audit · 스냅샷 · 시각 검수)가 쓰므로 여기 남긴다.
 
 function checkStructure() {
-  const results = [];
-  const screensPath = "design/02-structure/screens.md";
-  const flowsPath = "design/02-structure/flows.md";
-
-  // 1. screens.md 존재
-  results.push({
-    name: "screens.md 존재",
-    pass: fileExists(screensPath),
-    detail: screensPath,
-  });
-
-  // 2. flows.md 존재
-  results.push({
-    name: "flows.md 존재",
-    pass: fileExists(flowsPath),
-    detail: flowsPath,
-  });
-
-  if (fileExists(screensPath)) {
-    const content = readFile(screensPath);
-
-    // 3. 화면 수 — design/00-spec/screens.json 이 있으면 그 목록이 기준 (ALL#: 4화면 고정)
-    const screenCount = (content.match(/^## 화면 \d+/gm) || []).length;
-    let spec = null;
-    try {
-      spec = loadScreens();
-    } catch {
-      /* 스펙 없음 → 원본 기준 5개 */
-    }
-    if (spec) {
-      const missing = spec.filter((s) => !content.includes(s.name));
-      results.push({
-        name: `화면 목록 = screens.json (${spec.length}개)`,
-        pass: screenCount === spec.length && !missing.length,
-        detail: missing.length
-          ? `screens.md 에 없는 화면: ${missing.map((s) => s.name).join(", ")}`
-          : `${screenCount}개 화면`,
-      });
-    } else {
-      results.push({
-        name: "화면 5개 이상",
-        pass: screenCount >= 5,
-        detail: `${screenCount}개 화면 (최소 5개 필요)`,
-      });
-    }
-
-    // 문서 전체의 단어 개수가 아니라 각 화면의 실제 필드를 검사한다.
-    const sections = content.split(/^## 화면 \d+[^\n]*$/m).slice(1);
-    const missingActions = sections.flatMap((section, i) =>
-      /\*\*primary 액션:\*\*\s*\S+/i.test(section) ? [] : [i + 1],
-    );
-    results.push({
-      name: "화면별 주 행동 정의",
-      pass: sections.length > 0 && !missingActions.length,
-      detail: missingActions.length
-        ? `누락 화면: ${missingActions.join(", ")}`
-        : "각 화면에 정의됨",
-    });
-    const missingReferences = sections.flatMap((section, i) =>
-      /analysis\.md/.test(section) && /패턴/.test(section) ? [] : [i + 1],
-    );
-    results.push({
-      name: "화면별 레퍼런스 매칭",
-      pass: sections.length > 0 && !missingReferences.length,
-      detail: missingReferences.length
-        ? `누락 화면: ${missingReferences.join(", ")}`
-        : "각 화면에 참조됨",
-    });
-  }
-
-  if (fileExists(flowsPath)) {
-    const content = readFile(flowsPath);
-
-    // 6. 시나리오 2-3개
-    const scenarioCount = (content.match(/^## 시나리오 \d+/gm) || []).length;
-    results.push({
-      name: "시나리오 2-3개",
-      pass: scenarioCount >= 2 && scenarioCount <= 5,
-      detail: `${scenarioCount}개 시나리오 (2-3개 권장)`,
-    });
-  }
+  const results = [...checkPlanningDocs()];
+  const docIds = (loadPlanningDocs() || []).map((d) => d.id);
 
   results.push(
     subCheck({
@@ -313,11 +241,29 @@ function checkStructure() {
   );
   try {
     const contract = loadContract(CONTRACT_PATH, true);
-    const count = (readFile(screensPath)?.match(/^## 화면 \d+/gm) || []).length;
+    let spec = null;
+    try {
+      spec = loadScreens();
+    } catch {
+      /* screens.json 없음 */
+    }
+    if (spec) {
+      results.push({
+        name: `계약 화면 수 = screens.json (${spec.length}개)`,
+        pass: contract.screens.length === spec.length,
+        detail: `계약 ${contract.screens.length}개 / screens.json ${spec.length}개`,
+      });
+    }
+    // 화면마다 기획서 근거가 있어야 한다 (references 에 planning_docs id 를 적는다)
+    const noPlan = contract.screens
+      .filter((s) => !(s.references || []).some((r) => docIds.some((id) => r.includes(id))))
+      .map((s) => s.id);
     results.push({
-      name: "문서·계약 화면 수 일치",
-      pass: contract.screens.length === count,
-      detail: `screens.md ${count}개 / 계약 ${contract.screens.length}개`,
+      name: "화면별 기획서 근거",
+      pass: !noPlan.length,
+      detail: noPlan.length
+        ? `references 에 기획서 id 없음: ${noPlan.join(", ")} (id: ${docIds.join(", ")})`
+        : "각 화면에 기획서 근거 있음",
     });
   } catch {
     /* 위 계약 검사에서 파일/형식 오류 보고 */
@@ -468,7 +414,7 @@ function checkRules() {
 }
 
 // preview.html 이 "토큰 스와치 카탈로그"가 아니라 "화면 시안"인지 본다.
-// screens.md 의 화면 수와 시안 수가 맞아야 한다.
+// screen-contract.json 의 화면·필수 상태와 시안이 맞아야 한다.
 function checkPreviewScreens() {
   const previewPath = "design/03-design-rules/preview.html";
   if (!fileExists(previewPath)) {
@@ -477,7 +423,7 @@ function checkPreviewScreens() {
       pass: false,
       detail:
         `${previewPath} 없음\n` +
-        `    → screens.md 의 화면을 각각 390x844 프레임으로 렌더한 시안을 만드세요.\n` +
+        `    → screen-contract.json 의 화면을 각각 390x844 프레임으로 렌더한 시안을 만드세요.\n` +
         `    → 각 프레임 래퍼에 data-screen="01-home" 형태의 마커가 필요합니다.`,
     };
   }

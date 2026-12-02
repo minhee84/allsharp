@@ -45,4 +45,6 @@ ALL# 2.0 · 시안 3안 (해외 ERP) · Trust Blue — 클릭 프로토타입
   인사현황 · 근무기준설정 본문과 로그인은 공통 기반(1안과 같은 구성)을 재사용했습니다.
   MDI 탭 (2026-12-01): Figma 3안 'MDI Tab · 3안' (2307:535) B. 셀형 평면 — 인사현황 Figma 화면 2297:2080 과 같음
     Default 밝은 면 + 윤곽 · Hover 진한 윤곽 + 상단 회색 2px · 선택 흰 면 + 상단 파랑 2px + 하단 열림 · 수정됨 점은 파랑
-    (assets/components.css @ds mdiTab · 토큰 --ds-border-medium 추가 = build-tokens.mjs)
+    (assets/components.css @ds mdiTab · 토큰 --allsharp-border-medium 추가 = build-tokens.mjs)
+  MDI 탭 오른쪽 끝 '전체화면' 버튼 (2026-12-02 · 1안과 같음): GNB · LNB 숨김 → 탭 + 화면이 창 전체를 씀 · 끝내기 = 버튼 다시 누르기 또는 Esc
+    다른 탭으로 옮겨도 유지(이 창에서만) · 브라우저 전체화면은 쓰지 않음

@@ -9,56 +9,56 @@
 <link rel="stylesheet" href="../assets/tokens.css">
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--ds-bg-canvas); color: var(--ds-text-primary); font-family: var(--ds-font-family); font-size: var(--ds-font-body-size); line-height: var(--ds-font-body-line); }
+  body { margin: 0; background: var(--allsharp-bg-canvas); color: var(--allsharp-text-primary); font-family: var(--allsharp-font-family); font-size: var(--allsharp-font-body-size); line-height: var(--allsharp-font-body-line); }
   main { max-width: 1280px; margin: 0 auto; padding: 40px 24px 64px; }
-  .back { color: var(--ds-text-link); font-size: var(--ds-font-body-s-size); }
-  h1 { margin: var(--ds-space-2) 0; font-size: 24px; line-height: 32px; }
-  .lead { margin: 0; color: var(--ds-text-secondary); font-size: var(--ds-font-body-s-size); line-height: var(--ds-font-body-s-line); }
-  .rules { margin: var(--ds-space-3) 0 0; padding-left: 20px; color: var(--ds-text-secondary); font-size: var(--ds-font-body-s-size); line-height: var(--ds-font-body-s-line); }
-  .rules a { color: var(--ds-text-link); }
-  .control { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-3); margin: var(--ds-space-5) 0 0; padding: var(--ds-space-3) var(--ds-space-4); background: var(--ds-bg-surface); border: 1px solid var(--ds-border-default); border-radius: var(--ds-radius-card); box-shadow: var(--ds-shadow-e2); }
-  .control-label { color: var(--ds-text-secondary); font-size: var(--ds-font-body-s-size); font-weight: var(--ds-font-body-s-strong-weight); }
-  .seg { display: inline-flex; border: 1px solid var(--ds-border-default); border-radius: var(--ds-radius-control); overflow: hidden; }
-  .seg label { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 var(--ds-space-3); font-size: var(--ds-font-body-s-size); cursor: pointer; }
-  .seg label + label { border-left: 1px solid var(--ds-border-default); }
+  .back { color: var(--allsharp-text-link); font-size: var(--allsharp-font-body-s-size); }
+  h1 { margin: var(--allsharp-space-2) 0; font-size: 24px; line-height: 32px; }
+  .lead { margin: 0; color: var(--allsharp-text-secondary); font-size: var(--allsharp-font-body-s-size); line-height: var(--allsharp-font-body-s-line); }
+  .rules { margin: var(--allsharp-space-3) 0 0; padding-left: 20px; color: var(--allsharp-text-secondary); font-size: var(--allsharp-font-body-s-size); line-height: var(--allsharp-font-body-s-line); }
+  .rules a { color: var(--allsharp-text-link); }
+  .control { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: var(--allsharp-space-3); margin: var(--allsharp-space-5) 0 0; padding: var(--allsharp-space-3) var(--allsharp-space-4); background: var(--allsharp-bg-surface); border: 1px solid var(--allsharp-border-default); border-radius: var(--allsharp-radius-card); box-shadow: var(--allsharp-shadow-e2); }
+  .control-label { color: var(--allsharp-text-secondary); font-size: var(--allsharp-font-body-s-size); font-weight: var(--allsharp-font-body-s-strong-weight); }
+  .seg { display: inline-flex; border: 1px solid var(--allsharp-border-default); border-radius: var(--allsharp-radius-control); overflow: hidden; }
+  .seg label { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 var(--allsharp-space-3); font-size: var(--allsharp-font-body-s-size); cursor: pointer; }
+  .seg label + label { border-left: 1px solid var(--allsharp-border-default); }
   .seg input { position: absolute; opacity: 0; }
-  .seg small { color: var(--ds-text-tertiary); font-size: var(--ds-font-caption-size); }
-  .seg label:has(input:checked) { background: var(--ds-action-primary-subtle); color: var(--ds-text-link); font-weight: var(--ds-font-body-s-strong-weight); }
-  .seg label:has(input:focus-visible) { outline: 2px solid var(--ds-border-focus); outline-offset: -2px; }
+  .seg small { color: var(--allsharp-text-tertiary); font-size: var(--allsharp-font-caption-size); }
+  .seg label:has(input:checked) { background: var(--allsharp-action-primary-subtle); color: var(--allsharp-text-link); font-weight: var(--allsharp-font-body-s-strong-weight); }
+  .seg label:has(input:focus-visible) { outline: 2px solid var(--allsharp-border-focus); outline-offset: -2px; }
   .spacer { flex: 1; }
-  .run { display: inline-flex; align-items: center; height: 36px; padding: 0 var(--ds-space-4); border: 0; border-radius: var(--ds-radius-control); background: var(--ds-action-primary); color: var(--ds-text-on-primary); font: inherit; font-weight: var(--ds-font-body-strong-weight); cursor: pointer; }
-  .run:hover { background: var(--ds-action-primary-hover); }
-  .run:focus-visible { outline: 2px solid var(--ds-border-focus); outline-offset: 2px; }
-  .toc { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); margin: var(--ds-space-4) 0 0; padding: 0; list-style: none; }
-  .toc a { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 var(--ds-space-3); border: 1px solid var(--ds-border-default); border-radius: var(--ds-radius-pill); background: var(--ds-bg-surface); color: var(--ds-text-primary); font-size: var(--ds-font-body-s-size); text-decoration: none; }
-  .toc a:hover { border-color: var(--ds-action-primary); color: var(--ds-text-link); }
-  .toc b { color: var(--ds-text-tertiary); font-weight: 700; }
-  .grid { display: grid; gap: var(--ds-space-5); margin-top: var(--ds-space-5); }
-  .card { background: var(--ds-bg-surface); border: 1px solid var(--ds-border-default); border-radius: var(--ds-radius-card); overflow: hidden; scroll-margin-top: 80px; }
-  .card-head { display: flex; align-items: flex-start; gap: var(--ds-space-4); padding: var(--ds-space-4) 20px var(--ds-space-3); }
+  .run { display: inline-flex; align-items: center; height: 36px; padding: 0 var(--allsharp-space-4); border: 0; border-radius: var(--allsharp-radius-control); background: var(--allsharp-action-primary); color: var(--allsharp-text-on-primary); font: inherit; font-weight: var(--allsharp-font-body-strong-weight); cursor: pointer; }
+  .run:hover { background: var(--allsharp-action-primary-hover); }
+  .run:focus-visible { outline: 2px solid var(--allsharp-border-focus); outline-offset: 2px; }
+  .toc { display: flex; flex-wrap: wrap; gap: var(--allsharp-space-2); margin: var(--allsharp-space-4) 0 0; padding: 0; list-style: none; }
+  .toc a { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 var(--allsharp-space-3); border: 1px solid var(--allsharp-border-default); border-radius: var(--allsharp-radius-pill); background: var(--allsharp-bg-surface); color: var(--allsharp-text-primary); font-size: var(--allsharp-font-body-s-size); text-decoration: none; }
+  .toc a:hover { border-color: var(--allsharp-action-primary); color: var(--allsharp-text-link); }
+  .toc b { color: var(--allsharp-text-tertiary); font-weight: 700; }
+  .grid { display: grid; gap: var(--allsharp-space-5); margin-top: var(--allsharp-space-5); }
+  .card { background: var(--allsharp-bg-surface); border: 1px solid var(--allsharp-border-default); border-radius: var(--allsharp-radius-card); overflow: hidden; scroll-margin-top: 80px; }
+  .card-head { display: flex; align-items: flex-start; gap: var(--allsharp-space-4); padding: var(--allsharp-space-4) 20px var(--allsharp-space-3); }
   .title { flex: 1; min-width: 0; }
-  h2 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-2); margin: 0; font-size: var(--ds-font-h2-size); line-height: var(--ds-font-h2-line); }
-  .no { color: var(--ds-text-tertiary); font-weight: 700; }
-  .badge { padding: 0 6px; border-radius: var(--ds-radius-xs); background: var(--ds-action-primary-subtle); color: var(--ds-text-link); font-size: var(--ds-font-caption-size); line-height: 20px; font-weight: 600; }
-  .desc { margin: 4px 0 0; font-size: var(--ds-font-body-s-size); line-height: var(--ds-font-body-s-line); color: var(--ds-text-secondary); }
-  .open { flex: none; display: inline-flex; align-items: center; height: 36px; padding: 0 var(--ds-space-4); border-radius: var(--ds-radius-control); background: var(--ds-action-primary); color: var(--ds-text-on-primary); font-weight: var(--ds-font-body-strong-weight); text-decoration: none; white-space: nowrap; }
-  .open:hover { background: var(--ds-action-primary-hover); }
-  .rows { padding: 0 20px var(--ds-space-3); }
-  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--ds-space-3); margin: 0; padding: 6px 0; border-top: 1px solid var(--ds-border-default); font-size: var(--ds-font-body-s-size); }
-  .row b { width: 72px; flex: none; color: var(--ds-text-tertiary); font-weight: 600; }
-  .row a { color: var(--ds-text-link); }
+  h2 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--allsharp-space-2); margin: 0; font-size: var(--allsharp-font-h2-size); line-height: var(--allsharp-font-h2-line); }
+  .no { color: var(--allsharp-text-tertiary); font-weight: 700; }
+  .badge { padding: 0 6px; border-radius: var(--allsharp-radius-xs); background: var(--allsharp-action-primary-subtle); color: var(--allsharp-text-link); font-size: var(--allsharp-font-caption-size); line-height: 20px; font-weight: 600; }
+  .desc { margin: 4px 0 0; font-size: var(--allsharp-font-body-s-size); line-height: var(--allsharp-font-body-s-line); color: var(--allsharp-text-secondary); }
+  .open { flex: none; display: inline-flex; align-items: center; height: 36px; padding: 0 var(--allsharp-space-4); border-radius: var(--allsharp-radius-control); background: var(--allsharp-action-primary); color: var(--allsharp-text-on-primary); font-weight: var(--allsharp-font-body-strong-weight); text-decoration: none; white-space: nowrap; }
+  .open:hover { background: var(--allsharp-action-primary-hover); }
+  .rows { padding: 0 20px var(--allsharp-space-3); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--allsharp-space-3); margin: 0; padding: 6px 0; border-top: 1px solid var(--allsharp-border-default); font-size: var(--allsharp-font-body-s-size); }
+  .row b { width: 72px; flex: none; color: var(--allsharp-text-tertiary); font-weight: 600; }
+  .row a { color: var(--allsharp-text-link); }
   .row .fig-sec { font-weight: 600; }
-  a:focus-visible { outline: 2px solid var(--ds-border-focus); outline-offset: 2px; border-radius: var(--ds-radius-xs); }
+  a:focus-visible { outline: 2px solid var(--allsharp-border-focus); outline-offset: 2px; border-radius: var(--allsharp-radius-xs); }
   /* 확대: 1920 화면의 로딩 카드 둘레만 1:1 로 (카드 가운데 x 1080 · y 720 — Playwright 측정 · 화면이 바뀌면 다시 잰다) */
-  .zoom { position: relative; height: 200px; overflow: hidden; border-top: 1px solid var(--ds-border-default); background: var(--ds-bg-canvas); }
+  .zoom { position: relative; height: 200px; overflow: hidden; border-top: 1px solid var(--allsharp-border-default); background: var(--allsharp-bg-canvas); }
   .zoom iframe { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; border: 0; pointer-events: none; }
-  .frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-top: 1px solid var(--ds-border-default); }
+  .frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-top: 1px solid var(--allsharp-border-default); }
   .frame iframe { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; border: 0; transform-origin: 0 0; pointer-events: none; }
   @media (max-width: 600px) {
     main { padding: 32px 16px 48px; }
     .control { position: static; }
-    .card-head { flex-direction: column; padding: var(--ds-space-4); }
-    .rows { padding: 0 var(--ds-space-4) var(--ds-space-3); }
+    .card-head { flex-direction: column; padding: var(--allsharp-space-4); }
+    .rows { padding: 0 var(--allsharp-space-4) var(--allsharp-space-3); }
     .row b { width: 100%; }
   }
 </style>
@@ -118,7 +118,7 @@
       <header class="card-head">
         <div class="title">
           <h2><span class="no">2안</span>가는 링</h2>
-          <p class="desc">40 · 선 3 · 식별자 3/4 · 무채색(경로 gray/450 · 식별자 gray/900, 다크는 흰색). 문구 아래, 카드 폭 200.</p>
+          <p class="desc">40 · 선 3 · 식별자 3/4 · 무채색(경로 gray/42 · 식별자 gray/92, 다크는 흰색). 문구 아래, 카드 폭 200.</p>
         </div>
         <a class="open" data-case href="02-thin.html?hold=1&auto=1" target="_blank" rel="noopener">프로토타입 열기 ↗</a>
       </header>

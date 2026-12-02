@@ -605,6 +605,25 @@
   renderTabs();
   favListeners.push(renderTabs);
 
+  // 전체화면 (2026-12-02): GNB·LNB 를 숨기고 탭 + 화면 본문이 창 전체를 쓴다 (.app.is-fullscreen) · 1·2·3안 같은 방식
+  //  - 브라우저 전체화면(Fullscreen API)은 쓰지 않는다 (2026-12-02 사용자 결정 · 탭 이동 때마다 브라우저가 풀어 버림)
+  //  - 탭(화면)을 옮겨도 유지: 켜짐 상태를 store("fullscreen") 에 두고 새 화면에서 바로 GNB·LNB 를 숨긴다
+  //  - 끄기: 버튼 다시 누르기 또는 Esc (열린 레이어가 없을 때만 — 레이어가 Esc 를 먼저 쓴다)
+  (function () {
+    var btn = $("#mdiFullscreen"), app = $("#app"); if (!btn || !app) return;
+    function set(on) {
+      app.classList.toggle("is-fullscreen", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      store.set("fullscreen", on);
+      if (on) $$(".lnb-item[aria-expanded='true']").forEach(function (b) { b.click(); }); // 숨는 LNB 의 메뉴 드로어는 닫는다
+    }
+    btn.addEventListener("click", function () { set(btn.getAttribute("aria-pressed") !== "true"); });
+    if (store.get("fullscreen", false)) set(true);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !e.defaultPrevented && app.classList.contains("is-fullscreen")) set(false);
+    });
+  })();
+
   /* ---------- 메뉴 드로어 · 즐겨찾기 전체 보기 (Figma 384:15931 최종 ①②③) ----------
    * LNB 모듈 → 드로어 400(LNB 오른쪽) · [전체 보기] → 오른쪽에 즐겨찾기 패널 400 · 나머지 본문 딤 · Esc/[닫기]/딤 클릭으로 닫힘
    * 메뉴: 사용자 제공 AS-IS 메뉴(인사관리 · 복무관리, 2026-11-27). 그룹·메뉴 순서는 주신 메뉴 HTML 순서, 개수는 실제 메뉴 수로 계산 (인사관리 9개 그룹 · 91개 = Figma 값과 같음) */
@@ -630,6 +649,8 @@
   MENU.forEach(function (m) { m.groups.forEach(function (g) { g.items = g.items.map(function (it) { it = typeof it === "string" ? { label: it } : it; it.key = m.title + "›" + g.name + "›" + it.label; return it; }); }); });
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var favCount = function () { return Object.keys(favs).filter(isFav).length; };
+  // 새 창 표시 — 드로어 새 창 토글이 켜졌을 때만 보임 (components.css html[data-newwin-on])
+  var NW_MARK = '<span class="nw-sr sr-only">(새 창)</span>' + icon("external-link", "nw-mark");
   var menuLink = function (it, cls, inner) {
     // 지금 화면의 메뉴는 aria-current="page" (LNB 모듈 표시와 같은 방식)
     return it.nav ? '<a class="' + cls + '" href="' + it.nav + '.html" data-nav="' + it.nav + '"' + (it.nav === screen ? ' aria-current="page"' : "") + ">" + inner + "</a>"
@@ -652,7 +673,7 @@
       // 닫힌 그룹도 항목을 그려 두고 접는다 — 접기·펼치기 전환(높이·투명도)이 보이게. 닫힌 쪽은 inert 로 포커스 제외
       if (items.length) {
         h += '<div class="mdrawer-fold' + (open ? " is-open" : "") + '"' + (open ? "" : " inert") + '><div class="mdrawer-items" id="' + gid + '">' + items.map(function (it) {
-          return menuLink(it, "mdrawer-link", "<span>" + esc(it.label) + "</span>" + (isFav(it.key) ? '<i class="icon i-star-fill" role="img" aria-label="즐겨찾기 등록됨"></i>' : ""));
+          return menuLink(it, "mdrawer-link", "<span>" + esc(it.label) + "</span>" + (isFav(it.key) ? '<i class="icon i-star-fill" role="img" aria-label="즐겨찾기 등록됨"></i>' : "") + NW_MARK);
         }).join("") + "</div></div>";
       }
     });
@@ -668,19 +689,21 @@
       }).filter(function (x) { return x.items.length; });
       if (!groups.length) return;
       var mk = "m" + mi, mOpen = !favClosed[mk];
-      h += '<div class="fav-module"><button type="button" class="fav-row" aria-expanded="' + mOpen + '" data-fold="' + mk + '">' + icon("chevron-right") + "<span>" + esc(m.title) + "</span></button>";
-      if (mOpen) groups.forEach(function (x, gi) {
+      // 접기: 드로어 메뉴(.mdrawer-fold)와 같은 높이·투명도 전환 — 다시 그리지 않고 클래스만 바꾼다
+      h += '<div class="fav-module"><button type="button" class="fav-row" aria-expanded="' + mOpen + '" aria-controls="favf-' + mk + '" data-fold="' + mk + '">' + icon("chevron-right") + "<span>" + esc(m.title) + "</span></button>" + favFold(mOpen) + '<div class="fav-fold-body" id="favf-' + mk + '">';
+      groups.forEach(function (x, gi) {
         var gk = mk + "g" + gi, gOpen = !favClosed[gk];
-        h += '<div class="fav-group"><button type="button" class="fav-row" aria-expanded="' + gOpen + '" data-fold="' + gk + '">' + icon("chevron-right") + "<span>" + esc(x.g.name) + "</span></button>";
-        if (gOpen) h += '<div class="fav-items">' + x.items.map(function (it) {
+        h += '<div class="fav-group"><button type="button" class="fav-row" aria-expanded="' + gOpen + '" aria-controls="favf-' + gk + '" data-fold="' + gk + '">' + icon("chevron-right") + "<span>" + esc(x.g.name) + "</span></button>";
+        h += favFold(gOpen) + '<div class="fav-items" id="favf-' + gk + '">' + x.items.map(function (it) {
           return '<div class="fav-item">' + (it.nav ? '<a href="' + it.nav + '.html" data-nav="' + it.nav + '"' + (it.nav === screen ? ' aria-current="page"' : "") + ">" + esc(it.label) + "</a>" : "<span>" + esc(it.label) + "</span>") + "</div>";
-        }).join("") + "</div>";
+        }).join("") + "</div></div>";
         h += "</div>";
       });
-      h += "</div>";
+      h += "</div></div></div>";
     });
     $("[data-fav-tree]", favPanel).innerHTML = h;
   }
+  function favFold(open) { return '<div class="mdrawer-fold fav-fold' + (open ? " is-open" : "") + '"' + (open ? "" : " inert") + ">"; }
   function renderFavCounts() { $$("[data-fav-count]").forEach(function (c) { c.textContent = favCount(); }); }
   // 위치는 CSS 가 LNB 폭(펼침 240 · 접힘 64)을 따라 정한다 — 열린 채로 LNB 를 접고 펴도 붙어서 움직인다. 딤은 패널이 열리면 한 칸 더 오른쪽부터
   function placeDim() { dim.classList.toggle("is-wide", !!(favPanel && !favPanel.hidden)); }
@@ -740,12 +763,39 @@
     $("[data-fav-search]", favPanel).addEventListener("input", renderFavPanel);
     $("[data-fav-tree]", favPanel).addEventListener("click", function (e) {
       var fold = e.target.closest("[data-fold]");
-      if (fold) { favClosed[fold.dataset.fold] = fold.getAttribute("aria-expanded") === "true"; renderFavPanel(); var f = $('[data-fold="' + fold.dataset.fold + '"]', favPanel); if (f) f.focus(); return; }
+      if (fold) {
+        var open = fold.getAttribute("aria-expanded") !== "true", box = fold.nextElementSibling;
+        favClosed[fold.dataset.fold] = !open;
+        fold.setAttribute("aria-expanded", String(open));
+        if (box && box.classList.contains("fav-fold")) { box.classList.toggle("is-open", open); box.inert = !open; }
+        return;
+      }
     });
   }
   if (dim) dim.addEventListener("click", function () { if (openDrawer) closeLayer(openDrawer, false); });
   favListeners.push(function () { renderFavCounts(); if (favPanel && !favPanel.hidden) renderFavPanel(); if (openDrawer) renderDrawer(openDrawer); });
   renderFavCounts();
+
+  /* ---------- 메뉴 드로어 새 창 토글 (B안 확정 2026-12-02 · Figma Shell/Drawer Header › New window · KRDS 토글 스위치 component_06_07) ----------
+   * 켜면 드로어의 메뉴 · 최근 사용 칩을 새 브라우저 창으로 연다 (드로어는 열어 둔다 → 여러 화면을 이어서 열 수 있음)
+   * 두 드로어(인사관리 · 복무관리)의 스위치는 같은 설정 · 기억(store) · Ctrl/⌘ + 클릭 · 가운데 클릭은 브라우저 기본 동작 */
+  (function () {
+    var boxes = $$("[data-newwin]"); if (!boxes.length) return;
+    var on = false;
+    function apply(v) { on = v; document.documentElement.dataset.newwinOn = String(v); boxes.forEach(function (b) { b.checked = v; }); }
+    boxes.forEach(function (b) { b.addEventListener("change", function () { apply(b.checked); store.set("newwin", b.checked); }); });
+    $$(".mdrawer .menu-chip").forEach(function (c) { c.insertAdjacentHTML("beforeend", NW_MARK); });
+    window.addEventListener("click", function (e) {
+      if (!on || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      var el = e.target.closest && e.target.closest(".mdrawer[data-module] .mdrawer-link, .mdrawer[data-module] .menu-chip");
+      if (!el) return;
+      e.preventDefault(); e.stopPropagation();
+      if (el.matches("a[href]")) { window.open(el.href, "_blank", "noopener,popup"); return; }
+      var label = (el.querySelector("span:not(.nw-sr)") || el).textContent.replace("(새 창)", "").trim();
+      toast("시안 범위 밖 메뉴입니다", label + " 화면은 이 프로토타입에 없습니다.", "info");
+    }, true);
+    apply(!!store.get("newwin", false));
+  })();
 
   // 저장 안 됨 점 다시 알리기: 새로 입력하거나 브라우저 탭으로 돌아오면 3번 깜빡임을 처음부터 다시 (화면 이동은 페이지가 새로 열려 자동 · 움직임 줄이기면 애니메이션이 없어 그대로)
   function pingDirty(sel) { $$(sel).forEach(function (d) { if (d.getAnimations) d.getAnimations().forEach(function (a) { a.cancel(); a.play(); }); }); }
@@ -987,8 +1037,8 @@
           left: { min: 0, max: 60000, maxTicks: 3, grid: true, textTemplate: function (v) { return +v ? v / 1000 + "k" : "0"; } }
         },
         series: [
-          { id: "budget", value: "budget", barWidth: BAR, fill: function () { return tok("--ds-chart-budget"); }, tooltipTemplate: tip("예산") },
-          { id: "exp", value: "exp", barWidth: BAR, fill: function () { return tok("--ds-chart-current"); }, tooltipTemplate: tip("지출") }
+          { id: "budget", value: "budget", barWidth: BAR, fill: function () { return tok("--allsharp-chart-budget"); }, tooltipTemplate: tip("예산") },
+          { id: "exp", value: "exp", barWidth: BAR, fill: function () { return tok("--allsharp-chart-current"); }, tooltipTemplate: tip("지출") }
         ]
       });
       monthChart.data.parse(rows);
@@ -1025,15 +1075,15 @@
           left: { min: 0, max: 1200000, exactTicks: 4, grid: true, textTemplate: function (v) { return +v ? fmt(v / 1000) + "k" : "0"; } }
         },
         series: [
-          { id: "inc", type: "splineArea", value: "inc", color: ctok("--ds-chart-current"), fill: ctok("--ds-chart-current"), alpha: 0.08, strokeWidth: 2.5, pointType: "empty", tooltipTemplate: ctip("수입") },
-          { id: "exp", type: "spline", value: "exp", color: ctok("--ds-chart-expense"), strokeWidth: 2.2, pointType: "empty", tooltipTemplate: ctip("지출") }
+          { id: "inc", type: "splineArea", value: "inc", color: ctok("--allsharp-chart-current"), fill: ctok("--allsharp-chart-current"), alpha: 0.08, strokeWidth: 2.5, pointType: "empty", tooltipTemplate: ctip("수입") },
+          { id: "exp", type: "spline", value: "exp", color: ctok("--allsharp-chart-expense"), strokeWidth: 2.2, pointType: "empty", tooltipTemplate: ctip("지출") }
         ]
       });
       cashChart.data.parse(crow);
       // 선 · 면 색은 글자 값만 받으므로 화면 모드가 바뀌면 토큰을 다시 읽어 넣는다
       var recolor = function () {
         var inc = cashChart.getSeries("inc").config, exp = cashChart.getSeries("exp").config;
-        inc.color = inc.fill = ctok("--ds-chart-current"); exp.color = ctok("--ds-chart-expense");
+        inc.color = inc.fill = ctok("--allsharp-chart-current"); exp.color = ctok("--allsharp-chart-expense");
       };
       setupChart(cashEl, cashChart, (cash.filter(function (m) { return m.now; })[0] || {}).m, null, recolor);
       if (window.appChart && appChart.animate) appChart.animate(cashEl, "spline");
@@ -1202,7 +1252,7 @@
       reject: { name: "반려함", cat: "결재", icon: "file-text", desc: "반려된 문서", sizes: ["S", "M"], def: "S", h: { S: 2, M: 2 } },
       notice: { name: "공지사항", cat: "공통", icon: "newspaper", desc: "최근 공지 5건", sizes: ["M", "L"], def: "M", h: { M: 4, L: 4 } },
       fav: { name: "내 즐겨찾기", cat: "공통", icon: "star", desc: "자주 쓰는 메뉴 바로가기", sizes: ["S", "M"], def: "S", h: { S: 2, M: 4 } },
-      att: { name: "오늘 근태", cat: "근태", icon: "clock", desc: "오늘 출퇴근 · 주간 근무시간", sizes: ["S", "M"], def: "M", h: { S: 5, M: 4 } },
+      att: { name: "오늘 근태", cat: "근태", icon: "clock", desc: "오늘 출퇴근 · 주간 근무시간", sizes: ["S", "M"], def: "M", h: { S: 4, M: 4 } }, // S = 초과근무 · 잔여 연차 숨김 → 4행 (2026-12-02)
       cal: { name: "개인복무", cat: "근태", icon: "clock", desc: "월 달력 + 일정", sizes: ["M", "L"], def: "M", h: { M: 4, L: 4 } },
       apply: { name: "개인 신청현황", cat: "근태", icon: "clock", desc: "휴가 · 증명서 · 교육 신청 상태", sizes: ["S", "M"], def: "S", h: { S: 2, M: 2 } },
       month: { name: "월별 지출현황", cat: "재정", icon: "calculator", desc: "예산 대비 월별 지출", sizes: ["M", "L"], def: "M", h: { M: 4, L: 4 } },
@@ -1286,6 +1336,20 @@
       if (state.editing) renderCatalog();
       setTimeout(repaintCharts, reduce ? 0 : 320);
     }
+    // 오늘 근태 S = 내용 높이에 맞춘 행 수 (초과근무 · 잔여 연차를 숨긴 만큼 빈 공간 없이 줄이고,
+    // 좁은 화면에서 기록 버튼이 3줄이 되면 늘림 · 2026-12-02). 위젯 높이 = 행 × 94 − 24
+    var attFitQueued = false;
+    function fitAttS() {
+      attFitQueued = false;
+      var el = items.att; if (!el || !inGrid("att") || el.dataset.size !== "S" || !el.gridstackNode) return;
+      var card = $("#attWidget"), body = $(".att-body", card), cr = card.getBoundingClientRect();
+      var vis = [].filter.call(body.children, function (c) { return getComputedStyle(c).display !== "none" && !c.hidden; });
+      if (!vis.length) return;
+      var need = vis[vis.length - 1].getBoundingClientRect().bottom - cr.top + card.scrollTop + parseFloat(getComputedStyle(body).paddingBottom) + card.clientTop;
+      var rows = Math.max(1, Math.ceil((need + 24) / 94));
+      if (el.gridstackNode.h !== rows) grid.update(el, { h: rows });
+    }
+    if (window.ResizeObserver && items.att) new ResizeObserver(function () { if (!attFitQueued) { attFitQueued = true; requestAnimationFrame(fitAttS); } }).observe($("#attWidget"));
     function renderSource() {
       $("#dashSrc").textContent = state.source === "USER" ? "내 설정 · v" + state.ver : ROLES[state.role] + " 기본 화면 · [화면 편집]으로 바꿀 수 있어요";
     }

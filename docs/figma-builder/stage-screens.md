@@ -35,7 +35,7 @@ design-rules.md §I 를 Read 해서 두 가지를 손에 쥐고 시작한다:
 
 ### 절차
 
-screens.md와 screen-contract.json의 화면/필수 상태 순서대로 순차 생성.
+screen-contract.json의 화면/필수 상태 순서대로 순차 생성.
 `docs/ui-quality.md`의 텍스트 폭·배지·스크롤 규칙을 적용한다.
 실제 주 행동 노드에 `setSharedPluginData("harness", "harnessAction", action.id)` (MCP 호스트는 setPluginData 미지원)를 호출한다.
 검수 전에는 `docs/capture-protocol.md` 순서로 동결 캡처하고 스크린샷을 다시 내보낸다.
@@ -44,7 +44,7 @@ screens.md와 screen-contract.json의 화면/필수 상태 순서대로 순차 �
 
 1. use_figma로 화면 프레임 생성 (390×844)
 2. DeviceFrame 컴포넌트 안에 배치
-3. screens.md의 "필요 컴포넌트" 목록대로 컴포넌트 인스턴스 배치
+3. 기획서 · design-rules.md 컴포넌트 목록대로 컴포넌트 인스턴스 배치
 4. 실제 콘텐츠 채움 (더미 금지):
    - 텍스트: "제주 오션뷰 숙소" 같은 실제 문구
    - 이미지: §I 표에서 `화면` 열이 이 화면인 슬롯만 자리를 잡는다
@@ -138,7 +138,7 @@ screens.md와 screen-contract.json의 화면/필수 상태 순서대로 순차 �
 
 ### 화면 상태 처리
 
-screens.md의 "필요 상태" 항목:
+screen-contract.json 의 상태(states):
 
 - default: 기본 화면
 - loading: 로딩 스켈레톤

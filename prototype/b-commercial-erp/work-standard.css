@@ -1,0 +1,181 @@
+/* 2안 03 근무기준설정 — 화면 스타일 (2026-12-02)
+   구성 · 크기 비율은 1안(a-krds concept.css · components.css 의 ws-* · toc · form-section · ot-*)과 같고,
+   카드 · 입력 · 버튼 · 표 · 칩 모양은 2안 인사현황(hr-status.css) 부품을 그대로 쓴다. 색은 전부 tokens.css 의 --allsharp-* */
+
+/* ───────── 본문: 화면 높이를 채우고, 목록 · 폼은 각자 안에서 스크롤 (1안과 같음) ───────── */
+.main.ws { overflow: auto; }
+.w-160 { width: 160px; }
+.w-180 { width: 180px; }
+
+/* @ds titleBar — 상단 작업바 (P5-ACT1) */
+.ws .title-row .page-date { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.title-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; flex: none; }
+.title-actions .hr-btn { height: 40px; }
+.title-actions .hr-btn-primary { width: auto; min-width: 104px; }
+.hr-btn-danger { color: var(--allsharp-color-text-danger); border-color: var(--allsharp-color-text-danger); }
+.hr-btn-danger .icon { color: var(--allsharp-color-text-danger); }
+.hr-btn-danger:hover { background: var(--allsharp-color-surface-hover); border-color: var(--allsharp-color-text-danger); }
+.hr-btn[aria-busy="true"] { cursor: progress; }
+/* 좁은 화면(최소 1280) — 작업바 · 조회 조건이 넘치지 않게 다음 줄로 (가로 스크롤 없음) */
+.ws .title-row { flex-wrap: wrap; height: auto; min-height: 40px; row-gap: 8px; }
+.ws .hr-search-row { flex-wrap: wrap; row-gap: 16px; }
+
+/* @ds saveStatus — 오류 · 변경 건수 (색 + 아이콘/글자로 함께 표시) */
+.save-status { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.save-status small { font-size: 12px; line-height: 16px; color: var(--allsharp-color-text-tertiary); }
+.save-status small:empty { display: none; }
+@media (max-width: 1599px) { .save-status small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+.ws-badge {
+  display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 10px; border-radius: var(--allsharp-radius-pill);
+  font-size: 12px; line-height: 16px; font-weight: 600;
+}
+.ws-badge[hidden] { display: none; }
+.ws-badge .icon { width: 14px; height: 14px; }
+.ws-badge.is-danger { border: 1px solid var(--allsharp-color-text-danger); background: var(--allsharp-color-surface-default); color: var(--allsharp-color-text-danger); }
+/* 변경 = 수정됨 → 파랑만 (주황은 경고 전용) */
+.ws-badge.is-modified { background: var(--allsharp-color-surface-chip); color: var(--allsharp-color-primary-strong); }
+
+/* @ds searchSection — 인사현황과 같은 카드 · 칸 높이 */
+.hr-lookup-emp input { padding-right: 44px; }
+.ws-range-sep { font-size: 14px; color: var(--allsharp-color-text-secondary); }
+.hr-input.is-readonly { background: var(--allsharp-color-surface-field); }
+.hr-input.is-readonly input { color: var(--allsharp-color-text-secondary); padding-right: 14px; }
+.hr-search-detail .hr-field-row .hr-input input { padding-right: 40px; }
+
+/* ───────── P5-LST1 목록 ↔ 상세 (폭 조절 · 접기) ───────── */
+/* 목록 · 폼은 내용 높이 그대로 펼친다 — 스크롤은 본문(.main, 인사현황과 같음) 하나만 (2026-12-02 사용자 요청) */
+.main.ws > .ws-split {
+  display: grid; grid-template-columns: minmax(0, 740fr) 16px minmax(0, 876fr); align-items: start; margin-top: 16px;
+}
+.ws-split > .hr-card { margin-top: 0; display: flex; flex-direction: column; overflow: clip; /* clip = 둥근 모서리만 자르고 스크롤 상자는 만들지 않음 (목차 sticky 유지) */ }
+.ws-split > .ws-resizer { align-self: stretch; }
+.main.ws > .ws-split.is-list-collapsed { grid-template-columns: 48px 16px minmax(0, 1fr); }
+.ws-split.is-list-collapsed .ws-list > :not(.ws-list-rail) { display: none; }
+.ws-resizer { position: relative; cursor: col-resize; touch-action: none; outline: none; }
+.ws-resizer::after {
+  content: ""; position: absolute; top: 50%; left: 50%; width: 4px; height: 40px; margin: -20px 0 0 -2px;
+  border-radius: var(--allsharp-radius-pill); background: var(--allsharp-color-border-strong); opacity: 0;
+  transition: opacity var(--allsharp-motion-duration-fast) ease;
+}
+.ws-resizer:hover::after, .ws-resizer.is-dragging::after, .ws-resizer:focus-visible::after { opacity: 1; }
+.ws-resizer.is-dragging::after, .ws-resizer:focus-visible::after { background: var(--allsharp-color-primary); }
+.ws-split.is-list-collapsed .ws-resizer { cursor: default; pointer-events: none; }
+.ws-split.is-list-collapsed .ws-resizer::after { display: none; }
+body.is-col-resizing { cursor: col-resize; user-select: none; }
+
+.ws-list-rail {
+  flex: 1; min-height: 480px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 0;
+  color: var(--allsharp-color-text-secondary); border-radius: var(--allsharp-radius-widget);
+}
+.ws-list-rail[hidden] { display: none; }
+.ws-list-rail:hover { background: var(--allsharp-color-surface-hover); color: var(--allsharp-color-text-primary); }
+.ws-list-rail .icon { width: 18px; height: 18px; }
+.ws-list-rail span { writing-mode: vertical-rl; font-size: 13px; font-weight: 600; letter-spacing: .04em; }
+.ws-list-rail b { font-size: 12px; color: var(--allsharp-color-text-tertiary); font-variant-numeric: tabular-nums; }
+
+/* @ds dataGrid — 사원 목록 (인사현황 표 모양 · 행 전체 표시 · 세로는 본문 스크롤, 가로만 표 안에서) */
+.ws-scroll { position: relative; flex: none; overflow-x: auto; overflow-y: hidden; }
+.ws-scroll:focus-visible { outline-offset: -2px; }
+.grid-ws { min-width: 640px; }
+.grid-ws thead th { border-top: 0; height: 36px; }
+.grid-ws th.center, .grid-ws td.center { text-align: center; }
+.grid-ws .wc-check { width: 48px; } .grid-ws .wc-code { width: 92px; } .grid-ws .wc-name { width: 76px; } .grid-ws .wc-grade { width: 72px; }
+.grid-ws .wc-shift { width: 112px; } .grid-ws .wc-basis { width: 84px; } .grid-ws .wc-ot { width: 92px; }
+.grid-ws td { height: 36px; cursor: pointer; }
+.grid-ws td:nth-child(2) { font-weight: 600; color: var(--allsharp-color-text-secondary); font-variant-numeric: tabular-nums; }
+.grid-ws tr.is-current td { background: var(--allsharp-color-surface-chip); }
+.grid-ws tr.is-current td:first-child { box-shadow: inset 3px 0 0 var(--allsharp-color-hr-action); }
+.grid-ws tr.is-current td:nth-child(3) { font-weight: 600; color: var(--allsharp-color-primary-strong); }
+.grid-ws tr.is-current td.is-modified { background: var(--allsharp-color-hr-modified-bg); }
+.state.is-off { background: var(--allsharp-color-surface-track); color: var(--allsharp-color-text-secondary); }
+.state.is-off::before { background: var(--allsharp-color-text-tertiary); }
+
+.ws-foot { height: 56px; padding: 0 16px; gap: 12px; border-top: 1px solid var(--allsharp-color-border-row); }
+.ws-pager { display: flex; align-items: center; gap: 4px; }
+
+/* @ds loadingOverlay — 조회 중 (목록 위 · 1안 굵은 링과 같은 모양) */
+.ws-loading { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; background: var(--allsharp-color-surface-scrim); }
+.ws-loading[hidden] { display: none; }
+.ws-loading-card {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; width: 200px; height: 120px; padding: 12px 40px; /* 1안 loading-card 와 같은 안쪽 여백 */
+  background: var(--allsharp-color-surface-default); border: 1px solid var(--allsharp-color-border-widget); border-radius: var(--allsharp-radius-widget);
+  box-shadow: 0 8px 24px var(--allsharp-color-shadow-panel); font-size: 13px; line-height: 18px; color: var(--allsharp-color-text-body);
+}
+.ws-spinner {
+  width: 32px; height: 32px; border-radius: 50%; border: 4px solid var(--allsharp-color-surface-track); border-top-color: var(--allsharp-color-hr-action);
+  animation: spin .8s linear infinite;
+}
+
+/* @ds detailForm — 상세 (레코드 헤더 + 섹션 목차 + 폼) */
+.ws-person { display: flex; align-items: center; gap: 12px; padding: 14px 20px 14px 24px; border-bottom: 1px solid var(--allsharp-color-border-row); flex: none; }
+.ws-avatar {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; flex: none;
+  background: var(--allsharp-color-surface-chip); color: var(--allsharp-color-primary-strong); font-size: 15px; font-weight: 700;
+}
+.ws-person-name { display: flex; align-items: center; gap: 8px; }
+.ws-person h2 { font-size: 18px; line-height: 26px; font-weight: 700; color: var(--allsharp-color-text-primary); }
+.ws-person-code { font-size: 13px; line-height: 18px; color: var(--allsharp-color-text-secondary); font-variant-numeric: tabular-nums; }
+.ws-person small { display: block; margin-top: 2px; font-size: 12px; line-height: 16px; color: var(--allsharp-color-text-tertiary); }
+.ws-detail-body { display: flex; align-items: flex-start; }
+
+/* @ds sectionNav — 이 화면의 섹션 */
+.ws-toc { align-self: stretch; display: flex; flex-direction: column; gap: 4px; width: 176px; flex: none; padding: 16px 12px 0; border-right: 1px solid var(--allsharp-color-border-row); }
+.ws-toc-title { margin-bottom: 4px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--allsharp-color-text-tertiary); }
+.ws-toc-item {
+  display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 8px 0 12px; border-radius: var(--allsharp-radius-control);
+  font-size: 13px; line-height: 18px; color: var(--allsharp-color-text-secondary);
+}
+.ws-toc-item:hover { background: var(--allsharp-color-surface-hover); color: var(--allsharp-color-text-primary); }
+.ws-toc-item.is-current { background: var(--allsharp-color-surface-chip); color: var(--allsharp-color-primary-strong); font-weight: 600; }
+.ws-toc-err { display: none; margin-left: auto; width: 16px; height: 16px; color: var(--allsharp-color-text-danger); }
+.ws-toc-item.is-error .ws-toc-err { display: inline-block; }
+
+.ws-form { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 24px; padding: 16px 24px 24px; }
+.ws-section { display: flex; flex-direction: column; gap: 12px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.ws-section-title {
+  display: flex; align-items: center; gap: 8px; width: 100%; margin-bottom: 12px; padding: 0 0 8px; border-bottom: 1px solid var(--allsharp-color-border-row);
+  font-size: 15px; line-height: 22px; font-weight: 700; color: var(--allsharp-color-text-primary);
+}
+.ws-section.is-error .ws-section-title { border-bottom-color: var(--allsharp-color-text-danger); }
+.ws-grid { display: grid; gap: 16px; }
+.ws-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ws-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ws-grid .hr-input { width: 100%; }
+@media (max-width: 1799px) { .ws-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } } /* 폼이 좁을 때 날짜 · 선택값이 잘리지 않게 */
+
+/* 초과근무 (work-standard-1 · 2) */
+.ws-ot-switch { font-size: 13px; font-weight: 600; color: var(--allsharp-color-text-primary); }
+.ws-ot { display: flex; flex-direction: column; gap: 12px; overflow: hidden; max-height: 400px; transition: max-height var(--allsharp-motion-duration-base) var(--allsharp-motion-ease-standard), opacity var(--allsharp-motion-duration-base) ease; }
+.ws-ot.is-collapsed { max-height: 0; opacity: 0; }
+.ws-ot-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.ws-ot-label { width: 64px; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--allsharp-color-text-secondary); }
+.ws-num { width: 80px; height: 36px; }
+.ws-num.ws-min { width: 64px; }
+.ws-num input { padding: 0 12px; text-align: right; font-variant-numeric: tabular-nums; }
+.ws-num.is-invalid { border-color: var(--allsharp-color-text-danger); }
+.ws-num.is-invalid:focus-within { box-shadow: 0 0 0 1px var(--allsharp-color-text-danger); }
+.ws-unit { font-size: 13px; line-height: 18px; color: var(--allsharp-color-text-secondary); }
+.ws-check { display: inline-flex; align-items: center; gap: 8px; min-height: 24px; padding-left: 8px; font-size: 13px; line-height: 18px; color: var(--allsharp-color-text-secondary); cursor: pointer; }
+.ws-ot-sub { min-height: 24px; padding-left: 64px; }
+.ws-ot-sub .ws-check { padding-left: 8px; }
+.ws-msg { display: none; align-items: center; gap: 4px; margin: 0 0 0 8px; font-size: 12px; line-height: 16px; color: var(--allsharp-color-text-danger); }
+.ws-msg .icon { width: 14px; height: 14px; }
+.ws-ot-row.is-invalid .ws-msg { display: inline-flex; }
+.ws-ot input:disabled, .ws-ot .cb-input:disabled { cursor: not-allowed; }
+.ws-ot .hr-input:has(input:disabled) { background: var(--allsharp-color-surface-field); }
+
+/* @ds empPicker — 사원 선택 (부서 선택 팝업과 같은 틀 · 열 4개) */
+.emp-dialog { width: 760px; }
+.emp-status { width: 120px; flex: none !important; }
+.emp-grid .dept-row { grid-template-columns: 96px minmax(0, 1fr) 104px minmax(0, 1fr); }
+.emp-grid .dept-row > span:nth-child(2) { border-right: 1px solid var(--allsharp-color-border-row); }
+.emp-grid .dept-row > span:nth-child(3) { justify-content: center; padding: 0; border-right: 1px solid var(--allsharp-color-border-row); font-variant-numeric: tabular-nums; }
+
+/* @ds dialog — 저장 안 하고 이동 확인 */
+.ws-confirm { width: 440px; }
+.ws-confirm-desc { padding: 20px 24px; font-size: 14px; line-height: 22px; color: var(--allsharp-color-text-body); }
+
+@media (prefers-reduced-motion: reduce) { .ws-spinner { animation-duration: 2.4s; } .ws-ot { transition: none; } }
+
+/* 타이틀 영역이 고정돼 있어 목차로 이동한 섹션 제목이 그 아래 가려지지 않게 */
+.ws-section { scroll-margin-top: 112px; }

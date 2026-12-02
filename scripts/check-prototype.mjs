@@ -175,13 +175,13 @@ export function checkStandalone(dir) {
   ];
 }
 
-/** tokens.json (Tokens Studio 세트) → { "--ds-…": 세트 } */
+/** tokens.json (Tokens Studio 세트) → { "--allsharp-…": 세트 } */
 export function flattenTokens(json) {
   const out = {};
   const walkSet = (node, path, set) => {
     if (!node || typeof node !== "object" || Array.isArray(node)) return; // 그룹의 description 등 글자 값
     if ("value" in node) {
-      out[`--ds-${path.join("-")}`] = set;
+      out[`--allsharp-${path.join("-")}`] = set;
       return;
     }
     for (const [k, v] of Object.entries(node || {})) if (!k.startsWith("$")) walkSet(v, [...path, k], set);
@@ -192,6 +192,37 @@ export function flattenTokens(json) {
 
 const COLOR_LIT = /#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(/g;
 const stripCssComments = (t) => t.replace(/\/\*[\s\S]*?\*\//g, "");
+
+/**
+ * Figma 에서 가져온 토큰이면 $metadata.sourceFrames 가 screens.json 화면 목록과 1:1 인지.
+ * 값: { light: "노드ID", dark?: "노드ID" } 또는 { pending: "아직 프레임이 없는 이유" }
+ * 화면이 늘었는데 프레임을 안 적으면 여기서 실패한다 (CLAUDE.md "새 화면은 screens.json 에 넣을지 묻는다").
+ */
+export function checkSourceFrames(tokensJson, screens) {
+  const name = "Figma 원본 프레임 ↔ screens.json";
+  const meta = tokensJson?.$metadata || {};
+  if (!/Figma/i.test(String(meta.source || ""))) return { name, pass: true, detail: "Figma 원본 없음 — 대조 생략" };
+  const frames = meta.sourceFrames;
+  if (!frames || typeof frames !== "object") return { name, pass: false, detail: "$metadata.sourceFrames 없음 — 화면 id 별 Figma 노드 ID 를 적는다" };
+  const ids = screens.map((s) => s.id);
+  const node = /^\d+:\d+$/;
+  const missing = ids.filter((id) => !(id in frames));
+  const extra = Object.keys(frames).filter((k) => !ids.includes(k));
+  const bad = Object.entries(frames)
+    .filter(([, v]) => !(v && ((typeof v.pending === "string" && v.pending.trim()) || (node.test(v.light || "") && (v.dark == null || node.test(v.dark))))))
+    .map(([k]) => k);
+  const pending = ids.filter((id) => frames[id]?.pending);
+  const issues = [
+    missing.length && `프레임 없음: ${missing.join(", ")}`,
+    extra.length && `screens.json 에 없는 화면: ${extra.join(", ")}`,
+    bad.length && `형식 오류(light 노드 ID 또는 pending 사유): ${bad.join(", ")}`,
+  ].filter(Boolean);
+  return {
+    name,
+    pass: !issues.length,
+    detail: issues.join(" · ") || `${ids.length}화면${pending.length ? ` (프레임 대기: ${pending.join(", ")})` : ""}`,
+  };
+}
 
 /** 디자인시스템 · 스토리북으로 넘길 수 있게 나눠져 있는지 */
 export function checkDsReady(dir, screens) {
@@ -214,17 +245,18 @@ export function checkDsReady(dir, screens) {
   const defined = new Set([...tokensCss.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]));
   if (tokensJson && tokensCss) {
     const fromJson = Object.keys(flattenTokens(tokensJson));
-    const dsDefined = [...defined].filter((n) => n.startsWith("--ds-"));
+    const dsDefined = [...defined].filter((n) => n.startsWith("--allsharp-"));
     const notInCss = fromJson.filter((n) => !defined.has(n));
     const notInJson = dsDefined.filter((n) => !fromJson.includes(n));
-    const badPrefix = [...defined].filter((n) => !/^--(ds|dhx|app)-/.test(n));
+    const badPrefix = [...defined].filter((n) => !/^--(allsharp|dhx|app)-/.test(n));
     const issues = [
       notInCss.length && `css 에 없음: ${notInCss.slice(0, 3).join(", ")}${notInCss.length > 3 ? ` 외 ${notInCss.length - 3}` : ""}`,
       notInJson.length && `json 에 없음: ${notInJson.slice(0, 3).join(", ")}${notInJson.length > 3 ? ` 외 ${notInJson.length - 3}` : ""}`,
-      badPrefix.length && `--ds/--dhx/--app 아닌 이름: ${badPrefix.slice(0, 3).join(", ")}`,
+      badPrefix.length && `--allsharp/--dhx/--app 아닌 이름: ${badPrefix.slice(0, 3).join(", ")}`,
     ].filter(Boolean);
     r.push({ name: "토큰 json ↔ css 일치", pass: !issues.length, detail: issues.join(" · ") || `${fromJson.length}개` });
   }
+  if (tokensJson) r.push(checkSourceFrames(tokensJson, screens));
 
   // 탐색 시안 하위 폴더(manifest.json explore)는 디자인시스템 원재료가 아니다 → 토큰 · 색 리터럴 · 인라인 style · 글꼴 검사에서 뺀다 (독립 실행 검사는 그대로 받는다)
   const explore = Object.keys(readJson("manifest.json")?.explore || {});
@@ -256,15 +288,15 @@ export function checkDsReady(dir, screens) {
   // 글꼴: Pretendard GOV 굵기별 정적 subset 먼저 · 굵기 400~700 · 12px 미만 글자 없음 (작은 글자 선명도)
   const fontsCss = existsSync(join(root, "assets/fonts.css")) ? readFileSync(join(root, "assets/fonts.css"), "utf8") : "";
   const staticFaces = [400, 500, 600, 700].filter((w) => new RegExp(`font-family:\\s*"Pretendard GOV"[^}]*font-weight:\\s*${w}\\b`).test(fontsCss));
-  const famMatch = tokensCss.match(/--ds-font-family:\s*([^;]+);/);
+  const famMatch = tokensCss.match(/--allsharp-font-family:\s*([^;]+);/);
   const famFirst = famMatch ? famMatch[1].trim().split(",")[0].trim() : "";
   const cssAll = files.filter((f) => f.endsWith(".css")).map((f) => [relative(root, f).replaceAll(sep, "/"), stripCssComments(readFileSync(f, "utf8"))]);
   const badWeights = cssAll.flatMap(([at, t]) => [...t.matchAll(/font-weight:\s*(\d+)\s*[;}]/g)].filter((m) => ![400, 500, 600, 700].includes(+m[1]) && at !== "assets/fonts.css").map((m) => `${at} ${m[1]}`));
-  const tokenWeights = [...tokensCss.matchAll(/--ds-font-[\w-]*weight:\s*(\d+)/g)].filter((m) => ![400, 500, 600, 700].includes(+m[1])).map((m) => `tokens ${m[1]}`);
+  const tokenWeights = [...tokensCss.matchAll(/--allsharp-font-[\w-]*weight:\s*(\d+)/g)].filter((m) => ![400, 500, 600, 700].includes(+m[1])).map((m) => `tokens ${m[1]}`);
   const tiny = cssAll.flatMap(([at, t]) => [...t.matchAll(/font-size:\s*(\d+(?:\.\d+)?)px/g)].filter((m) => +m[1] < 12).map((m) => `${at} ${m[1]}px`));
   const fontIssues = [
     staticFaces.length < 4 && `정적 subset @font-face ${staticFaces.length}/4`,
-    famFirst !== '"Pretendard GOV"' && `--ds-font-family 첫 글꼴 ${famFirst || "없음"} (→ "Pretendard GOV")`,
+    famFirst !== '"Pretendard GOV"' && `--allsharp-font-family 첫 글꼴 ${famFirst || "없음"} (→ "Pretendard GOV")`,
     [...badWeights, ...tokenWeights].length && `400~700 밖 굵기: ${[...badWeights, ...tokenWeights].slice(0, 3).join(", ")}`,
     tiny.length && `12px 미만: ${tiny.slice(0, 3).join(", ")}`,
   ].filter(Boolean);

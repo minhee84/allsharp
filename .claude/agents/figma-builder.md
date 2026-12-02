@@ -89,6 +89,14 @@ STAGE=screens/fix 시작 시 `docs/ui-quality.md`와 `docs/capture-protocol.md`�
 
 ---
 
+## 새 화면은 screens.json 에 넣을지 먼저 묻는다
+
+- `design/00-spec/screens.json` 에 없는 화면을 디자인(HTML 시안 · 프로토타입 · Figma)하게 되면, 만들기 전에 사용자에게 "화면 목록(screens.json)에 넣을까요?" 를 묻는다 (탐색용 케이스 비교 · 단일 컴포넌트 작업은 제외)
+- 넣기로 하면: screens.json 에 `id` · `file` · `name` · `template` · `primary_action` 을 기획서 근거로 적고, 문서에 없는 항목은 `assumptions` 로 둔다
+- Figma 원본 토큰이 있는 안(1안 · 3안)은 `prototype/{안}/ds/tokens.json` 의 `$metadata.sourceFrames` 에 그 화면 id 로 Figma 프레임 노드 ID(`light` · `dark`)를 적는다. 프레임이 아직 없으면 `{ "pending": "사유" }`
+- `npm run check:prototype` 의 "Figma 원본 프레임 ↔ screens.json" 이 두 목록을 대조한다 (빠지면 실패)
+- 넣지 않기로 하면 screens.json · sourceFrames 를 건드리지 않고 결과 보고에 "화면 목록 밖" 으로 적는다
+
 ## 입력 확인 (작업 시작 전)
 
 ### 필수 확인 3가지

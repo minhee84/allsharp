@@ -65,7 +65,7 @@ scripts/default-tokens.md의 기본값을 적용하고 산출물에 가정 로�
 
 ```
 Phase 1  · 레퍼런스            → 게이트 1 →
-Phase 2  · 화면 구조 (4화면)    → 게이트 2 →
+Phase 2  · 화면 구조 = 기획서    → 게이트 2 →
 Phase 2b · 컨셉 시안 3안 (HTML) → 게이트 2b (사용자가 1안 선택) →
 Phase 3  · 디자인 규칙 (선택안)  → 게이트 3 →
 Phase 4  · Figma 생성 (선택안만) → 게이트 4 → 🎉 완료
@@ -74,7 +74,10 @@ Phase 4  · Figma 생성 (선택안만) → 게이트 4 → 🎉 완료
 프로토타입 (요청 시에만) · html: 2b 이후 어느 안이든 · figma: Phase 4 이후 선택안
 ```
 
-- 화면은 `design/00-spec/screens.json` 의 4개로 고정: 로그인 · 01 홈 (P0) · 02 인사현황(재직기준일) (P1) · 03 근무기준설정 (P5) — 템플릿 코드는 화면템플릿 와이어프레임(wireframe-site) 기준
+- **게이트 2 · 화면 구조는 기획서로 대체한다** (2026-12-02). screens.md · flows.md 를 만들지 않고 `design/00-spec/local-sources.json` 의 `planning_docs` 를 근거로 쓴다: ActionPlan · 화면 템플릿 wireframe-site · 화면유형별 UI템플릿 제안 · 대시보드 샘플 · 인사정보등록 화면배치 제안 5안 (원본은 네트워크 `\\192.168.10.5\올샵_개발\3300.UI,UX 프로젝트`, 없으면 바탕화면 사본). Phase 2 산출물은 게이트 4가 읽는 `screen-contract.json` 하나
+  - **제안 문서(UI템플릿 제안 · 화면배치 제안 5안)는 확정이 아니다** — 확정 사항처럼 옮기지 않는다
+- 화면 목록 기준은 `design/00-spec/screens.json`: 지금은 로그인 · 01 홈 (P0) · 02 인사현황(재직기준일) (P1) · 03 근무기준설정 (P5) 4개, **컨셉 확정 후 늘어날 예정** — 템플릿 코드는 화면템플릿 와이어프레임(wireframe-site) 기준
+  - **screens.json 에 없는 화면을 디자인하게 되면 만들기 전에 "화면 목록에 넣을까요?" 를 사용자에게 묻는다.** 넣으면 screens.json 에 추가하고, Figma 원본이 있는 안은 `ds/tokens.json` `$metadata.sourceFrames` 에 화면 id → Figma 노드 ID(없으면 `pending` 사유)를 적는다 — `check:prototype` 이 두 목록을 대조 (빠지면 실패)
 - 컨셉 3안의 차이는 `design/00-spec/concept-matrix.json` 값뿐. 세 안은 같은 구조·같은 데이터·같은 색
 - 고정 조건은 `design/00-spec/fixed-conditions.md`, 프로젝트 참고 자료(기획 · 마이크로인터랙션 예제 · 대시보드 샘플 · 화면 템플릿)는 `design/00-spec/local-sources.json`
 
@@ -109,9 +112,8 @@ design/
 │   ├── raw/               (스크린샷 3개+)
 │   └── analysis.md        (분석 + 패턴 통합)
 │
-├── 02-structure/          ← Phase 2
-│   ├── screens.md         (screens.json 4화면 정의)
-│   └── flows.md           (과업 3개 + 로그인 · 클릭 수)
+├── 02-structure/          ← Phase 2 (화면 구조 = 기획서)
+│   └── screen-contract.json  (화면 · 필수 상태 · 주 행동 · references 에 기획서 id)
 │
 ├── 02b-concepts/          ← Phase 2b
 │   ├── shared/            (tokens.base.css · data.js — 세 안 공통)
@@ -167,7 +169,8 @@ prototype/                 ← HTML 프로토타입 (요청 시 · 저장소 최
   - 접근성: 텍스트 대비 4.5:1 · 비텍스트 3:1 · 키보드/포커스 · 클릭 영역 · 색만으로 의미 전달 금지 · 스크린리더 이름
   - 확인 못 한 항목은 "확인 못 함"으로 적는다. 화면 모양만 보고 안을 내지 않는다
 - **HTML 시안 · 프로토타입은 웹표준 · 웹접근성을 지킨다** — KWCAG 2.2 · WCAG 2.2 AA · WAI-ARIA 1.2 (기준과 폼 · 필드 메시지 · 알림 · 포커스 규칙은 `docs/a11y.md`). `npm run check:prototype` 의 웹표준 · 접근성 항목(정적 + axe-core) 통과 + 수동 체크리스트 결과 보고 없이 완료 보고 금지
-- **HTML 프로토타입은 디자인시스템 · 스토리북의 원재료로 만든다** — 토큰은 `--ds-*` (base + theme 세트, `ds/tokens.json` 원본), 반복 패턴은 `data-ds` 경계 + `ds/components.json`, tokens.css 밖 색 리터럴 · 인라인 style 금지 (근거: allsharp-v2 디자인시스템 자동화 워크플로우 슬라이드)
+- **HTML 프로토타입은 처음 열었을 때 오류 표시 상태가 보이면 안 된다** — 입력 기본값은 유효한 값으로 둔다. 근무기준(`work-standard.html`) 초과근무 한도의 분 입력(주 · 월 · 연 한도 분)은 모두 `value="00"` (`75` 처럼 60 이상 값 금지 → 오류 표시됨). 고칠 때는 생성 파일이 아니라 원본 `prototype/_build/a-krds/src/pages/` 를 고친다 (빌드하면 원본 값으로 되돌아감)
+- **HTML 프로토타입은 디자인시스템 · 스토리북의 원재료로 만든다** — 토큰은 `--allsharp-*` (base + theme 세트, `ds/tokens.json` 원본), 반복 패턴은 `data-ds` 경계 + `ds/components.json`, tokens.css 밖 색 리터럴 · 인라인 style 금지 (근거: allsharp-v2 디자인시스템 자동화 워크플로우 슬라이드)
 - **게이트 실패 시 다음 Phase 진입 금지**
 - **design/03-design-rules/design-rules.md 는 유일한 규칙 SSOT**
 - **Figma 파일은 사용자가 만든 것만 사용한다** (에이전트가 새 파일 생성 금지)

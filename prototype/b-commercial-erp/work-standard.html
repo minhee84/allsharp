@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="ko" data-dhx-theme="trust-blue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALL# 2.0 · 2안 근무기준설정</title>
+<!-- 2안 Figma 에 근무기준설정 화면이 없다 → 구성 · 동작은 1안(a-krds/work-standard.html · 1안 Figma 03 근무기준설정), 셸 · 부품 모양은 2안 인사현황(k8WVQaV1Ue7y1OpjWugkNM 4006:329) (2026-12-02) -->
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/svg.css">
+<link rel="stylesheet" href="assets/components.css">
+<link rel="stylesheet" href="proto.css">
+<link rel="stylesheet" href="hr-status.css">
+<link rel="stylesheet" href="work-standard.css">
+</head>
+<body data-page="work-standard">
+<div class="shell has-mdi" id="shell">
+
+  <!-- ───────── 고정 내비게이션 (LNB) ───────── -->
+  <aside class="lnb" data-ds="lnb" aria-label="업무 메뉴">
+    <a class="lnb-logo" href="home.html" aria-label="ALL# 홈"><span class="art a-logo logo-mark"></span></a>
+
+    <!-- 사업장 선택 (Figma 02 Components › 2안 · 사업장 선택 4465:1251 — 버튼 4465:1299 · 목록 4465:1265 · 항목 4465:1264) -->
+    <button class="workplace" type="button" id="wpBtn" data-ds="workplaceSelect" data-ix="home-workplace" aria-haspopup="listbox" aria-expanded="false" aria-controls="wpMenu">
+      <span class="bldg" aria-hidden="true">
+        <span class="bldg-back"></span><span class="bldg-win w1"></span><span class="bldg-win w2"></span>
+        <span class="bldg-front"></span><span class="bldg-fwin f1"></span><span class="bldg-fwin f2"></span>
+      </span>
+      <span class="workplace-name">충남도립대학교</span>
+      <i class="icon i-chevron-down" aria-hidden="true"></i>
+    </button>
+    <!-- 항목 = 기존 시안 사업장 값 (1안 인사현황 '사업장' 선택값과 같음) -->
+    <ul class="wp-menu" id="wpMenu" role="listbox" aria-label="사업장" data-ds="workplaceMenu" hidden>
+      <li class="wp-option" role="option" id="wpOpt1" tabindex="-1" aria-selected="true" data-ds="workplaceOption"><span class="wp-option-name">충남도립대학교</span><i class="icon i-check" aria-hidden="true"></i></li>
+      <li class="wp-option" role="option" id="wpOpt2" tabindex="-1" aria-selected="false" data-ds="workplaceOption"><span class="wp-option-name">평생교육원</span><i class="icon i-check" aria-hidden="true"></i></li>
+    </ul>
+
+    <p class="lnb-label">업무 메뉴</p>
+    <nav class="lnb-list">
+      <a class="lnb-item" href="home.html" data-ds="lnbItem"><span class="ico28"><span class="art a-m-home-back ins-home"></span><span class="glass g-m-home ins-home"></span><span class="art a-m-home-front ins-home"></span></span><span class="lnb-text">홈</span></a>
+      <button type="button" class="lnb-item" data-ds="lnbItem" data-drawer="mdrawer-hr" aria-controls="mdrawer-hr" aria-expanded="false"><span class="ico28"><span class="art a-m-hr-back ins-hr"></span><span class="glass g-m-hr ins-hr"></span><span class="art a-m-hr-front ins-hr"></span></span><span class="lnb-text">인사관리</span></button>
+      <a class="lnb-item" href="#" data-ds="lnbItem" data-todo="급여관리"><span class="ico28"><span class="art a-m-pay-back ins-pay"></span><span class="glass g-m-pay ins-pay"></span><span class="art a-m-pay-front ins-pay"></span></span><span class="lnb-text">급여관리</span></a>
+      <button type="button" class="lnb-item is-active" data-ds="lnbItem" data-drawer="mdrawer-work" aria-current="page" aria-controls="mdrawer-work" aria-expanded="false"><span class="ico28"><span class="art a-m-duty-back ins-duty"></span><span class="glass g-m-duty ins-duty"></span><span class="art a-m-duty-front ins-duty"></span></span><span class="lnb-text">복무관리</span></button>
+      <a class="lnb-item" href="#" data-ds="lnbItem" data-todo="교육관리"><span class="ico28"><span class="art a-m-edu-back ins-edu"></span><span class="glass g-m-edu ins-edu"></span><span class="art a-m-edu-front ins-edu"></span></span><span class="lnb-text">교육관리</span></a>
+      <a class="lnb-item" href="#" data-ds="lnbItem" data-todo="평가관리"><span class="ico28"><span class="art a-m-eval-back ins-eval"></span><span class="glass g-m-eval ins-eval"></span><span class="art a-m-eval-front ins-eval"></span></span><span class="lnb-text">평가관리</span></a>
+      <a class="lnb-item" href="#" data-ds="lnbItem" data-todo="예산관리"><span class="ico28"><span class="art a-m-budget-back ins-budget"></span><span class="glass g-m-budget ins-budget"></span><span class="art a-m-budget-front ins-budget"></span></span><span class="lnb-text">예산관리</span></a>
+      <a class="lnb-item" href="#" data-ds="lnbItem" data-todo="회계관리"><span class="ico28"><span class="art a-m-acct-back ins-acct"></span><span class="glass g-m-acct ins-acct"></span><span class="art a-m-acct-front ins-acct"></span></span><span class="lnb-text">회계관리</span></a>
+      <a class="lnb-item" href="#" data-ds="lnbItem" data-todo="계약관리"><span class="ico28"><span class="art a-m-contract-back ins-contract"></span><span class="glass g-m-contract ins-contract"></span><span class="art a-m-contract-front ins-contract"></span></span><span class="lnb-text">계약관리</span></a>
+      <a class="lnb-item" href="#" data-ds="lnbItem" data-todo="자산관리"><span class="ico28"><span class="art a-m-asset-back ins-asset"></span><span class="glass g-m-asset ins-asset"></span><span class="art a-m-asset-front ins-asset"></span></span><span class="lnb-text">자산관리</span></a>
+      <a class="lnb-item" href="#" data-ds="lnbItem" data-todo="전자결재"><span class="ico28"><span class="art a-m-approval-back ins-approval"></span><span class="glass g-m-approval ins-approval"></span><span class="art a-m-approval-front ins-approval"></span></span><span class="lnb-text">전자결재</span></a>
+      <a class="lnb-item" href="#" data-ds="lnbItem" data-todo="시스템관리"><span class="ico28"><span class="art a-m-system-back ins-system"></span><span class="glass g-m-system ins-system"></span><span class="art a-m-system-front ins-system"></span></span><span class="lnb-text">시스템관리</span></a>
+    </nav>
+
+    <!-- C2 / ALL#_i 버튼 (Figma 4133:560) — AI 도우미 호출, 단축키 Alt+I -->
+    <button class="ai-btn" type="button" id="aiBtn" data-ds="aiButton" data-ix="home-5" aria-keyshortcuts="Alt+I" aria-haspopup="dialog" aria-expanded="false" aria-controls="alli" aria-label="ALL#_i 물어보기 Alt+I">
+      <span class="ai-orb" aria-hidden="true"><i class="icon i-sparkles" aria-hidden="true"></i></span>
+      <span class="lnb-text ai-label">ALL#_i 물어보기</span>
+      <kbd class="lnb-text ai-kbd">Alt+I</kbd>
+    </button>
+
+    <div class="lnb-foot">
+      <button class="lnb-collapse" type="button" id="lnbCollapse" data-ix="home-lnb-collapse" aria-expanded="true">
+        <i class="icon i-collapse" aria-hidden="true"></i><span class="lnb-text" id="lnbCollapseText">메뉴 접기</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ───────── 고정 헤더 (GNB) ───────── -->
+  <header class="gnb" data-ds="gnb">
+    <div class="att-chip" data-ds="attendanceChip">
+      <span class="status-badge" data-ds="statusBadge" id="gnbBadge"><span class="status-dot"></span><span id="gnbBadgeText">근무 중</span></span>
+      <span class="att-chip-label">출근</span>
+      <span class="att-chip-time" id="gnbInTime">08:52</span>
+      <button class="att-chip-btn" type="button" id="gnbAttBtn" data-ix="home-gnb-attendance"><i class="icon i-logout-sm" aria-hidden="true"></i><span id="gnbAttBtnText">퇴근</span></button>
+    </div>
+
+    <div class="session" title="자동 로그아웃까지 남은 시간">
+      <i class="icon i-clock" aria-hidden="true"></i><span class="session-label">세션</span><span class="session-time" id="sessionTime" role="timer">59:40</span>
+      <button type="button" class="session-extend" id="sessionExtend" data-ds="button" aria-label="세션 시간 연장">연장</button>
+    </div>
+
+    <!-- 메뉴 검색 (1안 확정 A안과 통일 · GNB 인라인 콤보박스 · WAI-ARIA APG Combobox) — 모달·dim 없음 -->
+    <div class="gsearch" role="search" data-ds="field" data-ix="home-4">
+      <label class="sr-only" for="gsearch">메뉴·기능·직원 검색</label>
+      <i class="icon i-search" aria-hidden="true"></i>
+      <input type="text" id="gsearch" role="combobox" aria-expanded="false" aria-controls="gsearchList" aria-autocomplete="list" aria-keyshortcuts="Control+K" autocomplete="off" spellcheck="false" placeholder="메뉴·기능·직원 검색" data-ix="home-search">
+      <button type="button" class="gsearch-clear" aria-label="검색어 지우기" hidden><i class="icon i-circle-x" aria-hidden="true"></i></button>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+      <div class="gsearch-pop" id="gsearchPop" hidden>
+        <p class="gsearch-meta" id="gsearchMeta" aria-live="polite"></p>
+        <div class="gsearch-head" id="gsearchHead" hidden><span>최근 검색어</span><button type="button" id="gsearchRecentClear">모두 지우기</button></div>
+        <ul class="gsearch-list" id="gsearchList" role="listbox" aria-label="메뉴 검색 결과"></ul>
+        <p class="gsearch-hint" aria-hidden="true">↑↓ 이동 · Enter 열기 · Esc 닫기</p>
+      </div>
+    </div>
+
+    <div class="gnb-icons">
+      <button class="gnb-ico" type="button" aria-label="즐겨찾기" data-todo="즐겨찾기"><i class="icon i-star" aria-hidden="true"></i></button>
+      <button class="gnb-ico" type="button" aria-label="알림" data-todo="알림"><i class="icon i-bell" aria-hidden="true"></i></button>
+      <button class="gnb-ico" type="button" aria-label="매뉴얼" data-todo="매뉴얼"><i class="icon i-book-open" aria-hidden="true"></i></button>
+      <button class="gnb-ico" type="button" aria-label="지원요청" data-todo="지원요청"><i class="icon i-headphones" aria-hidden="true"></i></button>
+      <!-- 화면 설정 (1안 방식 · Figma 2안 C2 / 공통 상단 바 4003:157 · 아이콘 sliders-horizontal) -->
+      <button class="gnb-ico" type="button" id="settingsBtn" aria-label="화면 설정" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings"><i class="icon i-sliders-horizontal" aria-hidden="true"></i></button>
+    </div>
+
+    <span class="gnb-divider" aria-hidden="true"></span>
+
+    <button class="profile" type="button" data-todo="내 정보">
+      <span class="profile-avatar art a-profile"><span>관</span></span>
+      <span class="profile-meta"><b>관리자3</b><small>사업기획팀</small></span>
+      <i class="icon i-chevron-down" aria-hidden="true"></i>
+    </button>
+
+    <button class="gnb-ico power" type="button" aria-label="로그아웃" data-todo="로그아웃"><i class="icon i-power" aria-hidden="true"></i></button>
+  </header>
+
+  <!-- ───────── 열린 화면 탭 (Figma 2안 C2 / MDI 탭 바 4134:2716) ─────────
+       탭은 화면을 이동하는 링크라 tablist 가 아니라 내비게이션 + aria-current (탭 안에 즐겨찾기 · 닫기 버튼이 있어 role="tab" 구조가 성립하지 않는다 · 1안 · 3안과 같음) -->
+  <nav class="mdi" data-ds="mdiTabs" aria-label="열린 화면">
+    <!-- 열린 탭 = 3안(c-global-erp)과 같은 2개: 인사현황(재직기준일) · 근무기준설정 (2026-12-02) · 별 · 저장 안 됨 점은 proto.js 가 칠한다 -->
+    <div class="mdi-tab" data-ds="mdiTab" data-tab="hr-status">
+      <button class="mdi-fav" type="button" data-fav-key="인사관리›인사현황/통계관리›인사현황(재직기준일)" data-label="인사현황(재직기준일)" aria-pressed="false" aria-label="인사현황(재직기준일) 즐겨찾기 등록"><i class="icon i-star" aria-hidden="true"></i></button>
+      <span class="mdi-div" aria-hidden="true"></span>
+      <a class="mdi-label" href="hr-status.html"><span class="mdi-dirty" aria-hidden="true" hidden></span>인사현황(재직기준일)<span class="sr-only mdi-dirty-sr"></span></a>
+      <button class="mdi-close" type="button" aria-label="인사현황(재직기준일) 닫기" data-todo="화면 닫기"><i class="icon i-x" aria-hidden="true"></i></button>
+    </div>
+    <div class="mdi-tab is-current" data-ds="mdiTab" data-tab="work-standard">
+      <button class="mdi-fav" type="button" data-fav-key="복무관리›복무관리›근무기준설정" data-label="근무기준설정" aria-pressed="true" aria-label="근무기준설정 즐겨찾기 해제"><i class="icon i-star-fill" aria-hidden="true"></i></button>
+      <span class="mdi-div" aria-hidden="true"></span>
+      <a class="mdi-label" href="work-standard.html" aria-current="page"><span class="mdi-dirty" aria-hidden="true"></span>근무기준설정<span class="sr-only mdi-dirty-sr"> (저장 안 됨)</span></a>
+      <button class="mdi-close" type="button" aria-label="근무기준설정 닫기" data-todo="화면 닫기"><i class="icon i-x" aria-hidden="true"></i></button>
+    </div>
+    <span class="mdi-spacer"></span>
+    <span class="mdi-count" title="열린 화면 2개"><i class="icon i-copy" aria-hidden="true"></i><b>2</b><span class="sr-only">개 화면 열림</span></span>
+    <button class="mdi-settings" type="button" aria-label="탭 설정" data-todo="탭 설정"><i class="icon i-settings" aria-hidden="true"></i></button>
+    <!-- 전체화면 (2026-12-02 · 1안과 같은 방식): GNB·LNB 숨김 → 탭 + 화면이 창 전체 · 탭 이동해도 유지 · 브라우저 전체화면은 쓰지 않음. 2안은 툴팁 스크립트가 없어 title 로 이름 표시 -->
+    <button class="mdi-fullscreen" type="button" id="mdiFullscreen" aria-pressed="false" aria-label="전체화면" title="전체화면"><i class="icon i-maximize" aria-hidden="true"></i><i class="icon i-minimize" aria-hidden="true"></i></button>
+  </nav>
+
+  <!-- ───────── 03 근무기준설정 — 1안(a-krds/work-standard.html · 1안 Figma 03 근무기준설정) 구성 그대로 · 모양은 2안 (2026-12-02)
+       2안 Figma 에 이 화면이 없어 카드 · 입력 · 버튼 · 표 · 칩은 2안 인사현황(4006:329) 부품을 쓴다 ───────── -->
+  <main class="main hr ws" id="main">
+    <!-- 타이틀 영역 (브레드크럼 + 제목 줄) — 본문을 스크롤해도 위에 고정 (2026-12-02) -->
+    <div class="page-head">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="home.html" class="bc-home" aria-label="홈"><i class="icon i-bc-house" aria-hidden="true"></i></a><i class="icon i-bc-chevron" aria-hidden="true"></i>
+      <span>복무관리</span><i class="icon i-bc-chevron" aria-hidden="true"></i>
+      <span>복무관리</span><i class="icon i-bc-chevron" aria-hidden="true"></i>
+      <span class="current" aria-current="page">근무기준설정</span>
+    </nav>
+
+    <!-- P5-ACT1 상단 작업바 (화면템플릿 wireframe-site P5 · 1안과 같음): 상태 / 삭제(위험) · 더보기 · 신규 · 저장(주). 하단 저장바는 두지 않는다 -->
+    <div class="title-row" data-ds="titleBar">
+      <h1 class="page-title">근무기준설정</h1>
+      <p class="page-date">사원별 근무조·연차 기준·초과근무 한도를 설정합니다.</p>
+      <div class="title-actions">
+        <span class="save-status" data-ds="saveStatus" data-ix="work-standard-4">
+          <span class="ws-badge is-danger" id="errBadge" hidden><i class="icon i-circle-x" aria-hidden="true"></i><span>오류 <b id="errCount">0</b>건</span></span>
+          <span class="ws-badge is-modified" id="modBadge" hidden><span>변경 <b id="chgCount">0</b>건</span></span>
+          <small id="saveHint"></small>
+        </span>
+        <button class="widget-btn" type="button" data-ds="button" data-ds-icon="circle-help" data-todo="화면 도움말"><i class="icon i-circle-help" aria-hidden="true"></i>화면 도움말</button>
+        <button class="hr-btn hr-btn-danger" type="button" data-ds="button" data-ds-variant="danger-outline" data-ds-icon="trash-2" id="delBtn"><i class="icon i-trash-2" aria-hidden="true"></i>삭제</button>
+        <button class="hr-btn" type="button" data-ds="button" data-ds-variant="secondary" data-ds-icon="ellipsis-vertical" data-todo="더보기"><i class="icon i-ellipsis-vertical" aria-hidden="true"></i>더보기</button>
+        <button class="hr-btn" type="button" data-ds="button" data-ds-variant="secondary" data-ds-icon="plus" id="newBtn"><i class="icon i-plus" aria-hidden="true"></i>신규</button>
+        <button class="hr-btn hr-btn-primary" type="button" data-ds="button" data-ds-variant="primary" data-ds-icon="save" id="saveBtn"><i class="icon i-save" aria-hidden="true"></i><span class="btn-label">저장</span></button>
+      </div>
+    </div>
+    </div>
+
+    <!-- 조회 조건 = AS-IS 그대로 (1안과 같음 · 2026-12-01 사용자 제공 AS-IS 캡처): 사업장 · 부서 · 직급 · 사원명 / 상세 조건 재직구분 · 임용일 -->
+    <section class="hr-card hr-search" data-ds="searchSection" aria-labelledby="h-search">
+      <h2 class="hr-card-title" id="h-search">조회 조건</h2>
+      <form class="hr-search-row" id="searchForm" autocomplete="off" novalidate>
+        <div class="hr-field" data-ds="field" data-ds-label="사업장">
+          <label class="hr-label" for="w-site">사업장</label>
+          <span class="hr-input hr-select w-200"><select id="w-site"><option>전체</option><option>충남도립대학교</option><option>평생교육원</option></select><i class="icon i-chevron-down" aria-hidden="true"></i></span>
+        </div>
+        <div class="hr-field" data-ds="field" data-ds-label="부서">
+          <label class="hr-label" for="fDept">부서</label>
+          <span class="hr-input hr-lookup w-220" data-ds="orgPicker"><input id="fDept" type="text" placeholder="전체 (하위 포함)" readonly><button class="hr-suffix hr-lookup-clear" type="button" id="fDeptClear" aria-label="부서 선택 지우기" hidden><i class="icon i-x" aria-hidden="true"></i></button><button class="hr-suffix" type="button" id="fDeptOpen" aria-label="부서 선택" aria-haspopup="dialog" aria-expanded="false"><i class="icon i-network" aria-hidden="true"></i></button></span>
+        </div>
+        <div class="hr-field" data-ds="field" data-ds-label="직급">
+          <label class="hr-label" for="w-grade">직급</label>
+          <span class="hr-input hr-select w-160"><select id="w-grade"><option>전체</option><option>3급</option><option>4급</option><option>5급</option><option>6급</option><option>7급</option></select><i class="icon i-chevron-down" aria-hidden="true"></i></span>
+        </div>
+        <div class="hr-field" data-ds="field" data-ds-label="사원명">
+          <label class="hr-label" for="w-name">사원명</label>
+          <span class="hr-input hr-lookup-emp w-220" data-ds="empLookup"><input id="w-name" type="text" placeholder="사원명"><button class="hr-suffix" type="button" id="empOpen" aria-label="사원 검색" aria-haspopup="dialog" aria-expanded="false"><i class="icon i-search" aria-hidden="true"></i></button></span>
+        </div>
+        <div class="hr-actions">
+          <button class="hr-btn hr-btn-detail" type="button" data-ds="button" data-ds-variant="link" aria-expanded="false" aria-controls="detailRow" id="detailBtn"><i class="icon i-sliders-horizontal" aria-hidden="true"></i>상세 조건 <span class="count-badge">2</span><i class="icon i-chevron-down chev" aria-hidden="true"></i></button>
+          <button class="hr-btn" type="button" data-ds="button" data-ds-variant="secondary" id="resetBtn"><i class="icon i-rotate-ccw" aria-hidden="true"></i>초기화</button>
+          <!-- 조회 = 보조 버튼 (1안과 같음 — 이 화면의 주 버튼은 저장 하나) -->
+          <button class="hr-btn" type="submit" data-ds="button" data-ds-variant="secondary" data-ds-icon="search" id="queryBtn"><i class="icon i-search" aria-hidden="true"></i><span class="btn-label">조회</span></button>
+        </div>
+      </form>
+      <!-- 상세 조건 — 처음엔 접힘 (KRDS 디스클로저 component_04_04 · 인사현황과 같은 토글) -->
+      <div class="hr-search-detail" id="detailRow" hidden>
+        <div class="hr-field" data-ds="field" data-ds-label="재직구분">
+          <label class="hr-label" for="w-status">재직구분</label>
+          <span class="hr-input hr-select w-160"><select id="w-status"><option>재직</option><option>휴직</option><option>퇴직</option><option>전체</option></select><i class="icon i-chevron-down" aria-hidden="true"></i></span>
+        </div>
+        <div class="hr-field" data-ds="field" data-ds-label="임용일" role="group" aria-labelledby="w-hire-label">
+          <span class="hr-label" id="w-hire-label">임용일</span>
+          <div class="hr-field-row">
+            <span class="hr-input w-180"><input id="w-hire-from" type="text" inputmode="numeric" value="1970-01-01" aria-label="임용일 시작 (YYYY-MM-DD)"><i class="icon i-calendar" aria-hidden="true"></i></span>
+            <span class="ws-range-sep" aria-hidden="true">~</span>
+            <span class="hr-input w-180"><input id="w-hire-to" type="text" inputmode="numeric" value="2026-12-01" aria-label="임용일 종료 (YYYY-MM-DD)"><i class="icon i-calendar" aria-hidden="true"></i></span>
+          </div>
+        </div>
+      </div>
+      <hr class="hr-divider">
+      <div class="applied" data-ds="appliedFilters">
+        <span class="applied-label" id="appliedLabel">적용 조건</span>
+        <ul class="applied-chips" id="appliedChips" aria-labelledby="appliedLabel"></ul>
+        <button class="hr-btn hr-btn-sm applied-clear" type="button" data-ds="button" data-ds-variant="secondary" data-ds-size="small" data-ds-icon="filter-x" id="clearAll"><i class="icon i-filter-x" aria-hidden="true"></i>모두 해제</button>
+      </div>
+    </section>
+
+    <!-- P5-LST1 대상 목록: 폭 조절 · 접기 (화면템플릿 wireframe-site P5 "‹ 접기 · 폭 조절") + 상세 폼 -->
+    <div class="ws-split" id="wsSplit">
+      <section class="hr-card ws-list" id="wsList" data-ds="dataGrid" aria-label="사원 목록">
+        <!-- 그리드 상단(건수 · 칩 · 일괄 적용) 없음 — 건수 · 선택 수는 하단 #wsRange (1안 2026-12-01 사용자 결정과 같음) -->
+        <div class="ws-scroll" id="wsScroll" tabindex="0" aria-label="사원 목록 표 (스크롤)">
+          <table class="grid grid-ws" data-ds="grid">
+            <caption class="sr-only">사원 목록: 사원코드, 사원명, 부서, 직급, 근무조, 연차기준, 초과근무</caption>
+            <colgroup><col class="wc-check"><col class="wc-code"><col class="wc-name"><col><col class="wc-grade"><col class="wc-shift"><col class="wc-basis"><col class="wc-ot"></colgroup>
+            <thead><tr><th scope="col" class="cb"><label class="cb-hit"><input type="checkbox" class="cb-input" id="wsAll" aria-label="전체 선택"></label></th><th scope="col">사원코드</th><th scope="col">사원명</th><th scope="col">부서</th><th scope="col" class="center">직급</th><th scope="col">근무조</th><th scope="col" class="center">연차기준</th><th scope="col" class="center">초과근무</th></tr></thead>
+            <tbody id="wsBody"></tbody>
+          </table>
+          <div class="ws-loading" id="wsLoading" hidden><div class="ws-loading-card" data-ds="loadingOverlay" role="status" aria-live="polite"><span class="ws-spinner" aria-hidden="true"></span><span>조회 중입니다…</span></div></div>
+        </div>
+        <footer class="grid-foot ws-foot">
+          <button class="hr-btn hr-btn-sm" type="button" data-ds="button" data-ds-variant="secondary" data-ds-size="small" data-ds-icon="panel-left-close" id="wsFold" aria-controls="wsList" aria-expanded="true"><i class="icon i-panel-left-close" aria-hidden="true"></i>접기</button>
+          <span class="grid-range" id="wsRange" aria-live="polite">1–60 / 267명 · 2명 선택</span>
+          <span class="grid-spacer"></span>
+          <nav class="ws-pager" data-ds="pagination" aria-label="페이지" id="pager">
+            <button class="pager-arrow" type="button" data-page="prev" aria-label="이전 페이지" disabled><i class="icon i-chevron-left" aria-hidden="true"></i></button>
+            <button class="pager-num" type="button" data-page="1" aria-current="page">1</button>
+            <button class="pager-num" type="button" data-page="2">2</button>
+            <button class="pager-num" type="button" data-page="3">3</button>
+            <button class="pager-num" type="button" data-page="4">4</button>
+            <button class="pager-num" type="button" data-page="5">5</button>
+            <button class="pager-arrow" type="button" data-page="next" aria-label="다음 페이지"><i class="icon i-chevron-right" aria-hidden="true"></i></button>
+          </nav>
+        </footer>
+        <button type="button" class="ws-list-rail" id="wsUnfold" hidden aria-controls="wsList" aria-expanded="false"><i class="icon i-panel-left-open" aria-hidden="true"></i><span>사원 목록</span><b>267</b></button>
+      </section>
+      <div class="ws-resizer" id="wsResizer" data-ds="splitter" role="separator" tabindex="0" aria-orientation="vertical" aria-label="사원 목록 폭 조절 (←→ 키, 두 번 누르면 기본 폭)" aria-controls="wsList"></div>
+
+      <section class="hr-card ws-detail" data-ds="detailForm" aria-labelledby="empName">
+        <!-- P5-FRM0 레코드 헤더 (1안과 같음): 이름 · 사번 · 재직상태 · 소속 · 직급 · 입사일.
+             재직상태 · 입사일은 자료에 이정엽(0000) 값이 없어 1안 사용자 결정(2026-11-27)대로 연차산정기준일(2020-01-04)을 입사일로 쓰고 재직으로 표시 — 실데이터 확인 필요 -->
+        <header class="ws-person">
+          <span class="ws-avatar" aria-hidden="true">이</span>
+          <div>
+            <div class="ws-person-name"><h2 id="empName">이정엽</h2><span class="ws-person-code">0000</span><span class="state is-active" data-ds="statusBadge">재직</span></div>
+            <small>산학협력단 · 대표이사 · 2020-01-04 입사</small>
+          </div>
+        </header>
+        <div class="ws-detail-body">
+          <nav class="ws-toc" data-ds="sectionNav" aria-label="이 화면의 섹션">
+            <p class="ws-toc-title">이 화면의 섹션</p>
+            <a href="#sec-basic" class="ws-toc-item is-current" data-sec="basic" aria-current="true">기본 정보</a>
+            <a href="#sec-annual" class="ws-toc-item" data-sec="annual">연차 기준</a>
+            <a href="#sec-shift" class="ws-toc-item" data-sec="shift">교대 지원조</a>
+            <a href="#sec-ot" class="ws-toc-item" data-sec="ot">초과근무<i class="icon i-circle-x ws-toc-err" aria-hidden="true"></i><span class="sr-only ws-toc-err-sr"></span></a>
+          </nav>
+          <form class="ws-form" id="wsForm" novalidate data-ix="work-standard-3">
+            <fieldset class="ws-section" id="sec-basic" data-sec="basic">
+              <legend class="ws-section-title">기본 정보</legend>
+              <div class="ws-grid cols-3">
+                <div class="hr-field" data-ds="field" data-ds-label="사업장" data-ds-required="true"><label class="hr-label" for="d-site">사업장 <span class="req" aria-hidden="true">*</span><span class="sr-only">(필수)</span></label><span class="hr-input hr-select"><select id="d-site" required><option>충남도립대학교</option><option>평생교육원</option></select><i class="icon i-chevron-down" aria-hidden="true"></i></span></div>
+                <div class="hr-field" data-ds="field" data-ds-label="근무조" data-ds-required="true"><label class="hr-label" for="d-shift">근무조 <span class="req" aria-hidden="true">*</span><span class="sr-only">(필수)</span></label><span class="hr-input hr-select"><select id="d-shift" required><option>08시 출근조</option><option>09시 출근조</option><option>자율출퇴근조</option><option>지하상가조</option></select><i class="icon i-chevron-down" aria-hidden="true"></i></span></div>
+                <div class="hr-field" data-ds="field" data-ds-label="근무시간"><label class="hr-label" for="d-hours">근무시간</label><span class="hr-input is-readonly"><input id="d-hours" type="text" readonly value="08:00 ~ 17:00 · 휴게 12:00 ~ 13:00"></span></div>
+              </div>
+            </fieldset>
+            <fieldset class="ws-section" id="sec-annual" data-sec="annual">
+              <legend class="ws-section-title">연차 기준</legend>
+              <div class="ws-grid cols-4">
+                <div class="hr-field" data-ds="field" data-ds-label="연차산정기준" data-ds-required="true"><label class="hr-label" for="d-basis">연차산정기준 <span class="req" aria-hidden="true">*</span><span class="sr-only">(필수)</span></label><span class="hr-input hr-select"><select id="d-basis" required><option>회계연도</option><option>입사일</option></select><i class="icon i-chevron-down" aria-hidden="true"></i></span></div>
+                <div class="hr-field" data-ds="field" data-ds-label="연차산정기준일" data-ds-required="true"><label class="hr-label" for="d-basedate">연차산정기준일 <span class="req" aria-hidden="true">*</span><span class="sr-only">(필수)</span></label><span class="hr-input"><input id="d-basedate" type="text" value="2020-01-04" inputmode="numeric" required><i class="icon i-calendar" aria-hidden="true"></i></span></div>
+                <div class="hr-field" data-ds="field" data-ds-label="휴가구분" data-ds-required="true"><label class="hr-label" for="d-leave">휴가구분 <span class="req" aria-hidden="true">*</span><span class="sr-only">(필수)</span></label><span class="hr-input hr-select"><select id="d-leave" required><option>연차</option></select><i class="icon i-chevron-down" aria-hidden="true"></i></span></div>
+                <div class="hr-field" data-ds="field" data-ds-label="주 시작 요일"><label class="hr-label" for="d-week">주 시작 요일</label><span class="hr-input hr-select"><select id="d-week"><option>기본설정 (월요일)</option></select><i class="icon i-chevron-down" aria-hidden="true"></i></span></div>
+              </div>
+            </fieldset>
+            <fieldset class="ws-section" id="sec-shift" data-sec="shift">
+              <legend class="ws-section-title">교대 지원조</legend>
+              <div class="ws-grid cols-3">
+                <div class="hr-field" data-ds="field" data-ds-label="평일 교대지원조" data-ds-required="true"><label class="hr-label" for="d-wk">평일 교대지원조 <span class="req" aria-hidden="true">*</span><span class="sr-only">(필수)</span></label><span class="hr-input hr-select"><select id="d-wk" required><option>감독자</option><option>사무직</option></select><i class="icon i-chevron-down" aria-hidden="true"></i></span></div>
+                <div class="hr-field" data-ds="field" data-ds-label="휴일 교대지원조" data-ds-required="true"><label class="hr-label" for="d-hd">휴일 교대지원조 <span class="req" aria-hidden="true">*</span><span class="sr-only">(필수)</span></label><span class="hr-input hr-select"><select id="d-hd" required><option>사무직</option><option>감독자</option></select><i class="icon i-chevron-down" aria-hidden="true"></i></span></div>
+              </div>
+            </fieldset>
+            <fieldset class="ws-section" id="sec-ot" data-sec="ot">
+              <legend class="ws-section-title">초과근무<span class="grid-spacer"></span>
+                <!-- 사용 토글 (work-standard-2) — 2안 스위치 (KRDS 토글 스위치 component_06_07 · 인사현황 주민등록번호 표시와 같은 부품) -->
+                <button class="switch ws-ot-switch" type="button" role="switch" aria-checked="true" id="otUse" aria-controls="otFields" data-ds="toggle" data-ix="work-standard-2">초과근무 사용<span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span></button>
+              </legend>
+              <div class="ws-ot" id="otFields" data-ix="work-standard-1">
+                <div class="ws-ot-row">
+                  <span class="ws-ot-label" id="ot-week">주 한도</span>
+                  <span class="hr-input ws-num"><input type="text" inputmode="numeric" data-time="h" value="52" aria-label="주 한도 시간"></span><span class="ws-unit">시간</span>
+                  <span class="hr-input ws-num ws-min"><input type="text" inputmode="numeric" data-time="m" value="00" aria-label="주 한도 분"></span><span class="ws-unit">분</span>
+                  <label class="ws-check"><input type="checkbox" class="cb-input">제한 없음</label>
+                  <p class="ws-msg" role="alert"></p>
+                </div>
+                <div class="ws-ot-row ws-ot-sub"><label class="ws-check"><input type="checkbox" class="cb-input">주 근무시간에 초과근무 포함</label></div>
+                <div class="ws-ot-row">
+                  <span class="ws-ot-label">월 한도</span>
+                  <span class="hr-input ws-num"><input type="text" inputmode="numeric" data-time="h" value="60" aria-label="월 한도 시간"></span><span class="ws-unit">시간</span>
+                  <span class="hr-input ws-num ws-min"><input type="text" inputmode="numeric" data-time="m" value="00" aria-label="월 한도 분"></span><span class="ws-unit">분</span>
+                  <label class="ws-check"><input type="checkbox" class="cb-input">제한 없음</label>
+                  <p class="ws-msg" role="alert"></p>
+                </div>
+                <div class="ws-ot-row">
+                  <span class="ws-ot-label">연 한도</span>
+                  <span class="hr-input ws-num"><input type="text" inputmode="numeric" data-time="h" value="140" aria-label="연 한도 시간"></span><span class="ws-unit">시간</span>
+                  <span class="hr-input ws-num ws-min"><input type="text" inputmode="numeric" data-time="m" value="00" aria-label="연 한도 분"></span><span class="ws-unit">분</span>
+                  <label class="ws-check"><input type="checkbox" class="cb-input">제한 없음</label>
+                  <p class="ws-msg" role="alert"></p>
+                </div>
+              </div>
+            </fieldset>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- 화면 설정 — 1안 방식 (GNB 버튼 아래 드롭다운 · 모달·dim 없음) · Figma 2안 C2 / 화면 설정 패널 (k8WVQaV1Ue7y1OpjWugkNM 4416:1039) · 열린 화면 4416:6062 -->
+<div class="settings" id="settings" data-ds="settingsPanel" role="dialog" aria-modal="false" aria-labelledby="settingsTitle" hidden>
+  <div class="settings-head"><h2 id="settingsTitle">화면 설정</h2><button class="gnb-ico settings-close" type="button" data-settings="close" aria-label="화면 설정 닫기"><i class="icon i-x" aria-hidden="true"></i></button></div>
+  <fieldset class="settings-group">
+    <legend>테마 컬러</legend>
+    <label class="theme-card" data-ds="themeOption"><span class="swatch swatch-trust-blue" aria-hidden="true"></span><span class="theme-text"><b>A. Trust Blue</b><small>표준형 — 회계 · 재무</small><small class="theme-ratio">대비 6.7 : 1 · WCAG AA</small></span><input type="radio" name="theme" value="trust-blue" checked></label>
+    <label class="theme-card" data-ds="themeOption"><span class="swatch swatch-calm-teal" aria-hidden="true"></span><span class="theme-text"><b>B. Calm Teal</b><small>장시간형 — 시각 피로 감소</small><small class="theme-ratio">대비 5.5 : 1 · WCAG AA</small></span><input type="radio" name="theme" value="calm-teal"></label>
+    <label class="theme-card" data-ds="themeOption"><span class="swatch swatch-graphite-indigo" aria-hidden="true"></span><span class="theme-text"><b>C. Graphite Indigo</b><small>고대비형 — 관리자 화면</small><small class="theme-ratio">대비 7.9 : 1 · WCAG AA</small></span><input type="radio" name="theme" value="graphite-indigo"></label>
+  </fieldset>
+  <fieldset class="settings-group">
+    <legend>화면 모드</legend>
+    <div class="option-row">
+      <label class="option-card" data-ds="modeOption"><input type="radio" name="mode" value="light" checked><span class="mode-thumb mode-light" aria-hidden="true"><i></i><i></i></span><span>밝게</span></label>
+      <label class="option-card" data-ds="modeOption"><input type="radio" name="mode" value="dark"><span class="mode-thumb mode-dark" aria-hidden="true"><i></i><i></i></span><span>어둡게</span></label>
+      <label class="option-card" data-ds="modeOption"><input type="radio" name="mode" value="system"><span class="mode-thumb mode-system" aria-hidden="true"><i></i><i></i></span><span>시스템 설정</span></label>
+    </div>
+  </fieldset>
+  <fieldset class="settings-group">
+    <legend>글자 크기</legend>
+    <div class="option-row">
+      <label class="option-card font-opt" data-ds="sizeOption"><input type="radio" name="scale" value="100" checked><b class="fs-100">가</b><small>보통</small><small>100%</small></label>
+      <label class="option-card font-opt" data-ds="sizeOption"><input type="radio" name="scale" value="110"><b class="fs-110">가</b><small>크게</small><small>110%</small></label>
+      <label class="option-card font-opt" data-ds="sizeOption"><input type="radio" name="scale" value="125"><b class="fs-125">가</b><small>가장 크게</small><small>125%</small></label>
+    </div>
+  </fieldset>
+  <div class="settings-foot">
+    <button class="btn" type="button" data-ds="button" data-ds-variant="secondary" data-settings="reset">초기화</button>
+    <button class="btn" type="button" data-ds="button" data-ds-variant="primary" data-settings="apply">적용</button>
+  </div>
+</div>
+
+<!-- ALL#_i 패널 — 3안(c-global-erp) 오른쪽 패널(360)과 같은 구성 · 같은 동작
+     비모달(aria-modal=false · 딤 없음) · 열면 입력칸으로 초점 · Esc · 닫기 버튼 · Alt+I 다시 누르면 닫힘 → 여는 버튼으로 초점 -->
+<aside class="ai-panel" id="alli" data-ds="sidePanel" data-ds-variant="alli" role="dialog" aria-modal="false" aria-labelledby="alliTitle" hidden>
+  <header class="ai-panel-head"><span class="ai-orb" aria-hidden="true"><i class="icon i-sparkles" aria-hidden="true"></i></span><h2 id="alliTitle">ALL#_i</h2><kbd class="ai-kbd">Alt+I</kbd><button class="gnb-ico" type="button" data-alli-close aria-label="ALL#_i 닫기"><i class="icon i-x" aria-hidden="true"></i></button></header>
+  <div class="ai-panel-body">
+    <p class="ai-panel-label">현재 화면 데이터 참조</p>
+    <div class="ref-chips" id="alliRefs"></div>
+    <div class="alli-log" id="alliLog" aria-live="polite"></div>
+  </div>
+  <form class="alli-input" id="alliForm">
+    <input type="text" id="alliText" placeholder="ALL#_i 물어보기" aria-label="ALL#_i 에게 질문">
+    <button type="submit" class="gnb-ico" aria-label="보내기"><i class="icon i-send" aria-hidden="true"></i></button>
+  </form>
+</aside>
+
+<!-- 메뉴 드로어 · 즐겨찾기 전체 보기 — 1안(a-krds) 메뉴 드로어와 같은 구성 · 동작 (1안 Figma '최종 · 즐겨찾기' 384:15931 최종 ① 774:30054 · ② 774:31266)
+     드로어 400px 는 LNB 오른쪽 · GNB 아래에 열리고, [전체 보기]를 누르면 오른쪽에 즐겨찾기 패널 400px 가 붙는다. 나머지 본문은 딤. 메뉴 트리는 proto.js 가 그린다
+     메뉴 = 사용자 제공 AS-IS 메뉴(인사관리 · 복무관리, 2026-11-27 · 1안과 같은 데이터) -->
+<div class="mdrawer-dim" id="mdrawerDim" hidden></div>
+<section class="mdrawer" id="mdrawer-hr" data-ds="menuDrawer" data-module="hr" role="dialog" aria-labelledby="mdrawerHrTitle" hidden>
+  <header class="mdrawer-head">
+    <h2 id="mdrawerHrTitle">인사관리</h2>
+    <span class="count-chip" data-ds="countChip" data-menu-summary></span>
+    <span class="spacer"></span>
+    <!-- 새 창 토글 (1안 B안 확정 2026-12-02 · KRDS 토글 스위치 component_06_07) — 켜면 드로어 메뉴가 새 창으로 열림 · 동작은 proto.js -->
+    <button class="switch mdrawer-newwin" type="button" role="switch" aria-checked="false" data-newwin data-ds="toggle">새 창<span class="sr-only">으로 메뉴 열기</span><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span></button>
+    <kbd class="kbd">Esc</kbd>
+    <button type="button" class="mdrawer-close" data-drawer-close aria-label="메뉴 드로어 닫기"><i class="icon i-x" aria-hidden="true"></i></button>
+  </header>
+  <div class="mdrawer-search">
+    <div class="mdrawer-field"><input type="search" data-menu-search placeholder="인사관리 안에서 메뉴 검색 (예: 증명서)" aria-label="인사관리 안에서 메뉴 검색"><i class="icon i-search" aria-hidden="true"></i></div>
+  </div>
+  <div class="mdrawer-quick">
+    <section class="mdrawer-card" aria-labelledby="mdrawerRecent">
+      <h3 id="mdrawerRecent"><i class="icon i-history" aria-hidden="true"></i>최근 사용<span class="count-chip" data-ds="countChip">2</span></h3>
+      <ul class="mdrawer-chips">
+        <li><button type="button" class="menu-chip">인사정보등록</button></li>
+        <li><button type="button" class="menu-chip">인사발령</button></li>
+      </ul>
+    </section>
+    <section class="mdrawer-card" aria-labelledby="mdrawerFav">
+      <h3 id="mdrawerFav"><i class="icon i-star-fill is-fav" aria-hidden="true"></i>즐겨찾기<span class="count-chip" data-ds="countChip" data-fav-count></span>
+        <span class="spacer"></span>
+        <button type="button" class="mdrawer-more" data-fav-open aria-controls="favPanel" aria-expanded="false">전체 보기<i class="icon i-chevron-right" aria-hidden="true"></i></button>
+      </h3>
+    </section>
+  </div>
+  <div class="mdrawer-sep" aria-hidden="true"></div>
+  <nav class="mdrawer-tree" data-menu-tree aria-label="인사관리 메뉴"></nav>
+</section>
+<section class="mdrawer fav-panel" id="favPanel" data-ds="favoritesPanel" role="dialog" aria-labelledby="favPanelTitle" hidden>
+  <header class="mdrawer-head">
+    <h2 id="favPanelTitle">즐겨찾기</h2>
+    <span class="count-chip" data-ds="countChip" data-fav-count></span>
+    <span class="spacer"></span>
+    <button type="button" class="mdrawer-close" data-fav-close aria-label="즐겨찾기 전체 보기 닫기"><i class="icon i-x" aria-hidden="true"></i></button>
+  </header>
+  <div class="mdrawer-search">
+    <div class="mdrawer-field"><input type="search" data-fav-search placeholder="즐겨찾기에서 메뉴 검색" aria-label="즐겨찾기에서 메뉴 검색"><i class="icon i-search" aria-hidden="true"></i></div>
+  </div>
+  <div class="fav-tree" data-fav-tree></div>
+</section>
+<!-- 복무관리 메뉴 드로어 — 인사관리 드로어와 같은 구조. 최근 사용은 근거 자료가 없어 카드를 두지 않는다 (1안과 같음) -->
+<section class="mdrawer" id="mdrawer-work" data-ds="menuDrawer" data-module="work" role="dialog" aria-labelledby="mdrawerWorkTitle" hidden>
+  <header class="mdrawer-head">
+    <h2 id="mdrawerWorkTitle">복무관리</h2>
+    <span class="count-chip" data-ds="countChip" data-menu-summary></span>
+    <span class="spacer"></span>
+    <!-- 새 창 토글 (1안 B안 확정 2026-12-02 · KRDS 토글 스위치 component_06_07) — 켜면 드로어 메뉴가 새 창으로 열림 · 동작은 proto.js -->
+    <button class="switch mdrawer-newwin" type="button" role="switch" aria-checked="false" data-newwin data-ds="toggle">새 창<span class="sr-only">으로 메뉴 열기</span><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span></button>
+    <kbd class="kbd">Esc</kbd>
+    <button type="button" class="mdrawer-close" data-drawer-close aria-label="메뉴 드로어 닫기"><i class="icon i-x" aria-hidden="true"></i></button>
+  </header>
+  <div class="mdrawer-search">
+    <div class="mdrawer-field"><input type="search" data-menu-search placeholder="복무관리 안에서 메뉴 검색" aria-label="복무관리 안에서 메뉴 검색"><i class="icon i-search" aria-hidden="true"></i></div>
+  </div>
+  <div class="mdrawer-quick">
+    <section class="mdrawer-card" aria-labelledby="mdrawerWorkFav">
+      <h3 id="mdrawerWorkFav"><i class="icon i-star-fill is-fav" aria-hidden="true"></i>즐겨찾기<span class="count-chip" data-ds="countChip" data-fav-count></span>
+        <span class="spacer"></span>
+        <button type="button" class="mdrawer-more" data-fav-open aria-controls="favPanel" aria-expanded="false">전체 보기<i class="icon i-chevron-right" aria-hidden="true"></i></button>
+      </h3>
+    </section>
+  </div>
+  <div class="mdrawer-sep" aria-hidden="true"></div>
+  <nav class="mdrawer-tree" data-menu-tree aria-label="복무관리 메뉴"></nav>
+</section>
+
+<!-- 부서 선택 — 1안(a-krds) '부서 검색 팝업 A안 모달 대화상자'(Figma 1130:40081)와 같은 구성 · 동작 · 모양만 2안
+     구성은 AS-IS 부서팝업: 검색어 · 조회 · 결과 수 · 부서코드/부서명 목록 · 취소/선택.
+     열리면 검색어 입력창에 초점 · Tab 은 창 안에서만 순환 · 뒤 화면 inert · Esc/닫기/취소로 닫고 초점은 부서 선택 버튼으로 복귀. 목록 행은 work-standard.js 가 그린다 -->
+<div class="dept-backdrop" id="deptDialog" data-ds="deptPicker" hidden>
+  <div class="dept-dialog" role="dialog" aria-modal="true" aria-labelledby="deptDialogTitle">
+    <div class="dept-head">
+      <h2 id="deptDialogTitle">부서 선택</h2>
+      <button type="button" class="dept-close" data-dept-cancel aria-label="부서 선택 닫기"><i class="icon i-x" aria-hidden="true"></i></button>
+    </div>
+    <div class="dept-body">
+      <form class="dept-search" role="search" id="deptSearch" autocomplete="off">
+        <label class="hr-label" for="deptQuery">검색어</label>
+        <span class="hr-input"><input type="text" id="deptQuery" placeholder="부서명 또는 부서코드"></span>
+        <button type="submit" class="hr-btn" data-ds="button" data-ds-variant="secondary" data-ds-icon="search"><i class="icon i-search" aria-hidden="true"></i>조회</button>
+      </form>
+      <div class="dept-meta">
+        <b id="deptCount" aria-live="polite">결과 0건</b>
+        <span>부서명 · 부서코드로 찾을 수 있습니다</span>
+      </div>
+      <div class="dept-grid" role="grid" aria-label="부서 목록">
+        <div class="dept-row dept-row-head" role="row"><span role="columnheader">부서코드</span><span role="columnheader">부서명</span></div>
+        <div class="dept-rows" id="deptRows" role="rowgroup"></div>
+      </div>
+    </div>
+    <div class="dept-foot">
+      <button type="button" class="hr-btn" data-ds="button" data-ds-variant="secondary" data-dept-cancel>취소</button>
+      <button type="button" class="hr-btn hr-btn-primary dept-ok" data-ds="button" data-ds-variant="primary" data-dept-ok>선택</button>
+    </div>
+  </div>
+</div>
+
+<!-- 사원 선택 — 1안 '사원 검색 팝업'(Figma 1161:26489)과 같은 구성 · 동작 · 모양만 2안 (부서 선택 팝업과 같은 틀)
+     재직구분 · 검색어 · 조회 · 결과 수 · 부서코드/부서명/사원코드/사원명 목록 · 취소/선택. 열리면 검색어에 초점(필드 글자를 가져옴) · 닫으면 돋보기 버튼으로 -->
+<div class="dept-backdrop" id="empDialog" data-ds="empPicker" hidden>
+  <div class="dept-dialog emp-dialog" role="dialog" aria-modal="true" aria-labelledby="empDialogTitle">
+    <div class="dept-head">
+      <h2 id="empDialogTitle">사원 선택</h2>
+      <button type="button" class="dept-close" data-emp-cancel aria-label="사원 선택 닫기"><i class="icon i-x" aria-hidden="true"></i></button>
+    </div>
+    <div class="dept-body">
+      <form class="dept-search" role="search" id="empSearch" autocomplete="off">
+        <label class="hr-label" for="empStatus">재직구분</label>
+        <span class="hr-input hr-select emp-status"><select id="empStatus"><option>재직</option><option>휴직</option><option>퇴직</option><option>전체</option></select><i class="icon i-chevron-down" aria-hidden="true"></i></span>
+        <label class="hr-label" for="empQuery">검색어</label>
+        <span class="hr-input"><input type="text" id="empQuery" placeholder="사원명 또는 사원코드"></span>
+        <button type="submit" class="hr-btn" data-ds="button" data-ds-variant="secondary" data-ds-icon="search"><i class="icon i-search" aria-hidden="true"></i>조회</button>
+      </form>
+      <div class="dept-meta">
+        <b id="empCount" aria-live="polite">결과 0건</b>
+        <span>사원명 · 사원코드로 찾을 수 있습니다</span>
+      </div>
+      <div class="dept-grid emp-grid" role="grid" aria-label="사원 목록">
+        <div class="dept-row dept-row-head" role="row"><span role="columnheader">부서코드</span><span role="columnheader">부서명</span><span role="columnheader">사원코드</span><span role="columnheader">사원명</span></div>
+        <div class="dept-rows" id="empRows" role="rowgroup"></div>
+      </div>
+    </div>
+    <div class="dept-foot">
+      <button type="button" class="hr-btn" data-ds="button" data-ds-variant="secondary" data-emp-cancel>취소</button>
+      <button type="button" class="hr-btn hr-btn-primary dept-ok" data-ds="button" data-ds-variant="primary" data-emp-ok>선택</button>
+    </div>
+  </div>
+</div>
+
+<!-- 저장 안 하고 이동 확인 — 1안 확인창(#confirm)과 같은 문구 · 버튼 (계속 편집 / 저장하지 않고 이동) -->
+<div class="dept-backdrop" id="confirmDialog" data-ds="dialog" hidden>
+  <div class="dept-dialog ws-confirm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmDesc">
+    <div class="dept-head"><h2 id="confirmTitle">저장하지 않은 변경 사항이 있습니다</h2></div>
+    <p class="ws-confirm-desc" id="confirmDesc"></p>
+    <div class="dept-foot">
+      <button type="button" class="hr-btn" data-ds="button" data-ds-variant="secondary" data-confirm="stay">계속 편집</button>
+      <button type="button" class="hr-btn hr-btn-danger" data-ds="button" data-ds-variant="danger-outline" data-confirm="leave">저장하지 않고 이동</button>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="assets/search-index.js"></script>
+<script src="proto.js"></script>
+<script src="work-standard.js"></script>
+</body>
+</html>

@@ -1,5 +1,45 @@
 {
   "_comment": "HTML 시안·프로토타입을 만들 때 반드시 참고하는 프로젝트 자료. 에이전트는 local 경로를 먼저 보고(사용자 PC에서 실행할 때), 없으면 repo 사본(design/00-spec/sources/...)을 본다. 둘 다 없으면 중단하고 자료를 요청한다.",
+  "planning_docs": {
+    "_comment": "게이트 2(화면 구조) = 기획서. screens.md·flows.md 를 따로 만들지 않고 아래 문서를 화면 구조의 근거로 쓴다 (2026-12-02 사용자 결정). path(네트워크 원본) → copy(바탕화면 사본) 순서로 찾는다. status '제안(미확정)' 문서는 확정 사항이 아니다 — 여기서 화면 구조를 확정 사실처럼 옮기지 않고, 쓰면 '제안 근거'로 표시한다.",
+    "docs": [
+      {
+        "id": "action-plan",
+        "title": "UIUX 개선프로젝트 ActionPlan",
+        "path": "\\\\192.168.10.5\\올샵_개발\\3300.UI,UX 프로젝트\\01. 기획 및 Action Plan\\UIUX_개선프로젝트_ActionPlan.pptx",
+        "copy": "C:\\Users\\박민희\\Desktop\\클로드\\3300.UI,UX 프로젝트\\01. 기획 및 Action Plan\\UIUX_개선프로젝트_ActionPlan.pptx",
+        "status": "기획"
+      },
+      {
+        "id": "screen-templates",
+        "title": "화면 템플릿 (wireframe-site)",
+        "path": "\\\\192.168.10.5\\올샵_개발\\3300.UI,UX 프로젝트\\02. 화면 템플릿\\wireframe-site",
+        "copy": "C:\\Users\\박민희\\Desktop\\클로드\\3300.UI,UX 프로젝트\\02. 화면 템플릿\\wireframe-site",
+        "status": "기획"
+      },
+      {
+        "id": "ui-template-proposal",
+        "title": "ALL# ERP 화면유형별 UI템플릿 제안",
+        "path": "\\\\192.168.10.5\\올샵_개발\\3300.UI,UX 프로젝트\\01. 기획 및 Action Plan\\ALL#_ERP_화면유형별_UI템플릿_제안.pptx",
+        "copy": "C:\\Users\\박민희\\Desktop\\클로드\\3300.UI,UX 프로젝트\\01. 기획 및 Action Plan\\ALL#_ERP_화면유형별_UI템플릿_제안.pptx",
+        "status": "제안(미확정)"
+      },
+      {
+        "id": "dashboard-samples",
+        "title": "대시보드 샘플",
+        "path": "\\\\192.168.10.5\\올샵_개발\\3300.UI,UX 프로젝트\\03. 디자인작업\\대시보드 샘플",
+        "copy": "C:\\Users\\박민희\\Desktop\\클로드\\3300.UI,UX 프로젝트\\03. 디자인작업\\대시보드 샘플",
+        "status": "기획"
+      },
+      {
+        "id": "hr-layout-proposal",
+        "title": "인사정보등록 화면배치 제안 5안",
+        "path": "\\\\192.168.10.5\\올샵_개발\\3300.UI,UX 프로젝트\\01. 기획 및 Action Plan\\인사정보등록_화면배치_제안_5안.html",
+        "copy": "C:\\Users\\박민희\\Desktop\\클로드\\3300.UI,UX 프로젝트\\01. 기획 및 Action Plan\\인사정보등록_화면배치_제안_5안.html",
+        "status": "제안(미확정)"
+      }
+    ]
+  },
   "sources": [
     {
       "id": "plan",

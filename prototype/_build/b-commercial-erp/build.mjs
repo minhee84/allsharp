@@ -20,6 +20,8 @@ const MONO = new Set([
   'sparkles', 'search', 'bell', 'circle-help', 'chevron-down', 'star', 'book-open', 'headphones', 'power', 'clock',
   'logout-sm', 'att-in', 'att-out', 'att-moon', 'att-away', 'att-back', 'att-reset',
   'alert', 'settings', 'bc-house', 'bc-chevron', 'collapse',
+  // MDI 전체화면 버튼 (1안과 같음 · 2026-12-02) — lucide-static 0.460.0 (ISC) · _build/icons 에서 복사
+  'maximize', 'minimize',
   // 메뉴 검색 (1안과 통일) — lucide-static 0.460.0 (ISC) · _build/icons 에서 복사
   'file-text', 'history', 'user', 'circle-x',
   // 화면 설정 (1안 방식 · Figma 2안 C2 / 화면 설정 패널 4416:1039) — lucide-static 0.460.0 (ISC)
@@ -28,6 +30,10 @@ const MONO = new Set([
   'check',
   // 02 인사현황 (Figma 2안 4006:329) — lucide-static 0.460.0 (ISC) · _build/icons 에서 복사 · star-fill = star 채움
   'calendar', 'rotate-ccw', 'info', 'lock', 'download', 'chevron-right', 'chevron-left', 'users', 'briefcase', 'network', 'copy', 'arrow-up-down', 'minus', 'star-fill',
+  // 메뉴 드로어 새 창 토글 (1안 B안 확정 2026-12-02) — lucide-static 0.460.0 (ISC) · _build/icons 에서 복사
+  'external-link',
+  // 03 근무기준설정 (1안 구성 · 2026-12-02) — lucide-static 0.460.0 (ISC) · _build/icons 에서 복사
+  'trash-2', 'ellipsis-vertical', 'plus', 'save', 'circle-check', 'circle-dashed', 'panel-left-close', 'panel-left-open', 'filter-x',
 ]);
 
 function clean(svg) {
@@ -256,7 +262,7 @@ fs.writeFileSync(path.join(assets, 'svg.css'), css);
 const sets = {};
 const toCss = (obj, prefix, lines) => {
   for (const [k, v] of Object.entries(obj)) {
-    if (v && typeof v === 'object' && 'value' in v) lines.push(`  --ds-${[...prefix, k].join('-')}: ${v.value};`);
+    if (v && typeof v === 'object' && 'value' in v) lines.push(`  --allsharp-${[...prefix, k].join('-')}: ${v.value};`);
     else toCss(v, [...prefix, k], lines);
   }
 };
@@ -273,7 +279,7 @@ for (const [set, body] of Object.entries(tokens)) {
 }
 fs.writeFileSync(path.join(out, 'ds/tokens.json'), JSON.stringify(sets, null, 2));
 if (glassVars.size) {
-  tcss += '/* 유리판 색 — build.mjs 가 Figma 2안 아이콘 SVG(유리판 그라데이션 · 그림자)에서 뽑는다. 디자인시스템 토큰(--ds-*)이 아니라 아이콘 전용 값 */\n:root {\n' +
+  tcss += '/* 유리판 색 — build.mjs 가 Figma 2안 아이콘 SVG(유리판 그라데이션 · 그림자)에서 뽑는다. 디자인시스템 토큰(--allsharp-*)이 아니라 아이콘 전용 값 */\n:root {\n' +
     [...glassVars].map(([v, n]) => `  ${n}: ${v};`).join('\n') + '\n}\n';
 }
 fs.writeFileSync(path.join(assets, 'tokens.css'), tcss);

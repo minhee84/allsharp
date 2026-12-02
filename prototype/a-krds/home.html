@@ -137,10 +137,10 @@
 
 <!-- Figma 640:24566 — 12열 위젯 그리드 (GridStack · 행 94 = S 164 · M 352) · 간격 24 -->
 <div class="home-grid-wrap">
-<div class="grid-stack home-grid" id="homeGrid" data-ix="home-2">
+<div class="grid-stack home-grid" id="homeGrid">
 
   <div class="grid-stack-item" gs-id="pending" gs-x="0" gs-y="0" gs-w="3" gs-h="2">
-    <section class="grid-stack-item-content card widget widget-kpi" data-ds="kpiCard" aria-labelledby="w-pending">
+    <section class="grid-stack-item-content card widget widget-kpi" data-ds="kpiCard" data-ix="home-2" aria-labelledby="w-pending">
       <header class="widget-head">
         <span class="icon-chip" data-tone="primary"><i class="icon i-file-check" aria-hidden="true"></i></span>
         <h2 id="w-pending" class="card-title">결재대기함</h2>
@@ -155,7 +155,7 @@
     </section>
   </div>
   <div class="grid-stack-item" gs-id="request" gs-x="3" gs-y="0" gs-w="3" gs-h="2">
-    <section class="grid-stack-item-content card widget widget-kpi" data-ds="kpiCard" aria-labelledby="w-request">
+    <section class="grid-stack-item-content card widget widget-kpi" data-ds="kpiCard" data-ix="home-2" aria-labelledby="w-request">
       <header class="widget-head">
         <span class="icon-chip" data-tone="primary"><i class="icon i-send" aria-hidden="true"></i></span>
         <h2 id="w-request" class="card-title">결재요청함</h2><span class="card-sub">이번 주</span>
@@ -170,7 +170,7 @@
     </section>
   </div>
   <div class="grid-stack-item" gs-id="apply" gs-x="6" gs-y="0" gs-w="3" gs-h="2">
-    <section class="grid-stack-item-content card widget widget-kpi" data-ds="kpiCard" aria-labelledby="w-apply">
+    <section class="grid-stack-item-content card widget widget-kpi" data-ds="kpiCard" data-ix="home-2" aria-labelledby="w-apply">
       <header class="widget-head">
         <span class="icon-chip" data-tone="success"><i class="icon i-clock" aria-hidden="true"></i></span>
         <h2 id="w-apply" class="card-title">개인 신청현황</h2>
@@ -184,7 +184,7 @@
     </section>
   </div>
   <div class="grid-stack-item" gs-id="reject" gs-x="9" gs-y="0" gs-w="3" gs-h="2">
-    <section class="grid-stack-item-content card widget widget-kpi" data-ds="kpiCard" aria-labelledby="w-reject">
+    <section class="grid-stack-item-content card widget widget-kpi" data-ds="kpiCard" data-ix="home-2" aria-labelledby="w-reject">
       <header class="widget-head">
         <span class="icon-chip" data-tone="primary"><i class="icon i-undo-2" aria-hidden="true"></i></span>
         <h2 id="w-reject" class="card-title">반려함</h2>
@@ -376,6 +376,8 @@
     <h2 id="mdrawerHrTitle">인사관리</h2>
     <span class="count-chip" data-ds="countChip" data-menu-summary></span>
     <span class="spacer"></span>
+    <!-- 새 창 토글 (B안 확정 2026-12-02 · Figma 보관용 1217:15692 · KRDS 토글 스위치 component_06_07) — 켜면 드로어 메뉴 · 최근 사용 칩이 새 창으로 열림 -->
+    <label class="toggle mdrawer-newwin" data-ds="toggle">새 창<span class="sr-only">으로 메뉴 열기</span><input type="checkbox" role="switch" data-newwin><span class="toggle-track"></span></label>
     <kbd class="kbd">Esc</kbd>
     <button type="button" class="icon-btn icon-btn-xs" data-drawer-close aria-label="메뉴 드로어 닫기"><i class="icon i-x" aria-hidden="true"></i></button>
   </header>
@@ -420,6 +422,8 @@
     <h2 id="mdrawerWorkTitle">복무관리</h2>
     <span class="count-chip" data-ds="countChip" data-menu-summary></span>
     <span class="spacer"></span>
+    <!-- 새 창 토글 (B안 확정 2026-12-02 · Figma 보관용 1217:15692 · KRDS 토글 스위치 component_06_07) — 켜면 드로어 메뉴 · 최근 사용 칩이 새 창으로 열림 -->
+    <label class="toggle mdrawer-newwin" data-ds="toggle">새 창<span class="sr-only">으로 메뉴 열기</span><input type="checkbox" role="switch" data-newwin><span class="toggle-track"></span></label>
     <kbd class="kbd">Esc</kbd>
     <button type="button" class="icon-btn icon-btn-xs" data-drawer-close aria-label="메뉴 드로어 닫기"><i class="icon i-x" aria-hidden="true"></i></button>
   </header>

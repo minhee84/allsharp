@@ -14,8 +14,8 @@
   --action: var(--primary-700); --action-hover: var(--primary-800);
   --link: var(--primary-700); --focus: var(--primary-700);
   --info: #0369A1;
-  --danger: #D0103A;        /* assets/tokens.css --ds-status-danger */
-  --warning: #C2410C; --success: #047857; --st-info: #0E7490;   /* --ds-status-warning/success/info (Field Message) */
+  --danger: #D0103A;        /* assets/tokens.css --allsharp-status-danger */
+  --warning: #C2410C; --success: #047857; --st-info: #0E7490;   /* --allsharp-status-warning/success/info (Field Message) */
 
   --ease: cubic-bezier(.2,.8,.2,1);
   --fast: 150ms; --base: 200ms; --moderate: 250ms; --slow: 300ms;

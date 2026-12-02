@@ -1614,7 +1614,7 @@
       ],
       "code": {
         "w": 320,
-        "h": 180,
+        "h": 198,
         "pad": [
           16,
           16,
@@ -1725,7 +1725,7 @@
       ],
       "code": {
         "w": 286,
-        "h": 36,
+        "h": 54,
         "pad": [
           0,
           0,
@@ -2862,7 +2862,123 @@
         "fontSize": 13,
         "lineHeight": 18
       }
+    },
+    {
+      "id": "drawer-newwin",
+      "name": "Shell/Drawer Header › New window (메뉴 드로어 새 창 토글 · B안 확정 2026-12-02)",
+      "figma": {
+        "node": "822:992",
+        "child": "New window"
+      },
+      "props": [
+        "height",
+        "font"
+      ],
+      "code": {
+        "w": 68.22,
+        "h": 24,
+        "pad": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "border": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 0,
+        "gap": null,
+        "fontSize": 13,
+        "lineHeight": 18
+      }
+    },
+    {
+      "id": "att-badge-away",
+      "name": "근태 / 오늘 근태 위젯 › 외출중 배지 (커피 아이콘 + 외출중 · n분째 · Neutral · 2026-12-02)",
+      "figma": {
+        "node": "617:846",
+        "child": "상태 배지"
+      },
+      "props": [
+        "height",
+        "inset",
+        "radius",
+        "font"
+      ],
+      "code": {
+        "w": 112.42,
+        "h": 22,
+        "pad": [
+          0,
+          8,
+          0,
+          8
+        ],
+        "border": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 2,
+        "gap": 45.84,
+        "fontSize": 12,
+        "lineHeight": 16
+      }
+    },
+    {
+      "id": "mdi-fullscreen",
+      "name": "MDI 전체화면 버튼 · Default (2026-12-02)",
+      "figma": {
+        "node": "1258:2695"
+      },
+      "props": [
+        "size",
+        "border",
+        "radius"
+      ],
+      "code": {
+        "w": 24,
+        "h": 24,
+        "pad": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "border": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 4,
+        "gap": null,
+        "fontSize": 14,
+        "lineHeight": 20
+      }
     }
   ],
-  "hash": "d8c579287e4bf0b2"
+  "hash": "a5cf50c64c892e34"
 }

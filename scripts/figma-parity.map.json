@@ -741,6 +741,52 @@
         "radius",
         "font:.lnb-abbr"
       ]
+    },
+    {
+      "id": "drawer-newwin",
+      "name": "Shell/Drawer Header › New window (메뉴 드로어 새 창 토글 · B안 확정 2026-12-02)",
+      "page": "home.html",
+      "setup": "drawer",
+      "code": "#mdrawer-hr .mdrawer-newwin",
+      "figma": {
+        "node": "822:992",
+        "child": "New window"
+      },
+      "props": [
+        "height",
+        "font"
+      ]
+    },
+    {
+      "id": "att-badge-away",
+      "name": "근태 / 오늘 근태 위젯 › 외출중 배지 (커피 아이콘 + 외출중 · n분째 · Neutral · 2026-12-02)",
+      "page": "home.html",
+      "setup": "att-away",
+      "code": "#attBadge",
+      "figma": {
+        "node": "617:846",
+        "child": "상태 배지"
+      },
+      "props": [
+        "height",
+        "inset",
+        "radius",
+        "font"
+      ]
+    },
+    {
+      "id": "mdi-fullscreen",
+      "name": "MDI 전체화면 버튼 · Default (2026-12-02)",
+      "page": "hr-status.html",
+      "code": "#mdiFullscreen",
+      "figma": {
+        "node": "1258:2695"
+      },
+      "props": [
+        "size",
+        "border",
+        "radius"
+      ]
     }
   ]
 }

@@ -1,5 +1,5 @@
 // 2안 토큰 원본 (Tokens Studio 세트 형식). 값은 Figma 2안 홈(4312:3828) get_design_context 결과 그대로.
-// CSS 이름 = --ds- + 경로 (세트 이름 제외). build.mjs 가 ds/tokens.json · assets/tokens.css 로 낸다.
+// CSS 이름 = --allsharp- + 경로 (세트 이름 제외). build.mjs 가 ds/tokens.json · assets/tokens.css 로 낸다.
 const c = (value) => ({ value, type: 'color' });
 const d = (value) => ({ value, type: 'dimension' });
 const o = (value) => ({ value, type: 'other' });
@@ -41,6 +41,7 @@ export const tokens = {
       shadow: {
         kpi: c('rgba(52,71,126,0.05)'), widget: c('rgba(66,88,133,0.05)'), tile: c('rgba(66,88,133,0.07)'),
         'tile-hover': c('rgba(66,88,133,0.16)'), bar: c('rgba(63,114,226,0.12)'), panel: c('rgba(19,24,30,0.18)'),
+        gnb: c('rgba(66,88,133,0.08)'), // GNB 아래 4px 그림자 (2026-12-02 · 연하게 · 티 안 나게)
       },
       // 02 인사현황(재직기준일) — Figma 2안 02 인사현황 4006:329 (iframe 4010:1393 · MDI 탭 바 4134:2716) 값 그대로
       hr: {
@@ -121,6 +122,7 @@ export const tokens = {
       shadow: {
         kpi: c('rgba(0,0,0,0.24)'), widget: c('rgba(0,0,0,0.24)'), tile: c('rgba(0,0,0,0.28)'),
         'tile-hover': c('rgba(0,0,0,0.48)'), bar: c('rgba(0,0,0,0.32)'), panel: c('rgba(0,0,0,0.5)'),
+        gnb: c('rgba(0,0,0,0.28)'),
       },
       accent: { ochre: c('#f59e0b') },
       hr: {

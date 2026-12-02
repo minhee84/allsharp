@@ -8,28 +8,28 @@
 .att-btn.is-loading .icon { animation: ds-spin 800ms linear infinite; }
 
 /* 조회 필요 (신규 6-4-4): 조건이 바뀌었는데 아직 조회 안 함 */
-.btn.is-stale { box-shadow: 0 0 0 3px var(--ds-action-primary-border); }
+.btn.is-stale { box-shadow: 0 0 0 3px var(--allsharp-action-primary-border); }
 /* 배지 폭을 고정하고, 꺼져 있을 때는 버튼 그룹 왼쪽에 같은 폭을 비워 둔다 → 켜지고 꺼져도 조건 칸이 밀리지 않음 */
-.search-actions { --stale-slot: calc(var(--ds-font-caption-size) * 4.5 + 12px + var(--ds-space-2) + var(--ds-space-1)); /* 배지 폭 + 버튼 gap + 배지 margin */ }
+.search-actions { --stale-slot: calc(var(--allsharp-font-caption-size) * 4.5 + 12px + var(--allsharp-space-2) + var(--allsharp-space-1)); /* 배지 폭 + 버튼 gap + 배지 margin */ }
 .search-actions:not(:has(.is-stale)) { padding-left: var(--stale-slot); }
-.stale-badge { display: none; box-sizing: border-box; width: calc(var(--ds-font-caption-size) * 4.5 + 12px); text-align: center; white-space: nowrap; margin-left: var(--ds-space-1); padding: 0 6px; border-radius: var(--ds-radius-xs); background: var(--ds-bg-surface); color: var(--ds-text-link); font-size: var(--ds-font-caption-size); line-height: 18px; font-weight: var(--ds-font-body-s-strong-weight); }
+.stale-badge { display: none; box-sizing: border-box; width: calc(var(--allsharp-font-caption-size) * 4.5 + 12px); text-align: center; white-space: nowrap; margin-left: var(--allsharp-space-1); padding: 0 6px; border-radius: var(--allsharp-radius-xs); background: var(--allsharp-bg-surface); color: var(--allsharp-text-link); font-size: var(--allsharp-font-caption-size); line-height: 18px; font-weight: var(--allsharp-font-body-s-strong-weight); }
 .btn.is-stale .stale-badge { display: inline-block; }
-.btn-secondary .stale-badge { background: var(--ds-action-primary-subtle); }
+.btn-secondary .stale-badge { background: var(--allsharp-action-primary-subtle); }
 /* 조회 필요: 그리드 글자를 흐리게 하지 않는다 (작은 글자 대비 유지) — 조회 버튼 표시만 */
 
 /* 값 갱신 강조 (09-A 응용): 바뀐 숫자만 1회 */
-.is-bumped { animation: ds-bump 900ms var(--ds-motion-ease-standard); border-radius: var(--ds-radius-xs); }
-@keyframes ds-bump { 0% { background: var(--ds-state-modified-bg); } 100% { background: transparent; } }
+.is-bumped { animation: ds-bump 900ms var(--allsharp-motion-ease-standard); border-radius: var(--allsharp-radius-xs); }
+@keyframes ds-bump { 0% { background: var(--allsharp-state-modified-bg); } 100% { background: transparent; } }
 
 /* 스켈레톤 (위젯 갱신 · 그리드) */
 .is-skeleton { position: relative; color: transparent !important; pointer-events: none; }
-.is-skeleton::after { content: ""; position: absolute; inset: 2px 0; border-radius: var(--ds-radius-xs); background: linear-gradient(90deg, var(--ds-bg-surface-sunken), var(--ds-bg-hover), var(--ds-bg-surface-sunken)); background-size: 200% 100%; animation: ds-shimmer 1s linear infinite; }
+.is-skeleton::after { content: ""; position: absolute; inset: 2px 0; border-radius: var(--allsharp-radius-xs); background: linear-gradient(90deg, var(--allsharp-bg-surface-sunken), var(--allsharp-bg-hover), var(--allsharp-bg-surface-sunken)); background-size: 200% 100%; animation: ds-shimmer 1s linear infinite; }
 @keyframes ds-shimmer { to { background-position: -200% 0; } }
 
 /* 숫자 굴러감 (09-A 롤링 숫자 응용) — 자리마다 0~9 띠, 아래→위로 굴러 목표 숫자에서 멈춤 */
 .ix-rolling { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ix-roll { display: inline-block; height: 1lh; overflow: hidden; vertical-align: top; }
-.ix-roll-col { display: block; transition: transform 800ms var(--ds-motion-ease-standard); }
+.ix-roll-col { display: block; transition: transform 800ms var(--allsharp-motion-ease-standard); }
 .ix-roll-col > i { display: block; height: 1lh; font-style: normal; }
 .ix-roll-col.d0 { transform: translateY(0); } .ix-roll-col.d1 { transform: translateY(-10%); } .ix-roll-col.d2 { transform: translateY(-20%); }
 .ix-roll-col.d3 { transform: translateY(-30%); } .ix-roll-col.d4 { transform: translateY(-40%); } .ix-roll-col.d5 { transform: translateY(-50%); }
@@ -37,26 +37,26 @@
 .ix-roll-col.d9 { transform: translateY(-90%); }
 
 /* 막대 차오름 (11-C '왼쪽부터 차오름' 응용) — 처음 표시 때 1회 (오늘 근태 초과근무 · 연차 막대) */
-.ix-enter .progress > i { transform-origin: left center; animation: ix-fill 800ms var(--ds-motion-ease-standard) both; }
+.ix-enter .progress > i { transform-origin: left center; animation: ix-fill 800ms var(--allsharp-motion-ease-standard) both; }
 @keyframes ix-fill { from { transform: scaleX(0); } }
 
 /* KPI 위젯 호버 (home-2 'KPI 카드 호버·클릭 → 카드 강조 + 이동 힌트') — 카드 테두리 · 그림자 강조, 더보기 화살표가 앞으로 */
-.widget-kpi { transition: box-shadow var(--ds-motion-duration-fast) var(--ds-motion-ease-standard), border-color var(--ds-motion-duration-fast) var(--ds-motion-ease-standard); }
-.widget-kpi:hover, .widget-kpi:focus-within { border-color: var(--ds-action-primary-border); box-shadow: var(--ds-shadow-hover); }
-.widget-head .link .icon { transition: translate var(--ds-motion-duration-fast) var(--ds-motion-ease-standard); }
+.widget-kpi { transition: box-shadow var(--allsharp-motion-duration-fast) var(--allsharp-motion-ease-standard), border-color var(--allsharp-motion-duration-fast) var(--allsharp-motion-ease-standard); }
+.widget-kpi:hover, .widget-kpi:focus-within { border-color: var(--allsharp-action-primary-border); box-shadow: var(--allsharp-shadow-hover); }
+.widget-head .link .icon { transition: translate var(--allsharp-motion-duration-fast) var(--allsharp-motion-ease-standard); }
 .widget-kpi:hover .widget-head .link .icon, .widget-head .link:hover .icon { translate: 2px 0; }
 
 /* 실시간 검증 (01-B) · 수정됨 (03-C 응용) */
-.field.is-invalid > .input, .field.is-invalid > .input-wrap > .input, .input.is-invalid { border-color: var(--ds-status-danger); }
+.field.is-invalid > .input, .field.is-invalid > .input-wrap > .input, .input.is-invalid { border-color: var(--allsharp-status-danger); }
 /* 섹션 오류는 목차의 오류 아이콘으로만 표시 (Figma Detail/Section Nav Item Error) */
-.is-dirty-field { box-shadow: inset 3px 0 0 var(--ds-state-modified-fg); }
+.is-dirty-field { box-shadow: inset 3px 0 0 var(--allsharp-state-modified-fg); }
 
 /* 선택 (04-B) · Shift 범위 선택 물결 (04-C) */
-.grid tbody tr.is-wave td { animation: ds-wave 400ms var(--ds-motion-ease-standard) both; }
-@keyframes ds-wave { from { background: var(--ds-state-modified-bg); } }
+.grid tbody tr.is-wave td { animation: ds-wave 400ms var(--allsharp-motion-ease-standard) both; }
+@keyframes ds-wave { from { background: var(--allsharp-state-modified-bg); } }
 
 /* 즐겨찾기 토글 (06-C 아이콘 토글) */
-.mdi-fav.is-pop .icon { animation: ds-pop-star var(--ds-motion-duration-base) var(--ds-motion-ease-standard); }
+.mdi-fav.is-pop .icon { animation: ds-pop-star var(--allsharp-motion-duration-base) var(--allsharp-motion-ease-standard); }
 @keyframes ds-pop-star { 50% { transform: scale(1.3); } }
 
 /* 움직임 줄이기 — 색 · 글자 피드백만 남긴다 */

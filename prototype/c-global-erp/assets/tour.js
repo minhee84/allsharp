@@ -1,6 +1,7 @@
 /* 화면 둘러보기(단계형 투어) — 1·2·3안 공통 엔진. 모양은 각 시안의 assets/tour.css 가 정한다.
- * 문구 출처: design/00-spec/screens.json 'home' interactions (trigger → 제목, feedback → 설명)
- * 대상: data-ix="home-N" (같은 값이 여럿이면 첫 번째)
+ * 문구 출처: design/00-spec/screens.json 'home' tour (ix · title · text, 순서 = 배열 순서 → assets/screens.js 의 window.TOURS)
+ *           tour 가 없으면 interactions (trigger → 제목, feedback → 설명, 대상 data-ix="home-N")
+ * 대상: data-ix (같은 값이 여럿이면 전부 감싸서 강조)
  * 첫 방문에만 자동 실행 → 완료·건너뛰기·Esc 어느 쪽이든 닫으면 다시 자동으로 뜨지 않음(이 브라우저에 저장)
  * 다시 보기: 진입 버튼(data-entry) · 기록 지우기: 주소 끝 ?tour=reset
  *
@@ -13,7 +14,7 @@
 (function () {
   "use strict";
   var me = document.currentScript || {}, ds = me.dataset || {};
-  var KEY = "allsharp.tour.home.v1." + (ds.concept || "x");
+  var KEY = "allsharp.tour.home.v2." + (ds.concept || "x");
   var BTN = {
     primary: ds.btnPrimary || "tour-btn tour-btn-primary",
     secondary: ds.btnSecondary || "tour-btn tour-btn-secondary",
@@ -28,10 +29,13 @@
     { trigger: "Ctrl+K", feedback: "통합 검색, 최근 검색어, 결과 수" },
     { trigger: "ALL#_i 버튼 (Alt+I)", feedback: "오른쪽 360px 패널, 현재 화면 데이터 참조 칩" }
   ];
-  var src = (window.SCREENS && window.SCREENS.home) || HOME;
-  var steps = src.map(function (x, i) {
+  // 투어 전용 문구(screens.json home.tour → window.TOURS.home)가 있으면 그 순서·문구를 쓴다. 없으면 interactions 명세 그대로
+  var tour = window.TOURS && window.TOURS.home;
+  var steps = (tour ? tour.map(function (x) {
+    return { sel: '[data-ix="' + x.ix + '"]', title: x.title, text: x.text };
+  }) : ((window.SCREENS && window.SCREENS.home) || HOME).map(function (x, i) {
     return { sel: '[data-ix="home-' + (i + 1) + '"]', title: x.trigger, text: x.feedback };
-  }).filter(function (s) { return document.querySelector(s.sel); });
+  })).filter(function (s) { return document.querySelector(s.sel); });
   if (!steps.length) return;
 
   function seen() { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
@@ -98,9 +102,20 @@
     place(); setTimeout(place, 350);
     pop.querySelector('[data-t="next"]').focus();
   }
+  // 같은 data-ix 가 여럿이면(예: KPI 카드 4개) 보이는 것 전부를 감싸는 사각형
+  function rect(sel) {
+    var a = null;
+    document.querySelectorAll(sel).forEach(function (n) {
+      var r = n.getBoundingClientRect(); if (!r.width && !r.height) return;
+      a = a ? { top: Math.min(a.top, r.top), left: Math.min(a.left, r.left), right: Math.max(a.right, r.right), bottom: Math.max(a.bottom, r.bottom) } : { top: r.top, left: r.left, right: r.right, bottom: r.bottom };
+    });
+    a = a || { top: 0, left: 0, right: 0, bottom: 0 };
+    a.width = a.right - a.left; a.height = a.bottom - a.top;
+    return a;
+  }
   function place() {
     if (!shade) return;
-    var el = document.querySelector(steps[idx].sel), k = zoom(), r = el.getBoundingClientRect();
+    var k = zoom(), r = rect(steps[idx].sel);
     var pad = parseFloat(getComputedStyle(spot).getPropertyValue("--tour-pad")) || 6;
     var t = r.top / k - pad, l = r.left / k - pad, w = r.width / k + pad * 2, h = r.height / k + pad * 2;
     Object.assign(spot.style, { top: t + "px", left: l + "px", width: w + "px", height: h + "px" });

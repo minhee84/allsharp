@@ -2,13 +2,13 @@
 
 Claude Code의 기존 4단계·7개 에이전트 안에서 적용한다. 에이전트 추가나 새 런타임은 필요 없다.
 스타일의 SSOT는 `design-rules.md`, 화면/상태/행동의 기계 판독 계약은
-`design/02-structure/screen-contract.json`이다. screens.md는 목적과 근거를 설명한다.
-두 파일이 다르면 structure-builder가 함께 고친다. 시각 검수 점수는 인간/LLM 판단이며
+`design/02-structure/screen-contract.json`이다. 목적과 근거는 기획서(`local-sources.json` 의 `planning_docs`)에 있다.
+계약이 기획서와 다르면 structure-builder가 계약을 고친다. 시각 검수 점수는 인간/LLM 판단이며
 스크립트가 UI의 아름다움을 자동으로 판정한다고 표현하지 않는다.
 
 ## Phase 2 · 화면 목적과 상태
 
-structure-builder는 screens.md·flows.md와 함께 screen-contract.json을 작성한다.
+structure-builder는 기획서를 근거로 screen-contract.json을 작성한다 (screens.md·flows.md는 만들지 않는다).
 화면마다 목적, 레퍼런스, 기본 상태와 실패/빈 상태 중 핵심 흐름에 필요한 것을 선택한다.
 전부 만들 필요는 없지만 제외하는 상태는 `required:false`와 구체적인 이유를 남긴다.
 예산 부족만으로 이미 승인된 필수 상태를 몰래 제외하지 않는다.

@@ -38,7 +38,7 @@ for (const [set, groups] of Object.entries(ADD)) {
 }
 writeFileSync(jsonUrl, JSON.stringify(tokens, null, 2) + '\n');
 
-const cssName = (path) => `--ds-${path.join('-')}`;
+const cssName = (path) => `--allsharp-${path.join('-')}`;
 const resolveValue = (v) =>
   typeof v === 'string' ? v.replace(/\{([^}]+)\}/g, (_, ref) => `var(${cssName(ref.split('.'))})`) : String(v);
 function flatten(node, path = [], out = []) {

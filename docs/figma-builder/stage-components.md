@@ -68,7 +68,7 @@
    - states: default / focus / error / disabled
    - 도움말 caption 슬롯
 
-6. **화면 전용 컴포넌트** (screens.md 기반)
+6. **화면 전용 컴포넌트** (기획서 · screen-contract.json 기반)
    - SearchBar, DestinationCard 등 필요한 것만
 
 7. **레이아웃 컴포넌트**

@@ -153,14 +153,14 @@ design-flow-harness/
 
 ```
 /build-structure
-→ analysis.md + PRD로 화면 5개+ 정의
-→ screens.md + flows.md 생성
+→ 화면 구조는 기획서로 대체 (design/00-spec/local-sources.json planning_docs)
+→ screen-contract.json 만 생성
 ```
 
 **게이트 2 통과 조건:**
 
-- 화면 5개 이상, screen-contract.json에 상태별 single/collection/none 주 행동 정책
-- 레퍼런스 매칭 필수
+- 기획서 5개 접근 가능 (제안 문서 2개는 미확정 표시)
+- screen-contract.json: screens.json 화면 전부 · 상태별 single/collection/none 주 행동 정책 · 화면마다 기획서 근거
 - 사용자 검토·수정 후 승인
 
 ### Phase 3 · 디자인 규칙 확정 ⭐

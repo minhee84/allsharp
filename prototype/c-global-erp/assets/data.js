@@ -106,5 +106,11 @@ window.DATA = (function () {
     { t: "모니터링", path: "메뉴" }, { t: "평가관리", path: "메뉴" }
   ];
 
-  return { months: months, hr: hr, ws: ws, events: events, news: news, menus: menus };
+  // 부서 선택 팝업 목록 — Figma 확정 '부서 검색 팝업 A안' 1130:40081 (AS-IS 부서팝업 구성 · 부서코드/부서명)
+  var depts = [
+    ["1000000", "충남도립대"], ["1010300", "전략기획팀"], ["1010800", "지역문화팀"], ["1020000", "학생지원처"], ["1010600", "문화사업본부"],
+    ["1040000", "산학협력단"], ["1011000", "한국근대문학관"], ["1011300", "개발실"], ["1050000", "기획홍보처"], ["1060000", "융합디자인과"]
+  ].map(function (r) { return { code: r[0], name: r[1] }; });
+
+  return { months: months, hr: hr, ws: ws, events: events, news: news, menus: menus, depts: depts };
 })();

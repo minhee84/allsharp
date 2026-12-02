@@ -49,8 +49,8 @@ design-rules.md (SSOT) 를 생성합니다.
 다음을 확인:
 
 - **analysis.md 존재:** `design/01-references/analysis.md`
-- **screens.md 존재:** `design/02-structure/screens.md`
-- **flows.md 존재:** `design/02-structure/flows.md`
+- **기획서 접근 가능:** 기획서(`design/00-spec/local-sources.json` 의 `planning_docs`) — 게이트 2 = 기획서
+- **screen-contract.json 존재:** `design/02-structure/screen-contract.json`
 - **default-tokens.md 접근 가능:** `scripts/default-tokens.md`
 
 없으면 즉시 중단:
@@ -75,13 +75,13 @@ design-rules.md (SSOT) 를 생성합니다.
    - "우리 앱 적용 계획" 섹션에서 시각 방향 파악
    - 색상/타이포/컴포넌트 힌트 추출
 
-3. `design/02-structure/screens.md` 읽기
+3. 기획서(`design/00-spec/local-sources.json` 의 `planning_docs`)와 `design/02-structure/screen-contract.json` 읽기 ('제안(미확정)' 문서는 확정 사항으로 쓰지 않는다)
    - 필요한 컴포넌트 목록 확인
    - 화면별 상태 확인
    - **이미지가 필요한 자리 확인** (히어로, 카드 썸네일, 아바타 등)
      → §I 의 "화면별 슬롯 계획" 표로 옮긴다. 여기 없는 슬롯은 만들어지지 않는다.
 
-4. `design/02-structure/flows.md` 읽기
+4. 기획서의 업무 흐름 확인
    - 시나리오별 필요 요소 확인
 
 **통과 조건:** 모든 입력 파일 로드 완료.
@@ -171,8 +171,8 @@ created_at: { YYYY-MM-DD }
 based_on:
   - scripts/default-tokens.md (default)
   - design/01-references/analysis.md
-  - design/02-structure/screens.md
-  - design/02-structure/flows.md
+  - 기획서 (design/00-spec/local-sources.json planning_docs)
+  - design/02-structure/screen-contract.json
 ---
 
 # Design Rules
@@ -375,7 +375,7 @@ based_on:
 
 `none` 이면 아래 항목들(라이브러리·슬롯 계획 등)은 적지 않아도 된다.
 
-**판단 기준:** screens.md 의 모든 화면에서 "이미지 자리"가 "없음" 이면 `none`.
+**판단 기준:** 기획서의 모든 화면에 사진·일러스트 자리가 없으면 `none`.
 하나라도 있으면 `used`. 아이콘은 이미지가 아니다 (컴포넌트로 만든다).
 애매하면 `used` 로 두고 슬롯 계획에 최소 1개는 적는다 — 비워두지 않는다.
 
@@ -415,7 +415,7 @@ scripts/default-tokens.md §I 의 "파일 선택 기준 (기본)" 을 그대로 
 
 ### 화면별 슬롯 계획
 
-> screens.md 의 화면 목록을 그대로 훑어 이미지가 필요한 자리만 적는다.
+> 기획서와 screen-contract.json 의 화면 목록을 훑어 이미지가 필요한 자리만 적는다.
 > 여기 없는 슬롯은 figma-builder 가 만들지 않는다.
 > `파일` 열은 `image-library` 폴더에 **실제로 있는 파일명**만 (경로 없이 파일명).
 > check-assets.mjs 가 읽는 필수 열은 `슬롯 key` · `화면` · `비율` · `파일` 4개다 — 이름을 바꾸지 않는다.
@@ -430,7 +430,7 @@ scripts/default-tokens.md §I 의 "파일 선택 기준 (기본)" 을 그대로 
 
 ## 컴포넌트 규칙
 
-**필요 컴포넌트 (screens.md 기반):**
+**필요 컴포넌트 (기획서 · screen-contract.json 기반):**
 
 > 모든 값은 **semantic 토큰 이름**으로 적는다. primitive 이름이나 생값 금지.
 
@@ -465,7 +465,7 @@ scripts/default-tokens.md §I 의 "파일 선택 기준 (기본)" 을 그대로 
 - Height: fixed(icon-sm / icon-md / icon-lg) — 아이콘은 정사각 고정 (하네스 기본 면제)
 - Library: lucide
 - Icons: home / book-open / target / archive / star / search / chevron-right / bell
-  (screens.md 에 나오는 아이콘을 **lucide 공식 이름**(kebab-case)으로 전부 나열한다.
+  (기획서 화면에 나오는 아이콘을 **lucide 공식 이름**(kebab-case)으로 전부 나열한다.
   figma-builder 는 이 이름을 CDN 에서 받아 만든다 — 손으로 그리지 않는다.
   이름은 https://lucide.dev/icons 에서 확인. 없는 이름을 적으면 builder 가 멈춘다)
 
@@ -474,7 +474,7 @@ scripts/default-tokens.md §I 의 "파일 선택 기준 (기본)" 을 그대로 
 - Height: fixed(app-bar-height / tab-bar-height / safe-area-bottom / 844)
 - 기기·크롬 치수라 내용이 아니라 규격이 높이를 정한다
 
-(screens.md에서 언급된 모든 컴포넌트 나열 — 전부 Height 줄 포함)
+(기획서·screen-contract.json 에 나오는 모든 컴포넌트 나열 — 전부 Height 줄 포함)
 
 ---
 
@@ -497,7 +497,7 @@ scripts/default-tokens.md §I 의 "파일 선택 기준 (기본)" 을 그대로 
 - {UX 패턴 목록에서 규칙에 영향 준 것}
 - {시각 패턴에서 반영한 것}
 
-### screens.md에서 반영한 것
+### 기획서에서 반영한 것
 
 - 필요 컴포넌트: {목록}
 - 화면 상태: {default/loading/empty 등}
@@ -762,11 +762,11 @@ design-rules.md의 컴포넌트 섹션 상세.
 
    **요구사항:**
 
-   - `screens.md` 의 화면 **전부**를 각각 **390×844 프레임**으로 렌더한다.
+   - `screen-contract.json` 의 화면 **전부**를 각각 **390×844 프레임**으로 렌더한다.
      가로로 나열해 한 화면에서 비교할 수 있게 한다.
    - 각 프레임 래퍼에 **`data-screen="{화면번호}-{화면이름}"`** 속성을 단다.
      (예: `data-screen="01-home"`) — 게이트 검사가 이 마커를 읽는다.
-   - **섹션 순서·비중은 screens.md 의 주요 요소 순서를 따르되, 각 섹션이
+   - **섹션 순서·비중은 기획서의 주요 요소 순서를 따르되, 각 섹션이
      화면에서 차지하는 높이를 실제로 정한다.** 나열만 하고 끝내지 않는다.
    - **콘텐츠는 실제 한글 문장으로 채운다.** lorem ipsum·"제목"·"텍스트" 금지.
      글자 길이가 레이아웃을 깨뜨리는지 보려면 진짜 길이가 필요하다.
@@ -793,7 +793,7 @@ design-rules.md의 컴포넌트 섹션 상세.
    토큰에 없는 값이 필요해지면 그건 **규칙이 부족하다는 신호**이므로,
    임의로 채우지 말고 design-rules.md 에 먼저 추가한 뒤 참조한다.
 
-**통과 조건:** preview.html 생성 + 화면 시안이 screens.md 의 화면 수만큼 존재 +
+**통과 조건:** preview.html 생성 + 화면 시안이 screen-contract.json 의 화면 수만큼 존재 +
 각 시안에 `data-screen` 마커 + 오버플로 처리 명시. 사용자가 브라우저에서 열어
 **레이아웃을 눈으로 확인하고 승인할 수 있는 상태**여야 한다.
 
@@ -865,8 +865,8 @@ approved_by: user
 based_on:
   - scripts/default-tokens.md
   - design/01-references/analysis.md
-  - design/02-structure/screens.md
-  - design/02-structure/flows.md
+  - 기획서 (design/00-spec/local-sources.json planning_docs)
+  - design/02-structure/screen-contract.json
 ---
 
 # Design Rules ✅ CONFIRMED
@@ -958,7 +958,7 @@ Phase 4 진입 가능 상태.
 - 즉시 중단
 - 사용자에게 "scripts/default-tokens.md 파일 확인" 안내
 
-**analysis.md 또는 screens.md 없음:**
+**analysis.md 또는 기획서 없음:**
 
 - 즉시 중단
 - 사용자에게 Phase 1, 2 재실행 안내

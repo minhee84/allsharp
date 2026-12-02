@@ -16,15 +16,16 @@
   },
   "sources": {
     "prototype/a-krds/login-visual/v3-recommended.html": "3859848de37c9372ecfd0fb1a29ee7ac8b315064cd388c173a9f06ac6e290921",
-    "prototype/a-krds/login-visual/login-common.css": "b90b6b48026414ee8446acbb0f8edc2029df36baf80d146a2e6c7dccc33a0f58",
+    "prototype/a-krds/login-visual/login-common.css": "3e705f47740d1fb045172b98cc1fc80a08a69f9606cec33b6cdf97cd145a994c",
     "prototype/a-krds/login-visual/login-form.js": "6cb6a7b1b2b59c5eaaf1b8fb064c3c27098ce11bfe140d4ee3945183cc6b41f9",
-    "design/00-spec/screens.json": "9e691e3e467011770538b2605a7027022abfb05cfdb01645650f5ba9724142bf"
+    "design/00-spec/screens.json": "089fe69d1dc4a61003be70764dccfe8805d51574c3af61222eba844ea91b87f1"
   },
   "explore": {
     "login-visual": "로그인 비주얼 3안 비교 (login.html 의 원본 시안)",
     "lnb": "LNB 케이스 비교 (_build/a-krds/lnb-cases.mjs)",
     "fav": "화면 즐겨찾기 케이스 비교 (_build/a-krds/fav-cases.mjs)",
     "drawer": "메뉴 드로어 케이스 비교 (_build/a-krds/drawer-cases.mjs)",
+    "newwin": "메뉴 드로어 새 창 열기 케이스 비교 (_build/a-krds/newwin-cases.mjs)",
     "loading": "로딩 표시 케이스 비교 (_build/a-krds/loading-cases.mjs)"
   }
 }

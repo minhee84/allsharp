@@ -92,6 +92,246 @@
   });
   if (store.get('lnb')) setCollapsed(true);
 
+  /* ── 즐겨찾기 — 한 곳에서 관리 (MDI 탭 별 · 메뉴 드로어 · 즐겨찾기 전체 보기가 같은 값 · 1안과 같음) ──
+     키 = "모듈›그룹›메뉴". 처음 값 = 1안과 같은 3개 (인사기록카드 · 직급별인원현황 · 근무기준설정 — 2안 MDI 근무기준설정 ★ 와도 맞음) */
+  var favs = store.get('favKeys') || { '인사관리›인사정보관리›인사기록카드': true, '인사관리›인사현황/통계관리›직급별인원현황': true, '복무관리›복무관리›근무기준설정': true };
+  var favListeners = [];
+  var isFav = function (key) { return !!favs[key]; };
+  function setFav(key, on) { favs[key] = on; store.set('favKeys', favs); favListeners.forEach(function (fn) { fn(); }); }
+  window.BFav = { isFav: isFav, set: setFav, listen: function (fn) { favListeners.push(fn); } };
+
+  /* ── 열린 화면 탭 (MDI) — 3안과 같은 탭 2개: 인사현황(재직기준일) · 근무기준설정 (2026-12-02)
+     별 = 즐겨찾기 토글 (★ 등록됨 · ☆ 미등록, 값은 위 favs 한 곳) · 파란 점 = 저장 안 됨 (1안처럼 근무기준설정은 처음부터 저장 안 됨)
+     저장 안 됨 값은 화면끼리 같이 쓴다 (이 브라우저에 저장) — 근무기준설정 저장 시 work-standard.js 가 BTabs.setDirty 로 지운다 */
+  var dirtyTabs = store.get('dirtyTabs') || { 'work-standard': true };
+  function paintTabs() {
+    $$('.mdi-tab[data-tab]').forEach(function (t) {
+      var d = !!dirtyTabs[t.getAttribute('data-tab')], dot = $('.mdi-dirty', t), sr = $('.mdi-dirty-sr', t);
+      t.classList.toggle('is-dirty', d);
+      if (dot) dot.hidden = !d;
+      if (sr) sr.textContent = d ? ' (저장 안 됨)' : '';
+    });
+    $$('.mdi-fav').forEach(function (b) {
+      var on = isFav(b.getAttribute('data-fav-key')), label = b.getAttribute('data-label');
+      b.setAttribute('aria-pressed', String(on));
+      b.setAttribute('aria-label', label + (on ? ' 즐겨찾기 해제' : ' 즐겨찾기 등록'));
+      $('.icon', b).className = 'icon ' + (on ? 'i-star-fill' : 'i-star');
+    });
+  }
+  $$('.mdi-fav').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      setFav(b.getAttribute('data-fav-key'), on);
+      toast('‘' + b.getAttribute('data-label') + '’ 을(를) 즐겨찾기' + (on ? '에 등록했습니다.' : '에서 해제했습니다.'));
+    });
+  });
+  favListeners.push(paintTabs);
+  window.BTabs = {
+    isDirty: function (id) { return !!dirtyTabs[id]; },
+    setDirty: function (id, on) { if (on) dirtyTabs[id] = true; else delete dirtyTabs[id]; store.set('dirtyTabs', dirtyTabs); paintTabs(); }
+  };
+  paintTabs();
+
+  /* ── 타이틀 영역 고정 그림자 (2026-12-02) — 본문을 내려 타이틀이 위에 붙은 동안만 아래 그림자 (.page-head.is-stuck · hr-status.css) ──
+     고정은 본문이 8px 이상 내려가면 시작된다 (page-head 위 여백 12 · sticky top -20) */
+  var pageHead = $('.page-head'), mainEl = $('#main');
+  if (pageHead && mainEl) {
+    var paintStuck = function () { pageHead.classList.toggle('is-stuck', mainEl.scrollTop > 8); };
+    mainEl.addEventListener('scroll', paintStuck, { passive: true });
+    paintStuck();
+  }
+
+  /* ── 메뉴 드로어 · 즐겨찾기 전체 보기 — 1안(a-krds proto.js)과 같은 구성 · 동작 (1안 Figma 384:15931 최종 ①②③) ──
+     LNB 인사관리 · 복무관리 → 드로어 400(LNB 오른쪽) · [전체 보기] → 오른쪽에 즐겨찾기 패널 400(보기 전용) · 나머지 본문 딤
+     Esc(위 층부터 하나씩) · [닫기] · 딤 클릭으로 닫힘 → 연 버튼으로 초점. 메뉴 데이터는 1안과 같은 사용자 제공 AS-IS 메뉴(2026-11-27) */
+  var MENU = [
+    { id: 'hr', title: '인사관리', groups: [
+      { name: '인사기준정보관리', items: ['정원 관리', '정원/현원 관리', '정원/현원 현황', '정원/현원 현황 (팀)', '조직도(팀원)정보', '인사(사용자) 환경설정', '조직도', '정원/현원 관리(직급별)', '정원/현원 현황(직급별)'] },
+      { name: '인사정보관리', items: ['인사정보등록', '인사기록카드', '인사정보변경승인', '직원보증관리', '일정관리', '인수인계정보', '퇴직자(보존)인사정보관리', '근로계약등록(제주)', '근로계약확인(제주)', '연봉통보서등록', '승진포인트 관리', '외부강사관리', '근로계약서 설정', '근로계약서', '근로계약서(개인)', '업무분장등록', '인사정보등록(계약직)', '인사정보 엑셀 업로드'] },
+      { name: '제증명서발급관리', items: ['증명서발급신청', '증명서발급대장', '제증명서발급관리(구)', '증명서발급대장(구)', 'API 증명서 발급', '기타인명록', '참여자 인명록', '증명서발급신청(소속부서)'] },
+      { name: '인사발령관리', items: ['인사발령', '인사발령공고', '인사발령이력', '인사발령현황'] },
+      { name: '인사현황/통계관리', items: ['인사정보현황', '학력/경력현황', '가족현황', '책정임금현황', '호봉승급예정현황', '상벌현황', '사원휴직현황', '근속년수현황', '사원입사및퇴사현황', '병역현황', '비정규직현황', '외국어현황', '직급별인원현황', '직렬별인원현황', '자격증현황', '겸직사항현황', '보훈현황', '장애현황', '연구창작현황', '외부겸직현황', '고시현황', '부서별인사현황(전문건설용)', { label: '인사현황(재직기준일)', nav: 'hr-status' }, '노조가입현황', '개인 비상연락망'] },
+      { name: '교육사항관리', items: ['상벌사항관리', '교육과정등록', '교육사항관리', '교육목표시간관리(구)', '교육목표대비현황', '교육실적현황'] },
+      { name: '교육사항관리(신규)', items: ['교육신청', '교육과정관리', '교육사항관리(신규)', '교육목표시간관리(신)', '교육목표대비현황', '교육사항현황', '개인별교육목표대비현황', '개인별교육사항현황', '교육신청(제주)', '교육목표시간관리(제주)', '교육결과보고', '교육결재관리'] },
+      { name: '지원근무', items: ['지원근무 편성', '지원근무 배정'] },
+      { name: '교육사항관리(양주)', items: ['교육신청관리', '교육과정관리(양주)', '교육목표시간관리(양주)', '교육사항관리', '세부교육내역', '개인별교육사항현황', '관리자교육사항현황'] }
+    ] },
+    { id: 'work', title: '복무관리', groups: [
+      { name: '복무관리', items: [{ label: '근무기준설정', nav: 'work-standard' }, '교대근무관리', '초과근무정산', '근무유형관리', '근무조 스케줄관리', '사원별 스케줄관리', '사원별 근무관리', '미마감 근무관리', '날짜별 근무관리', '근태결과 관리', '출퇴근현황', '근태현황', '연차관리', '연차정산', '연차현황', '휴가정보관리', '초과근무정산(신)', '복무팝업관리', '항공마일리지 관리 대장', '복지포인트관리', '복지포인트신청확인', '휴일관리', '근무스케줄관리(엑셀)', '근태현황(인천시체육회)', '기타업체지문자료관리(엑셀)', '초과근무총량데이터 점검', '완전선택적 시간근로제 정산', '초과 월(금액) 한도 관리', '사회공헌활동등록', '사회공헌활동승인', '연차차감관리', '연차촉진관리', '사용연차관리', '연차촉진대상자관리', '연차촉진대상자관리(1년미만)'] },
+      { name: '복무현황', items: ['복무현황', '근무구분현황', '출장신청현황', '초과근무신청현황', '휴가신청현황', '근무유형현황', '연차촉진제현황', '외부강의신청현황', '지각/조퇴현황', '유연근무신청현황', '출장복명현황', '초과근무현황', '출퇴근연계현황', '초과근무정산현황', '출장신청현황B', '초과근무신청현황B', '휴가신청현황B', '외부강의신청현황B', '초과근무정산현황(신)', '근태소명신청현황', '초과근무결과보고현황', '탄력근무신청현황', '연간업무일정현황', '월간업무일정현황', '복무현황(신)', '근무현황(신)', '복무신청현황', '근태현황C'] },
+      { name: '개인복무관리', items: ['연봉통보서(개인)', '근무현황', '휴가신청', '출장신청', '출장결과보고서(신)', '탄력근무신청', '초과근무신청', '근무변경(대직)신청', '급여명세서', '당직신청(대체휴무)', '근태소명신청', '연차사용계획서출력', '인사정보변경신청', '유연근무신청', '개인인사기록카드', '외부강의신청', '출장결과보고서(구)', '개인급여지급현황', '출장여비등록(공주)', '개인별출퇴근연계현황', '초과근무신청(신)', '초과근무결과보고서', '복지포인트신청', '개인연차촉진재관리', '개인초과근무정산현황', '휴가발생/사용현황', '개인별 휴가발생/사용현황', '개인초과근무정산현황(신)', '연간세부업무등록', '연간업무일정관리', '월간업무일정관리', '출장신청(신)', '출장복명서(신)', '근태확인(마감)', '출장신청이력', '출장결과보고서이력', '초과근무신청서(신)_소망', '출장결과보고서(관리자)', '출장신청(관리자)', '식수관리', '개인별 근태결과 관리', '사회공헌활동등록', '사회공헌활동승인', '연차사용계획서출력(소망)'] }
+    ] }
+  ];
+  MENU.forEach(function (m) { m.groups.forEach(function (g) { g.items = g.items.map(function (it) { it = typeof it === 'string' ? { label: it } : it; it.key = m.title + '›' + g.name + '›' + it.label; return it; }); }); });
+  var PAGES = { home: true, 'hr-status': true, 'work-standard': true }; // 2안에 있는 화면 (근무기준설정 2026-12-02 추가 · 1안 구성)
+  var screen = document.body.getAttribute('data-page');
+  var hEsc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var hIco = function (n) { return '<i class="icon i-' + n + '" aria-hidden="true"></i>'; };
+  var favCount = function () { return Object.keys(favs).filter(function (k) { return favs[k] && MENU.some(function (m) { return k.indexOf(m.title + '›') === 0; }); }).length; };
+  // 새 창 표시 — 드로어 새 창 토글이 켜졌을 때만 보임 (proto.css html[data-newwin-on])
+  var NW_MARK = '<span class="nw-sr sr-only">(새 창)</span><i class="icon i-external-link nw-mark" aria-hidden="true"></i>';
+  function menuLink(it, cls, inner) {
+    if (it.nav && PAGES[it.nav]) return '<a class="' + cls + '" href="' + it.nav + '.html"' + (it.nav === screen ? ' aria-current="page"' : '') + '>' + inner + '</a>';
+    return '<button type="button" class="' + cls + '" data-menu-todo="' + hEsc(it.label) + '">' + inner + '</button>';
+  }
+  var mdDim = $('#mdrawerDim'), favPanel = $('#favPanel'), openDrawer = null, drawerTrigger = null, favTrigger = null;
+  var drawerOpenGroups = { '인사정보관리': true, '복무관리': true }; // 1안 Figma ①: 인사정보관리 펼침 · 복무관리는 근무기준설정이 있는 그룹을 펼침
+  function moduleOf(el) { var id = el.getAttribute('data-module'); return MENU.filter(function (m) { return m.id === id; })[0]; }
+  function renderDrawer(dr) {
+    var m = moduleOf(dr), q = ($('[data-menu-search]', dr).value || '').trim();
+    var total = m.groups.reduce(function (s, g) { return s + g.items.length; }, 0);
+    $('[data-menu-summary]', dr).textContent = m.groups.length + '개 그룹 · ' + total + '개 메뉴';
+    var h = '';
+    m.groups.forEach(function (g, gi) {
+      var items = q ? g.items.filter(function (it) { return it.label.indexOf(q) >= 0; }) : g.items;
+      if (q && !items.length) return;
+      var open = !!q || !!drawerOpenGroups[g.name], gid = dr.id + '-g' + gi;
+      h += '<button type="button" class="mdrawer-group" aria-expanded="' + open + '" aria-controls="' + gid + '" data-group="' + hEsc(g.name) + '">' +
+        hIco('chevron-right') + '<span>' + hEsc(g.name) + '</span><span class="count-chip" data-ds="countChip">' + g.items.length + '</span></button>';
+      // 닫힌 그룹도 항목을 그려 두고 접는다 — 접기 · 펼치기 전환이 보이게. 닫힌 쪽은 inert 로 포커스 제외
+      h += '<div class="mdrawer-fold' + (open ? ' is-open' : '') + '"' + (open ? '' : ' inert') + '><div class="mdrawer-items" id="' + gid + '">' + items.map(function (it) {
+        return menuLink(it, 'mdrawer-link', '<span>' + hEsc(it.label) + '</span>' + (isFav(it.key) ? '<i class="icon i-star-fill" role="img" aria-label="즐겨찾기 등록됨"></i>' : '') + NW_MARK);
+      }).join('') + '</div></div>';
+    });
+    $('[data-menu-tree]', dr).innerHTML = h;
+  }
+  // 즐겨찾기 전체 보기: 등록된 즐겨찾기 목록만 보여 준다 (등록 · 해제는 MDI 탭 별에서)
+  var favClosed = {};
+  function renderFavPanel() {
+    var q = ($('[data-fav-search]', favPanel).value || '').trim(), h = '';
+    MENU.forEach(function (m, mi) {
+      var groups = m.groups.map(function (g) {
+        return { g: g, items: g.items.filter(function (it) { return isFav(it.key) && (!q || it.label.indexOf(q) >= 0); }) };
+      }).filter(function (x) { return x.items.length; });
+      if (!groups.length) return;
+      var mk = 'm' + mi, mOpen = !favClosed[mk];
+      // 접기: 드로어 메뉴(.mdrawer-fold)와 같은 높이·투명도 전환 — 다시 그리지 않고 클래스만 바꾼다
+      h += '<div class="fav-module"><button type="button" class="fav-row" aria-expanded="' + mOpen + '" aria-controls="favf-' + mk + '" data-fold="' + mk + '">' + hIco('chevron-right') + '<span>' + hEsc(m.title) + '</span></button>' + favFold(mOpen) + '<div class="fav-fold-body" id="favf-' + mk + '">';
+      groups.forEach(function (x, gi) {
+        var gk = mk + 'g' + gi, gOpen = !favClosed[gk];
+        h += '<div class="fav-group"><button type="button" class="fav-row" aria-expanded="' + gOpen + '" aria-controls="favf-' + gk + '" data-fold="' + gk + '">' + hIco('chevron-right') + '<span>' + hEsc(x.g.name) + '</span></button>';
+        h += favFold(gOpen) + '<div class="fav-items" id="favf-' + gk + '">' + x.items.map(function (it) {
+          return '<div class="fav-item">' + (it.nav && PAGES[it.nav] ? '<a href="' + it.nav + '.html"' + (it.nav === screen ? ' aria-current="page"' : '') + '>' + hEsc(it.label) + '</a>' : '<span>' + hEsc(it.label) + '</span>') + '</div>';
+        }).join('') + '</div></div>';
+        h += '</div>';
+      });
+      h += '</div></div></div>';
+    });
+    $('[data-fav-tree]', favPanel).innerHTML = h;
+  }
+  function favFold(open) { return '<div class="mdrawer-fold fav-fold' + (open ? ' is-open' : '') + '"' + (open ? '' : ' inert') + '>'; }
+  function renderFavCounts() { $$('[data-fav-count]').forEach(function (c) { c.textContent = favCount(); }); }
+  // 위치는 CSS 가 LNB 폭(펼침 240 · 접힘 72)을 따라 정한다. 딤은 즐겨찾기 패널이 열리면 한 칸 더 오른쪽부터
+  function placeDim() { mdDim.classList.toggle('is-wide', !favPanel.hidden); }
+  function closeFavPanel(back) {
+    if (favPanel.hidden) return;
+    favPanel.hidden = true; placeDim();
+    if (favTrigger) favTrigger.setAttribute('aria-expanded', 'false');
+    if (openDrawer) renderDrawer(openDrawer);
+    if (back !== false && favTrigger && document.contains(favTrigger)) favTrigger.focus();
+  }
+  function closeDrawer(back) {
+    if (!openDrawer) return;
+    closeFavPanel(false);
+    openDrawer.hidden = true; mdDim.hidden = true; openDrawer = null;
+    if (drawerTrigger) { drawerTrigger.setAttribute('aria-expanded', 'false'); if (back !== false) drawerTrigger.focus(); }
+  }
+  // 지금 화면의 메뉴를 메뉴 트리 가운데로 옮겨 보여 준다 (트리 안에서만 스크롤)
+  function scrollToCurrent(dr) {
+    var tree = $('[data-menu-tree]', dr), cur = $('.mdrawer-link[aria-current="page"]', dr);
+    if (!cur) return;
+    var t = tree.getBoundingClientRect(), c = cur.getBoundingClientRect();
+    tree.scrollTop += (c.top - t.top) - (tree.clientHeight - c.height) / 2;
+  }
+  function openMenuDrawer(dr, trigger) {
+    closeAlli(false); wpClose(false);
+    $('[data-menu-search]', dr).value = '';
+    moduleOf(dr).groups.forEach(function (g) { if (g.items.some(function (it) { return it.nav === screen; })) drawerOpenGroups[g.name] = true; });
+    renderDrawer(dr);
+    openDrawer = dr; drawerTrigger = trigger;
+    dr.hidden = false; mdDim.hidden = false; placeDim();
+    trigger.setAttribute('aria-expanded', 'true');
+    scrollToCurrent(dr);
+    setTimeout(function () { $('[data-menu-search]', dr).focus(); }, 0);
+  }
+  function openFavPanel(trigger) {
+    favClosed = {}; favTrigger = trigger;
+    $('[data-fav-search]', favPanel).value = '';
+    renderFavPanel();
+    favPanel.hidden = false; placeDim();
+    trigger.setAttribute('aria-expanded', 'true');
+    setTimeout(function () { $('[data-fav-search]', favPanel).focus(); }, 0);
+  }
+  $$('.lnb-item[data-drawer]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var dr = document.getElementById(b.getAttribute('data-drawer'));
+      if (!dr) return;
+      if (openDrawer === dr) { closeDrawer(); return; }
+      if (openDrawer) closeDrawer(false); // 다른 모듈 드로어가 열려 있으면 바꿔 연다
+      openMenuDrawer(dr, b);
+    });
+  });
+  $$('.mdrawer[data-module]').forEach(function (dr) {
+    $('[data-menu-search]', dr).addEventListener('input', function () { renderDrawer(dr); });
+    $('[data-menu-tree]', dr).addEventListener('click', function (e) {
+      var todo = e.target.closest('[data-menu-todo]');
+      if (todo) { toast('‘' + todo.getAttribute('data-menu-todo') + '’ 화면은 이 프로토타입에 없습니다.'); return; }
+      var g = e.target.closest('.mdrawer-group');
+      if (!g) return;
+      // 다시 그리지 않고 상태만 바꾼다 (CSS 전환이 이어지도록)
+      var open = g.getAttribute('aria-expanded') !== 'true', fold = g.nextElementSibling;
+      drawerOpenGroups[g.getAttribute('data-group')] = open;
+      g.setAttribute('aria-expanded', String(open));
+      if (fold && fold.classList.contains('mdrawer-fold')) { fold.classList.toggle('is-open', open); fold.inert = !open; }
+    });
+    $('[data-drawer-close]', dr).addEventListener('click', function () { closeDrawer(); });
+    $('[data-fav-open]', dr).addEventListener('click', function (e) {
+      if (!favPanel.hidden) { closeFavPanel(); return; }
+      openFavPanel(e.currentTarget);
+    });
+    $$('.menu-chip', dr).forEach(function (c) { c.addEventListener('click', function () { toast('‘' + c.firstChild.textContent.trim() + '’ 화면은 이 프로토타입에 없습니다.'); }); });
+  });
+  $('[data-fav-close]', favPanel).addEventListener('click', function () { closeFavPanel(); });
+  $('[data-fav-search]', favPanel).addEventListener('input', renderFavPanel);
+  $('[data-fav-tree]', favPanel).addEventListener('click', function (e) {
+    var fold = e.target.closest('[data-fold]');
+    if (!fold) return;
+    var open = fold.getAttribute('aria-expanded') !== 'true', box = fold.nextElementSibling;
+    favClosed[fold.getAttribute('data-fold')] = !open;
+    fold.setAttribute('aria-expanded', String(open));
+    if (box && box.classList.contains('fav-fold')) { box.classList.toggle('is-open', open); box.inert = !open; }
+  });
+  mdDim.addEventListener('click', function () { closeDrawer(false); });
+  // Esc — 위 층부터 하나씩 닫는다 (즐겨찾기 패널 → 드로어). 다른 Esc 처리(검색 · 화면 설정)보다 먼저 받는다
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !openDrawer) return;
+    var gp = $('#gsearchPop'), sp = $('#settings');
+    if ((gp && !gp.hidden) || (sp && !sp.hidden)) return; // GNB 메뉴 검색 목록 · 화면 설정이 열려 있으면 그쪽이 먼저
+    e.preventDefault(); e.stopPropagation();
+    if (!favPanel.hidden) closeFavPanel(); else closeDrawer();
+  }, true);
+  favListeners.push(function () { renderFavCounts(); if (!favPanel.hidden) renderFavPanel(); if (openDrawer) renderDrawer(openDrawer); });
+  renderFavCounts();
+
+  /* ── 메뉴 드로어 새 창 토글 (1안 B안 확정 2026-12-02 · KRDS 토글 스위치 component_06_07) ──
+     켜면 드로어 메뉴 중 화면이 있는 것을 새 브라우저 창으로 연다 (드로어는 열어 둠) · 화면이 없는 메뉴 · 최근 사용 칩은 지금처럼 안내 토스트
+     두 드로어의 스위치는 같은 설정 · 기억(store) · Ctrl/⌘ + 클릭 · 가운데 클릭은 브라우저 기본 동작 */
+  (function () {
+    var sws = $$('[data-newwin]'); if (!sws.length) return;
+    var on = false;
+    function apply(v) { on = v; document.documentElement.setAttribute('data-newwin-on', String(v)); sws.forEach(function (b) { b.setAttribute('aria-checked', String(v)); }); }
+    sws.forEach(function (b) { b.addEventListener('click', function () { apply(!on); store.set('newwin', on); }); });
+    $$('.mdrawer .menu-chip').forEach(function (c) { c.insertAdjacentHTML('beforeend', NW_MARK); });
+    window.addEventListener('click', function (e) {
+      if (!on || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      var a = e.target.closest && e.target.closest('.mdrawer[data-module] a.mdrawer-link[href]');
+      if (!a) return;
+      e.preventDefault(); e.stopPropagation();
+      window.open(a.href, '_blank', 'noopener,popup');
+    }, true);
+    apply(!!store.get('newwin'));
+  })();
+
   /* ── 사업장 선택 (Figma 02 Components › 2안 · 사업장 선택 4465:1251) ──
      버튼 누름 → 바로 아래 목록(listbox) 열림 · 항목 누름 → 사업장 바뀌고 닫힘
      키보드: 버튼에서 Enter · Space · ↓ 로 열기(현재 사업장에 초점) · ↑↓ Home End 이동 · Enter Space 선택 · Esc 닫기(버튼으로 초점) · Tab 닫기
@@ -186,7 +426,7 @@
     var recent = (store.get('recent') || []).filter(function (r) { return r.t !== it.t; });
     recent.unshift({ t: it.t, path: it.path, nav: it.nav }); store.set('recent', recent.slice(0, 5));
     popClose();
-    if (it.nav) { // 2안 화면 = 홈 · 인사현황. 지금 화면이면 그대로, 아니면 그 화면으로 이동
+    if (it.nav) { // 2안 화면 = 홈 · 인사현황 · 근무기준설정. 지금 화면이면 그대로, 아니면 그 화면으로 이동
       if (document.body.getAttribute('data-page') === it.nav) { search.value = ''; pClear.hidden = true; return; }
       location.href = it.nav + '.html'; return;
     }
@@ -498,6 +738,29 @@
     if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
   }
   applyPrefs();
+
+  // 전체화면 (2026-12-02): GNB·LNB 를 숨기고 탭 + 화면 본문이 창 전체를 쓴다 (.shell.is-fullscreen) · 1·2·3안 같은 방식
+  //  - 브라우저 전체화면(Fullscreen API)은 쓰지 않는다 (2026-12-02 사용자 결정 · 탭 이동 때마다 브라우저가 풀어 버림)
+  //  - 탭(화면)을 옮겨도 유지: 켜짐 상태를 store("fullscreen") 에 두고 새 화면에서 바로 GNB·LNB 를 숨긴다
+  //  - 끄기: 버튼 다시 누르기 또는 Esc (열린 레이어가 없을 때만 — 레이어가 Esc 를 먼저 쓴다)
+  (function () {
+    var btn = $("#mdiFullscreen"), app = $("#shell"); if (!btn || !app) return;
+    var store = { // 탭 이동 사이에만 유지 — sessionStorage (2안 공용 store 는 localStorage)
+      get: function (k, d) { try { var v = sessionStorage.getItem("b-erp:" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+      set: function (k, v) { try { sessionStorage.setItem("b-erp:" + k, JSON.stringify(v)); } catch (e) { /* 저장 못 해도 화면은 동작 */ } }
+    };
+    function set(on) {
+      app.classList.toggle("is-fullscreen", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      store.set("fullscreen", on);
+      if (on) $$(".lnb-item[aria-expanded='true']").forEach(function (b) { b.click(); }); // 숨는 LNB 의 메뉴 드로어는 닫는다
+    }
+    btn.addEventListener("click", function () { set(btn.getAttribute("aria-pressed") !== "true"); });
+    if (store.get("fullscreen", false)) set(true);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !e.defaultPrevented && app.classList.contains("is-fullscreen")) set(false);
+    });
+  })();
 
   requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.add('is-ready'); }); });
 })();

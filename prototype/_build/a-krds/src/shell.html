@@ -89,6 +89,8 @@
         <div class="mdi-actions">
           <span class="mdi-count" title="열린 화면 2개"><i data-lucide="copy"></i><b id="tabCount">2</b></span>
           <button type="button" class="mdi-settings" aria-label="탭 설정"><i data-lucide="settings-2"></i></button>
+          <!-- 전체화면 (2026-12-02 사용자 요청): GNB·LNB 숨김 + 탭 영역 꽉 차게 (브라우저 전체화면은 쓰지 않음 · 탭 이동해도 유지). 아이콘만 있는 버튼 → 툴팁 필수 (KRDS 툴팁 component_08_05) · 눌림 상태 = aria-pressed -->
+          <button type="button" class="mdi-fullscreen" id="mdiFullscreen" aria-pressed="false" data-tip="전체화면"><i data-lucide="maximize"></i><i data-lucide="minimize"></i></button>
         </div>
       </div>
       <!--/mdi-->

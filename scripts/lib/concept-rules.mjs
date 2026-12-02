@@ -105,6 +105,27 @@ export function checkConceptsStatic(root = ".", only = CONCEPTS) {
   return results;
 }
 
+/** 게이트 2 = 기획서. local-sources.json 의 planning_docs 를 path(네트워크) → copy(사본) 순서로 찾는다 */
+export function loadPlanningDocs(root = ".") {
+  const cfgPath = join(root, "design/00-spec/local-sources.json");
+  if (!existsSync(cfgPath)) return null;
+  return JSON.parse(readFileSync(cfgPath, "utf8")).planning_docs?.docs ?? null;
+}
+
+export function checkPlanningDocs(root = ".") {
+  const docs = loadPlanningDocs(root);
+  if (!docs?.length)
+    return [{ name: "기획서 목록", pass: false, detail: "design/00-spec/local-sources.json 에 planning_docs.docs 없음" }];
+  return docs.map((d) => {
+    const where = existsSync(d.path) ? "원본" : d.copy && existsSync(d.copy) ? "사본" : null;
+    return {
+      name: `기획서 · ${d.title}${d.status === "제안(미확정)" ? " (제안 · 미확정)" : ""}`,
+      pass: !!where,
+      detail: where ? `${where}: ${where === "원본" ? d.path : d.copy}` : `찾을 수 없음 — ${d.path}`,
+    };
+  });
+}
+
 /** design/00-spec/local-sources.json — local 경로 또는 repo 사본에 파일이 1개 이상 있어야 한다 */
 export function checkProjectSources(root = ".") {
   const cfgPath = join(root, "design/00-spec/local-sources.json");

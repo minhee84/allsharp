@@ -154,54 +154,161 @@
     });
   });
 
-  /* ── 조회 조건 ── */
-  var dateInput = $('#fDate'), quick = $$('.quick-chip');
-  var APPLIED_DEFAULT = [
-    { key: 'date', text: '재직기준일 2026-11-17 (화)' },
-    { key: 'site', text: '사업장 충남도립대학교' },
-    { key: 'grade', text: '직급 전체', detail: true },
-    { key: 'kind', text: '직종 일반직·공무직', detail: true }
-  ];
-  var applied = APPLIED_DEFAULT.slice();
-  var chipsBox = $('#appliedChips');
-  function renderApplied() {
-    chipsBox.innerHTML = applied.map(function (c) {
-      return '<li class="applied-chip" data-ds="chip">' + esc(c.text) + '<button type="button" data-key="' + c.key + '" aria-label="' + esc(c.text) + ' 조건 해제"><i class="icon i-x" aria-hidden="true"></i></button></li>';
-    }).join('');
-    var d = applied.filter(function (c) { return c.detail; }).length;
-    $('#detailCount').textContent = d; $('#detailCount').hidden = d === 0;
-    $('#clearAll').disabled = applied.length === 0;
+  /* ── 조회 조건 — 1안(a-krds/proto.js hr-status)과 같은 내용 · 규칙 ── */
+  var dateInput = $('#fDate'), wd = $('#fDateWd'), dmsg = $('#fDateMsg'), dField = dateInput.closest('.hr-field');
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  var PRESET = { today: '2026-11-17', month: '2026-11-30', year: '2026-12-31' };
+  // 재직기준일 — 숫자만 받아 YYYY-MM-DD 로 맞추고 요일 표시 · 잘못된 월/일은 필드 아래 메시지
+  function checkDate() {
+    var d = dateInput.value.replace(/\D/g, '').slice(0, 8);
+    dateInput.value = [d.slice(0, 4), d.slice(4, 6), d.slice(6, 8)].filter(Boolean).join('-');
+    dField.classList.remove('is-invalid'); dateInput.removeAttribute('aria-invalid'); dmsg.textContent = ''; wd.textContent = '';
+    if (d.length < 8) return false;
+    var y = +d.slice(0, 4), mo = +d.slice(4, 6), da = +d.slice(6, 8), last = new Date(y, mo, 0).getDate();
+    var err = mo < 1 || mo > 12 ? '월은 01~12 사이로 입력하세요' : da < 1 || da > last ? '일은 01~' + last + ' 사이로 입력하세요' : '';
+    if (err) { dField.classList.add('is-invalid'); dateInput.setAttribute('aria-invalid', 'true'); dmsg.textContent = err; return false; }
+    wd.textContent = '(' + WD[new Date(y, mo - 1, da).getDay()] + ')';
+    return true;
   }
+  function setPreset(p) { $$('[data-preset]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-preset') === p)); }); }
+  dateInput.addEventListener('input', function () { checkDate(); setPreset(null); });
+  $$('[data-preset]').forEach(function (b) { b.addEventListener('click', function () { dateInput.value = PRESET[b.getAttribute('data-preset')]; checkDate(); setPreset(b.getAttribute('data-preset')); }); });
+
+  // 상세 조건 펼치기 · 직급/직종 다중 선택
+  var detailBtn = $('#detailBtn'), detailRow = $('#detailRow');
+  detailBtn.addEventListener('click', function () { detailRow.hidden = !detailRow.hidden; detailBtn.setAttribute('aria-expanded', String(!detailRow.hidden)); });
+  var multiChips = $$('[data-multi] .quick-chip');
+  multiChips.forEach(function (c) { c.addEventListener('click', function () { c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true')); }); });
+  function multi(n) { return $$('[data-multi="' + n + '"] .quick-chip[aria-pressed="true"]').map(function (c) { return c.textContent; }).join('·'); }
+  function clearMulti(n) { $$((n ? '[data-multi="' + n + '"]' : '[data-multi]') + ' .quick-chip').forEach(function (c) { c.setAttribute('aria-pressed', 'false'); }); }
+
+  /* ── 부서 선택 팝업 — 1안 orgPicker(a-krds/proto.js)와 같은 동작 · 같은 목록(a-krds/assets/data.js depts, Figma 1130:40081) ──
+     칸 · 조직도 버튼 · Enter/Space/↓ 로 열기 → 검색어에 초점 · 조회 = 부서명/부서코드 필터 · 행 클릭/Space = 고르기 · 더블클릭/Enter = 바로 선택
+     ↑↓ Home End 행 이동 · Tab 은 창 안에서만 · Esc/닫기/취소 = 닫고 부서 선택 버튼으로 초점 · 뒤 화면 inert */
+  var DEPTS = [
+    ['1000000', '충남도립대'], ['1010300', '전략기획팀'], ['1010800', '지역문화팀'], ['1020000', '학생지원처'], ['1010600', '문화사업본부'],
+    ['1040000', '산학협력단'], ['1011000', '한국근대문학관'], ['1011300', '개발실'], ['1050000', '기획홍보처'], ['1060000', '융합디자인과']
+  ].map(function (r) { return { code: r[0], name: r[1] }; });
+  var dept = (function () {
+    var input = $('#fDept'), openBtn = $('#fDeptOpen'), clearBtn = $('#fDeptClear');
+    var dlg = $('#deptDialog'), box = $('.dept-dialog', dlg), rowsEl = $('#deptRows'), q = $('#deptQuery'), count = $('#deptCount');
+    var value = null, pick = null, list = DEPTS, inerted = [];
+    function render(focusCode) {
+      rowsEl.innerHTML = list.map(function (d) {
+        var on = !!(pick && pick.code === d.code);
+        return '<div class="dept-row" role="row" tabindex="-1" data-code="' + d.code + '" aria-selected="' + on + '">' +
+          '<span role="gridcell">' + d.code + '</span><span role="gridcell">' + esc(d.name) + (on ? '<i class="icon i-check" aria-hidden="true"></i>' : '') + '</span></div>';
+      }).join('');
+      count.textContent = '결과 ' + list.length + '건';
+      var rs = $$('.dept-row', rowsEl);
+      var f = rs.filter(function (r) { return r.getAttribute('data-code') === focusCode; })[0] || rs.filter(function (r) { return r.getAttribute('aria-selected') === 'true'; })[0] || rs[0];
+      if (f) f.tabIndex = 0;
+      return f;
+    }
+    function search() {
+      var k = q.value.trim();
+      list = DEPTS.filter(function (d) { return !k || d.name.indexOf(k) >= 0 || d.code.indexOf(k) >= 0; });
+      render();
+    }
+    function select(code) { pick = DEPTS.filter(function (d) { return d.code === code; })[0] || null; var f = render(code); if (f) f.focus(); }
+    function open() {
+      pick = value; q.value = ''; list = DEPTS; render();
+      inerted = Array.prototype.filter.call(document.body.children, function (el) { return el !== dlg && el.tagName !== 'SCRIPT' && !el.inert; });
+      inerted.forEach(function (el) { el.inert = true; });
+      dlg.hidden = false; openBtn.setAttribute('aria-expanded', 'true');
+      setTimeout(function () { q.focus(); }, 0);
+    }
+    function close() {
+      if (dlg.hidden) return;
+      dlg.hidden = true; openBtn.setAttribute('aria-expanded', 'false');
+      inerted.forEach(function (el) { el.inert = false; }); inerted = [];
+      openBtn.focus();
+    }
+    function set(d) {
+      value = d || null;
+      input.value = value ? value.name : '';
+      input.title = value ? value.code + ' ' + value.name : '';
+      clearBtn.hidden = !value;
+    }
+    function confirm() { if (pick) set(pick); close(); }
+    openBtn.addEventListener('click', open);
+    input.addEventListener('click', open);
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') { e.preventDefault(); open(); } });
+    clearBtn.addEventListener('click', function () { set(null); input.focus(); });
+    $('#deptSearch').addEventListener('submit', function (e) { e.preventDefault(); search(); });
+    rowsEl.addEventListener('click', function (e) { var r = e.target.closest('.dept-row'); if (r) select(r.getAttribute('data-code')); });
+    rowsEl.addEventListener('dblclick', function (e) { var r = e.target.closest('.dept-row'); if (r) { select(r.getAttribute('data-code')); confirm(); } });
+    rowsEl.addEventListener('keydown', function (e) {
+      var r = e.target.closest('.dept-row'); if (!r) return;
+      var rs = $$('.dept-row', rowsEl), i = rs.indexOf(r);
+      var go = function (el) { if (!el) return; r.tabIndex = -1; el.tabIndex = 0; el.focus(); };
+      if (e.key === 'ArrowDown') go(rs[i + 1]);
+      else if (e.key === 'ArrowUp') go(rs[i - 1]);
+      else if (e.key === 'Home') go(rs[0]);
+      else if (e.key === 'End') go(rs[rs.length - 1]);
+      else if (e.key === ' ') select(r.getAttribute('data-code'));
+      else if (e.key === 'Enter') { select(r.getAttribute('data-code')); confirm(); }
+      else return;
+      e.preventDefault();
+    });
+    $$('[data-dept-cancel]', dlg).forEach(function (b) { b.addEventListener('click', close); });
+    $('[data-dept-ok]', dlg).addEventListener('click', confirm);
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
+      if (e.key !== 'Tab') return;
+      var fs = $$('input, button:not([disabled]), [tabindex="0"]', box).filter(function (el) { return el.offsetParent !== null; });
+      var first = fs[0], last = fs[fs.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    return { value: function () { return value ? value.name : ''; }, set: set };
+  })();
+
+  // 적용 조건 칩 — 재직기준일 · 사업장은 필수(해제 불가, x 없음) · 나머지는 값이 있을 때만 (1안과 같음)
+  var chipsBox = $('#appliedChips'), fName = $('#fName'), fSite = $('#fSite');
+  function conds() {
+    var name = fName.value.trim(), list = [['재직기준일', dateInput.value + ' ' + wd.textContent, true], ['사업장', fSite.value, true]];
+    if (dept.value()) list.push(['부서', dept.value()]);
+    if (multi('직급')) list.push(['직급', multi('직급')]);
+    if (multi('직종')) list.push(['직종', multi('직종')]);
+    if (name) list.push(['사원/사번', name]);
+    return list;
+  }
+  function renderApplied() {
+    chipsBox.innerHTML = conds().map(function (c) {
+      return '<li class="applied-chip' + (c[2] ? ' is-fixed' : '') + '" data-ds="chip">' + esc(c[0] + ' ' + c[1]) +
+        (c[2] ? '' : '<button type="button" data-key="' + esc(c[0]) + '" aria-label="' + esc(c[0]) + ' 조건 해제"><i class="icon i-x" aria-hidden="true"></i></button>') + '</li>';
+    }).join('');
+    syncClearAll();
+  }
+  function syncClearAll() { $('#clearAll').disabled = !$('button[data-key]', chipsBox); }
   chipsBox.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-key]'); if (!b) return;
-    var k = b.getAttribute('data-key'), c = applied.filter(function (x) { return x.key === k; })[0];
-    applied = applied.filter(function (x) { return x.key !== k; }); renderApplied();
-    var next = $('button[data-key]', chipsBox); (next || $('#clearAll').disabled && dateInput || $('#clearAll')).focus();
-    toast('‘' + c.text + '’ 조건을 해제했습니다.');
+    var k = b.getAttribute('data-key'), li = b.parentNode, text = li.textContent;
+    if (k === '직급' || k === '직종') clearMulti(k);
+    if (k === '사원/사번') fName.value = '';
+    if (k === '부서') dept.set(null);
+    li.parentNode.removeChild(li); syncClearAll();
+    var next = $('button[data-key]', chipsBox); (next || dateInput).focus();
+    toast('‘' + text + '’ 조건을 해제했습니다.');
   });
+  // 모두 해제 — 해제할 수 있는 조건(부서 · 직급 · 직종 · 사원/사번)만 비운다. 필수 조건은 그대로
   $('#clearAll').addEventListener('click', function () {
-    applied = []; renderApplied(); dateInput.focus(); toast('적용 조건을 모두 해제했습니다.');
+    clearMulti(); fName.value = ''; dept.set(null); renderApplied(); dateInput.focus(); toast('적용 조건을 모두 해제했습니다.');
   });
-  function setDate(chip) {
-    quick.forEach(function (q) { q.setAttribute('aria-pressed', String(q === chip)); });
-    dateInput.value = chip.getAttribute('data-date');
-    var t = '재직기준일 ' + chip.getAttribute('data-date').replace(/\./g, '-') + ' (' + chip.getAttribute('data-wd') + ')';
-    var has = false;
-    applied = applied.map(function (c) { if (c.key === 'date') { has = true; return { key: 'date', text: t }; } return c; });
-    if (!has) applied.unshift({ key: 'date', text: t });
-    renderApplied();
-  }
-  quick.forEach(function (q) { q.addEventListener('click', function () { setDate(q); }); });
-  dateInput.addEventListener('input', function () { quick.forEach(function (q) { q.setAttribute('aria-pressed', String(q.getAttribute('data-date') === dateInput.value)); }); });
+  // 초기화 — 처음 값(오늘 · 첫 사업장 · 직종 일반직·공무직)으로
   $('#resetBtn').addEventListener('click', function () {
-    $('#fSite').selectedIndex = 0; $('#fName').value = '';
-    applied = APPLIED_DEFAULT.slice(); setDate(quick[0]);
+    dateInput.value = PRESET.today; checkDate(); setPreset('today'); fSite.selectedIndex = 0; fName.value = ''; dept.set(null);
+    multiChips.forEach(function (c) { var on = c.textContent === '일반직' || c.textContent === '공무직'; c.setAttribute('aria-pressed', String(on)); });
     toast('조회 조건을 처음 값으로 되돌렸습니다.');
   });
   $('#searchForm').addEventListener('submit', function (e) {
     e.preventDefault();
-    if (!/^\d{4}\.\d{2}\.\d{2}$/.test(dateInput.value)) { dateInput.setAttribute('aria-invalid', 'true'); dateInput.focus(); toast('재직기준일을 YYYY.MM.DD 형식으로 입력하세요.'); return; }
-    dateInput.removeAttribute('aria-invalid');
+    if (!checkDate()) {
+      if (!dField.classList.contains('is-invalid')) { dField.classList.add('is-invalid'); dateInput.setAttribute('aria-invalid', 'true'); dmsg.textContent = '재직기준일을 YYYY-MM-DD 로 입력하세요'; }
+      dateInput.focus(); return;
+    }
+    renderApplied();
     toast('조회했습니다. 총 266명 (시안 데이터 1페이지를 표시합니다)');
   });
 
@@ -212,18 +319,9 @@
   });
   $('#pager [data-page="prev"]').disabled = true;
 
-  /* ── 열린 화면 탭 즐겨찾기 (★ = 등록됨 · ☆ = 미등록) ── */
-  $$('.mdi-fav').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var on = b.getAttribute('aria-pressed') !== 'true';
-      var label = $('.mdi-label', b.parentNode).textContent.replace(' (저장 안 됨)', '').trim();
-      b.setAttribute('aria-pressed', String(on));
-      b.setAttribute('aria-label', label + (on ? ' 즐겨찾기 해제' : ' 즐겨찾기 등록'));
-      $('.icon', b).className = 'icon ' + (on ? 'i-star-fill' : 'i-star');
-      toast('‘' + label + '’ 을(를) 즐겨찾기' + (on ? '에 등록했습니다.' : '에서 해제했습니다.'));
-    });
-  });
+  /* 열린 화면 탭(즐겨찾기 별 · 저장 안 됨 점)은 proto.js 공통 — 근무기준설정과 같이 쓴다 */
 
+  checkDate();
   renderApplied();
   render();
 })();

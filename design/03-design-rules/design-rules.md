@@ -162,3 +162,13 @@ version: 0.1
 - 아이콘 전용 LNB, 화면당 Primary 2개 이상, 결재 버튼 옆 삭제 버튼
 - 데이터 영역 위 글래스·큰 그림자·과한 모션
 - 하드코딩된 색·크기 값, DHTMLX 기본 스킨 직접 수정, 3.0 API
+
+---
+
+## 14. 이미지
+
+image-slots: none
+
+- 화면에 캐릭터 · 사진 이미지를 쓰지 않는다 (2026-12-03 확정 · 캐릭터 이미지 파일 삭제).
+- `design/assets/characters/` 에 남아 있는 파일은 BI 로고 두 개(`allsharp-bi.svg` · `allsharp-bi-white.svg`)다.
+- 위 `image-slots: none` 선언이 있으면 게이트 4 의 이미지 라이브러리 · 이미지 슬롯 검사는 "해당 없음"으로 통과한다.

@@ -11,9 +11,15 @@
  *   node scripts/check-phase.mjs --phase screens
  *   node scripts/check-phase.mjs --phase all
  *
+ * 게이트 모드 (2026-12-03 · 시안 먼저 방식):
+ *   경고 모드  게이트 1 · 2 · 2b 의 시안 항목 — 미달이어도 막지 않는다 (⚠ 로 표시, exit code 에 안 들어감)
+ *   막음 모드  게이트 2b 의 메인 컨셉 선택 · 게이트 3 · 4 — 미달이면 FAIL
+ *   경고는 통과가 아니다. 결과 맨 위 요약에 경고 건수를 함께 적는다.
+ *
  * 옵션:
  *   --json     JSON 형식으로 출력
  *   --quiet    PASS/FAIL만 출력
+ *   --verbose  통과한 항목까지 모두 출력 (기본은 미달 항목만 — 출력 줄이기)
  *   --shallow  하위 검증기를 실행하지 않고 파일 존재만 확인 (디버깅용)
  *
  * ⚠️ 이 스크립트는 하위 검증기를 직접 실행한다.
@@ -33,10 +39,10 @@ import { getArg, hasFlag, createLog } from "./lib/cli.mjs";
 import { parseImageSlots } from "./lib/layout-rules.mjs";
 import { checkReferenceRaw } from "./lib/reference-rules.mjs";
 import {
-  checkConceptsStatic,
   loadScreens,
   checkPlanningDocs,
   loadPlanningDocs,
+  checkProjectSources,
 } from "./lib/concept-rules.mjs";
 import { join } from "node:path";
 import {
@@ -55,6 +61,7 @@ const isQuiet = hasFlag("--quiet");
 // 하위 검증기를 실제로 실행하지 않고, 파일 존재 확인만 한다 (디버깅용).
 // 기본값은 실행한다 — "게이트 통과 = npm run check" 가 사실이어야 하기 때문.
 const isShallow = hasFlag("--shallow");
+const isVerbose = hasFlag("--verbose");
 
 const phase = getArg("--phase", "all");
 
@@ -80,6 +87,28 @@ function countFiles(dir, ext) {
     return 0;
   }
 }
+
+// ==================== 경고 모드 · 막음 모드 ====================
+//
+// 탐색 단계(레퍼런스 · 기획서 근거 · 컨셉 시안)는 시안을 먼저 만들고 근거를 나중에 채우는
+// 작업 방식에 맞춰 "경고"만 낸다. 확정 단계(메인 컨셉 선택 · 규칙 · Figma)는 그대로 막는다.
+// level 이 "warn" 인 항목은 실패해도 passed 에 들어가지 않고 warnings 로 센다.
+
+const asWarn = (checks) => checks.map((c) => ({ ...c, level: "warn" }));
+
+function finish(phaseName, gate, checks) {
+  return {
+    phase: phaseName,
+    gate,
+    checks,
+    passed: checks.filter((c) => c.level !== "warn").every((c) => c.pass),
+    warnings: checks.filter((c) => c.level === "warn" && !c.pass).length,
+  };
+}
+
+// 같은 게이트를 한 번의 실행에서 두 번 돌리지 않는다 (게이트 2b 가 1 · 2 결과를 함께 본다)
+const memo = {};
+const once = (key, fn) => (memo[key] ??= fn());
 
 // ==================== 하위 검증기 실행 ====================
 //
@@ -216,12 +245,7 @@ function checkReferences() {
     });
   }
 
-  return {
-    phase: "references",
-    gate: 1,
-    checks: results,
-    passed: results.every((r) => r.pass),
-  };
+  return finish("references", 1, asWarn(results));
 }
 
 // ==================== 게이트 2: 화면 구조 = 기획서 ====================
@@ -268,27 +292,78 @@ function checkStructure() {
   } catch {
     /* 위 계약 검사에서 파일/형식 오류 보고 */
   }
-  return {
-    phase: "structure",
-    gate: 2,
-    checks: results,
-    passed: results.every((r) => r.pass),
-  };
+  return finish("structure", 2, asWarn(results));
 }
 
 // ==================== 게이트 2b: 컨셉 시안 ====================
 
+// 시안 정본은 prototype/{문자}-{설명}/ 이다 (예: a-krds · b-commercial-erp · c-global-erp).
+// design/02b-concepts/{A,B,C}/ 계약(shared/tokens.base.css 등)은 더 이상 게이트가 보지 않는다
+// — 그 검사는 npm run check:concepts 로 따로 돌릴 수 있다.
+const PROTO_DIR = "prototype";
+const CONCEPT_DIR = /^[a-z]-[a-z0-9-]+$/;
+
+function conceptFolders() {
+  if (!existsSync(PROTO_DIR)) return [];
+  return readdirSync(PROTO_DIR, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && CONCEPT_DIR.test(d.name))
+    .map((d) => ({ letter: d.name[0].toUpperCase(), dir: d.name }));
+}
+
 function checkConcepts() {
-  const results = checkConceptsStatic(".");
+  const concepts = conceptFolders();
+  const warn = [...checkProjectSources(".")];
+
+  warn.push({
+    name: "컨셉 시안 3안 이상 (prototype/)",
+    pass: concepts.length >= 3,
+    detail: concepts.length
+      ? concepts.map((c) => c.dir).join(" · ")
+      : `${PROTO_DIR}/ 에 {문자}-{설명} 폴더 없음 (예: a-krds)`,
+  });
+
+  // 안마다 같은 화면 목록(screens.json)을 그렸는지 — 세 안을 같은 조건으로 비교하기 위한 최소 검사
+  let screens = [];
+  try {
+    screens = loadScreens();
+  } catch {
+    warn.push({ name: "화면 목록 (screens.json)", pass: false, detail: "design/00-spec/screens.json 없음" });
+  }
+  for (const c of concepts) {
+    const missing = screens.filter((sc) => !fileExists(join(PROTO_DIR, c.dir, sc.file))).map((sc) => sc.file);
+    warn.push({
+      name: `컨셉 ${c.letter} · ${c.dir} · ${screens.length}화면`,
+      pass: screens.length > 0 && missing.length === 0,
+      detail: missing.length ? `없음: ${missing.join(", ")}` : "화면 목록과 일치",
+    });
+  }
+
+  // 근거(레퍼런스 · 기획서)는 메인 컨셉을 고르기 전까지 채운다. 여기서 한 번 더 알린다.
+  const evidence = [once("references", checkReferences), once("structure", checkStructure)];
+  const open = evidence.reduce((n, r) => n + r.warnings, 0);
+  warn.push({
+    name: "근거 정리 (게이트 1 · 2) — 메인 컨셉 선택 전까지",
+    pass: open === 0,
+    detail: open === 0 ? "레퍼런스 · 기획서 근거 모두 채움" : `미달 ${open}건 — npm run check:references · npm run check:structure`,
+  });
+
   const selPath = "design/02b-concepts/concept-selection.md";
   const sel = fileExists(selPath) ? readFile(selPath) : "";
-  const selected = sel.match(/^selected:\s*([ABC])\s*$/m)?.[1];
-  results.push({
-    name: "컨셉 선택 (concept-selection.md)",
-    pass: /^status:\s*selected\s*$/m.test(sel) && !!selected,
-    detail: selected ? `선택: ${selected}` : `${selPath} 에 status: selected · selected: A|B|C (사용자 승인 후)`,
-  });
-  return { phase: "concepts", gate: "2b", checks: results, passed: results.every((r) => r.pass) };
+  const selected = sel.match(/^selected:\s*([A-Za-z])\s*$/m)?.[1]?.toUpperCase();
+  const chosen = concepts.find((c) => c.letter === selected);
+  const letters = concepts.map((c) => c.letter).join("|") || "A|B|C";
+  const block = [
+    {
+      name: "메인 컨셉 선택 (concept-selection.md)",
+      pass: /^status:\s*selected\s*$/m.test(sel) && !!chosen,
+      detail: chosen
+        ? `선택: ${selected} (${PROTO_DIR}/${chosen.dir})`
+        : selected
+          ? `selected: ${selected} 에 해당하는 ${PROTO_DIR}/ 폴더 없음`
+          : `${selPath} 에 status: selected · selected: ${letters} (사용자 승인 후)`,
+    },
+  ];
+  return finish("concepts", "2b", [...asWarn(warn), ...block]);
 }
 
 // ==================== 게이트 3: 디자인 규칙 ====================
@@ -844,34 +919,62 @@ function enforceDiagnosticMode(result) {
   return result;
 }
 
-function printResult(result) {
+// 게이트 한 줄 상태: 막음 실패 ❌ · 경고만 있음 ⚠️ · 모두 통과 ✅
+function gateState(result) {
+  if (!result.passed) return { icon: "❌", color: "red", word: "FAIL · 막음" };
+  if (result.warnings) return { icon: "⚠️ ", color: "yellow", word: `경고 ${result.warnings}건 · 막지 않음` };
+  return { icon: "✅", color: "green", word: "PASS" };
+}
+
+function printResult(result, brief = false) {
   if (isJson) return;
 
-  const icon = result.passed ? "✅" : "❌";
-  const color = result.passed ? "green" : "red";
+  const st = gateState(result);
 
   log("", "reset");
-  log(`${icon} 게이트 ${result.gate} · ${result.phase}`, color);
+  log(`${st.icon} 게이트 ${result.gate} · ${result.phase} — ${st.word}`, st.color);
   log("─".repeat(50), "reset");
 
-  if (isQuiet) {
-    log(`${result.passed ? "PASS" : "FAIL"}`, color);
+  if (isQuiet) return;
+  if (brief) {
+    log(`  앞 게이트가 막혀 있어 상세 생략 — --phase ${result.phase} 또는 --verbose`, "dim");
     return;
   }
 
-  result.checks.forEach((check, i) => {
-    const checkIcon = check.pass ? "  ✓" : "  ✗";
-    const checkColor = check.pass ? "green" : "red";
+  // 기본은 미달 항목만 찍는다 (출력 줄이기). 전체는 --verbose
+  const shown = isVerbose ? result.checks : result.checks.filter((c) => !c.pass);
+  shown.forEach((check) => {
+    const warn = check.level === "warn";
+    const checkIcon = check.pass ? "  ✓" : warn ? "  ⚠" : "  ✗";
+    const checkColor = check.pass ? "green" : warn ? "yellow" : "red";
     log(`${checkIcon} ${check.name}`, checkColor);
     if (check.detail) {
       log(`    ${check.detail}`, "reset");
     }
   });
 
-  log("", "reset");
   const summary = result.checks.filter((c) => c.pass).length;
   const total = result.checks.length;
-  log(`  ${summary}/${total} 통과`, result.passed ? "green" : "yellow");
+  log(
+    `  ${summary}/${total} 통과${result.warnings ? ` · 경고 ${result.warnings}건` : ""}`,
+    st.color,
+  );
+}
+
+// 맨 위 요약. 경고는 통과가 아니므로 건수를 숨기지 않는다.
+function printSummary(results) {
+  if (isJson) return;
+  const blocked = results.filter((r) => !r.passed);
+  const warnings = results.reduce((n, r) => n + (r.warnings || 0), 0);
+  log("", "reset");
+  log(
+    `요약: 막음 ${blocked.length}곳${blocked.length ? ` (게이트 ${blocked.map((r) => r.gate).join(", ")})` : ""} · 경고 ${warnings}건`,
+    blocked.length ? "red" : warnings ? "yellow" : "green",
+  );
+  results.forEach((r) => {
+    const st = gateState(r);
+    log(`  ${st.icon} 게이트 ${r.gate} · ${r.phase} — ${st.word}`, st.color);
+  });
 }
 
 function printJson(results) {
@@ -882,6 +985,7 @@ function printJson(results) {
         timestamp: new Date().toISOString(),
         results,
         overall_passed: results.every((r) => r.passed),
+        overall_warnings: results.reduce((n, r) => n + (r.warnings || 0), 0),
       },
       null,
       2,
@@ -906,10 +1010,15 @@ function main() {
     log("\n🚪 전체 게이트 검증 시작", "cyan");
     log("=".repeat(50), "cyan");
     for (const [key, checker] of Object.entries(checkers)) {
-      const result = enforceDiagnosticMode(checker());
-      results.push(result);
-      printResult(result);
+      results.push(enforceDiagnosticMode(once(key, checker)));
     }
+    printSummary(results);
+    // 막힌 게이트 뒤의 게이트는 어차피 못 가므로 한 줄만 찍는다 (출력 줄이기 · 전체는 --verbose)
+    let blocked = false;
+    results.forEach((r) => {
+      printResult(r, blocked && !isVerbose);
+      if (!r.passed) blocked = true;
+    });
   } else if (checkers[phase]) {
     const result = enforceDiagnosticMode(checkers[phase]());
     results.push(result);
@@ -929,10 +1038,13 @@ function main() {
   if (!isJson) {
     log("", "reset");
     log("=".repeat(50), "cyan");
-    if (allPassed) {
-      log("🎉 모든 게이트 통과!", "green");
+    const warnTotal = results.reduce((n, r) => n + (r.warnings || 0), 0);
+    if (!allPassed) {
+      log("❌ 막는 게이트 미통과. 위 상세 확인.", "red");
+    } else if (warnTotal) {
+      log(`⚠️  막는 항목은 통과 · 경고 ${warnTotal}건 남음 (통과가 아님 · 메인 컨셉 선택 전까지 채움)`, "yellow");
     } else {
-      log("⚠️  일부 게이트 미통과. 위 상세 확인.", "yellow");
+      log("🎉 모든 게이트 통과!", "green");
     }
     log("", "reset");
   }

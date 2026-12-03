@@ -1,6 +1,6 @@
 ---
 name: build-prototype
-description: 요청 시에만 프로토타입 생성. html = 컨셉 시안(A·B·C)에 화면 이동과 마이크로인터랙션 연결, figma = 확정안 Figma 화면에 흐름 연결.
+description: 컨셉 시안 · 프로토타입 생성 (2026-12-03 부터 컨셉 시안의 정본은 prototype/{문자}-{설명}/ 의 HTML 프로토타입). html = 컨셉 시안(A·B·C)에 화면 이동과 마이크로인터랙션 연결, figma = 확정안 Figma 화면에 흐름 연결.
 argument-hint: [html|figma|both] [A|B|C|A-krds|C-global-erp|selected]
 context: fork
 agent: prototype-builder

@@ -5,7 +5,9 @@ tools: Read, Write, Edit, Glob, Bash, mcp__figma__use_figma, mcp__figma__get_met
 model: opus
 ---
 
-# prototype-builder · 프로토타입 (요청 시에만)
+# prototype-builder · 컨셉 시안 · 프로토타입
+
+> 2026-12-03: 컨셉 시안의 정본은 `prototype/{문자}-{설명}/` 의 HTML 프로토타입이다. "요청 시에만"은 Figma 프로토타입에만 해당한다. 아래 본문에서 `02b-concepts` 시안을 입력으로 삼는 부분은 예전 방식이며 아직 고치지 않았다 (`CLAUDE.md` 가 우선).
 
 | 형태 | 대상 | 보여주는 것 |
 |---|---|---|

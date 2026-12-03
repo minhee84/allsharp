@@ -20,7 +20,10 @@ const ADD = {
       'coral-chart': c('#fb6572', 'Figma accent/coral-chart · 현금 지출 선'),
     },
     chart: { grid: c('#eef1f5', 'Figma 차트 눈금선 (#eef1f5)') },
-    border: { medium: c('#838d9b', 'Figma border/medium (gray/450) · 3안 MDI 탭 Default 윤곽 (탭 면 대비 3.24:1)') },
+    border: {
+      medium: c('#838d9b', 'Figma border/medium (gray/450) · 3안 MDI 탭 Default 윤곽 (탭 면 대비 3.24:1)'),
+      hover: c('#8b95a2', 'Figma border/hover · 아이콘 버튼 호버 테두리 (MDI 탭 즐겨찾기 · 닫기 · 2026-12-03 · 1안과 같은 값) · 흰 면 대비 3.04:1 = 3:1 을 충족하는 가장 연한 회색'),
+    },
   },
   'mode/dark': {
     accent: {
@@ -28,7 +31,10 @@ const ADD = {
       'honey-subtle': c('#3a2e17'), 'coral-chart': c('#fb7185'),
     },
     chart: { grid: c('#262d36') },
-    border: { medium: c('#6a7480', 'Figma border/medium Dark (gray/d-border-strong)') },
+    border: {
+      medium: c('#6a7480', 'Figma border/medium Dark (gray/d-border-strong)'),
+      hover: c('#616b79', 'Figma border/hover Dark · bg-surface(#13181e) 대비 3.30:1'),
+    },
   },
 };
 for (const [set, groups] of Object.entries(ADD)) {

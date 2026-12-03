@@ -83,7 +83,7 @@
   --allsharp-information-86: #0a2830;
 }
 
-/* base (116) */
+/* base (117) */
 :root {
   --allsharp-bg-canvas: var(--allsharp-gray-3);
   --allsharp-bg-surface: var(--allsharp-gray-0);
@@ -101,6 +101,7 @@
   --allsharp-border-strong: var(--allsharp-gray-55);
   --allsharp-border-gnb-box: var(--allsharp-gray-10);
   --allsharp-border-tab: var(--allsharp-gray-33);
+  --allsharp-border-hover: var(--allsharp-gray-39);
   --allsharp-status-success: var(--allsharp-success-56);
   --allsharp-status-success-bg: var(--allsharp-success-2);
   --allsharp-status-warning: var(--allsharp-warning-54);
@@ -204,7 +205,7 @@
   color-scheme: light;
 }
 
-/* mode/dark (36) */
+/* mode/dark (37) */
 [data-mode="dark"] {
   --allsharp-logo-hash: #ffffff;
   --allsharp-bg-canvas: var(--allsharp-gray-95);
@@ -222,6 +223,7 @@
   --allsharp-border-strong: var(--allsharp-gray-52);
   --allsharp-border-gnb-box: var(--allsharp-gray-63);
   --allsharp-border-tab: var(--allsharp-gray-52);
+  --allsharp-border-hover: var(--allsharp-gray-55);
   --allsharp-status-success: var(--allsharp-success-24);
   --allsharp-status-success-bg: var(--allsharp-success-85);
   --allsharp-status-warning: var(--allsharp-warning-30);

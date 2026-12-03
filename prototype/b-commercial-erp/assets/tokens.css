@@ -29,6 +29,7 @@
   --allsharp-color-border-widget: #e0e6f1;
   --allsharp-color-border-row: #eef1f5;
   --allsharp-color-border-tile: #dce5f6;
+  --allsharp-color-border-hover: #8b95a2;
   --allsharp-color-surface-default: #ffffff;
   --allsharp-color-surface-field: #f6f8fc;
   --allsharp-color-surface-workplace: #f6f7f9;
@@ -210,6 +211,7 @@
   --allsharp-color-border-widget: #252d37;
   --allsharp-color-border-row: #1f262e;
   --allsharp-color-border-tile: #26324a;
+  --allsharp-color-border-hover: #616b79;
   --allsharp-color-surface-default: #13181e;
   --allsharp-color-surface-field: #1b2129;
   --allsharp-color-surface-workplace: #1b2129;

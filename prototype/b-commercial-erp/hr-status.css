@@ -14,17 +14,43 @@
   display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px 0 14px; flex: none;
   background: var(--allsharp-color-surface-default); border: 1px solid var(--allsharp-color-border-default); border-radius: var(--allsharp-radius-pill);
 }
+/* 탭 Hover = 알약 테두리만 border-strong (2026-12-03 · 1안 탭 Hover 테두리와 같은 토큰 · Figma C2 / MDI 탭 State=Hover)
+ * 면 · 글자는 Default 가 이미 흰 면 · text-strong 이라 그대로 · 흰 면 대비 5.4:1 · 선택 탭은 아래 규칙이 이겨 파랑 테두리 유지 */
+.mdi-tab:hover { border-color: var(--allsharp-color-border-strong); }
 .mdi-tab.is-current { border-color: var(--allsharp-color-primary-700); }
-.mdi-fav, .mdi-close { display: grid; place-items: center; width: 24px; height: 24px; margin: 0 -4px; border-radius: var(--allsharp-radius-sm); }
+/* 탭 선택 인터랙션 (2026-12-03 · 2안 = 부드러움): 탭을 눌러 화면이 열리면(.is-entering · proto.js) 알약 테두리의 파랑이 위 가운데에서 시계 방향으로 한 바퀴 흐르듯 채워진다 (550ms)
+ *  - 채워지는 동안만 원래 테두리를 기본색으로 잡아 두고(ix-tab-hold), 그 위에 파랑 고리(::after)를 각도만큼 그린다 · 끝나면 원래 파랑 테두리 그대로
+ *  - 움직임 줄이기 설정이거나 @property 를 모르는 브라우저에선 모션 없이 바로 파랑 테두리 (선택 표시는 항상 보임) · 반복 없음 */
+@property --ix-tab-flow { syntax: "<angle>"; inherits: false; initial-value: 360deg; }
+.mdi-tab { position: relative; --ix-tab-flow: 360deg; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (background: conic-gradient(from 0deg, transparent 0deg, transparent 0)) and (mask-composite: exclude) {
+    .mdi-tab.is-current.is-entering { animation: ix-tab-hold var(--allsharp-motion-duration-slow) step-end; }
+    .mdi-tab.is-current.is-entering::after {
+      content: ""; position: absolute; inset: -1px; padding: 1px; border-radius: inherit; pointer-events: none;
+      background: conic-gradient(from 0deg, var(--allsharp-color-primary-700) var(--ix-tab-flow), transparent 0);
+      -webkit-mask: linear-gradient(var(--allsharp-color-primary-700) 0 0) content-box, linear-gradient(var(--allsharp-color-primary-700) 0 0);
+      mask: linear-gradient(var(--allsharp-color-primary-700) 0 0) content-box, linear-gradient(var(--allsharp-color-primary-700) 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      animation: ix-tab-flow var(--allsharp-motion-duration-slow) ease-in-out both; /* 흐름이 고르게 보이도록 ease-in-out (ease-standard 는 앞 80ms 에 절반이 지나감) */
+    }
+  }
+}
+@keyframes ix-tab-hold { from { border-color: var(--allsharp-color-border-default); } }
+@keyframes ix-tab-flow { from { --ix-tab-flow: 0deg; } to { --ix-tab-flow: 360deg; } }
+.mdi-fav, .mdi-close { position: relative; display: grid; place-items: center; width: 24px; height: 24px; margin: 0 -4px; border-radius: var(--allsharp-radius-sm); }
 .mdi-fav .icon, .mdi-close .icon { width: 16px; height: 16px; }
 .mdi-fav { color: var(--allsharp-color-text-tertiary); }
 .mdi-fav[aria-pressed="true"] { color: var(--allsharp-color-hr-fav-star); }
 .mdi-close { color: var(--allsharp-color-text-secondary-alt); }
-.mdi-fav:hover, .mdi-close:hover { background: var(--allsharp-color-surface-hover); }
+/* 즐겨찾기 · 닫기 Hover = 20×20 테두리 1px border-hover (2026-12-03 · 1안과 같음 · Figma C2 / MDI 탭 Favorite Hover · Close Hover)
+ * 클릭 영역은 24×24 그대로, 보이는 테두리만 2px 안쪽(::before) — 알약 탭 테두리(30px)와 위아래 5px 간격 · 흰 면 대비 3.04:1 · 면 채움 surface-hover 는 1.08:1 로 안 보여 변경 */
+.mdi-fav:hover::before, .mdi-close:hover::before { content: ""; position: absolute; inset: 2px; border-radius: var(--allsharp-radius-sm); box-shadow: inset 0 0 0 1px var(--allsharp-color-border-hover); pointer-events: none; }
 .mdi-div { width: 1px; height: 12px; background: var(--allsharp-color-border-default); }
 .mdi-label { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 18px; color: var(--allsharp-color-text-strong); white-space: nowrap; }
 .mdi-tab.is-current .mdi-label { color: var(--allsharp-color-primary-700); font-weight: 600; }
 .mdi-label:hover { text-decoration: underline; }
+/* [사용 보류 2026-12-03] 탭 저장 안 됨 점(Active · 수정됨) — 개발 구현 검토 중 · 시연용 프로토타입에서만 숨김(폐기 아님 · 쓸 수 있음). 케이스(아래 규칙)는 남긴다 · 다시 켜기 = proto.js TAB_DIRTY_MARK */
 /* 저장 안 됨 점 = 파랑 (수정됨은 파랑만 · 주황은 경고 전용 — 3안 MDI 와 같음, 2026-12-02) */
 .mdi-dirty { width: 6px; height: 6px; border-radius: 50%; background: var(--allsharp-color-hr-action); }
 .mdi-dirty[hidden] { display: none; }

@@ -320,7 +320,11 @@
     ok.onclick = function () { closeLayer(dlg, false); o.onOk(); };
     cancel.onclick = function () { closeLayer(dlg); };
   }
+  // '저장하지 않은 변경 사항이 있습니다' 확인 창 = 시연할 때만 숨김 (2026-12-03 · 실제 개발에서는 쓴다 · 폐기 아님)
+  //  - 꺼져 있으면 묻지 않고 바로 이동 · 닫기 · 사원 전환한다. 창 마크업 · 문구 · 스타일은 그대로 둔다 — 다시 켜기 = true
+  var LEAVE_CONFIRM = false;
   function confirmLeave(onLeave) {
+    if (!LEAVE_CONFIRM) { dirty.value = false; onLeave(); return; }
     confirmAsk({ title: "저장하지 않은 변경 사항이 있습니다", desc: dirty.desc || "이동하면 변경 내용이 사라집니다.", ok: "저장하지 않고 이동", cancel: "계속 편집", danger: true,
       onOk: function () { dirty.value = false; onLeave(); } });
   }
@@ -561,12 +565,18 @@
   function setFav(key, on) { favs[key] = on; store.set("favKeys", favs); favListeners.forEach(function (fn) { fn(); }); }
   var tabs = store.get("tabs", { closed: [] });
   tabs.closed = tabs.closed.filter(function (t) { return t !== screen; });
+  // 탭 'Active · 수정됨' 표시(저장 안 됨 점) = 사용 보류 (2026-12-03 · 개발 구현 검토 중 · 시연할 때만 숨김 · 폐기 아님)
+  //  - 케이스는 디자인 시스템에 남긴다 (CSS .mdi-tab.is-dirty · ds/components.json mdiTab.hold) — 다시 켤 때 true 로만 바꾼다
+  //  - 끄는 것은 탭의 표시뿐이다. 저장 안 한 변경이 있을 때 이동 · 닫기 확인 창은 그대로 동작한다
+  var TAB_DIRTY_MARK = false;
+  // 탭 이름 — 저장 안 됨 점 안의 스크린리더용 글자("저장 안 됨")는 빼고 읽는다 (확인 창 · 토스트에 "저장 안 됨근무기준설정" 으로 붙어 나오던 오류 수정 · 2026-12-03)
+  function tabName(tab) { var l = $(".mdi-label", tab).cloneNode(true); $$(".dirty-dot", l).forEach(function (d) { l.removeChild(d); }); return l.textContent.trim(); }
   function renderTabs() {
     var dirtyTabs = store.get("dirtyTabs", { "work-standard": true });
     $$(".mdi-tab").forEach(function (t) {
       var id = t.dataset.tab;
       t.hidden = tabs.closed.indexOf(id) >= 0;
-      t.classList.toggle("is-dirty", !!dirtyTabs[id]);
+      t.classList.toggle("is-dirty", TAB_DIRTY_MARK && !!dirtyTabs[id]);
       var f = $(".mdi-fav", t);
       var on = isFav(TAB_MENU[id]);
       if (f) { f.setAttribute("aria-pressed", on); f.setAttribute("aria-label", on ? "즐겨찾기 해제" : "즐겨찾기 등록"); }
@@ -581,7 +591,7 @@
       var on = !isFav(TAB_MENU[id]);
       setFav(TAB_MENU[id], on);
       f.classList.remove("is-pop"); void f.offsetWidth; f.classList.add("is-pop");
-      toast(on ? "즐겨찾기에 등록했습니다" : "즐겨찾기에서 해제했습니다", $(".mdi-label", f.closest(".mdi-tab")).textContent.trim(), "info");
+      toast(on ? "즐겨찾기에 등록했습니다" : "즐겨찾기에서 해제했습니다", tabName(f.closest(".mdi-tab")), "info");
     });
   });
   $$(".mdi-close").forEach(function (b) {
@@ -598,12 +608,31 @@
         }
       };
       var isDirty = !!store.get("dirtyTabs", { "work-standard": true })[id];
-      if (isDirty) { dirty.desc = "‘" + $(".mdi-label", b.closest(".mdi-tab")).textContent.trim() + "’ 화면을 닫으면 변경 내용이 사라집니다."; confirmLeave(closeIt); }
+      if (isDirty) { dirty.desc = "‘" + tabName(b.closest(".mdi-tab")) + "’ 화면을 닫으면 변경 내용이 사라집니다."; confirmLeave(closeIt); }
       else closeIt();
     });
   });
   renderTabs();
   favListeners.push(renderTabs);
+  // 탭 선택 인터랙션은 탭을 눌러 들어왔을 때만 재생한다 (2026-12-03) — 메뉴로 열거나 새로고침하면 재생하지 않음
+  //  - 탭 이름을 누르면 그 탭 id 를 sessionStorage 에 적어 두고, 다음 화면이 열릴 때 같은 탭이면 .is-entering 을 붙인다 (CSS 가 이 클래스에서만 모션 재생)
+  //  - 다른 링크로 이동하면 표시를 지운다 (탭을 눌렀다가 '계속 편집'으로 남은 뒤 메뉴로 이동하는 경우)
+  (function () {
+    var KEY = "allsharp.tabEnter";
+    var curLabel = document.querySelector('.mdi-label[aria-current="page"]'), curTab = curLabel && curLabel.closest(".mdi-tab");
+    try {
+      if (curTab && sessionStorage.getItem(KEY) === curTab.getAttribute("data-tab")) curTab.classList.add("is-entering");
+      sessionStorage.removeItem(KEY);
+    } catch (e) { /* 저장소를 못 쓰면 모션 없이 그대로 */ }
+    document.addEventListener("click", function (e) {
+      var t = e.target.closest ? e.target : e.target.parentElement; if (!t) return;
+      var label = t.closest(".mdi-label");
+      try {
+        if (label) sessionStorage.setItem(KEY, label.closest(".mdi-tab").getAttribute("data-tab"));
+        else if (t.closest("a[href], [data-nav]")) sessionStorage.removeItem(KEY);
+      } catch (err) { /* 무시 */ }
+    }, true);
+  })();
 
   // 전체화면 (2026-12-02): GNB·LNB 를 숨기고 탭 + 화면 본문이 창 전체를 쓴다 (.app.is-fullscreen) · 1·2·3안 같은 방식
   //  - 브라우저 전체화면(Fullscreen API)은 쓰지 않는다 (2026-12-02 사용자 결정 · 탭 이동 때마다 브라우저가 풀어 버림)

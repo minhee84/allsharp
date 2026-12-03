@@ -117,7 +117,7 @@
   <!-- ───────── 열린 화면 탭 (Figma 2안 C2 / MDI 탭 바 4134:2716) ─────────
        탭은 화면을 이동하는 링크라 tablist 가 아니라 내비게이션 + aria-current (탭 안에 즐겨찾기 · 닫기 버튼이 있어 role="tab" 구조가 성립하지 않는다 · 1안 · 3안과 같음) -->
   <nav class="mdi" data-ds="mdiTabs" aria-label="열린 화면">
-    <!-- 열린 탭 = 3안(c-global-erp)과 같은 2개: 인사현황(재직기준일) · 근무기준설정 (2026-12-02) · 별 · 저장 안 됨 점은 proto.js 가 칠한다 -->
+    <!-- 열린 탭 = 3안(c-global-erp)과 같은 2개: 인사현황(재직기준일) · 근무기준설정 (2026-12-02) · 별은 proto.js 가 칠한다 · 저장 안 됨 점(Active · 수정됨)은 사용 보류라 숨김 (2026-12-03 · proto.js TAB_DIRTY_MARK) -->
     <div class="mdi-tab" data-ds="mdiTab" data-tab="hr-status">
       <button class="mdi-fav" type="button" data-fav-key="인사관리›인사현황/통계관리›인사현황(재직기준일)" data-label="인사현황(재직기준일)" aria-pressed="false" aria-label="인사현황(재직기준일) 즐겨찾기 등록"><i class="icon i-star" aria-hidden="true"></i></button>
       <span class="mdi-div" aria-hidden="true"></span>
@@ -127,7 +127,7 @@
     <div class="mdi-tab is-current" data-ds="mdiTab" data-tab="work-standard">
       <button class="mdi-fav" type="button" data-fav-key="복무관리›복무관리›근무기준설정" data-label="근무기준설정" aria-pressed="true" aria-label="근무기준설정 즐겨찾기 해제"><i class="icon i-star-fill" aria-hidden="true"></i></button>
       <span class="mdi-div" aria-hidden="true"></span>
-      <a class="mdi-label" href="work-standard.html" aria-current="page"><span class="mdi-dirty" aria-hidden="true"></span>근무기준설정<span class="sr-only mdi-dirty-sr"> (저장 안 됨)</span></a>
+      <a class="mdi-label" href="work-standard.html" aria-current="page"><span class="mdi-dirty" aria-hidden="true" hidden></span>근무기준설정<span class="sr-only mdi-dirty-sr"></span></a>
       <button class="mdi-close" type="button" aria-label="근무기준설정 닫기" data-todo="화면 닫기"><i class="icon i-x" aria-hidden="true"></i></button>
     </div>
     <span class="mdi-spacer"></span>

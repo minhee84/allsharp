@@ -21,6 +21,8 @@ export const tokens = {
         default: c('#dde2e8'), strong: c('#616b79'), field: c('#dbe1e8'), chip: c('#e2e7f0'), button: c('#cbd2da'),
  divider: c('#d7dde4'), workplace: c('#e0e5eb'), nav: c('#dfe4ea'), kpi: c('#dee4f1'),
         tab: c('#cbd2dc'), widget: c('#e0e6f1'), row: c('#eef1f5'), tile: c('#dce5f6'),
+        // 아이콘 버튼 호버 테두리 (MDI 탭 즐겨찾기 · 닫기 · 2026-12-03 · 1안 border-hover 와 같은 값) — 흰 면 대비 3.04:1 = 비텍스트 3:1 을 충족하는 가장 연한 회색
+        hover: c('#8b95a2'),
       },
       surface: {
         // 카드 · 패널 · 입력 바탕 (밝게 = 흰색). 다크 모드에서 바뀌는 면 — 파란 버튼 위 흰 글자 · 스위치 손잡이는 color/white 그대로
@@ -111,6 +113,7 @@ export const tokens = {
         default: c('#2a323d'), strong: c('#6a7480'), field: c('#2a323d'), chip: c('#2a323d'), button: c('#3a4350'),
         divider: c('#2a323d'), workplace: c('#2a323d'), nav: c('#222a33'), kpi: c('#26303c'),
         tab: c('#3a4350'), widget: c('#252d37'), row: c('#1f262e'), tile: c('#26324a'),
+        hover: c('#616b79'), // 다크 surface-default(#13181e) 대비 3.30:1
       },
       surface: {
         default: c('#13181e'), field: c('#1b2129'), workplace: c('#1b2129'), subtle: c('#1b2129'),

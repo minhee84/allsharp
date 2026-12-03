@@ -667,7 +667,7 @@ html[data-newwin-on="true"] .nw-sr { display: inline; }
 .app.is-collapsed .lnb-collapse { padding-left: 10px; }
 
 /* @ds mdiTabs --------------------------------------------------------- */
-/* 3안 MDI 탭 = B. 셀형 평면 (Figma 3안 02 Components › MDI Tab · 3안 2307:535 · 2026-12-01 C→B 변경)
+/* 3안 MDI 탭 = B. 셀형 평면 + 하단 선택 표시 (Figma 3안 02 Components › MDI Tab · 3안 2307:535 · 2026-12-01 C→B 변경 · 2026-12-03 선택 표시 상단 → 하단, 1안 폴더형과 구분)
  * 탭 바 bg/surface-sunken 36 + 하단 Baseline border/strong 1px · 탭 높이 32 · 간격 2 · 바닥 정렬 */
 .mdi { position: relative; display: flex; align-items: flex-end; gap: 2px; height: var(--allsharp-size-mdi); padding: 0 var(--allsharp-space-4) 0 var(--allsharp-space-2); background: var(--allsharp-bg-surface-sunken); flex: none; }
 .mdi::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--allsharp-border-strong); }
@@ -688,29 +688,37 @@ html[data-newwin-on="true"] .nw-sr { display: inline; }
 
 /* @ds mdiTab ---------------------------------------------------------- */
 /* Default = 밝은 면 bg/surface-subtle + border/medium 사방(탭 면 대비 3.24:1) + text/primary Regular — 회색 바 위 회색 글자로 비활성처럼 보이던 문제 개선
- * Hover   = bg/surface + border/strong 사방 + 상단 2px border/strong 회색 선 (Default 와 모양으로 구분)
- * Active  = bg/surface + border/strong 좌·상·우 + 상단 2px action/primary + 굵은 글자 + 하단 열림(Baseline 덮음)
+ * Hover   = bg/surface + border/strong 사방 + 하단 2px border/strong 회색 선 (Default 와 모양으로 구분)
+ * Active  = bg/surface + border/strong 좌·상·우 + 하단 3px action/primary + 굵은 글자 (2026-12-03 상단 2px → 하단 3px)
  * Focus   = border/focus 2px (화면명 링크에 키보드 초점) · 즐겨찾기·닫기는 각자 24×24 버튼 초점 */
 .mdi-tab { position: relative; z-index: 1; display: flex; align-items: center; gap: var(--allsharp-space-1); height: 32px; padding: 0 var(--allsharp-space-1); border-radius: var(--allsharp-radius-xs) var(--allsharp-radius-xs) 0 0; background: var(--allsharp-bg-surface-subtle); box-shadow: inset 0 0 0 1px var(--allsharp-border-medium); color: var(--allsharp-text-primary); font-size: var(--allsharp-font-body-s-size); }
 .mdi-tab[hidden] { display: none; }
-.mdi-tab::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; border-radius: var(--allsharp-radius-xs) var(--allsharp-radius-xs) 0 0; background: transparent; }
+.mdi-tab::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: transparent; }
 .mdi-tab:hover { background: var(--allsharp-bg-surface); box-shadow: inset 0 0 0 1px var(--allsharp-border-strong); }
 .mdi-tab:hover::before { background: var(--allsharp-border-strong); }
 .mdi-label { display: inline-flex; align-items: center; gap: var(--allsharp-space-1); padding: 0 var(--allsharp-space-1); white-space: nowrap; border-radius: var(--allsharp-radius-xs); }
 .mdi-label:focus-visible { outline: none; }
 .mdi-tab:has(> .mdi-label:focus-visible) { box-shadow: inset 0 0 0 2px var(--allsharp-border-focus); }
 .mdi-tab:has(> .mdi-label[aria-current="page"]) { background: var(--allsharp-bg-surface); font-weight: var(--allsharp-font-body-s-strong-weight); box-shadow: inset 0 1px 0 var(--allsharp-border-strong), inset 1px 0 0 var(--allsharp-border-strong), inset -1px 0 0 var(--allsharp-border-strong); z-index: 2; }
-.mdi-tab:has(> .mdi-label[aria-current="page"])::before { background: var(--allsharp-action-primary); }
-.mdi-tab:has(> .mdi-label[aria-current="page"])::after { content: ""; position: absolute; left: 1px; right: 1px; bottom: -1px; height: 2px; background: var(--allsharp-bg-surface); }
+.mdi-tab:has(> .mdi-label[aria-current="page"])::before { left: 1px; right: 1px; height: 3px; background: var(--allsharp-action-primary); }
 .mdi-tab:has(> .mdi-label[aria-current="page"]:focus-visible) { box-shadow: inset 0 0 0 2px var(--allsharp-border-focus); }
-.mdi-fav { display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--allsharp-radius-xs); color: var(--allsharp-text-tertiary); }
+/* 탭 선택 인터랙션 (2026-12-03 · 3안 = 즉시성): 탭을 눌러 화면이 열리면(.is-entering · proto.js) 하단 파랑 3px 선이 가운데 → 양쪽으로 한 번 펼쳐진다 (150ms)
+ * 선 자체는 처음부터 있는 선택 표시라 모션이 꺼져도(움직임 줄이기) 선택 상태는 그대로 보인다 · 반복 없음 */
+@media (prefers-reduced-motion: no-preference) {
+  .mdi-tab.is-entering:has(> .mdi-label[aria-current="page"])::before { animation: ix-tab-spread var(--allsharp-motion-duration-fast) var(--allsharp-motion-ease-standard) both; }
+}
+@keyframes ix-tab-spread { from { clip-path: inset(0 50%); } to { clip-path: inset(0); } }
+.mdi-fav { position: relative; display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--allsharp-radius-xs); color: var(--allsharp-text-tertiary); }
 .mdi-fav .icon { width: 14px; height: 14px; transition: transform var(--allsharp-motion-duration-fast) var(--allsharp-motion-ease-standard); }
 .mdi-fav[aria-pressed="true"] { color: var(--allsharp-icon-favorite); }
 .mdi-div { width: 1px; height: 12px; background: var(--allsharp-border-default); }
-.mdi-close { display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--allsharp-radius-xs); color: var(--allsharp-text-tertiary); }
+.mdi-close { position: relative; display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--allsharp-radius-xs); color: var(--allsharp-text-tertiary); }
 .mdi-tab:hover .mdi-close, .mdi-tab:has(> .mdi-label[aria-current="page"]) .mdi-close { color: var(--allsharp-text-secondary); }
-.mdi-close:hover { background: var(--allsharp-bg-hover); }
+/* 즐겨찾기 · 닫기 Hover = 20×20 테두리 1px border-hover (2026-12-03 · 1안과 같음 · Figma MDI Tab State=Favorite Hover / Close Hover)
+ * 클릭 영역은 24×24 그대로, 보이는 테두리만 2px 안쪽(::before) — 탭 테두리(32px)와 위아래 6px 간격 · 흰 면 대비 3.04:1 · 면 채움 bg-hover 는 1.08:1 로 안 보여 변경 */
+.mdi-fav:hover::before, .mdi-close:hover::before { content: ""; position: absolute; inset: 2px; border-radius: var(--allsharp-radius-xs); box-shadow: inset 0 0 0 1px var(--allsharp-border-hover); pointer-events: none; }
 .mdi-close .icon { width: 14px; height: 14px; }
+/* [사용 보류 2026-12-03] 탭 수정됨 점(Active · 수정됨) — 개발 구현 검토 중 · 시연용 프로토타입에서만 숨김(폐기 아님 · 쓸 수 있음). 케이스(아래 규칙)는 남긴다 · 다시 켜기 = proto.js TAB_DIRTY_MARK */
 /* 수정됨 점 = state/modified-fg 파랑 (주황은 경고 전용 · 색 하나 = 의미 하나) */
 .dirty-dot { display: none; width: 6px; height: 6px; border-radius: var(--allsharp-radius-pill); background: var(--allsharp-state-modified-fg); }
 .mdi-tab.is-dirty .dirty-dot { display: inline-block; animation: ds-attention 1.2s ease-in-out 3; }

@@ -689,7 +689,7 @@
         "collapsed(64)"
       ],
       "legacyClass": "개발자 확인",
-      "figma": null,
+      "figma": "Shell/LNB 2370:880 (LNB=펼침 · 접힘)",
       "usedIn": {
         "home": 1,
         "hr-status": 1,
@@ -712,7 +712,7 @@
         "pressed"
       ],
       "legacyClass": "개발자 확인",
-      "figma": null,
+      "figma": "LNB Collapse 2370:641 (State × Collapsed 8종)",
       "usedIn": {
         "home": 1,
         "hr-status": 1,
@@ -779,10 +779,33 @@
         "default"
       ],
       "states": [
+        "hover",
+        "favorite-hover",
+        "close-hover",
+        "focus",
         "active",
         "dirty",
         "favorite-on"
       ],
+      "hold": [
+        {
+          "state": "dirty",
+          "label": "Active · 수정됨",
+          "status": "사용 보류",
+          "since": "2026-12-03",
+          "reason": "개발 구현 검토 중 — 시연용 HTML 프로토타입에서만 숨김 · 폐기 아님(쓸 수 있음)",
+          "restore": "proto.js TAB_DIRTY_MARK = true"
+        }
+      ],
+      "motion": {
+        "trigger": "탭을 눌러 화면이 열릴 때만 1회 (.is-entering · 메뉴 이동 · 새로고침은 재생 안 함)",
+        "effect": "하단 파랑 3px 선이 가운데 → 양쪽으로 펼쳐짐",
+        "duration": "motion.duration.fast (150ms)",
+        "easing": "motion.ease.standard",
+        "keyframes": "ix-tab-spread",
+        "reducedMotion": "모션 없음 · 선택 표시는 그대로",
+        "since": "2026-12-03"
+      },
       "legacyClass": "개발자 확인",
       "figma": "MDI Tab 5:162",
       "usedIn": {

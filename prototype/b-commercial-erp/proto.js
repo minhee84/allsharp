@@ -104,9 +104,13 @@
      별 = 즐겨찾기 토글 (★ 등록됨 · ☆ 미등록, 값은 위 favs 한 곳) · 파란 점 = 저장 안 됨 (1안처럼 근무기준설정은 처음부터 저장 안 됨)
      저장 안 됨 값은 화면끼리 같이 쓴다 (이 브라우저에 저장) — 근무기준설정 저장 시 work-standard.js 가 BTabs.setDirty 로 지운다 */
   var dirtyTabs = store.get('dirtyTabs') || { 'work-standard': true };
+  /* 탭 'Active · 수정됨' 표시(저장 안 됨 점) = 사용 보류 (2026-12-03 · 개발 구현 검토 중 · 시연할 때만 숨김 · 폐기 아님)
+     케이스는 디자인 시스템에 남긴다 (hr-status.css .mdi-dirty · ds/components.json mdiTab.hold) — 다시 켤 때 true 로만 바꾼다
+     끄는 것은 탭의 표시뿐이다. 저장 안 한 변경이 있을 때 이동 확인 창은 그대로 동작한다 */
+  var TAB_DIRTY_MARK = false;
   function paintTabs() {
     $$('.mdi-tab[data-tab]').forEach(function (t) {
-      var d = !!dirtyTabs[t.getAttribute('data-tab')], dot = $('.mdi-dirty', t), sr = $('.mdi-dirty-sr', t);
+      var d = TAB_DIRTY_MARK && !!dirtyTabs[t.getAttribute('data-tab')], dot = $('.mdi-dirty', t), sr = $('.mdi-dirty-sr', t);
       t.classList.toggle('is-dirty', d);
       if (dot) dot.hidden = !d;
       if (sr) sr.textContent = d ? ' (저장 안 됨)' : '';
@@ -131,6 +135,25 @@
     setDirty: function (id, on) { if (on) dirtyTabs[id] = true; else delete dirtyTabs[id]; store.set('dirtyTabs', dirtyTabs); paintTabs(); }
   };
   paintTabs();
+  // 탭 선택 인터랙션은 탭을 눌러 들어왔을 때만 재생한다 (2026-12-03) — 메뉴로 열거나 새로고침하면 재생하지 않음
+  //  - 탭 이름을 누르면 그 탭 id 를 sessionStorage 에 적어 두고, 다음 화면이 열릴 때 같은 탭이면 .is-entering 을 붙인다 (CSS 가 이 클래스에서만 모션 재생)
+  //  - 다른 링크로 이동하면 표시를 지운다 (탭을 눌렀다가 '계속 편집'으로 남은 뒤 메뉴로 이동하는 경우)
+  (function () {
+    var KEY = 'allsharp.tabEnter';
+    var curLabel = document.querySelector('.mdi-label[aria-current="page"]'), curTab = curLabel && curLabel.closest('.mdi-tab');
+    try {
+      if (curTab && sessionStorage.getItem(KEY) === curTab.getAttribute('data-tab')) curTab.classList.add('is-entering');
+      sessionStorage.removeItem(KEY);
+    } catch (e) { /* 저장소를 못 쓰면 모션 없이 그대로 */ }
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target : e.target.parentElement; if (!t) return;
+      var label = t.closest('.mdi-label');
+      try {
+        if (label) sessionStorage.setItem(KEY, label.closest('.mdi-tab').getAttribute('data-tab'));
+        else if (t.closest('a[href], [data-nav]')) sessionStorage.removeItem(KEY);
+      } catch (err) { /* 무시 */ }
+    }, true);
+  })();
 
   /* ── 타이틀 영역 고정 그림자 (2026-12-02) — 본문을 내려 타이틀이 위에 붙은 동안만 아래 그림자 (.page-head.is-stuck · hr-status.css) ──
      고정은 본문이 8px 이상 내려가면 시작된다 (page-head 위 여백 12 · sticky top -20) */

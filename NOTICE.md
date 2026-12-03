@@ -8,7 +8,7 @@
 - Phase 1 레퍼런스 수집: uibowl MCP → 무료 수집(자체 자료 + Playwright 공개 페이지 캡처 + 수동 캡처)
   - `.claude/agents/reference-collector.md`, `.claude/skills/collect-references/SKILL.md`
   - `scripts/capture-refs.mjs`, `scripts/lib/reference-rules.mjs`, `design/01-references/sources.example.json`
-  - 게이트 1 조건: 컨셉(A·B·C)별 3장 + AS-IS 1장 + 출처 기록
+  - 게이트 1 조건: Figma 레퍼런스 보드 등록 + 컨셉(A·B·C)별 레퍼런스 2건 이상 + 컨셉별 7축 분석 (보드 기준 · 2026-12-03) — 그 전: 컨셉별 3장 + AS-IS 1장 + 출처 기록 + analysis.md
 - 예시 PRD를 `docs/examples/huddling-PRD.md`로 이동, 루트 `PRD.md`는 ALL# 요약
 
 - Phase 2b 컨셉 시안 3안(HTML) 추가: `concept-designer`, `/design-concepts`, `scripts/check-concepts.mjs`, `scripts/lib/concept-rules.mjs`
@@ -30,17 +30,18 @@
 
 | 이름 | 버전 | 출처 | 라이선스 | 사용처 |
 |---|---|---|---|---|
-| Fluent UI System Icons (`@fluentui/svg-icons`, 20 Regular) | 1.1.340 | https://github.com/microsoft/fluentui-system-icons · jsDelivr CDN | MIT | Figma `02 Components` → `icon-fluent/*` 40종 · 3안 대시보드 3-B |
-| Phosphor Icons (`@phosphor-icons/core`, Bold) | 2.1.1 | https://github.com/phosphor-icons/core · jsDelivr CDN | MIT | Figma `02 Components` → `icon-phosphor/*` 40종 · 3안 대시보드 3-C (`file-check`는 Phosphor에 없어 `seal-check`로 대응) |
-| Fluent UI System Icons Color (`@fluentui/svg-icons`, 24 Color) | 1.1.340 | https://github.com/microsoft/fluentui-system-icons · jsDelivr CDN | MIT | Figma `02 Components` → `icon-fluent-color/*` 22종 · 3안 v3 W1 (용량 축소를 위해 일부 반투명 덧칠·방사형 그라데이션 레이어 단순화) |
-| Phosphor Icons Duotone (`@phosphor-icons/core`) | 2.1.1 | https://github.com/phosphor-icons/core · jsDelivr CDN | MIT | Figma `02 Components` → `icon-phosphor-duotone/*` 22종 · 3안 v3 W2 (`approvals`는 seal-check에서 바깥 윤곽선 제외) |
-| Phosphor Icons Fill (`@phosphor-icons/core`) | 2.1.1 | https://github.com/phosphor-icons/core · jsDelivr CDN | MIT | Figma `02 Components` → `icon-phosphor-fill/*` 45종 · 3안 v3 W2 GNB·LNB·본문 (사용자 제시 Iconly Bold 무드 참고 — Iconly 자체는 라이선스 미확인으로 미사용) |
+| Fluent UI System Icons (`@fluentui/svg-icons`, 20 Regular) | 1.1.340 | https://github.com/microsoft/fluentui-system-icons · jsDelivr CDN | MIT | Figma `02 Components` → `icon-fluent/*` 40종 · 3안 대시보드 3-B (2026-12-03 미사용으로 Figma에서 삭제) |
+| Phosphor Icons (`@phosphor-icons/core`, Bold) | 2.1.1 | https://github.com/phosphor-icons/core · jsDelivr CDN | MIT | Figma `02 Components` → `icon-phosphor/*` 78종 (2026-12-03 사용 중인 것만 남김 · lucide 대체용 7종 · HTML 프로토타입 전용 35종 추가) · 3안 아이콘 전반 (`file-check`는 Phosphor에 없어 `seal-check`로 대응) |
+| Fluent UI System Icons Color (`@fluentui/svg-icons`, 24 Color) | 1.1.340 | https://github.com/microsoft/fluentui-system-icons · jsDelivr CDN | MIT | Figma `02 Components` → `icon-fluent-color/*` 22종 · 3안 v3 W1 (용량 축소를 위해 일부 반투명 덧칠·방사형 그라데이션 레이어 단순화 · 2026-12-03 미사용으로 Figma에서 삭제) |
+| Phosphor Icons Duotone (`@phosphor-icons/core`) | 2.1.1 | https://github.com/phosphor-icons/core · jsDelivr CDN | MIT | Figma `02 Components` → `icon-phosphor-duotone/*` 22종 · 3안 v3 W2 (`approvals`는 seal-check에서 바깥 윤곽선 제외 · 2026-12-03 미사용으로 Figma에서 삭제) |
+| Phosphor Icons Fill (`@phosphor-icons/core`) | 2.1.1 | https://github.com/phosphor-icons/core · jsDelivr CDN | MIT | Figma `02 Components` → `icon-phosphor-fill/*` 1종 (`star` · 즐겨찾기 ★ · 2026-12-03 사용 중인 것만 남김) · 3안 v3 W2 GNB·LNB·본문 (사용자 제시 Iconly Bold 무드 참고 — Iconly 자체는 라이선스 미확인으로 미사용) |
 
 ## 외부 디자인 요소 (HTML 프로토타입 아이콘)
 
 | 이름 | 버전 | 출처 | 라이선스 | 사용처 |
 | --- | --- | --- | --- | --- |
-| Lucide (`lucide-static`) | 0.460.0 | https://github.com/lucide-icons/lucide · `prototype/_build/icons/` | ISC (상업적 이용 허용) | 1안 · 3안 프로토타입 아이콘 전반 (`assets/svg.css`). 2안은 메뉴 검색용 `file-text` · `history` · `user` · `circle-x` 4종만 (`prototype/_build/b-commercial-erp/svg/`, 2026-11-29) |
+| Lucide (`lucide-static`) | 0.460.0 | https://github.com/lucide-icons/lucide · `prototype/_build/icons/` | ISC (상업적 이용 허용) | 1안 프로토타입 아이콘 전반 (`assets/svg.css`). 2안은 메뉴 검색용 `file-text` · `history` · `user` · `circle-x` 4종만 (`prototype/_build/b-commercial-erp/svg/`, 2026-11-29) |
+| Phosphor Icons (`@phosphor-icons/core`, Bold · Fill `star`) | 2.1.1 | https://github.com/phosphor-icons/core · npm 패키지 → `prototype/_build/c-global-erp/phosphor/` (LICENSE 포함) | MIT | 3안 프로토타입 아이콘 전반 (`assets/svg.css` 의 `.i-*` 80종 · `build-icons.mjs`, 2026-12-03 — Figma 3안 `02 Components › Icons` 와 같은 세트. 클래스 이름은 1안과 같은 lucide 이름 유지) |
 
 ## 외부 코드 라이브러리 (HTML 프로토타입)
 

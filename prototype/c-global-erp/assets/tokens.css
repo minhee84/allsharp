@@ -1,6 +1,6 @@
 /* 자동 생성 — 직접 고치지 말 것. 원본: ds/tokens.json · 빌드: prototype/_build/c-global-erp/build-tokens.mjs */
 
-/* base (112) */
+/* base (113) */
 :root {
   --allsharp-bg-canvas: #f4f6f9;
   --allsharp-bg-surface: #ffffff;
@@ -19,6 +19,7 @@
   --allsharp-border-gnb-box: #dde2e8;
   --allsharp-border-tab: #9aa4b1;
   --allsharp-border-medium: #838d9b;
+  --allsharp-border-hover: #8b95a2;
   --allsharp-status-success: #047857;
   --allsharp-status-success-bg: #ecfdf5;
   --allsharp-status-warning: #c2410c;
@@ -117,7 +118,7 @@
   color-scheme: light;
 }
 
-/* mode/dark (40) */
+/* mode/dark (41) */
 [data-mode="dark"] {
   --allsharp-bg-canvas: #0d1116;
   --allsharp-bg-surface: #13181e;
@@ -135,6 +136,7 @@
   --allsharp-border-gnb-box: #4e5866;
   --allsharp-border-tab: #6a7480;
   --allsharp-border-medium: #6a7480;
+  --allsharp-border-hover: #616b79;
   --allsharp-status-success: #34d399;
   --allsharp-status-success-bg: #0b2a20;
   --allsharp-status-warning: #fb923c;

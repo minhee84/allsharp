@@ -113,7 +113,11 @@
   /* ── 저장 안 하고 이동 확인 (1안 confirmLeave 와 같은 문구 · 버튼) ── */
   var dirty = { value: false, desc: '' };
   var confirmDlg = $('#confirmDialog'), confirmM = modal(confirmDlg), onLeave = null;
+  // '저장하지 않은 변경 사항이 있습니다' 확인 창 = 시연할 때만 숨김 (2026-12-03 · 실제 개발에서는 쓴다 · 폐기 아님)
+  //  - 꺼져 있으면 묻지 않고 바로 이동 · 닫기 · 사원 전환한다. 창 마크업 · 문구 · 스타일은 그대로 둔다 — 다시 켜기 = true
+  var LEAVE_CONFIRM = false;
   function confirmLeave(fn) {
+    if (!LEAVE_CONFIRM) { dirty.value = false; fn(); return; }
     onLeave = fn;
     $('#confirmDesc').textContent = dirty.desc || '이동하면 변경 내용이 사라집니다.';
     confirmM.open(document.activeElement, '[data-confirm="stay"]');

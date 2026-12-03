@@ -33,6 +33,7 @@ ALL# 2.0 · 시안 3안 (해외 ERP) · Trust Blue — 클릭 프로토타입
   작성일: 2026-11-29
 
 다시 만들기 (prototype/_build/c-global-erp)
+  build-icons.mjs         Phosphor v2.1.1 SVG(phosphor/) → assets/svg.css 의 .i-* 아이콘 규칙 (Figma 3안 Icons 와 같은 세트)
   build-home-assets.mjs   Figma 홈 SVG(figma-svg/) → assets/svg.css 의 .c3-art 규칙
   build-tokens.mjs        ds/tokens.json → assets/tokens.css
   build-components.mjs    화면의 data-ds 개수 → ds/components.json
@@ -44,7 +45,11 @@ ALL# 2.0 · 시안 3안 (해외 ERP) · Trust Blue — 클릭 프로토타입
   모든 화면의 셸(GNB · LNB)은 Figma 3안 홈과 같습니다.
   인사현황 · 근무기준설정 본문과 로그인은 공통 기반(1안과 같은 구성)을 재사용했습니다.
   MDI 탭 (2026-12-01): Figma 3안 'MDI Tab · 3안' (2307:535) B. 셀형 평면 — 인사현황 Figma 화면 2297:2080 과 같음
-    Default 밝은 면 + 윤곽 · Hover 진한 윤곽 + 상단 회색 2px · 선택 흰 면 + 상단 파랑 2px + 하단 열림 · 수정됨 점은 파랑
+    탭 선택 인터랙션 (2026-12-03): 탭을 눌러 들어왔을 때만(메뉴 이동 · 새로고침은 재생 안 함) 선택 탭 아래쪽 파란 선이 가운데 → 양쪽으로 한 번 펼쳐짐 (0.15초 · 움직임 줄이기 설정이면 꺼짐)
+    '저장하지 않은 변경 사항이 있습니다' 확인 창 = 시연할 때만 숨김 (2026-12-03 · 실제 개발에서는 씀) — 묻지 않고 바로 이동 · 닫기 · 다시 켜기 = proto.js LEAVE_CONFIRM = true
+    Default 밝은 면 + 윤곽 · Hover 진한 윤곽 + 하단 회색 2px · 선택 흰 면 + 하단 파랑 3px (2026-12-03 상단 → 하단, 1안과 구분)
+    탭의 수정됨 점(Active · 수정됨 · 파랑) = 사용 보류 (2026-12-03 · 개발 구현 검토 중) — 시연할 때만 숨김 · 폐기 아님(쓸 수 있음)
+      케이스는 남김: components.css .mdi-tab.is-dirty · ds/components.json mdiTab.hold · 다시 켜기 = proto.js TAB_DIRTY_MARK = true
     (assets/components.css @ds mdiTab · 토큰 --allsharp-border-medium 추가 = build-tokens.mjs)
   MDI 탭 오른쪽 끝 '전체화면' 버튼 (2026-12-02 · 1안과 같음): GNB · LNB 숨김 → 탭 + 화면이 창 전체를 씀 · 끝내기 = 버튼 다시 누르기 또는 Esc
     다른 탭으로 옮겨도 유지(이 창에서만) · 브라우저 전체화면은 쓰지 않음

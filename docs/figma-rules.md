@@ -6,6 +6,7 @@ Figma 노드를 만들거나 고칠 때 먼저 읽는다.
 
 ## 탐색용과 정식 생성 (2026-12-03)
 
+- **컨셉 시안 디자인 Figma** (안마다 한 파일의 `01 Foundations` · `02 Components` · `03 대표 화면 시안`) 는 3단계 컨셉 시안 디자인의 일부라 규칙 확정 전에 만든다. 순서는 디자인용 HTML → Figma MCP 로 Figma 디자인이고, 프로토타입 HTML(시안 리뷰용 · 디자인 검증 테스트용)은 3컨셉 디자인이 끝난 뒤 따로 요청받아 만든다 (`CLAUDE.md` 프로젝트 설정).
 - **탐색용 Figma** (시안 비교 · 리뷰용, 예: 각 파일의 "00 컨셉" 페이지) 는 규칙 확정 전에도 만든다.
 - **정식 생성** (figma-builder · `/create-figma` 의 tokens → components → screens) 은 `design-rules.md` 가 `status: confirmed` 일 때만 한다.
 

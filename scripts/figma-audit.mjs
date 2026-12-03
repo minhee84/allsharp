@@ -69,6 +69,7 @@ import {
   checkActions,
 } from "./lib/screen-contract.mjs";
 import { fileHash } from "./lib/design-evidence.mjs";
+import { parseMobilePolicy } from "./lib/layout-rules.mjs";
 import {
   BUILTIN_EXEMPT,
   CONTAINER_TYPES,
@@ -138,8 +139,12 @@ function loadRules() {
   const safeAreaBottom = parseInt(
     mobileSection.match(/safe-area-bottom[^\n]*?(\d+)/)?.[1] || "34",
   );
+  // `mobile: none` (데스크톱 · 반응형만): safe-area 검사는 해당 없음.
+  // 누르는 영역 최소 크기는 모바일 44 가 아니라 WCAG 2.2 AA(2.5.8) 의 24 를 기본으로 쓴다.
+  const mobile = parseMobilePolicy(content);
   const tapMin = parseInt(
-    mobileSection.match(/tap-min[^\n]*?(\d+)/)?.[1] || "44",
+    mobileSection.match(/tap-min[^\n]*?(\d+)/)?.[1] ||
+      (mobile === "none" ? "24" : "44"),
   );
   // 기기 높이는 규칙이 아니라 각 프레임의 실제 height 를 쓴다.
   // 스크롤 화면(844보다 긴 프레임)에서 전 노드가 위반으로 잡히는 문제 때문.
@@ -152,6 +157,7 @@ function loadRules() {
   const fixedHeightComponents = fixedComponentsOf(parseHeightDecl(content));
 
   return {
+    mobile,
     safeAreaTop,
     safeAreaBottom,
     tapMin,
@@ -375,6 +381,16 @@ function isContentNode(node) {
 }
 
 function checkSafeArea(snapshot, rules) {
+  // 모바일 화면을 만들지 않는 프로젝트는 safe-area 가 없다 → 해당 없음으로 통과
+  if (rules.mobile === "none") {
+    return {
+      status: "PASS",
+      violations: [],
+      count: 0,
+      checked_nodes: 0,
+      not_applicable: "mobile: none",
+    };
+  }
   const violations = [];
   const screensPage = getScreensPage(snapshot);
   if (!screensPage) return { status: "FAIL", violations: [] };

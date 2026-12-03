@@ -130,6 +130,16 @@ export const DEFAULT_IMAGE_LIBRARY = "design/assets/characters";
  *   policy  : "used" | "none"  (none 이면 이미지를 쓰지 않는 프로젝트)
  *   library : 이미지를 고르는 유일한 폴더
  */
+/**
+ * design-rules.md 의 `mobile: none` 선언을 읽는다.
+ * 모바일 화면을 만들지 않는 프로젝트(데스크톱 · 반응형만)는 이 한 줄을 적는다.
+ * 선언이 있으면 "G. 모바일 특화" 섹션 · 390 프레임 · safe-area 검사를 "해당 없음"으로 통과시킨다.
+ * (image-slots: none 과 같은 방식 — 해당 없는 검사가 게이트를 막지 않게 한다)
+ */
+export function parseMobilePolicy(rulesText) {
+  return /^\s*mobile:\s*none\s*$/m.test(rulesText || "") ? "none" : "used";
+}
+
 export function parseImageSlots(rulesText) {
   const text = rulesText || "";
   const policy = text.match(/^\s*image-slots:\s*(used|none)\s*$/m);

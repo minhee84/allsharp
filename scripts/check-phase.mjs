@@ -36,7 +36,7 @@
 
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { getArg, hasFlag, createLog } from "./lib/cli.mjs";
-import { parseImageSlots } from "./lib/layout-rules.mjs";
+import { parseImageSlots, parseMobilePolicy } from "./lib/layout-rules.mjs";
 import { checkReferenceBoard } from "./lib/reference-rules.mjs";
 import {
   loadScreens,
@@ -253,17 +253,29 @@ function checkStructure() {
 
 // ==================== 게이트 2b: 컨셉 시안 ====================
 
-// 시안 정본은 prototype/{문자}-{설명}/ 이다 (예: a-krds · b-commercial-erp · c-global-erp).
+// 컨셉 폴더 이름은 {문자}-{설명} 이다 (예: a-krds · b-commercial-erp · c-global-erp).
+//   디자인용 HTML (디자인을 뽑기 위한 시안)      design/02b-concepts/{문자}-{설명}/
+//   프로토타입 HTML (화면 이동 · 동작 · 요청 시)  prototype/{문자}-{설명}/
+// 두 폴더를 함께 읽고, 화면 파일은 어느 쪽에 있어도 있는 것으로 본다. Figma 시안은 스크립트가 읽지 못한다.
 // design/02b-concepts/{A,B,C}/ 계약(shared/tokens.base.css 등)은 더 이상 게이트가 보지 않는다
 // — 그 검사는 npm run check:concepts 로 따로 돌릴 수 있다.
 const PROTO_DIR = "prototype";
-const CONCEPT_DIR = /^[a-z]-[a-z0-9-]+$/;
+const DESIGN_DIR = "design/02b-concepts";
+const CONCEPT_DIR = /^[a-z]-[a-z0-9-]+$/i;
 
 function conceptFolders() {
-  if (!existsSync(PROTO_DIR)) return [];
-  return readdirSync(PROTO_DIR, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && CONCEPT_DIR.test(d.name))
-    .map((d) => ({ letter: d.name[0].toUpperCase(), dir: d.name }));
+  const found = new Map();
+  for (const base of [DESIGN_DIR, PROTO_DIR]) {
+    if (!existsSync(base)) continue;
+    for (const d of readdirSync(base, { withFileTypes: true })) {
+      if (!d.isDirectory() || !CONCEPT_DIR.test(d.name)) continue;
+      const key = d.name.toLowerCase();
+      const c = found.get(key) || { letter: key[0].toUpperCase(), dir: key, paths: [] };
+      c.paths.push(join(base, d.name));
+      found.set(key, c);
+    }
+  }
+  return [...found.values()].sort((a, b) => a.dir.localeCompare(b.dir));
 }
 
 function checkConcepts() {
@@ -271,11 +283,11 @@ function checkConcepts() {
   const warn = [...checkProjectSources(".")];
 
   warn.push({
-    name: "컨셉 시안 3안 이상 (prototype/)",
+    name: "컨셉 시안 3안 이상 (디자인용 HTML · 프로토타입 폴더)",
     pass: concepts.length >= 3,
     detail: concepts.length
       ? concepts.map((c) => c.dir).join(" · ")
-      : `${PROTO_DIR}/ 에 {문자}-{설명} 폴더 없음 (예: a-krds)`,
+      : `${DESIGN_DIR}/ · ${PROTO_DIR}/ 에 {문자}-{설명} 폴더 없음 (예: a-krds)`,
   });
 
   // 안마다 같은 화면 목록(screens.json)을 그렸는지 — 세 안을 같은 조건으로 비교하기 위한 최소 검사
@@ -286,7 +298,7 @@ function checkConcepts() {
     warn.push({ name: "화면 목록 (screens.json)", pass: false, detail: "design/00-spec/screens.json 없음" });
   }
   for (const c of concepts) {
-    const missing = screens.filter((sc) => !fileExists(join(PROTO_DIR, c.dir, sc.file))).map((sc) => sc.file);
+    const missing = screens.filter((sc) => !c.paths.some((p) => fileExists(join(p, sc.file)))).map((sc) => sc.file);
     warn.push({
       name: `컨셉 ${c.letter} · ${c.dir} · ${screens.length}화면`,
       pass: screens.length > 0 && missing.length === 0,
@@ -313,9 +325,9 @@ function checkConcepts() {
       name: "메인 컨셉 선택 (concept-selection.md)",
       pass: /^status:\s*selected\s*$/m.test(sel) && !!chosen,
       detail: chosen
-        ? `선택: ${selected} (${PROTO_DIR}/${chosen.dir})`
+        ? `선택: ${selected} (${chosen.dir})`
         : selected
-          ? `selected: ${selected} 에 해당하는 ${PROTO_DIR}/ 폴더 없음`
+          ? `selected: ${selected} 에 해당하는 컨셉 폴더 없음`
           : `${selPath} 에 status: selected · selected: ${letters} (사용자 승인 후)`,
     },
   ];
@@ -374,12 +386,15 @@ function checkRules() {
       "## G. 모바일 특화",
       "## H. Z-Index",
       "## I. 이미지",
-    ];
+    ].filter(
+      // `mobile: none` 이면 모바일 섹션은 요구하지 않는다 (데스크톱 · 반응형만)
+      (s) => !(parseMobilePolicy(content) === "none" && s.includes("모바일")),
+    );
     const missingSections = requiredSections.filter(
       (s) => !content.includes(s),
     );
     results.push({
-      name: "필수 섹션 9개 (A-I)",
+      name: `필수 섹션 ${requiredSections.length}개 (A-I${requiredSections.length < 9 ? " · 모바일 제외" : ""})`,
       pass: missingSections.length === 0,
       detail:
         missingSections.length === 0
@@ -454,7 +469,7 @@ function checkPreviewScreens() {
       pass: false,
       detail:
         `${previewPath} 없음\n` +
-        `    → screen-contract.json 의 화면을 각각 390x844 프레임으로 렌더한 시안을 만드세요.\n` +
+        `    → screen-contract.json 의 화면을 각각 기준 화면 크기 프레임(모바일 프로젝트는 390x844)으로 렌더한 시안을 만드세요.\n` +
         `    → 각 프레임 래퍼에 data-screen="01-home" 형태의 마커가 필요합니다.`,
     };
   }

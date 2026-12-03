@@ -25,6 +25,7 @@
 
 import { readFileSync, existsSync } from "node:fs";
 import { getArg, hasFlag, createLog } from "./lib/cli.mjs";
+import { parseMobilePolicy } from "./lib/layout-rules.mjs";
 
 // ==================== 유틸 ====================
 
@@ -121,12 +122,17 @@ function checkSections(content) {
     { title: "I. 이미지", key: "image" },
   ];
 
-  return requiredSections.map((section) => ({
-    name: `섹션 ${section.title}`,
-    pass: content.includes(`## ${section.title}`),
-    severity: "critical",
-    detail: content.includes(`## ${section.title}`) ? "존재" : "누락",
-  }));
+  // `mobile: none` 이면 모바일 섹션은 요구하지 않는다 (데스크톱 · 반응형만 하는 프로젝트)
+  const noMobile = parseMobilePolicy(content) === "none";
+
+  return requiredSections
+    .filter((section) => !(noMobile && section.key === "mobile"))
+    .map((section) => ({
+      name: `섹션 ${section.title}`,
+      pass: content.includes(`## ${section.title}`),
+      severity: "critical",
+      detail: content.includes(`## ${section.title}`) ? "존재" : "누락",
+    }));
 }
 
 function checkColorTokens(content) {
@@ -272,6 +278,17 @@ function checkTypography(content) {
 
 function checkMobileSpecific(content) {
   const results = [];
+  if (parseMobilePolicy(content) === "none") {
+    return [
+      {
+        name: "모바일 미사용 선언",
+        pass: true,
+        severity: "critical",
+        detail:
+          "mobile: none — 모바일 섹션 · 390 프레임 · safe-area 값 검사 해당 없음",
+      },
+    ];
+  }
   const mobileSection = extractSection(content, "G\\. 모바일 특화");
 
   if (!mobileSection) {
@@ -346,7 +363,11 @@ const LAYERED_SECTIONS = [
 function checkTokenLayering(content) {
   const results = [];
 
-  LAYERED_SECTIONS.forEach(({ title, label }) => {
+  const noMobile = parseMobilePolicy(content) === "none";
+
+  LAYERED_SECTIONS.filter(
+    ({ title }) => !(noMobile && title.includes("모바일")),
+  ).forEach(({ title, label }) => {
     const section = extractSection(content, title);
     if (!section) {
       results.push({

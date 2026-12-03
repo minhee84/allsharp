@@ -1,65 +1,55 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { checkReferenceRaw, summarize, untracked } from "../scripts/lib/reference-rules.mjs";
+import { checkReferenceBoard, countBoardRefs } from "../scripts/lib/reference-rules.mjs";
 import { fileNameFor, validateSources } from "../scripts/capture-refs.mjs";
 
-function makeRaw(files, log) {
+const KEY = "oWDrnexiwnDqEUn3Tg7gdT";
+const ref = (concept, n, fileKey = KEY) => ({ id: `${concept.toLowerCase()}-${n}`, concept, pattern: "dashboard", fileKey, nodeId: `8:${n}`, origin: "출처" });
+const fullBoard = () => ({
+  board: { name: "레퍼런스 보드", fileKey: KEY, syncedAt: "2026-12-03", analysis: { A: "3:148", B: "3:341", C: "3:534" } },
+  figma: ["A", "B", "C"].flatMap((c, i) => [1, 2].map((n) => ref(c, i * 10 + n))),
+});
+function check(cfg) {
   const dir = mkdtempSync(join(tmpdir(), "refs-"));
-  for (const f of files) {
-    mkdirSync(join(dir, f, ".."), { recursive: true });
-    writeFileSync(join(dir, f), "x");
-  }
-  if (log) writeFileSync(join(dir, "sources.log.json"), JSON.stringify(log));
-  return dir;
+  const file = join(dir, "sources.json");
+  if (cfg) writeFileSync(file, JSON.stringify(cfg));
+  return checkReferenceBoard(file);
 }
 
-const full = [
-  ...["A", "B", "C"].flatMap((c) => [1, 2, 3].map((n) => `web/${c}-s${n}-data-grid.png`)),
-  "internal/asis-home.png",
-];
-const logFor = (files) => ({
-  entries: Object.fromEntries(files.map((f, i) => [`id${i}`, { file: f, status: "ok" }])),
-});
-
-test("게이트 1 · 컨셉별 3장 + AS-IS + 출처 기록이면 통과", () => {
-  const ext = full.filter((f) => !f.startsWith("internal/"));
-  const checks = checkReferenceRaw(makeRaw(full, logFor(ext)));
+test("게이트 1 · 보드 등록 + 컨셉별 2건 + 7축 분석이면 통과 (PC 이미지 파일 없어도)", () => {
+  const checks = check(fullBoard());
   assert.deepEqual(checks.map((c) => c.pass), [true, true, true], JSON.stringify(checks, null, 2));
 });
 
-test("게이트 1 · 한 컨셉이 2장이면 실패하고 부족 컨셉을 알려준다", () => {
-  const files = full.filter((f) => f !== "web/C-s3-data-grid.png");
-  const ext = files.filter((f) => !f.startsWith("internal/"));
-  const [concept] = checkReferenceRaw(makeRaw(files, logFor(ext)));
+test("게이트 1 · 한 컨셉이 1건이면 실패하고 부족 컨셉을 알려준다", () => {
+  const cfg = fullBoard();
+  cfg.figma = cfg.figma.filter((f) => f.id !== "c-22");
+  const [, concept] = check(cfg);
   assert.equal(concept.pass, false);
   assert.match(concept.detail, /부족: C/);
 });
 
-test("게이트 1 · AS-IS 가 없으면 실패", () => {
-  const files = full.filter((f) => !f.startsWith("internal/"));
-  const [, internal] = checkReferenceRaw(makeRaw(files, logFor(files)));
-  assert.equal(internal.pass, false);
+test("게이트 1 · 보드가 없으면 세 항목 모두 실패", () => {
+  assert.deepEqual(check(null).map((c) => c.pass), [false, false, false]);
+  const { figma } = fullBoard();
+  assert.deepEqual(check({ figma }).map((c) => c.pass), [false, false, false]);
 });
 
-test("게이트 1 · 출처 기록 없는 외부 이미지는 실패 (internal 은 대상 아님)", () => {
-  const ext = full.filter((f) => !f.startsWith("internal/"));
-  const files = [...full, "manual/B-unknown-dashboard.png"];
-  const [, , src] = checkReferenceRaw(makeRaw(files, logFor(ext)));
-  assert.equal(src.pass, false);
-  assert.match(src.detail, /B-unknown/);
+test("게이트 1 · 7축 분석 노드가 빠진 컨셉을 알려준다", () => {
+  const cfg = fullBoard();
+  delete cfg.board.analysis.B;
+  const [, , analysis] = check(cfg);
+  assert.equal(analysis.pass, false);
+  assert.match(analysis.detail, /B/);
 });
 
-test("summarize · common- 접두어는 컨셉 장수에 들어가지 않는다", () => {
-  const s = summarize(["web/common-dhtmlx-data-grid.png", "web/A-x-shell.png"]);
-  assert.deepEqual(s.perConcept, { A: 1, B: 0, C: 0 });
-});
-
-test("untracked · status failed 는 기록으로 인정하지 않는다", () => {
-  const log = { entries: { a: { file: "web/A-a-shell.png", status: "failed" } } };
-  assert.deepEqual(untracked(["web/A-a-shell.png"], log), ["web/A-a-shell.png"]);
+test("countBoardRefs · 다른 Figma 파일 · common 은 컨셉 건수에 들어가지 않는다", () => {
+  const cfg = fullBoard();
+  cfg.figma.push(ref("A", 91, "GsE0cb9nUMj0h9BFuEQbEl"), ref("common", 92));
+  assert.deepEqual(countBoardRefs(cfg), { A: 2, B: 2, C: 2 });
 });
 
 test("capture-refs · figma 항목은 fileKey·nodeId·origin 을 검사한다", () => {

@@ -35,6 +35,13 @@ model: sonnet
 
 `www.figma.com` 다운로드가 막히면(403) 세션 환경의 허용 호스트에 `www.figma.com` 이 필요하다.
 
+### 정본은 Figma 레퍼런스 보드 (2026-12-03)
+
+- 레퍼런스는 사용자가 찾아서 주기도 하고, 찾아달라고 요청하기도 한다. 누가 찾았든 컨셉별로 **Figma 레퍼런스 보드**(`sources.json` 의 `board.fileKey`)에 올린 것만 게이트 1 건수에 들어간다.
+- 게이트 1 = 보드 등록 + 컨셉(A·B·C)별 레퍼런스 2건 이상 + 컨셉별 7축 분석. PC 의 `raw/` 이미지 수 · AS-IS 장수 · `sources.log.json` 은 조건이 아니다.
+- 보드가 바뀌면 `get_metadata` 로 보드를 읽어 `sources.json` 을 맞춘다: `figma` 항목(이미지 프레임 노드 ID · 컨셉 · 출처)을 더하고 보드에서 사라진 항목은 지우고, `board.syncedAt` 을 그날로 바꾼다. 스크립트는 이 기록만 본다.
+- 이 에이전트에는 Figma 도구가 없다. 보드에 올리기 · 보드 읽기는 메인 세션이 한다.
+
 **절대 원칙:**
 
 - 수집만 한다. 분석은 하지 않는다 (reference-analyzer 담당).
@@ -49,7 +56,7 @@ model: sonnet
 
 - **설계기준 파일** (필수) — 기본값 `design/00-spec/` 아래 MD. 없으면 경로를 요청한다.
 - **자체 자료** — `design/01-references/raw/internal/` 에 AS-IS 캡처 1장 이상.
-  없으면 수집은 진행하되 완료 보고에 "AS-IS 필요"를 적는다 (게이트 1 필수 조건).
+  없어도 진행한다 (2026-12-03 부터 게이트 1 조건이 아니다).
 
 ---
 
@@ -72,7 +79,7 @@ B 상업용      ?          ?        ?     ?
 C 해외 ERP    ?          ?        ?     ?
 ```
 
-**목표:** 컨셉별 3장 이상 (게이트 1 최소), 권장 컨셉별 5장.
+**목표:** 보드 기준 컨셉별 2건 이상 (게이트 1 최소), 권장 컨셉별 5건.
 
 ### Step 2 · 후보 URL 찾기 → sources.json 초안
 
@@ -140,7 +147,7 @@ npm run capture:refs
 npm run check:references
 ```
 
-analysis.md 항목은 이 단계에서 ✗ 여도 정상이다 (reference-analyzer 몫).
+"컨셉별 7축 분석" 항목은 이 단계에서 ✗ 여도 정상이다 (분석 단계 몫).
 
 ---
 
@@ -151,7 +158,7 @@ analysis.md 항목은 이 단계에서 ✗ 여도 정상이다 (reference-analyz
 - web {n} · manual {n} · internal {n}
 - 컨셉별: A {n} · B {n} · C {n}
 - 상세: design/01-references/raw/README.md
-- check:references: {N}/{M} 통과 (analysis.md 항목만 미통과 = 정상)
+- check:references: {N}/{M} 통과 (7축 분석 항목만 미통과 = 정상)
 - 사람이 넣어야 할 파일: {목록 또는 없음}
 
 분석을 이어서 진행할까요? → /analyze-references
@@ -171,4 +178,4 @@ analysis.md 항목은 이 단계에서 ✗ 여도 정상이다 (reference-analyz
 
 - **playwright 없음:** `npm install` → `npx playwright install chromium` 안내 후 중단
 - **네트워크 차단(403 / CONNECT 실패):** 해당 항목을 manual 로 옮기고 사람에게 캡처 요청
-- **컨셉별 3장 미만:** 게이트 1 FAIL. 소스를 추가하거나 manual 로 채운다
+- **보드 기준 컨셉별 2건 미만:** 게이트 1 미달. 레퍼런스를 더 찾아 보드에 올리고 sources.json 에 기록한다

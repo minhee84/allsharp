@@ -1,5 +1,17 @@
 {
   "_comment": "DRAFT - 사용자 승인 전. URL 은 네트워크 차단으로 실존 미확인(WebFetch 실패). concept: A=KRDS, B=상업용 ERP, C=해외 ERP, common=공통",
+  "board": {
+    "name": "ALL# 2.0 UI/UX 리뉴얼 · 레퍼런스 보드",
+    "fileKey": "oWDrnexiwnDqEUn3Tg7gdT",
+    "url": "https://www.figma.com/design/oWDrnexiwnDqEUn3Tg7gdT/?node-id=0-1",
+    "syncedAt": "2026-12-03",
+    "analysis": {
+      "A": "3:148",
+      "B": "3:341",
+      "C": "3:534"
+    },
+    "note": "게이트 1 정본. 컨셉별 건수는 아래 figma 항목 중 이 fileKey 인 것을 센다. 무드보드(96:2 · 컨셉 3 카드 18장)는 아직 figma 항목으로 옮기지 않음"
+  },
   "viewport": {
     "width": 1920,
     "height": 1080,
@@ -281,12 +293,21 @@
       "board": "ALL# 2.0 UI/UX 리뉴얼 · 레퍼런스 보드"
     },
     {
-      "id": "ms365-dashboard",
+      "id": "crm-ui-kit-dashboard-03",
       "concept": "C",
       "pattern": "dashboard",
       "fileKey": "oWDrnexiwnDqEUn3Tg7gdT",
-      "nodeId": "8:524",
-      "origin": "Microsoft Design",
+      "nodeId": "154:15",
+      "origin": "CRM UI Kit for SaaS Dashboards (Figma Community)",
+      "board": "ALL# 2.0 UI/UX 리뉴얼 · 레퍼런스 보드"
+    },
+    {
+      "id": "crm-ui-kit-dashboard-04",
+      "concept": "C",
+      "pattern": "dashboard",
+      "fileKey": "oWDrnexiwnDqEUn3Tg7gdT",
+      "nodeId": "154:16",
+      "origin": "CRM UI Kit for SaaS Dashboards (Figma Community)",
       "board": "ALL# 2.0 UI/UX 리뉴얼 · 레퍼런스 보드"
     },
     {

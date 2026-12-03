@@ -1,6 +1,6 @@
 ---
 name: collect-references
-description: 무료 레퍼런스 수집 (자체 AS-IS 자료 + 공개 디자인 시스템 Playwright 캡처 + 수동 캡처). Phase 1의 첫 단계.
+description: 레퍼런스 수집. 사용자가 준 것 또는 직접 찾은 것을 컨셉별로 Figma 레퍼런스 보드에 올리고 sources.json 에 기록한다. Phase 1의 첫 단계.
 argument-hint: [설계기준 파일 경로]
 context: fork
 agent: reference-collector
@@ -10,6 +10,8 @@ background: false
 # /collect-references
 
 설계기준을 바탕으로 컨셉 3안(A KRDS · B 상업용 ERP · C 해외 ERP)별 레퍼런스를 무료 경로로 수집한다.
+
+**정본은 Figma 레퍼런스 보드다** (2026-12-03). 레퍼런스는 사용자가 찾아서 주기도 하고 찾아달라고 요청하기도 한다. 어느 쪽이든 컨셉별로 보드에 올리고, 보드를 읽어 `sources.json` 의 `board` · `figma` 항목을 맞춘다. PC 의 `raw/` 이미지는 캡처 보관용일 뿐 게이트 조건이 아니다.
 
 **요청**: $ARGUMENTS
 
@@ -36,10 +38,10 @@ design/01-references/
 
 ## 목표
 
-- 컨셉별 3장 이상 + AS-IS 1장 이상 (`npm run check:references` 가 검사)
+- Figma 레퍼런스 보드 등록 + 컨셉(A·B·C)별 레퍼런스 2건 이상 + 컨셉별 7축 분석 (보드 기준 · 2026-12-03) — `npm run check:references` 가 `sources.json` 기록을 검사
 - 권장: 컨셉별 5장, 화면 유형(dashboard · data-grid · form) 고르게
 
 ## 다음 단계
 
-- Yes → `/analyze-references`
+- Yes → 보드의 컨셉별 "7축 분석" 작성 (`/analyze-references`)
 - No → 여기서 중단, 나중에 재개 가능

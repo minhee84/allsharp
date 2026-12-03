@@ -37,7 +37,7 @@
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { getArg, hasFlag, createLog } from "./lib/cli.mjs";
 import { parseImageSlots } from "./lib/layout-rules.mjs";
-import { checkReferenceRaw } from "./lib/reference-rules.mjs";
+import { checkReferenceBoard } from "./lib/reference-rules.mjs";
 import {
   loadScreens,
   checkPlanningDocs,
@@ -197,54 +197,10 @@ function subCheck({ label, file, scriptArgs = [], command, precondition }) {
 
 // ==================== 게이트 1: 레퍼런스 ====================
 
+// 2026-12-03: 정본은 Figma 레퍼런스 보드. PC 이미지 파일 · AS-IS 장수 · analysis.md 는 검사하지 않는다.
+// 보드를 읽어 적은 기록(design/01-references/sources.json 의 board · figma)을 판정한다.
 function checkReferences() {
-  const results = [];
-  const rawDir = "design/01-references/raw";
-  const analysisPath = "design/01-references/analysis.md";
-
-  // 1. raw 폴더 존재
-  results.push({
-    name: "raw 폴더 존재",
-    pass: existsSync(rawDir),
-    detail: rawDir,
-  });
-
-  // 2. 컨셉별 장수 · AS-IS · 출처 기록 (무료 수집 · scripts/lib/reference-rules.mjs)
-  results.push(...checkReferenceRaw(rawDir));
-
-  // 3. analysis.md 존재
-  results.push({
-    name: "analysis.md 존재",
-    pass: fileExists(analysisPath),
-    detail: analysisPath,
-  });
-
-  // 4. analysis.md 필수 섹션
-  if (fileExists(analysisPath)) {
-    const content = readFile(analysisPath);
-    const requiredSections = ["UX 패턴", "시각 패턴", "컴포넌트 패턴"];
-    const missingSections = requiredSections.filter(
-      (s) => !content.includes(s),
-    );
-
-    results.push({
-      name: "analysis.md 필수 섹션",
-      pass: missingSections.length === 0,
-      detail:
-        missingSections.length === 0
-          ? "모든 섹션 존재"
-          : `누락: ${missingSections.join(", ")}`,
-    });
-
-    // 5. 각 카테고리 최소 3개 패턴
-    const uxPatternCount = (content.match(/^### \d+\./gm) || []).length;
-    results.push({
-      name: "패턴 최소 개수 (총 9개+)",
-      pass: uxPatternCount >= 9,
-      detail: `${uxPatternCount}개 발견 (권장 9개+)`,
-    });
-  }
-
+  const results = checkReferenceBoard("design/01-references/sources.json");
   return finish("references", 1, asWarn(results));
 }
 

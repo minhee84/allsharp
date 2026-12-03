@@ -1,6 +1,6 @@
 ---
 name: analyze-references
-description: 수집된 스크린샷을 Vision으로 분석해 UX/시각/컴포넌트 패턴 추출. Phase 1의 두 번째 단계.
+description: 레퍼런스 보드의 컨셉별 레퍼런스를 분석해 보드의 "7축 분석" 시트에 정리. Phase 1의 두 번째 단계.
 argument-hint: [없음 - raw 폴더 자동 스캔]
 context: fork
 agent: reference-analyzer
@@ -10,6 +10,10 @@ background: false
 # /analyze-references
 
 `design/01-references/raw/` 폴더의 스크린샷을 분석해 패턴을 추출하고 `analysis.md`를 생성한다.
+
+> **2026-12-03 · 분석 정본은 Figma 레퍼런스 보드의 컨셉별 "7축 분석" 시트다.** `analysis.md` 는 만들지 않는다.
+> 게이트 1 은 `sources.json` 의 `board.analysis` 에 컨셉(A·B·C)별 7축 분석 노드 ID 가 있는지 본다.
+> 아래에서 `analysis.md` 를 산출물로 적은 부분은 예전 방식이다 — 분석 내용은 보드에 적는다 (보드 쓰기는 메인 세션이 Figma 도구로 한다).
 
 **요청**: $ARGUMENTS
 
@@ -46,7 +50,7 @@ design/01-references/
 
 - UX/시각/컴포넌트 각 카테고리 최소 3개 패턴
 - 각 패턴마다 근거 앱 목록 + 우리 앱 적용법
-- 게이트 1 통과 (analysis.md 완성 + 사용자 승인)
+- 게이트 1 통과 (보드 컨셉별 7축 분석 + 사용자 승인)
 
 ## 다음 단계
 

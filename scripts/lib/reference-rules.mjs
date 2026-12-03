@@ -1,84 +1,65 @@
 /**
- * 게이트 1 · 레퍼런스 규칙 (uibowl 대체 · 무료 수집)
+ * 게이트 1 · 레퍼런스 규칙 (2026-12-03 · Figma 레퍼런스 보드 기준)
  *
- * raw/ 아래 이미지를 재귀로 모아 다음을 판정한다.
- *   - 컨셉(A/B/C)별 최소 장수   : 파일명 접두어 `{A|B|C}-`
- *   - 자체 자료(AS-IS) 최소 장수 : raw/internal/ 아래
- *   - 출처 추적                  : web/ · manual/ 의 파일은 sources.log.json 에 있어야 한다
+ * 레퍼런스의 정본은 Figma 레퍼런스 보드다. 누가 찾았든(사용자 · Claude) 보드에 올린 것만 센다.
+ * 스크립트는 Figma 를 읽지 못하므로 보드를 읽어 적은 기록(sources.json)을 판정한다.
+ *   - 보드 등록          : sources.json 의 `board.fileKey`
+ *   - 컨셉(A/B/C)별 건수 : `figma` 항목 중 fileKey 가 보드와 같은 것 (컨셉별 MIN_PER_CONCEPT 건 이상)
+ *   - 7축 분석           : `board.analysis` 의 컨셉별 노드 ID (analysis.md 를 대신한다)
+ *
+ * PC 의 이미지 파일(raw/) · AS-IS 장수 · sources.log.json 은 게이트 조건이 아니다.
  */
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { join, relative, sep } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
 
-export const IMAGE_EXT = /\.(png|jpe?g|webp)$/i;
 export const CONCEPT_KEYS = ["A", "B", "C"];
-export const MIN_PER_CONCEPT = 3;
-export const MIN_INTERNAL = 1;
+export const MIN_PER_CONCEPT = 2;
+const FILE_KEY = /^[0-9a-zA-Z]{22,128}$/;
+const NODE_ID = /^\d+:\d+$/;
 
-export function listImages(dir) {
-  if (!existsSync(dir)) return [];
-  const out = [];
-  for (const name of readdirSync(dir)) {
-    const p = join(dir, name);
-    if (statSync(p).isDirectory()) out.push(...listImages(p));
-    else if (IMAGE_EXT.test(name)) out.push(p);
-  }
-  return out;
-}
-
-/** files: raw 기준 상대경로 목록 (posix 구분자) */
-export function summarize(files) {
+/** 보드에 올라간 레퍼런스를 컨셉별로 센다 (common 은 컨셉 건수에 넣지 않는다) */
+export function countBoardRefs(cfg) {
+  const key = cfg?.board?.fileKey;
   const perConcept = Object.fromEntries(CONCEPT_KEYS.map((k) => [k, 0]));
-  let internal = 0;
-  let external = [];
-  for (const f of files) {
-    const base = f.split("/").pop();
-    if (f.startsWith("internal/")) {
-      internal++;
-      continue;
-    }
-    external.push(f);
-    const m = base.match(/^([ABC])-/);
-    if (m) perConcept[m[1]]++;
+  for (const f of cfg?.figma ?? []) {
+    if (key && f.fileKey === key && NODE_ID.test(f.nodeId ?? "") && f.concept in perConcept) perConcept[f.concept]++;
   }
-  return { perConcept, internal, external };
+  return perConcept;
 }
 
-export function untracked(external, log) {
-  const known = new Set(
-    Object.values(log?.entries ?? {})
-      .filter((e) => e.status === "ok")
-      .map((e) => (e.file ?? "").replace(/^raw\//, "")),
-  );
-  return external.filter((f) => !known.has(f));
-}
-
-export function checkReferenceRaw(rawDir) {
-  const files = listImages(rawDir).map((p) => relative(rawDir, p).split(sep).join("/"));
-  const { perConcept, internal, external } = summarize(files);
-  const logPath = join(rawDir, "sources.log.json");
-  const log = existsSync(logPath) ? JSON.parse(readFileSync(logPath, "utf8")) : null;
-  const orphan = untracked(external, log);
-
+export function checkReferenceBoard(sourcesPath) {
+  let cfg = null;
+  try {
+    if (existsSync(sourcesPath)) cfg = JSON.parse(readFileSync(sourcesPath, "utf8"));
+  } catch {
+    /* 아래 보드 등록 항목에서 보고 */
+  }
+  const board = cfg?.board;
+  const hasBoard = FILE_KEY.test(board?.fileKey ?? "");
+  const perConcept = countBoardRefs(cfg);
   const short = CONCEPT_KEYS.filter((k) => perConcept[k] < MIN_PER_CONCEPT);
+  const noAnalysis = CONCEPT_KEYS.filter((k) => !NODE_ID.test(board?.analysis?.[k] ?? ""));
+
   return [
     {
-      name: `컨셉별 레퍼런스 ${MIN_PER_CONCEPT}장 이상 (A·B·C)`,
-      pass: short.length === 0,
+      name: "Figma 레퍼런스 보드 등록",
+      pass: hasBoard,
+      detail: hasBoard
+        ? `${board.name ?? "레퍼런스 보드"} (${board.fileKey}) · 보드 읽은 날 ${board.syncedAt ?? "기록 없음"}`
+        : `${sourcesPath} 에 board.fileKey 없음`,
+    },
+    {
+      name: `컨셉별 레퍼런스 ${MIN_PER_CONCEPT}건 이상 (A·B·C · 보드 기준)`,
+      pass: hasBoard && short.length === 0,
       detail:
-        CONCEPT_KEYS.map((k) => `${k} ${perConcept[k]}장`).join(" · ") +
-        (short.length ? ` — 부족: ${short.join(", ")} (파일명 접두어 A-/B-/C-)` : ""),
+        CONCEPT_KEYS.map((k) => `${k} ${perConcept[k]}건`).join(" · ") +
+        (short.length ? ` — 부족: ${short.join(", ")} (보드에 올린 뒤 sources.json figma 에 기록)` : ""),
     },
     {
-      name: `자체 자료(AS-IS) ${MIN_INTERNAL}장 이상`,
-      pass: internal >= MIN_INTERNAL,
-      detail: `raw/internal/ ${internal}장`,
-    },
-    {
-      name: "출처 기록 (sources.log.json)",
-      pass: orphan.length === 0,
-      detail: orphan.length
-        ? `기록 없는 파일 ${orphan.length}개: ${orphan.slice(0, 5).join(", ")}${orphan.length > 5 ? " …" : ""} — capture:refs 재실행 또는 sources.json manual 에 등록`
-        : `외부 레퍼런스 ${external.length}개 모두 기록됨`,
+      name: "컨셉별 7축 분석 (보드)",
+      pass: hasBoard && noAnalysis.length === 0,
+      detail: noAnalysis.length
+        ? `board.analysis 에 노드 ID 없음: ${noAnalysis.join(", ")}`
+        : CONCEPT_KEYS.map((k) => `${k} ${board.analysis[k]}`).join(" · "),
     },
   ];
 }

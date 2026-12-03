@@ -26,7 +26,7 @@ background: false
 
 ## 사전 조건
 
-- `design/01-references/analysis.md` 존재
+- 레퍼런스 분석 존재 — 보드의 컨셉별 "7축 분석" (`design/01-references/sources.json` 의 `board.analysis` 노드 · 2026-12-03 부터 analysis.md 대신)
 - 기획서 접근 가능 (`design/00-spec/local-sources.json` 의 `planning_docs` · 게이트 2 = 기획서)
 - `design/02-structure/screen-contract.json` 존재
 - `scripts/default-tokens.md` 존재 (기본값 세트)

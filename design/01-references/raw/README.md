@@ -64,7 +64,11 @@
 | figma/common-tremor-charts-chart.png | Tremor | chart |
 | figma/common-tremor-microviz-chart.png | Tremor (**출처 확인 필요** — 보드에 이 이미지의 출처 표기 없음) | chart |
 
-## 게이트 1 부족분
+## 게이트 1 (2026-12-03 변경)
+
+정본은 Figma 레퍼런스 보드다. 게이트 1 = 보드 등록 + 컨셉별 레퍼런스 2건 이상 + 컨셉별 7축 분석이고, `../sources.json` 의 `board` · `figma` 기록으로 판정한다. 이 폴더의 이미지 수와 AS-IS 는 조건이 아니다. 아래 "부족분"은 예전 기준(컨셉별 3장 · AS-IS 1장)으로 적은 것이다.
+
+## 게이트 1 부족분 (예전 기준)
 
 - **C 컨셉 1장 더 필요** (현재 2장). 후보: Fiori 오브젝트 페이지·폼, Fluent 2 데이터 그리드, Dynamics 365 목록 화면
 - **AS-IS 1장 이상 필요** — `internal/`에 ALL# 현재 화면 (개인정보 마스킹)

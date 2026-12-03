@@ -297,7 +297,7 @@ function evidenceProject(t) {
   put("design/02-structure/screen-contract.json", contract);
   for (const file of [
     "PRD.md",
-    "design/01-references/analysis.md",
+    "design/01-references/sources.json",
     "design/03-design-rules/design-direction.md",
     "design/03-design-rules/preview.html",
   ])

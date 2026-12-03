@@ -48,7 +48,7 @@ design-rules.md (SSOT) 를 생성합니다.
 
 다음을 확인:
 
-- **analysis.md 존재:** `design/01-references/analysis.md`
+- **레퍼런스 분석 존재:** 보드의 컨셉별 "7축 분석" (`design/01-references/sources.json` 의 `board.analysis` 노드 · 2026-12-03 부터 analysis.md 대신)
 - **기획서 접근 가능:** 기획서(`design/00-spec/local-sources.json` 의 `planning_docs`) — 게이트 2 = 기획서
 - **screen-contract.json 존재:** `design/02-structure/screen-contract.json`
 - **default-tokens.md 접근 가능:** `scripts/default-tokens.md`
@@ -71,7 +71,7 @@ design-rules.md (SSOT) 를 생성합니다.
    - 모든 기본 토큰 로드
    - 모바일 특화 값 확인 (safe-area, tap-min 등)
 
-2. `design/01-references/analysis.md` 읽기
+2. 레퍼런스 분석 읽기 — 보드의 컨셉별 "7축 분석" (`design/01-references/sources.json` 의 `board.analysis` 노드 · 2026-12-03 부터 analysis.md 대신)
    - "우리 앱 적용 계획" 섹션에서 시각 방향 파악
    - 색상/타이포/컴포넌트 힌트 추출
 
@@ -958,7 +958,7 @@ Phase 4 진입 가능 상태.
 - 즉시 중단
 - 사용자에게 "scripts/default-tokens.md 파일 확인" 안내
 
-**analysis.md 또는 기획서 없음:**
+**레퍼런스 분석(보드 7축 분석) 또는 기획서 없음:**
 
 - 즉시 중단
 - 사용자에게 Phase 1, 2 재실행 안내

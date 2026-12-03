@@ -145,8 +145,8 @@ design-flow-harness/
 
 **게이트 1 통과 조건:**
 
-- 컨셉(A·B·C)별 3장 이상 + AS-IS 1장 이상 + 출처 기록(sources.log.json)
-- analysis.md 완성 (패턴 9개+)
+- Figma 레퍼런스 보드 등록 + 컨셉(A·B·C)별 레퍼런스 2건 이상 + 컨셉별 7축 분석 (보드 기준 · 2026-12-03)
+- 정본은 Figma 레퍼런스 보드 · `sources.json` 의 `board` · `figma` 기록을 검사 (PC 이미지 · AS-IS · analysis.md 는 조건 아님)
 - 사용자 승인
 
 ### Phase 2 · 화면 구조 정의

@@ -61,7 +61,7 @@ Layer 3: 스크립트 (자동) → "안 하면 진행 안 됨"
 우리 하네스:
 
 - reference-collector → design/01-references/raw/
-- reference-analyzer → design/01-references/analysis.md
+- reference-analyzer → Figma 레퍼런스 보드의 컨셉별 7축 분석 (2026-12-03 · analysis.md 대신)
 - structure-builder → design/02-structure/
 - design-rules-generator → design/03-design-rules/ (SSOT)
 - figma-builder → design/04-screens/ + Figma (생성만 · 스냅샷은 직접 뽑지 않는다)
@@ -77,7 +77,7 @@ Layer 3: 스크립트 (자동) → "안 하면 진행 안 됨"
 
 > **게이트 모드 (2026-12-03 · 시안 먼저 방식).** 게이트 1 · 2 와 게이트 2b 의 시안 항목은 **경고 모드**다 — 미달이어도 막지 않고 ⚠ 로 알린다. 게이트 2b 의 **메인 컨셉 선택**과 게이트 3 · 4 는 **막음 모드**다. 경고는 통과가 아니며 결과 요약에 건수를 함께 적는다. 게이트 2b 는 `prototype/{문자}-{설명}/` 폴더를 시안으로 읽는다. 근거(게이트 1 · 2)는 메인 컨셉 선택 전까지 채운다.
 
-- 게이트 1: 레퍼런스 3장+ / analysis.md 완성
+- 게이트 1: Figma 레퍼런스 보드 / 컨셉별 레퍼런스 2건+ / 보드 7축 분석 (2026-12-03)
 - 게이트 2: 기획서로 대체(2026-12-02) — 기획서 접근 / screens.json 화면 수 = 계약 / 화면별 기획서 근거 / 상태별 주 행동 계약(single/collection/none)
 - 게이트 3: `status: confirmed` (핵심!) / 토큰 primitive → semantic 2계층 / §I 이미지 표 ↔ 라이브러리 일치
 - 게이트 4 (`check-phase.mjs` 기준): 3 STAGE 완료 · 스냅샷 스키마 PASS · 토큰 문서 규격 PASS ·

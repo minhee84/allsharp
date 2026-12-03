@@ -10,11 +10,11 @@
 | --- | --- |
 | 대상 | ALL# 2.0 ERP 데스크톱 (1920×1080, 최소 1280) |
 | 실행 환경 | Claude Code 전용 (`.claude/agents` · `.claude/skills`) |
-| 현재 단계 | 2 컨셉 시안 ~ 3 메인 컨셉 선택 사이 (2026-12-03) |
+| 현재 단계 | 3 컨셉 시안 ~ 4 메인 컨셉 선택 사이 (2026-12-03) |
 | 화면 목록 | `design/00-spec/screens.json` — 로그인 · 01 홈 (P0) · 02 인사현황 (P1) · 03 근무기준설정 (P5), **컨셉 확정 후 늘어날 예정** |
 | 고정 조건 | `design/00-spec/fixed-conditions.md` |
 | 근거 자료 | `design/00-spec/local-sources.json` (기획서 · 마이크로인터랙션 예제 · 대시보드 샘플 · 화면 템플릿) |
-| 결정 기록 | `design/board.md` (선택 보드) |
+| 결정 기록 | `design/board.md` (선택 보드). "보드"라고만 하면 Figma 레퍼런스 보드를 뜻한다 |
 
 ## 프로젝트 설정 (기본과 다른 점)
 
@@ -34,13 +34,13 @@
 ## 흐름과 게이트
 
 ```
-[탐색 · 경고만]  1 레퍼런스 → 2 컨셉 시안 (HTML 프로토타입 3안) → 3 메인 컨셉 선택 🔒
-[확정 · 막음]    4 규칙 확정 🔒 → 5 확정 후 작업 (나머지 화면 · MVP 요청 · 컴포넌트 정리 · Figma 반영)
+[탐색 · 경고만]  1 컨셉 방향 정하기 → 2 컨셉별 레퍼런스 (Figma 보드 · 7축 분석) → 3 컨셉 시안 (HTML 프로토타입 3안) → 4 메인 컨셉 선택 🔒
+[확정 · 막음]    5 규칙 확정 🔒 → 6 확정 후 작업 (나머지 화면 · MVP 요청 · 컴포넌트 정리 · Figma 반영)
 ```
 
 | 게이트 | 검사 대상 | 모드 | 명령 |
 | --- | --- | --- | --- |
-| 1 | 레퍼런스 · analysis.md | ⚠ 경고 | `npm run check:references` |
+| 1 | Figma 레퍼런스 보드 · 컨셉별 레퍼런스 2건 이상 · 보드 7축 분석 | ⚠ 경고 | `npm run check:references` |
 | 2 | 기획서 근거 · 화면 계약 | ⚠ 경고 | `npm run check:structure` |
 | 2b | 컨셉 시안 (`prototype/`) · **메인 컨셉 선택** | ⚠ 경고 · 선택은 🔒 막음 | `node scripts/check-phase.mjs --phase concepts` |
 | 3 | 디자인 규칙 확정 | 🔒 막음 | `npm run check:rules` |
@@ -49,7 +49,11 @@
 - 전체는 `npm run check`. 기본 출력은 미달 항목만이고, 통과 항목까지 보려면 `-- --verbose`
 - **경고는 통과가 아니다.** 게이트 결과를 보고할 때 막음 건수와 경고 건수를 함께 적는다
 - 탐색 단계는 순서를 바꿔도 된다 (시안 먼저, 근거 나중). 근거(게이트 1 · 2)는 메인 컨셉 선택 전까지 채운다
+- **메인 컨셉 선택 직전에 레퍼런스 보드를 다시 읽어 `sources.json` 기록을 맞춘다.** 다시 읽지 않으면 게이트 1 이 옛 기록으로 통과한다
 - 막는 지점은 두 곳이다: **메인 컨셉 선택** (`design/02b-concepts/concept-selection.md` 의 `status: selected` · `selected: A|B|C`) 과 **규칙 확정** (`design-rules.md` 의 `status: confirmed`)
+- **레퍼런스 정본은 Figma 레퍼런스 보드다** (2026-12-03 · 파일 `oWDrnexiwnDqEUn3Tg7gdT`). 레퍼런스는 사용자가 찾아서 주기도 하고 Claude 에게 찾아달라고도 한다. 누가 찾았든 컨셉별로 보드에 올리고, 분석은 보드의 컨셉별 "7축 분석"에 적는다. `analysis.md` 는 만들지 않는다
+  - 게이트 1 통과 = 보드가 있고 컨셉(A·B·C)별 레퍼런스가 2건 이상. PC 의 이미지 파일 수 · AS-IS 장수는 조건이 아니다
+  - 스크립트는 Figma 를 읽지 못한다. 보드가 바뀌면 보드를 읽어 `design/01-references/sources.json` 의 `board` (fileKey · 7축 분석 노드 · 읽은 날)와 `figma` 항목(이미지별 노드 ID · 컨셉 · 출처)을 맞춘 뒤 `npm run check:references` 를 돌린다
 - 레퍼런스는 무료 경로로만 모은다: 자체 자료(AS-IS) · 사용자가 승인한 `sources.json` 의 공개 페이지 캡처 · 사람이 넣은 수동 캡처. 유료 레퍼런스 DB(uibowl 등)는 쓰지 않는다. 캡처물은 분석용이며 시안에서 따라 그리지 않는다. 원본 이미지는 커밋하지 않는다 (`.gitignore`)
 - 사용자가 "모르겠어요"라고 해도 멈추지 않는다. `scripts/default-tokens.md` 의 기본값을 적용하고 산출물에 가정 로그로 남긴다
 - 폴더와 build-log 는 작업 위치를 안내한다. 완료 여부는 계약 · 실제 산출물 · 최신 검수 증거로 판단한다

@@ -9,8 +9,8 @@
 ```
 design/
 ├── 01-references/         ← Phase 1
-│   ├── raw/               (스크린샷 3개+)
-│   └── analysis.md        (분석 + 패턴 통합)
+│   ├── sources.json       (Figma 레퍼런스 보드 기록 · 게이트 1 이 읽는다 · 정본은 보드)
+│   └── raw/               (캡처 보관 · 게이트 조건 아님)
 │
 ├── 02-structure/          ← Phase 2 (화면 구조 = 기획서)
 │   └── screen-contract.json  (화면 · 필수 상태 · 주 행동 · references 에 기획서 id)

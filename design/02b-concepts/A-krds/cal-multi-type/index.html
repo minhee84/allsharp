@@ -1,0 +1,154 @@
+<!doctype html>
+<!-- 개인복무 위젯 L(큰 칸 달력) — 여러 건일 때 나머지 일정의 "종류"를 칸에서 보이게 하는 케이스 비교 3안 (2026-12-04 · 선택 대기). 디자인용 HTML (Figma 디자인을 위한 시안 · 프로토타입 아님). 앞선 비교 ../cal-multi (A안 확정) 의 후속 — A안의 "+N" 이 종류를 숨긴다는 지적에서 시작 -->
+<html lang="ko" data-dhx-theme="trust-blue" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>큰 칸 달력 · 여러 일정의 종류 표시 케이스 비교 · ALL# 2.0 디자인용 HTML (1안 KRDS)</title>
+<link rel="stylesheet" href="../../../../prototype/a-krds/assets/fonts.css">
+<link rel="stylesheet" href="../../../../prototype/a-krds/assets/tokens.css">
+<link rel="stylesheet" href="../../../../prototype/a-krds/assets/svg.css">
+<link rel="stylesheet" href="../../../../prototype/a-krds/assets/components.css">
+<link rel="stylesheet" href="../../../../prototype/a-krds/assets/concept.css">
+<style>
+  /* ---------- 문서 틀 (시안 설명용) ---------- */
+  html, body { height: auto; overflow: auto; }
+  body { margin: 0; background: var(--allsharp-bg-canvas); color: var(--allsharp-text-primary); font-family: var(--allsharp-font-family); font-size: var(--allsharp-font-body-size); line-height: var(--allsharp-font-body-line); }
+  main { padding: 40px 24px 64px; }
+  .doc { max-width: 1164px; margin: 0 auto; }
+  .doc h1 { margin: 0 0 var(--allsharp-space-2); font-size: 24px; line-height: 32px; }
+  .doc h2 { margin: 0; font-size: var(--allsharp-font-h1-size); line-height: var(--allsharp-font-h1-line); font-weight: var(--allsharp-font-h1-weight); }
+  .doc h3 { margin: var(--allsharp-space-4) 0 var(--allsharp-space-2); font-size: var(--allsharp-font-body-s-size); line-height: var(--allsharp-font-body-s-line); font-weight: var(--allsharp-font-body-s-strong-weight); color: var(--allsharp-text-secondary); }
+  .doc p, .doc li { font-size: var(--allsharp-font-body-s-size); line-height: var(--allsharp-font-body-s-line); color: var(--allsharp-text-secondary); }
+  .doc p { margin: 0; max-width: 960px; }
+  .doc ul.points { margin: var(--allsharp-space-2) 0 0; padding-left: 20px; max-width: 960px; list-style: disc; }
+  .doc ul.points b { color: var(--allsharp-text-primary); font-weight: var(--allsharp-font-body-s-strong-weight); }
+  .mode { margin-top: var(--allsharp-space-4); height: 32px; padding: 0 var(--allsharp-space-3); border: 1px solid var(--allsharp-border-strong); border-radius: var(--allsharp-radius-control); background: var(--allsharp-bg-surface); color: inherit; font: inherit; font-size: var(--allsharp-font-body-s-size); cursor: pointer; }
+  .mode:focus-visible { outline: 2px solid var(--allsharp-border-focus); outline-offset: 2px; }
+  .case { margin-top: var(--allsharp-space-5); padding: var(--allsharp-space-5) 48px; background: var(--allsharp-bg-surface); border: 1px solid var(--allsharp-border-default); border-radius: var(--allsharp-radius-card); }
+  .case-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--allsharp-space-2) var(--allsharp-space-3); margin-bottom: var(--allsharp-space-2); }
+  .pill { padding: 0 var(--allsharp-space-2); border-radius: var(--allsharp-radius-xs); background: var(--allsharp-action-primary-subtle); color: var(--allsharp-text-link); font-size: var(--allsharp-font-caption-size); line-height: 22px; font-weight: var(--allsharp-font-body-s-strong-weight); }
+
+  /* ================= 큰 칸 달력 (L) — 달력 폭 1068 = L 위젯 1620 에서 일정 목록 480 을 뺀 폭 ================= */
+  .mc { width: 1068px; }
+  .mc .cal-head span { padding-left: 14px; text-align: left; }
+  .mc .cal-week { flex: none; align-items: stretch; min-height: var(--row); }
+  .mc .cal-cell { min-width: 0; }
+  .mc .cal-week .day { display: grid; grid-template-columns: 24px minmax(0, 1fr); grid-auto-rows: min-content; align-content: start; gap: var(--allsharp-space-1) var(--allsharp-space-2); height: 100%; padding: var(--allsharp-space-2); }
+  .mc .cal-week .ev::after { content: none; }
+  .mc .cal-week .day > .tag { grid-column: 1 / -1; justify-items: start; width: 100%; white-space: nowrap; overflow: hidden; }
+  /* '+N' — 날짜 숫자 오른쪽. 더 있는 일정 수 */
+  .mc .more { align-self: center; justify-self: start; font-size: var(--allsharp-font-caption-size); line-height: var(--allsharp-font-caption-line); font-weight: var(--allsharp-font-caption-medium-weight); color: var(--allsharp-text-secondary); }
+  /* concept.css 는 위젯 밖 작은 달력 기준으로 날짜 칸의 small 을 숨긴다 → 이 시안에서는 다시 보인다 */
+  .mc .cal-week .day > small.tag { display: inline-grid; }
+  .mc .cal-week .day > small.more, .mc .cal-week .day > small.more-kind { display: block; }
+  /* 가안: 날짜 옆 남은 종류 점 (범례와 같은 점 · 6px) */
+  .mc .cal-week .day > .kinds { width: auto; height: auto; border-radius: 0; display: inline-flex; align-items: center; gap: 3px; align-self: center; justify-self: start; }
+  /* 나안: 날짜 옆 "+교육" — 남은 종류 이름 (글자 · 캡션) */
+  .mc .more-kind { align-self: center; justify-self: start; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--allsharp-font-caption-size); line-height: var(--allsharp-font-caption-line); font-weight: var(--allsharp-font-caption-medium-weight); color: var(--allsharp-text-secondary); }
+  /* 다안: 막대 두 개를 나란히 (반 폭) — 칸 높이는 그대로 */
+  .mc .cal-week .day > .pair { grid-column: 1 / -1; place-items: stretch; width: auto; height: auto; border-radius: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--allsharp-space-1); min-width: 0; }
+  .mc .pair .tag { justify-items: start; width: 100%; min-width: 0; overflow: hidden; white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+<div class="doc">
+  <h1>큰 칸 달력 · 여러 일정의 종류를 칸에서 보이기</h1>
+  <p>1안 + KRDS 컨셉 · 개인복무 위젯 L(1620 × 540). 확정된 A안(첫 일정 막대 + 날짜 옆 "+N")은 남은 일정이 휴가인지 출장인지 교육인지를 날짜를 눌러야 알 수 있습니다. 칸 높이(5주 80px · 6주 약 67px)는 그대로 두고 종류까지 보이게 하는 3안입니다.</p>
+  <ul class="points">
+    <li><b>같은 조건</b> — 앞선 비교와 같은 더미: 11.20 (금) 2건(휴가 · 교육), 11.26 (목) 3건(출장 · 교육 · 휴가), 11.27 (금) 1건.</li>
+    <li><b>세 안 공통</b> — 날짜를 누르면 오른쪽 일정 칸에 그날 일정이 모두 나옵니다(지금과 같음). 스크린리더 이름은 건수 대신 종류를 모두 읽습니다 (지금 "휴가 외 1건" → "휴가, 교육 2건").</li>
+    <li><b>비교 기준</b> — 지금 A안을 맨 위에 같이 둡니다. "칸 높이를 늘려 막대 두 개"는 앞선 비교의 C안(줄 85px · 달력 25~110px 넘침)과 같아 빼고, 칸 높이를 바꾸지 않는 "나란히 두 개"로 바꿨습니다.</li>
+    <li><b>아직 안 정한 것</b> — 막대에 먼저 올릴 일정의 순서(시간순 / 구분 우선순위). 시안은 위에 적은 순서대로 그렸습니다.</li>
+  </ul>
+  <button type="button" class="mode" id="mode" aria-pressed="false">다크 모드로 보기</button>
+
+  <section class="case" aria-labelledby="c0">
+    <div class="case-head"><h2 id="c0">지금 — A안: 첫 일정 막대 + "+N"</h2><span class="pill">확정 (비교 기준)</span></div>
+    <p>남은 건수만 보입니다. 20일은 교육, 26일은 교육 · 휴가가 더 있지만 칸에서는 알 수 없습니다.</p>
+    <div data-case="A"></div>
+  </section>
+
+  <section class="case" aria-labelledby="cE">
+    <div class="case-head"><h2 id="cE">가안 — 첫 일정 막대 + 날짜 옆 남은 종류 점</h2></div>
+    <p>"+N" 자리에 남은 일정의 종류 점(범례와 같은 색 점)을 건수만큼 둡니다. 가장 조용하고 작은 칸(S · M 달력의 점)과 표현이 같습니다.</p>
+    <ul class="points">
+      <li><b>걸리는 점</b> — 종류를 색으로만 구분합니다. 범례가 머리글에 있어 기준은 통과하지만(1.4.1 은 다른 단서가 있으면 통과), 색을 구분하기 어려운 사용자는 결국 날짜를 눌러야 합니다. 점 6px 는 비텍스트 대비 3:1 은 넘지만 작습니다.</li>
+      <li><b>KRDS</b> — 달력(component_04_03) 접근성: &quot;날짜 및 관련 정보의 의미를 색상으로만 구분하지 않는다&quot;. 세 점 색은 서로 명도 차가 1.02~1.06:1 이라 색각 이상 사용자에게는 같은 점으로 보입니다 → KRDS 와 어긋납니다.</li>
+    </ul>
+    <div data-case="E"></div>
+  </section>
+
+  <section class="case" aria-labelledby="cF">
+    <div class="case-head"><h2 id="cF">나안 — 첫 일정 막대 + 날짜 옆 "+교육"</h2><span class="pill">권장</span></div>
+    <p>"+N" 을 남은 일정의 종류 이름으로 바꿉니다 (2건 "+교육", 3건 "+교육 · 휴가"). 글자로 읽히므로 색에 기대지 않고, 화면과 스크린리더가 같은 정보를 줍니다. 칸 폭(약 152px)에서 날짜 옆 자리는 약 112px 라 종류 세 가지까지 한 줄에 들어갑니다.</p>
+    <ul class="points">
+      <li><b>KRDS</b> — 달력 &quot;이벤트&quot;는 &quot;텍스트, 식별자, 텍스트와 식별자가 조합된 형태&quot;로 쓸 수 있다 → 글자로 종류를 적는 이 안이 가장 잘 맞습니다.</li>
+      <li><b>걸리는 점</b> — 날짜 옆 글자가 길어져 칸 위쪽이 조금 붐빕니다. 같은 종류가 두 번이면("+교육 · 교육") 겹쳐 적지 않고 "+교육 2" 처럼 건수를 붙이는 규칙이 필요합니다.</li>
+    </ul>
+    <div data-case="F"></div>
+  </section>
+
+  <section class="case" aria-labelledby="cG">
+    <div class="case-head"><h2 id="cG">다안 — 막대 두 개를 나란히</h2></div>
+    <p>막대를 반 폭으로 나눠 두 건까지 나란히 둡니다. 칸 높이는 그대로이고, 세 건부터는 날짜 옆 "+N" 입니다. 두 건까지는 막대 색 · 글자로 종류가 바로 보입니다.</p>
+    <ul class="points">
+      <li><b>걸리는 점</b> — 막대 폭이 약 66px 로 줄어 막대 안 글자는 종류 이름(두 글자)만 들어갑니다. 세 건부터는 다시 "+N" 이라 3건 날은 지금과 같은 문제가 남습니다.</li>
+    </ul>
+    <div data-case="G"></div>
+  </section>
+</div>
+</main>
+
+<script>
+// 디자인용 HTML — 정적 렌더 (동작 없음). 구조 · 클래스는 prototype/a-krds 의 개인복무 달력과 같다.
+(function () {
+  var WD = ["일", "월", "화", "수", "목", "금", "토"], TODAY = 17;
+  var EV = { 20: ["leave", "edu"], 26: ["trip", "edu", "leave"], 27: ["edu"] };
+  var EVN = { leave: "휴가", trip: "출장", edu: "교육" };
+  var bar = function (ev) { return '<small class="tag tag-' + ev + '" aria-hidden="true">' + EVN[ev] + "</small>"; };
+
+  function cell(kase, date, i) {
+    var evs = EV[date] || [], n = evs.length, side = "", bars = "";
+    if (n) {
+      var rest = evs.slice(1);
+      if (kase === "A") { bars = bar(evs[0]); if (n > 1) side = '<small class="more" aria-hidden="true">+' + (n - 1) + "</small>"; }
+      if (kase === "E") { bars = bar(evs[0]); if (n > 1) side = '<span class="kinds" aria-hidden="true">' + rest.map(function (e) { return '<span class="dot dot-' + e + '"></span>'; }).join("") + "</span>"; }
+      if (kase === "F") { bars = bar(evs[0]); if (n > 1) side = '<small class="more-kind" aria-hidden="true">+' + rest.map(function (e) { return EVN[e]; }).join(" · ") + "</small>"; }
+      if (kase === "G") { bars = n > 1 ? '<span class="pair">' + evs.slice(0, 2).map(bar).join("") + "</span>" : bar(evs[0]); if (n > 2) side = '<small class="more" aria-hidden="true">+' + (n - 2) + "</small>"; }
+    }
+    var cls = "day" + (i === 0 ? " sun" : i === 6 ? " sat" : "") + (date === TODAY ? " today" : "") + (n ? " ev ev-" + evs[0] : "");
+    var what = !n ? "" : kase === "A" ? ", " + EVN[evs[0]] + (n > 1 ? " 외 " + (n - 1) + "건" : "") : ", " + evs.map(function (e) { return EVN[e]; }).join(", ") + (n > 1 ? " " + n + "건" : "");
+    var sr = "일 " + WD[i] + "요일" + (date === TODAY ? ", 오늘" : "") + what;
+    return '<span class="cal-cell" role="gridcell" aria-selected="false"><button type="button" class="' + cls + '" tabindex="' + (date === TODAY ? 0 : -1) + '">' +
+      '<span><b class="sr-only">11월 </b>' + date + '<b class="sr-only">' + sr + "</b></span>" + side + bars + "</button></span>";
+  }
+
+  function grid(kase, row, id) {
+    var h = '<div class="cal-head" role="row">' + WD.map(function (d, i) { return '<span class="' + (i === 0 ? "sun" : i === 6 ? "sat" : "") + '" role="columnheader">' + d + "</span>"; }).join("") + "</div>";
+    [15, 22].forEach(function (start) {
+      h += '<div class="cal-week" role="row">';
+      for (var i = 0; i < 7; i++) h += cell(kase, start + i, i);
+      h += "</div>";
+    });
+    return '<div class="mc cal-grid" role="grid" aria-labelledby="' + id + '" data-case="' + kase + '" style="--row:' + row + 'px">' + h + "</div>";
+  }
+
+  var n = 0;
+  document.querySelectorAll("div[data-case]").forEach(function (host) {
+    var k = host.dataset.case, a = "g" + (++n), b = "g" + (++n);
+    host.innerHTML = '<h3 id="' + a + '">5주인 달 — 줄 높이 80px (11월 3 · 4주만 표시)</h3>' + grid(k, 80, a) +
+      '<h3 id="' + b + '">6주인 달 — 줄 높이 67px</h3>' + grid(k, 67, b);
+  });
+
+  var btn = document.getElementById("mode");
+  btn.addEventListener("click", function () {
+    var dark = document.documentElement.dataset.mode !== "dark";
+    document.documentElement.dataset.mode = dark ? "dark" : "light";
+    btn.setAttribute("aria-pressed", String(dark));
+  });
+})();
+</script>
+</body>
+</html>

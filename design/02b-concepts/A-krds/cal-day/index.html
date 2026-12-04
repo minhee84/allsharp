@@ -1,0 +1,177 @@
+<!doctype html>
+<!-- 개인복무 달력 날짜 칸 케이스 비교 (2026-12-04) — 일정 점 · 오늘 · 선택 · 키보드 포커스가 겹칠 때의 표시 방식 3안. 디자인용 HTML (Figma 디자인을 위한 시안 · 프로토타입 아님). 2026-12-04 C안 확정 → Figma `복무 / 달력 날짜` 에 반영 -->
+<html lang="ko" data-dhx-theme="trust-blue" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>달력 날짜 칸 케이스 비교 · ALL# 2.0 디자인용 HTML (1안 KRDS)</title>
+<link rel="stylesheet" href="../../../../prototype/a-krds/assets/fonts.css">
+<link rel="stylesheet" href="../../../../prototype/a-krds/assets/tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--allsharp-bg-canvas); color: var(--allsharp-text-primary); font-family: var(--allsharp-font-family); font-size: var(--allsharp-font-body-size); line-height: var(--allsharp-font-body-line); }
+  main { max-width: 1280px; margin: 0 auto; padding: 40px 24px 64px; }
+  .back { color: var(--allsharp-text-link); font-size: var(--allsharp-font-body-s-size); }
+  h1 { margin: var(--allsharp-space-2) 0; font-size: 24px; line-height: 32px; }
+  h2 { margin: 0; font-size: var(--allsharp-font-h2-size); line-height: var(--allsharp-font-h2-line); font-weight: var(--allsharp-font-h2-weight); }
+  h3 { margin: 0 0 var(--allsharp-space-2); font-size: var(--allsharp-font-body-s-size); line-height: var(--allsharp-font-body-s-line); font-weight: var(--allsharp-font-body-s-strong-weight); color: var(--allsharp-text-secondary); }
+  .lead, .note { margin: 0; color: var(--allsharp-text-secondary); font-size: var(--allsharp-font-body-s-size); line-height: var(--allsharp-font-body-s-line); }
+  .rules { margin: var(--allsharp-space-3) 0 0; padding-left: 20px; color: var(--allsharp-text-secondary); font-size: var(--allsharp-font-body-s-size); line-height: var(--allsharp-font-body-s-line); }
+  .bar { display: flex; align-items: center; gap: var(--allsharp-space-3); margin-top: var(--allsharp-space-4); }
+  .mode { height: 32px; padding: 0 var(--allsharp-space-3); border: 1px solid var(--allsharp-border-default); border-radius: var(--allsharp-radius-control); background: var(--allsharp-bg-surface); color: inherit; font: inherit; font-size: var(--allsharp-font-body-s-size); cursor: pointer; }
+  .mode:focus-visible { outline: 2px solid var(--allsharp-border-focus); outline-offset: 2px; }
+  .case { margin-top: var(--allsharp-space-5); padding: var(--allsharp-space-5); background: var(--allsharp-bg-surface); border: 1px solid var(--allsharp-border-default); border-radius: var(--allsharp-radius-card); }
+  .case-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--allsharp-space-2) var(--allsharp-space-3); margin-bottom: var(--allsharp-space-2); }
+  .pill { padding: 0 var(--allsharp-space-2); border-radius: var(--allsharp-radius-xs); background: var(--allsharp-action-primary-subtle); color: var(--allsharp-text-link); font-size: var(--allsharp-font-caption-size); line-height: 22px; font-weight: var(--allsharp-font-body-s-strong-weight); }
+  .cols { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: var(--allsharp-space-5); align-items: start; margin-top: var(--allsharp-space-4); }
+  .proscons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--allsharp-space-4); margin-top: var(--allsharp-space-4); }
+  .proscons ul { margin: 0; padding-left: 20px; font-size: var(--allsharp-font-body-s-size); line-height: var(--allsharp-font-body-s-line); color: var(--allsharp-text-secondary); }
+
+  /* 상태 표 */
+  table { border-collapse: collapse; }
+  caption { caption-side: top; text-align: left; padding-bottom: var(--allsharp-space-2); font-size: var(--allsharp-font-body-s-size); font-weight: var(--allsharp-font-body-s-strong-weight); color: var(--allsharp-text-secondary); }
+  th { padding: var(--allsharp-space-1) var(--allsharp-space-2); font-size: var(--allsharp-font-caption-size); line-height: var(--allsharp-font-caption-line); font-weight: var(--allsharp-font-body-s-strong-weight); color: var(--allsharp-text-secondary); text-align: center; white-space: nowrap; }
+  th[scope="row"] { text-align: right; }
+  td { padding: var(--allsharp-space-1) var(--allsharp-space-2); border-top: 1px solid var(--allsharp-border-default); }
+
+  /* 실제 줄 예시 — 달력 400px, 주 줄 41px (components.css 의 .cal-week 와 같은 치수) */
+  .weeks { width: 400px; }
+  .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: center; min-height: 41px; border-top: 1px solid var(--allsharp-border-default); }
+  .cell { display: grid; place-items: center; }
+
+  /* ---------- 날짜 칸 공통 (현재 프로토타입 값) ---------- */
+  .day { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 57px; height: 40px; padding: 0; border: 0; background: none; font: inherit; font-size: var(--allsharp-font-body-s-size); line-height: var(--allsharp-font-body-s-line); color: var(--allsharp-text-primary); }
+  button.day { cursor: pointer; }
+  .day.sun { color: var(--allsharp-status-danger); } .day.sat { color: var(--allsharp-status-info); }
+  .day > .n { display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--allsharp-radius-pill); }
+  .day.today > .n { background: var(--allsharp-action-primary); color: var(--allsharp-text-on-primary); font-weight: var(--allsharp-font-body-s-strong-weight); }
+  .day.ev { gap: 2px; } /* Figma 날짜 칸: Day 아래 간격 2 + 점 */
+  .day.ev::after { content: ""; width: 5px; height: 5px; border-radius: var(--allsharp-radius-pill); }
+  .ev-leave::after { background: var(--allsharp-status-success); } .ev-trip::after { background: var(--allsharp-status-info); } .ev-edu::after { background: var(--allsharp-status-warning); }
+  .day:focus-visible { outline: none; }
+
+  /* ---------- 현재: 상태를 숫자 원 바깥에 그린다 → 포커스 링(지름 32)이 아래 일정 점을 덮는다 ---------- */
+  .c-now .day:not(.today):is(:hover, .is-hover) > .n { background: var(--allsharp-bg-hover); }
+  .c-now .day.is-sel:not(.today) > .n { box-shadow: inset 0 0 0 1.5px var(--allsharp-action-primary); font-weight: var(--allsharp-font-body-s-strong-weight); }
+  .c-now .day.is-sel.today > .n { box-shadow: 0 0 0 2px var(--allsharp-bg-surface), 0 0 0 3.5px var(--allsharp-action-primary); }
+  .c-now .day:is(:focus-visible, .is-focus) > .n { outline: 2px solid var(--allsharp-border-focus); outline-offset: 2px; }
+
+  /* ---------- A안: 상태를 칸 전체(53×36 둥근 사각)에 그린다 — 원은 '오늘'에만 쓴다 ---------- */
+  .c-a .day { width: 53px; height: 36px; border-radius: var(--allsharp-radius-control); }
+  .c-a .day:is(:hover, .is-hover) { background: var(--allsharp-bg-hover); }
+  .c-a .day.is-sel { background: var(--allsharp-bg-selected); box-shadow: inset 0 0 0 1px var(--allsharp-action-primary); }
+  .c-a .day.is-sel > .n { font-weight: var(--allsharp-font-body-s-strong-weight); }
+  .c-a .day:is(:focus-visible, .is-focus) { outline: 2px solid var(--allsharp-border-focus); outline-offset: -2px; }
+
+  /* ---------- B안: 상태를 숫자 원 안쪽에 그린다 — 원(지름 24) 밖으로 아무것도 나가지 않는다 ---------- */
+  .c-b .day:not(.today):is(:hover, .is-hover) > .n { background: var(--allsharp-bg-hover); }
+  .c-b .day.is-sel:not(.today) > .n { background: var(--allsharp-bg-selected); box-shadow: inset 0 0 0 1px var(--allsharp-action-primary); font-weight: var(--allsharp-font-body-s-strong-weight); }
+  .c-b .day.is-sel.today > .n { box-shadow: inset 0 0 0 2px var(--allsharp-action-primary), inset 0 0 0 3.5px var(--allsharp-text-on-primary); }
+  .c-b .day:is(:focus-visible, .is-focus) > .n { outline: 2px solid var(--allsharp-border-focus); outline-offset: -2px; }
+  .c-b .day.today:is(:focus-visible, .is-focus) > .n { outline-color: var(--allsharp-text-on-primary); outline-offset: -4px; }
+
+  /* ---------- C안: 상태 표시는 현재 그대로 두고, 일정 점을 숫자 오른쪽 위로 옮긴다 ---------- */
+  .c-c .day.ev::after { position: absolute; top: 4px; left: calc(50% + 15px); }
+  .c-c .day:not(.today):is(:hover, .is-hover) > .n { background: var(--allsharp-bg-hover); }
+  .c-c .day.is-sel:not(.today) > .n { box-shadow: inset 0 0 0 1.5px var(--allsharp-action-primary); font-weight: var(--allsharp-font-body-s-strong-weight); }
+  .c-c .day.is-sel.today > .n { box-shadow: 0 0 0 2px var(--allsharp-bg-surface), 0 0 0 3.5px var(--allsharp-action-primary); }
+  .c-c .day:is(:focus-visible, .is-focus) > .n { outline: 2px solid var(--allsharp-border-focus); outline-offset: 2px; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <p class="lead">디자인용 HTML (Figma 디자인을 위한 시안 · 프로토타입 아님) · 1안 + KRDS 컨셉</p>
+  <h1>달력 날짜 칸 케이스 비교</h1>
+  <p class="lead">개인복무 위젯 달력에서 일정 점 · 오늘 · 선택 · 키보드 포커스가 한 칸에 겹칠 때의 표시 방식입니다. 2026-12-04 C안 확정.</p>
+  <ul class="rules">
+    <li>문제: 지금은 선택 테두리와 포커스 링을 숫자 원(지름 24) 바깥에 그립니다. 포커스 링의 바깥 지름이 32 라서 원 아래 2px 에 있는 일정 점(5px)을 덮습니다.</li>
+    <li>KRDS 달력(component_04_03): 「오늘 날짜」 · 「선택된 날짜」는 "다른 상태의 날짜와 구분하기 위한 별도의 식별자와 함께 사용됨", "여러 가지 상태는 날짜의 텍스트, 배경색으로만 구분하지 않고 텍스트 굵기, 밑줄, 배경의 형태, 부가적인 식별자를 제공", "모든 기능에 키보드 초점이 명확하게 표시".</li>
+    <li>아래 표는 상태를 고정해 그린 것이고, 오른쪽 "실제 줄"은 직접 눌러 볼 수 있습니다 (클릭 = 선택 · Tab 과 방향키 = 포커스).</li>
+  </ul>
+  <div class="bar"><button type="button" class="mode" id="modeBtn" aria-pressed="false">다크 모드로 보기</button></div>
+
+  <section class="case c-now" aria-labelledby="h-now">
+    <div class="case-head"><h2 id="h-now">현재</h2><span class="pill">프로토타입 적용 중</span></div>
+    <p class="note">상태를 숫자 원 바깥에 그림 — 선택 = 테두리 원, 오늘 선택 = 바깥 테두리 원, 포커스 = 바깥 링.</p>
+    <div class="cols"><div data-matrix="현재"></div><div><h3>실제 줄</h3><div class="weeks" data-live="현재"></div></div></div>
+  </section>
+
+  <section class="case c-a" aria-labelledby="h-a">
+    <div class="case-head"><h2 id="h-a">A안 · 칸 전체에 표시</h2><span class="pill">권장</span></div>
+    <p class="note">호버 · 선택 · 포커스를 칸(53×36 둥근 사각)에 그리고, 원은 '오늘'에만 씁니다. 점은 칸 안에 있어 어떤 상태와도 겹치지 않습니다.</p>
+    <div class="cols"><div data-matrix="A안"></div><div><h3>실제 줄</h3><div class="weeks" data-live="A안"></div></div></div>
+    <div class="proscons">
+      <div><h3>좋은 점</h3><ul><li>오늘(원) · 선택(칸 면 + 테두리) · 포커스(칸 링)가 서로 다른 모양이라 겹쳐도 각각 읽힘</li><li>누르는 영역이 보이는 영역과 같음 (53×36)</li></ul></div>
+      <div><h3>따져 볼 점</h3><ul><li>선택한 칸이 지금보다 크게 보임 — 달력이 조금 무거워짐</li><li>Figma 날짜 칸 설명("호버 · 초점은 Day 원에")을 고쳐야 함</li></ul></div>
+    </div>
+  </section>
+
+  <section class="case c-b" aria-labelledby="h-b">
+    <div class="case-head"><h2 id="h-b">B안 · 원 안쪽에 표시</h2></div>
+    <p class="note">선택 = 옅은 파랑 면 + 테두리, 포커스 = 원 안쪽 링. 원(지름 24) 밖으로 나가는 것이 없어 점을 건드리지 않습니다.</p>
+    <div class="cols"><div data-matrix="B안"></div><div><h3>실제 줄</h3><div class="weeks" data-live="B안"></div></div></div>
+    <div class="proscons">
+      <div><h3>좋은 점</h3><ul><li>지금 모양과 가장 비슷함 — 원 크기 · 점 위치 그대로</li><li>달력이 가볍게 유지됨</li></ul></div>
+      <div><h3>따져 볼 점</h3><ul><li>오늘을 선택했을 때와 오늘에 포커스가 있을 때가 둘 다 "파란 원 안 흰 링"이라 비슷함</li><li>선택 + 포커스가 겹치면 선택 테두리가 포커스 링에 가려짐</li></ul></div>
+    </div>
+  </section>
+
+  <section class="case c-c" aria-labelledby="h-c">
+    <div class="case-head"><h2 id="h-c">C안 · 일정 점을 오른쪽 위로</h2></div>
+    <p class="note">상태 표시는 현재 그대로 두고 점만 숫자 오른쪽 위로 옮깁니다. 링이 닿지 않는 자리입니다. 일정이 있는 날도 숫자 높이가 다른 날과 같아집니다.</p>
+    <div class="cols"><div data-matrix="C안"></div><div><h3>실제 줄</h3><div class="weeks" data-live="C안"></div></div></div>
+    <div class="proscons">
+      <div><h3>좋은 점</h3><ul><li>선택 · 포커스 모양을 바꾸지 않아도 됨</li><li>일정 있는 날의 숫자가 위로 밀리지 않아 줄이 가지런함</li></ul></div>
+      <div><h3>따져 볼 점</h3><ul><li>점 위치가 바뀜 — Figma 날짜 칸 · 주간 달력도 같이 바꿔야 함</li><li>오늘 선택 + 포커스는 여전히 링이 세 겹</li></ul></div>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var STATES = [["기본", ""], ["호버", "is-hover"], ["선택", "is-sel"], ["키보드 포커스", "is-focus"], ["선택 + 포커스", "is-sel is-focus"]];
+  var ROWS = [["평일", "", "26"], ["평일 + 일정", "ev ev-trip", "26"], ["토요일 + 일정", "sat ev ev-leave", "28"], ["오늘", "today", "17"], ["오늘 + 일정", "today ev ev-edu", "17"]];
+  var EVN = { leave: "휴가", trip: "출장", edu: "교육" };
+  function evName(cls) { var m = /ev-(\w+)/.exec(cls); return m ? ", " + EVN[m[1]] + " 일정" : ""; }
+  // 상태 표 — 그림용이라 버튼이 아닌 span (Tab 정지 없음), 칸마다 상태를 숨김 글자로
+  Array.prototype.forEach.call(document.querySelectorAll("[data-matrix]"), function (box) {
+    var h = "<table><caption>" + box.dataset.matrix + " · 상태별 모양</caption><thead><tr><th scope=\"col\"><span class=\"sr-only\">구분</span></th>" + STATES.map(function (s) { return "<th scope=\"col\">" + s[0] + "</th>"; }).join("") + "</tr></thead><tbody>";
+    ROWS.forEach(function (r) {
+      h += "<tr><th scope=\"row\">" + r[0] + "</th>" + STATES.map(function (s) { return "<td><span class=\"day " + r[1] + " " + s[1] + "\"><span class=\"n\">" + r[2] + "</span><span class=\"sr-only\">일, " + r[0] + ", " + s[0] + "</span></span></td>"; }).join("") + "</tr>";
+    });
+    box.innerHTML = h + "</tbody></table>";
+  });
+  // 실제 줄 — 11월 3 · 4주 (오늘 17 · 일정 20 휴가 · 26 출장 · 27 교육)
+  var WD = ["일", "월", "화", "수", "목", "금", "토"], EV = { 20: "leave", 26: "trip", 27: "edu" };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-live]"), function (box) {
+    var h = "";
+    for (var d = 15; d <= 28; d++) {
+      var dw = (d - 15) % 7, cls = (dw === 0 ? " sun" : dw === 6 ? " sat" : "") + (d === 17 ? " today" : "") + (EV[d] ? " ev ev-" + EV[d] : "");
+      if (dw === 0) h += (h ? "</div>" : "") + "<div class=\"week\" role=\"row\">";
+      h += "<span class=\"cell\" role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" class=\"day" + cls + "\" tabindex=\"" + (d === 17 ? 0 : -1) + "\"><span class=\"sr-only\">11월 </span><span class=\"n\">" + d + "</span><span class=\"sr-only\">일 " + WD[dw] + "요일" + (d === 17 ? ", 오늘" : "") + (EV[d] ? ", " + EVN[EV[d]] + " 일정" : "") + "</span></button></span>";
+    }
+    box.setAttribute("role", "grid"); box.setAttribute("aria-label", box.dataset.live + " 실제 줄 · 2026년 11월 15일 ~ 28일");
+    box.innerHTML = h + "</div>";
+    var days = Array.prototype.slice.call(box.querySelectorAll("button.day"));
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("button.day"); if (!b) return;
+      days.forEach(function (x) { var on = x === b; x.classList.toggle("is-sel", on); x.parentNode.setAttribute("aria-selected", on ? "true" : "false"); x.tabIndex = on ? 0 : -1; });
+    });
+    box.addEventListener("keydown", function (e) {
+      var i = days.indexOf(e.target.closest("button.day")), to = { ArrowLeft: i - 1, ArrowRight: i + 1, ArrowUp: i - 7, ArrowDown: i + 7 }[e.key];
+      if (i < 0 || to === undefined) return;
+      e.preventDefault(); if (!days[to]) return;
+      days.forEach(function (x) { x.tabIndex = -1; }); days[to].tabIndex = 0; days[to].focus();
+    });
+  });
+  var btn = document.getElementById("modeBtn");
+  btn.addEventListener("click", function () {
+    var dark = document.documentElement.dataset.mode !== "dark";
+    document.documentElement.dataset.mode = dark ? "dark" : "light";
+    btn.setAttribute("aria-pressed", dark ? "true" : "false"); btn.textContent = dark ? "라이트 모드로 보기" : "다크 모드로 보기";
+  });
+})();
+</script>
+</body>
+</html>

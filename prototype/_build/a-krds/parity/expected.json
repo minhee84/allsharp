@@ -65,6 +65,10 @@
         "type": "color",
         "value": "#9aa4b1ff"
       },
+      "border/hover": {
+        "type": "color",
+        "value": "#8b95a2ff"
+      },
       "status/success": {
         "type": "color",
         "value": "#047857ff"
@@ -603,6 +607,10 @@
         "type": "color",
         "value": "#6a7480ff"
       },
+      "border/hover": {
+        "type": "color",
+        "value": "#616b79ff"
+      },
       "status/success": {
         "type": "color",
         "value": "#34d399ff"
@@ -1092,6 +1100,10 @@
         "font"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 400,
+        "dot": null,
+        "ring": null,
         "w": 37.13,
         "h": 18,
         "pad": [
@@ -1133,6 +1145,10 @@
         "font:input"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 400,
+        "dot": null,
+        "ring": null,
         "w": 480,
         "h": 36,
         "pad": [
@@ -1175,6 +1191,10 @@
         "font:input"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 400,
+        "dot": null,
+        "ring": null,
         "w": 480,
         "h": 36,
         "pad": [
@@ -1216,6 +1236,10 @@
         "font"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 600,
+        "dot": null,
+        "ring": null,
         "w": 48.48,
         "h": 28,
         "pad": [
@@ -1255,6 +1279,10 @@
         "radius"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 400,
+        "dot": null,
+        "ring": null,
         "w": 560,
         "h": 155,
         "pad": [
@@ -1293,6 +1321,10 @@
         "font"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 400,
+        "dot": null,
+        "ring": null,
         "w": 558,
         "h": 24,
         "pad": [
@@ -1331,6 +1363,10 @@
         "font:span"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 600,
+        "dot": null,
+        "ring": null,
         "w": 557.99,
         "h": 32,
         "pad": [
@@ -1368,6 +1404,10 @@
         "inset"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 400,
+        "dot": null,
+        "ring": null,
         "w": 558,
         "h": 96,
         "pad": [
@@ -1409,6 +1449,10 @@
         "font:span"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 400,
+        "dot": null,
+        "ring": null,
         "w": 542,
         "h": 40,
         "pad": [
@@ -1447,6 +1491,10 @@
         "font"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 400,
+        "dot": null,
+        "ring": null,
         "w": 558,
         "h": 33,
         "pad": [
@@ -1489,6 +1537,10 @@
         "font:b"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 700,
+        "dot": null,
+        "ring": null,
         "w": 98,
         "h": 76,
         "pad": [
@@ -1531,6 +1583,10 @@
         "font:b"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 700,
+        "dot": null,
+        "ring": null,
         "w": 98,
         "h": 76,
         "pad": [
@@ -1573,6 +1629,10 @@
         "font:b"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 700,
+        "dot": null,
+        "ring": null,
         "w": 98,
         "h": 76,
         "pad": [
@@ -1613,6 +1673,10 @@
         "gap"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 400,
+        "dot": null,
+        "ring": null,
         "w": 320,
         "h": 198,
         "pad": [
@@ -1650,6 +1714,10 @@
         "font"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 500,
+        "dot": null,
+        "ring": null,
         "w": 286,
         "h": 16,
         "pad": [
@@ -1687,6 +1755,10 @@
         "font"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 700,
+        "dot": null,
+        "ring": null,
         "w": 286,
         "h": 20,
         "pad": [
@@ -1724,6 +1796,10 @@
         "font"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 400,
+        "dot": null,
+        "ring": null,
         "w": 286,
         "h": 54,
         "pad": [
@@ -1762,6 +1838,10 @@
         "gap"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 400,
+        "dot": null,
+        "ring": null,
         "w": 286,
         "h": 14,
         "pad": [
@@ -1799,6 +1879,10 @@
         "gap"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 400,
+        "dot": null,
+        "ring": null,
         "w": 286,
         "h": 28,
         "pad": [
@@ -1840,6 +1924,13 @@
         "font"
       ],
       "code": {
+        "focus": {
+          "w": 2,
+          "off": 2
+        },
+        "fontWeight": 600,
+        "dot": null,
+        "ring": null,
         "w": 48.48,
         "h": 28,
         "pad": [
@@ -1880,6 +1971,10 @@
         "font"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 500,
+        "dot": null,
+        "ring": null,
         "w": 50.2,
         "h": 32,
         "pad": [
@@ -1920,6 +2015,10 @@
         "font"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 600,
+        "dot": null,
+        "ring": null,
         "w": 48.48,
         "h": 28,
         "pad": [
@@ -1960,6 +2059,10 @@
         "font"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 500,
+        "dot": null,
+        "ring": null,
         "w": 50.2,
         "h": 32,
         "pad": [
@@ -2000,6 +2103,10 @@
         "font"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 600,
+        "dot": null,
+        "ring": null,
         "w": 48.48,
         "h": 28,
         "pad": [
@@ -2040,6 +2147,10 @@
         "font"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 500,
+        "dot": null,
+        "ring": null,
         "w": 50.2,
         "h": 32,
         "pad": [
@@ -2080,6 +2191,10 @@
         "font"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 600,
+        "dot": null,
+        "ring": null,
         "w": 48.48,
         "h": 28,
         "pad": [
@@ -2120,6 +2235,10 @@
         "font"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 500,
+        "dot": null,
+        "ring": null,
         "w": 62.31,
         "h": 32,
         "pad": [
@@ -2160,6 +2279,10 @@
         "font"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 600,
+        "dot": null,
+        "ring": null,
         "w": 59.72,
         "h": 28,
         "pad": [
@@ -2200,6 +2323,10 @@
         "font"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 500,
+        "dot": null,
+        "ring": null,
         "w": 50.2,
         "h": 32,
         "pad": [
@@ -2240,6 +2367,10 @@
         "font"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 600,
+        "dot": null,
+        "ring": null,
         "w": 48.48,
         "h": 28,
         "pad": [
@@ -2280,6 +2411,10 @@
         "font"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 500,
+        "dot": null,
+        "ring": null,
         "w": 42.2,
         "h": 32,
         "pad": [
@@ -2320,6 +2455,10 @@
         "font"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 600,
+        "dot": null,
+        "ring": null,
         "w": 48.48,
         "h": 28,
         "pad": [
@@ -2360,6 +2499,10 @@
         "font"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 500,
+        "dot": null,
+        "ring": null,
         "w": 50.2,
         "h": 32,
         "pad": [
@@ -2400,6 +2543,10 @@
         "font"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 600,
+        "dot": null,
+        "ring": null,
         "w": 48.48,
         "h": 28,
         "pad": [
@@ -2440,6 +2587,10 @@
         "font"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 500,
+        "dot": null,
+        "ring": null,
         "w": 38.75,
         "h": 24,
         "pad": [
@@ -2480,6 +2631,10 @@
         "font"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 600,
+        "dot": null,
+        "ring": null,
         "w": 51.94,
         "h": 44,
         "pad": [
@@ -2520,6 +2675,10 @@
         "font"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 500,
+        "dot": null,
+        "ring": null,
         "w": 50.2,
         "h": 32,
         "pad": [
@@ -2560,6 +2719,10 @@
         "font"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 500,
+        "dot": null,
+        "ring": null,
         "w": 50.2,
         "h": 32,
         "pad": [
@@ -2600,6 +2763,10 @@
         "font"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 500,
+        "dot": null,
+        "ring": null,
         "w": 50.2,
         "h": 32,
         "pad": [
@@ -2640,6 +2807,15 @@
         "font"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 500,
+        "dot": {
+          "w": 8,
+          "h": 8,
+          "dx": -1,
+          "dy": -18
+        },
+        "ring": null,
         "w": 46.75,
         "h": 34,
         "pad": [
@@ -2681,6 +2857,15 @@
         "font"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 500,
+        "dot": {
+          "w": 8,
+          "h": 8,
+          "dx": -1.01,
+          "dy": -18
+        },
+        "ring": null,
         "w": 132.58,
         "h": 34,
         "pad": [
@@ -2721,6 +2906,10 @@
         "font:span"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 400,
+        "dot": null,
+        "ring": null,
         "w": 215,
         "h": 36,
         "pad": [
@@ -2761,6 +2950,10 @@
         "font:span"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 500,
+        "dot": null,
+        "ring": null,
         "w": 215,
         "h": 36,
         "pad": [
@@ -2799,6 +2992,10 @@
         "font:.lnb-abbr"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 600,
+        "dot": null,
+        "ring": null,
         "w": 40,
         "h": 40,
         "pad": [
@@ -2837,6 +3034,10 @@
         "font:.lnb-abbr"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 600,
+        "dot": null,
+        "ring": null,
         "w": 40,
         "h": 40,
         "pad": [
@@ -2875,6 +3076,10 @@
         "font"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 400,
+        "dot": null,
+        "ring": null,
         "w": 68.22,
         "h": 24,
         "pad": [
@@ -2915,6 +3120,10 @@
         "font"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 600,
+        "dot": null,
+        "ring": null,
         "w": 112.42,
         "h": 22,
         "pad": [
@@ -2953,6 +3162,10 @@
         "radius"
       ],
       "code": {
+        "focus": null,
+        "fontWeight": 400,
+        "dot": null,
+        "ring": null,
         "w": 24,
         "h": 24,
         "pad": [
@@ -2978,7 +3191,400 @@
         "fontSize": 14,
         "lineHeight": 20
       }
+    },
+    {
+      "id": "cal-day-circle",
+      "name": "복무 / 달력 날짜 › Day (평일 숫자 원)",
+      "figma": {
+        "node": "1246:2308",
+        "child": "Day"
+      },
+      "props": [
+        "size",
+        "radius",
+        "font",
+        "weight"
+      ],
+      "code": {
+        "focus": null,
+        "fontWeight": 400,
+        "dot": null,
+        "ring": null,
+        "w": 24,
+        "h": 24,
+        "pad": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "border": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 9999,
+        "gap": null,
+        "fontSize": 13,
+        "lineHeight": 18
+      }
+    },
+    {
+      "id": "cal-day-today",
+      "name": "복무 / 달력 날짜 › Day · 오늘 (채운 원 · 굵은 숫자)",
+      "figma": {
+        "node": "1246:2368",
+        "child": "Day · 오늘"
+      },
+      "props": [
+        "size",
+        "radius",
+        "font",
+        "weight"
+      ],
+      "code": {
+        "focus": null,
+        "fontWeight": 600,
+        "dot": null,
+        "ring": null,
+        "w": 24,
+        "h": 24,
+        "pad": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "border": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 9999,
+        "gap": null,
+        "fontSize": 13,
+        "lineHeight": 18
+      }
+    },
+    {
+      "id": "cal-day-dot",
+      "name": "복무 / 달력 날짜 › 일정 · 휴가 ● 원 7 (숫자 오른쪽 위 · 모양 가안 2026-12-04)",
+      "figma": {
+        "node": "1246:2311"
+      },
+      "props": [
+        "dot"
+      ],
+      "code": {
+        "focus": null,
+        "fontWeight": 400,
+        "dot": {
+          "w": 7,
+          "h": 7,
+          "dx": 17.49,
+          "dy": -13.5
+        },
+        "ring": null,
+        "w": 57.14,
+        "h": 40,
+        "pad": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "border": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 0,
+        "gap": null,
+        "fontSize": 13,
+        "lineHeight": 18
+      }
+    },
+    {
+      "id": "cal-day-dot-trip",
+      "name": "복무 / 달력 날짜 › 일정 · 출장 ▲ 삼각형 7 (가안 2026-12-04)",
+      "figma": {
+        "node": "1246:2315"
+      },
+      "props": [
+        "dot"
+      ],
+      "code": {
+        "focus": null,
+        "fontWeight": 400,
+        "dot": {
+          "w": 7,
+          "h": 7,
+          "dx": 17.49,
+          "dy": -13.5
+        },
+        "ring": null,
+        "w": 57.14,
+        "h": 40,
+        "pad": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "border": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 0,
+        "gap": null,
+        "fontSize": 13,
+        "lineHeight": 18
+      }
+    },
+    {
+      "id": "cal-day-dot-edu",
+      "name": "복무 / 달력 날짜 › 일정 · 교육 ■ 사각형 6 (가안 2026-12-04)",
+      "figma": {
+        "node": "1246:2319"
+      },
+      "props": [
+        "dot"
+      ],
+      "code": {
+        "focus": null,
+        "fontWeight": 400,
+        "dot": {
+          "w": 6,
+          "h": 6,
+          "dx": 17.49,
+          "dy": -13.5
+        },
+        "ring": null,
+        "w": 57.14,
+        "h": 40,
+        "pad": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "border": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 0,
+        "gap": null,
+        "fontSize": 13,
+        "lineHeight": 18
+      }
+    },
+    {
+      "id": "cal-day-selected",
+      "name": "복무 / 달력 · 상태=날짜 선택 › 20일 Day (선택 테두리 · 굵은 숫자)",
+      "figma": {
+        "node": "I1329:2876;1246:2312"
+      },
+      "props": [
+        "size",
+        "ring",
+        "weight"
+      ],
+      "code": {
+        "focus": null,
+        "fontWeight": 600,
+        "dot": null,
+        "ring": 1.5,
+        "w": 24,
+        "h": 24,
+        "pad": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "border": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 9999,
+        "gap": null,
+        "fontSize": 13,
+        "lineHeight": 18
+      }
+    },
+    {
+      "id": "cal-day-selected-focus",
+      "name": "복무 / 달력 · 상태=날짜 선택 · 키보드 포커스 › 6일 Day (선택 테두리 + 포커스 표시)",
+      "figma": {
+        "node": "I1373:6498;1246:2309"
+      },
+      "props": [
+        "size",
+        "ring",
+        "focus",
+        "weight"
+      ],
+      "code": {
+        "focus": {
+          "w": 2,
+          "off": 2
+        },
+        "fontWeight": 600,
+        "dot": null,
+        "ring": 1.5,
+        "w": 24,
+        "h": 24,
+        "pad": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "border": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 9999,
+        "gap": null,
+        "fontSize": 13,
+        "lineHeight": 18
+      }
+    },
+    {
+      "id": "cal-widget-m-narrow-body",
+      "name": "복무 / 개인복무 위젯 · 크기=M · 폭 740 미만 › Body (화면 폭 1280 · S 배치)",
+      "figma": {
+        "node": "1373:9121"
+      },
+      "props": [
+        "inset",
+        "gap"
+      ],
+      "code": {
+        "focus": null,
+        "fontWeight": 400,
+        "dot": null,
+        "ring": null,
+        "w": 482,
+        "h": 294,
+        "pad": [
+          12,
+          24,
+          16,
+          24
+        ],
+        "border": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 0,
+        "gap": 8,
+        "fontSize": 14,
+        "lineHeight": 20
+      }
+    },
+    {
+      "id": "cal-widget-m-narrow-upcoming",
+      "name": "복무 / 개인복무 위젯 · 크기=M · 폭 740 미만 › Upcoming (한 줄 · 위 가로선)",
+      "figma": {
+        "node": "1373:9123"
+      },
+      "props": [
+        "border",
+        "inset"
+      ],
+      "code": {
+        "focus": null,
+        "fontWeight": 400,
+        "dot": null,
+        "ring": null,
+        "w": 434,
+        "h": 27,
+        "pad": [
+          8,
+          0,
+          0,
+          0
+        ],
+        "border": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "borderVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "radius": 0,
+        "gap": null,
+        "fontSize": 14,
+        "lineHeight": 20
+      }
     }
   ],
-  "hash": "a5cf50c64c892e34"
+  "hash": "8c87c73e822ff62d"
 }

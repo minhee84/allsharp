@@ -787,6 +787,139 @@
         "border",
         "radius"
       ]
+    },
+    {
+      "id": "cal-day-circle",
+      "name": "복무 / 달력 날짜 › Day (평일 숫자 원)",
+      "page": "home.html",
+      "code": "#calGrid button.day:not(.today):not(.ev):not(.out) > span",
+      "figma": {
+        "node": "1246:2308",
+        "child": "Day"
+      },
+      "props": [
+        "size",
+        "radius",
+        "font",
+        "weight"
+      ]
+    },
+    {
+      "id": "cal-day-today",
+      "name": "복무 / 달력 날짜 › Day · 오늘 (채운 원 · 굵은 숫자)",
+      "page": "home.html",
+      "code": "#calGrid .day.today > span",
+      "figma": {
+        "node": "1246:2368",
+        "child": "Day · 오늘"
+      },
+      "props": [
+        "size",
+        "radius",
+        "font",
+        "weight"
+      ]
+    },
+    {
+      "id": "cal-day-dot",
+      "name": "복무 / 달력 날짜 › 일정 · 휴가 ● 원 7 (숫자 오른쪽 위 · 모양 가안 2026-12-04)",
+      "page": "home.html",
+      "code": "#calGrid button.day.ev-leave",
+      "figma": {
+        "node": "1246:2311"
+      },
+      "props": [
+        "dot"
+      ]
+    },
+    {
+      "id": "cal-day-dot-trip",
+      "name": "복무 / 달력 날짜 › 일정 · 출장 ▲ 삼각형 7 (가안 2026-12-04)",
+      "page": "home.html",
+      "code": "#calGrid button.day.ev-trip",
+      "figma": {
+        "node": "1246:2315"
+      },
+      "props": [
+        "dot"
+      ]
+    },
+    {
+      "id": "cal-day-dot-edu",
+      "name": "복무 / 달력 날짜 › 일정 · 교육 ■ 사각형 6 (가안 2026-12-04)",
+      "page": "home.html",
+      "code": "#calGrid button.day.ev-edu",
+      "figma": {
+        "node": "1246:2319"
+      },
+      "props": [
+        "dot"
+      ]
+    },
+    {
+      "id": "cal-day-selected",
+      "name": "복무 / 달력 · 상태=날짜 선택 › 20일 Day (선택 테두리 · 굵은 숫자)",
+      "page": "home.html",
+      "setup": "cal-select:2026-11-20",
+      "code": "#calGrid .cal-cell[aria-selected=\"true\"] > .day > span",
+      "figma": {
+        "node": "I1329:2876;1246:2312"
+      },
+      "props": [
+        "size",
+        "ring",
+        "weight"
+      ]
+    },
+    {
+      "id": "cal-day-selected-focus",
+      "name": "복무 / 달력 · 상태=날짜 선택 · 키보드 포커스 › 6일 Day (선택 테두리 + 포커스 표시)",
+      "page": "home.html",
+      "setup": "cal-focus:2026-11-06",
+      "code": "#calGrid .cal-cell[aria-selected=\"true\"] > .day > span",
+      "figma": {
+        "node": "I1373:6498;1246:2309"
+      },
+      "props": [
+        "size",
+        "ring",
+        "focus",
+        "weight"
+      ]
+    },
+    {
+      "id": "cal-widget-m-narrow-body",
+      "name": "복무 / 개인복무 위젯 · 크기=M · 폭 740 미만 › Body (화면 폭 1280 · S 배치)",
+      "page": "home.html",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "code": ".widget-cal .cal-body",
+      "figma": {
+        "node": "1373:9121"
+      },
+      "props": [
+        "inset",
+        "gap"
+      ]
+    },
+    {
+      "id": "cal-widget-m-narrow-upcoming",
+      "name": "복무 / 개인복무 위젯 · 크기=M · 폭 740 미만 › Upcoming (한 줄 · 위 가로선)",
+      "page": "home.html",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "code": ".widget-cal .upcoming",
+      "figma": {
+        "node": "1373:9123"
+      },
+      "props": [
+        "border",
+        "inset"
+      ]
     }
   ]
 }

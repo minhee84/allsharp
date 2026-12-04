@@ -99,6 +99,41 @@ for (const c of EXP.components) {
     }
     if (key === "radius") { checked.push("둥글기"); const r = typeof node.topLeftRadius === "number" ? node.topLeftRadius : node.cornerRadius; if (!near(r, code.radius, 0.01)) diffs.push(`둥글기 코드 ${code.radius} ≠ Figma ${r}`); }
     if (key === "gap" && code.gap != null) { checked.push("간격"); if (!near(node.itemSpacing, code.gap, 0.5)) diffs.push(`자식 간격 코드 ${code.gap} ≠ Figma ${node.itemSpacing}`); }
+    if (key === "weight") { // 글자 굵기: 코드 font-weight ↔ Figma 글꼴 스타일
+      checked.push("글자 굵기");
+      const t = textOf(node);
+      const W = { Thin: 100, ExtraLight: 200, Light: 300, Regular: 400, Medium: 500, SemiBold: 600, Bold: 700, ExtraBold: 800, Black: 900 };
+      const fw = t && t.fontName && typeof t.fontName === "object" && "style" in t.fontName ? W[t.fontName.style.replace(/\s/g, "")] : null;
+      if (fw == null) diffs.push("Figma 글자 굵기를 읽지 못함");
+      else if (fw !== code.fontWeight) diffs.push(`글자 굵기 코드 ${code.fontWeight} ≠ Figma ${fw}`);
+    }
+    if (key === "dot") { // 일정 점: 크기와 칸 가운데에서의 거리 (코드 ::after ↔ Figma 'Event…' 원 · 삼각형 · 사각형)
+      checked.push("일정 점");
+      const e = node.findOne ? node.findOne((x) => ["ELLIPSE", "POLYGON", "RECTANGLE"].includes(x.type) && /^Event/.test(x.name)) : null;
+      if (!code.dot) diffs.push("코드에 절대 위치 ::after 점 없음");
+      else if (!e) diffs.push("Figma 'Event…' 모양(원 · 삼각형 · 사각형) 없음");
+      else {
+        const dx = e.x + e.width / 2 - node.width / 2, dy = e.y + e.height / 2 - node.height / 2;
+        if (!near(e.width, code.dot.w, 0.01) || !near(e.height, code.dot.h, 0.01)) diffs.push(`점 크기 코드 ${code.dot.w}×${code.dot.h} ≠ Figma ${e.width}×${e.height}`);
+        if (!near(dx, code.dot.dx, 0.5)) diffs.push(`점 가로 위치(가운데 기준) 코드 ${code.dot.dx} ≠ Figma ${dx}`);
+        if (!near(dy, code.dot.dy, 0.5)) diffs.push(`점 세로 위치(가운데 기준) 코드 ${code.dot.dy} ≠ Figma ${dy}`);
+      }
+    }
+    if (key === "ring") { // 선택 테두리: 코드 안쪽 box-shadow 퍼짐 ↔ Figma 안쪽 선 두께
+      checked.push("선택 테두리");
+      if (code.ring == null) diffs.push("코드에 안쪽 box-shadow 없음");
+      else { if (!near(st[0], code.ring, 0.01)) diffs.push(`선택 테두리 코드 ${code.ring} ≠ Figma ${st[0]}`); if (st[0] > 0 && node.strokeAlign !== "INSIDE") diffs.push(`strokeAlign ${node.strokeAlign} (규칙: INSIDE)`); }
+    }
+    if (key === "focus") { // 포커스 표시: 코드 outline 두께 · 간격 ↔ Figma 그림자 2겹 (안쪽 퍼짐 = 간격 · 바깥 퍼짐 − 안쪽 퍼짐 = 두께)
+      checked.push("포커스 표시");
+      const sp = (node.effects || []).filter((e) => e.type === "DROP_SHADOW" && e.visible !== false).map((e) => e.spread || 0).sort((a, b) => a - b);
+      if (!code.focus) diffs.push("코드에 포커스 outline 없음");
+      else if (sp.length < 2) diffs.push("Figma 포커스 그림자 2겹 없음");
+      else {
+        if (!near(sp[0], code.focus.off, 0.01)) diffs.push(`포커스 간격 코드 ${code.focus.off} ≠ Figma ${sp[0]}`);
+        if (!near(sp[sp.length - 1] - sp[0], code.focus.w, 0.01)) diffs.push(`포커스 두께 코드 ${code.focus.w} ≠ Figma ${sp[sp.length - 1] - sp[0]}`);
+      }
+    }
     if (key === "font") {
       checked.push("글자");
       const t = textOf(node);

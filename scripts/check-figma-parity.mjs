@@ -82,7 +82,7 @@ async function measureComponents() {
   const out = {};
   try {
     for (const item of MAP.components) {
-      const page = await browser.newPage({ viewport: MAP.viewport });
+      const page = await browser.newPage({ viewport: item.viewport || MAP.viewport }) /* 항목에 viewport 가 있으면 그 폭에서 잰다 (예: 최소 1280) */;
       await page.goto(pathToFileURL(join(ROOT, MAP.prototype, item.page)).href);
       if (item.setup === "recent") { // 최근 검색어 2건이 있는 상태로 빈 입력창을 연다
         await page.evaluate(() => sessionStorage.setItem("allsharp.recent", JSON.stringify([
@@ -113,6 +113,14 @@ async function measureComponents() {
         await page.waitForSelector('#attWidget[data-state="away"]', { timeout: 5000 }); // 처리 중 550ms 뒤 기록
         await page.waitForTimeout(200);
       }
+      if (item.setup && item.setup.startsWith("cal-select:")) { // 개인복무 달력에서 날짜를 누른 상태 — 홈 둘러보기 덮개를 피해 스크립트로 누른다
+        await page.evaluate((d) => document.querySelector('#calGrid button.day[data-date="' + d + '"]').click(), item.setup.slice(11));
+        await page.waitForTimeout(200);
+      }
+      if (item.setup && item.setup.startsWith("cal-focus:")) { // 날짜를 고른 뒤 그 날짜에 키보드 포커스 (선택 + 포커스 겹침) — 마우스 입력 없이 focus() 하면 :focus-visible 이 된다
+        await page.evaluate((d) => { const b = document.querySelector('#calGrid button.day[data-date="' + d + '"]'); b.click(); document.querySelector('#calGrid button.day[data-date="' + d + '"]').focus(); }, item.setup.slice(10));
+        await page.waitForTimeout(200);
+      }
       if (item.setup && item.setup.startsWith("search:")) {
         await page.click("#gnbSearchInput");
         await page.keyboard.type(item.setup.slice(7));
@@ -135,7 +143,15 @@ async function measureComponents() {
         }
         const fEl = fontSel ? el.querySelector(fontSel) : el;
         const fs = fEl ? getComputedStyle(fEl) : cs;
+        // 일정 점(::after · 절대 위치): 크기와 요소 가운데에서의 거리 (오른쪽 · 아래가 +)
+        const af = getComputedStyle(el, "::after");
+        const dot = af.content !== "none" && af.position === "absolute" ? { w: px(af.width), h: px(af.height), dx: Math.round((px(af.left) + px(af.width) / 2 - r.width / 2) * 100) / 100, dy: Math.round((px(af.top) + px(af.height) / 2 - r.height / 2) * 100) / 100 } : null;
+        // 선택 테두리: 안쪽 box-shadow 의 퍼짐 값 (예: "rgb(…) 0px 0px 0px 1.5px inset")
+        const sh = /inset/.test(cs.boxShadow) ? cs.boxShadow.replace(/rgba?\([^)]*\)/g, "").match(/-?[\d.]+px/g) : null;
+        // 포커스 표시: outline 두께 · 간격 (없으면 null)
+        const focus = cs.outlineStyle !== "none" && px(cs.outlineWidth) > 0 ? { w: px(cs.outlineWidth), off: px(cs.outlineOffset) } : null;
         return {
+          focus, fontWeight: px(fs.fontWeight), dot, ring: sh && sh.length >= 4 ? px(sh[3]) : null,
           w: Math.round(r.width * 100) / 100, h: Math.round(r.height * 100) / 100,
           pad: [px(cs.paddingTop), px(cs.paddingRight), px(cs.paddingBottom), px(cs.paddingLeft)],
           border: [px(cs.borderTopWidth), px(cs.borderRightWidth), px(cs.borderBottomWidth), px(cs.borderLeftWidth)],

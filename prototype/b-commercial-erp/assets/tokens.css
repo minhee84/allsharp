@@ -89,6 +89,7 @@
   --allsharp-color-hr-freeze-line: #b8c2d0;
   --allsharp-color-hr-grid-foot-line: #e8ecf2;
   --allsharp-color-hr-modified-bg: #edf2ff;
+  --allsharp-color-hr-modified-marker: #1d4ed8; /* 2026-12-04 Figma grid/cell-modified-marker (theme primary/700 · 테마 A) — 그리드 · 탭 수정됨 점 */
   --allsharp-color-hr-action: #315fe0;
   --allsharp-color-hr-active-dot: #15803d;
   --allsharp-color-hr-leave-dot: #d97706;
@@ -262,6 +263,7 @@
   --allsharp-color-hr-freeze-line: #4e5866;
   --allsharp-color-hr-grid-foot-line: #232a33;
   --allsharp-color-hr-modified-bg: #1e2f5c;
+  --allsharp-color-hr-modified-marker: #60a5fa; /* Figma grid/cell-modified-marker Dark (theme primary/400 · 테마 A) */
   --allsharp-color-hr-action: #2563eb;
   --allsharp-color-hr-active-dot: #34d399;
   --allsharp-color-hr-leave-dot: #fbbf24;

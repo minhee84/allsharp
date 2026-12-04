@@ -92,7 +92,10 @@ window.DATA = (function () {
   ].map(function (r) { return { code: r[0], name: r[1], dept: r[2], grade: r[3], shift: r[4], basis: r[5], ot: r[6], deptCode: wsDeptCode[r[2]] || "" }; });
 
   // 개인복무 일정 (2026-11) — 캘린더 점 · 다가오는 일정
-  var events = { "2026-11-04": "edu", "2026-11-12": "trip", "2026-11-20": "leave", "2026-11-26": "trip", "2026-11-27": "edu" };
+  // 하루에 여러 건이면 배열 (11.04 · 11.12 — 큰 칸 달력 '+N' 표시 확인용 더미 · 2026-12-04). 첫 항목이 달력의 점 · 막대에 나온다
+  var events = { "2026-11-04": ["edu", "trip"], "2026-11-12": ["trip", "edu", "leave"], "2026-11-20": "leave", "2026-11-26": "trip", "2026-11-27": "edu" };
+  // 일정 내용 — 11.20 · 11.26 · 11.27 은 home.html 의 문구 그대로, 11.04 · 11.12 는 같은 구분의 문구를 다시 쓴 더미
+  var eventNotes = { "2026-11-04": ["개인정보보호 법정교육", "세종 정부청사 협의"], "2026-11-12": ["세종 정부청사 협의", "개인정보보호 법정교육", "연차 1일 · 결재 완료"], "2026-11-20": "연차 1일 · 결재 완료", "2026-11-26": "세종 정부청사 협의", "2026-11-27": "개인정보보호 법정교육" };
 
   // 로그인 '달라진 점' — v3-recommended.html (Figma C안 34:2042 문구)
   var news = [
@@ -121,5 +124,5 @@ window.DATA = (function () {
     ["1040000", "산학협력단"], ["1011000", "한국근대문학관"], ["1011300", "개발실"], ["1050000", "기획홍보처"], ["1060000", "융합디자인과"]
   ].map(function (r) { return { code: r[0], name: r[1] }; });
 
-  return { months: months, cash: cash, hr: hr, ws: ws, events: events, news: news, menus: menus, depts: depts };
+  return { months: months, cash: cash, hr: hr, ws: ws, events: events, eventNotes: eventNotes, news: news, menus: menus, depts: depts };
 })();

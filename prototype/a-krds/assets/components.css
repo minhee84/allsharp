@@ -922,10 +922,27 @@ html:not([data-lnb-pill="float"]) .app.is-collapsed .lnb-item:is(:hover, :focus-
 .mdi-close { position: relative; display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--allsharp-radius-control); color: var(--allsharp-text-secondary); }
 .mdi-close .icon { width: var(--allsharp-size-icon-sm); height: var(--allsharp-size-icon-sm); }
 /* [사용 보류 2026-12-03] 탭 수정됨 점(Active · 수정됨) — 개발 구현 검토 중 · 시연용 프로토타입에서만 숨김(폐기 아님 · 쓸 수 있음). 케이스(아래 규칙)는 남긴다 · 다시 켜기 = proto.js TAB_DIRTY_MARK */
-.dirty-dot { display: none; width: 6px; height: 6px; border-radius: var(--allsharp-radius-pill); background: var(--allsharp-status-warning); }
+.dirty-dot { display: none; width: 6px; height: 6px; border-radius: var(--allsharp-radius-pill); background: var(--allsharp-state-modified-fg); } /* 2026-12-04 주황(status-warning) → state-modified-fg: 그리드 수정됨 점과 같은 색 · 테마를 따라감 (색 하나 = 의미 하나) */
 .mdi-tab.is-dirty .dirty-dot { display: inline-block; animation: ds-attention 1.2s ease-in-out 3; }
 /* 저장 안 됨 점: 표시될 때 · 새 입력 · 탭 복귀 때마다 3번만 은은하게 깜빡이고 멈춤 (약 3.6초 · WCAG 2.2.2) · 움직임 줄이기 설정이면 끔 */
 @media (prefers-reduced-motion: reduce) { .mdi-tab.is-dirty .dirty-dot { animation: none; } }
+
+/* 탭 위치 = 하단 (2026-12-04 · 사용자 요청 · 근거: AS-IS 탭 메뉴 '탭 위치 › 하단') — .app.is-tabs-bottom (proto.js 가 탭 바를 본문 아래로 옮긴다)
+ * 상단 모양을 위아래로 뒤집는다: 기준선 = 바 위쪽(본문과 닿는 쪽) · 탭은 위에 붙고 아래 모서리가 둥글다 · 테두리 = 좌 · 하 · 우 · 선택 파랑 3px 선 = 탭 아래쪽(바깥쪽) */
+.app.is-tabs-bottom .mdi { align-items: flex-start; }
+.app.is-tabs-bottom .mdi::after { top: 0; bottom: auto; }
+.app.is-tabs-bottom .mdi-actions { padding-top: var(--allsharp-space-1); padding-bottom: 0; }
+.app.is-tabs-bottom .mdi-tab { border-radius: 0 0 var(--allsharp-radius-control) var(--allsharp-radius-control); box-shadow: inset 0 -1px 0 var(--allsharp-border-tab), inset 1px 0 0 var(--allsharp-border-tab), inset -1px 0 0 var(--allsharp-border-tab); }
+.app.is-tabs-bottom .mdi-tab:hover, .app.is-tabs-bottom .mdi-tab:has(> .mdi-label[aria-current="page"]) { box-shadow: inset 0 -1px 0 var(--allsharp-border-strong), inset 1px 0 0 var(--allsharp-border-strong), inset -1px 0 0 var(--allsharp-border-strong); }
+.app.is-tabs-bottom .mdi-tab:has(> .mdi-label[aria-current="page"])::before { top: auto; bottom: 0; border-radius: 0 0 var(--allsharp-radius-control) var(--allsharp-radius-control); }
+.app.is-tabs-bottom .mdi-tab:has(> .mdi-label[aria-current="page"])::after { top: -1px; bottom: auto; }
+/* 탭 설정 메뉴 · 탭 위치 (2026-12-04) — .menu-pop + .menu-item(menuitemradio) · 선택 = 연한 파랑 면 + 굵은 글자 + 체크 (기관 선택 메뉴와 같은 표시 · 색만으로 구분하지 않음) */
+.tabpos-menu { min-width: 160px; }
+.tabpos-menu .menu-item span { flex: 1; }
+.tabpos-menu .menu-check { visibility: hidden; }
+.tabpos-menu .menu-item[aria-checked="true"] { background: var(--allsharp-action-primary-subtle); color: var(--allsharp-text-link); font-weight: var(--allsharp-font-body-strong-weight); }
+.tabpos-menu .menu-item[aria-checked="true"] .menu-check { visibility: visible; color: var(--allsharp-text-link); }
+.mdi-settings:hover, .mdi-settings[aria-expanded="true"] { background: var(--allsharp-bg-hover); }
 
 /* @ds titleBar -------------------------------------------------------- */
 .title-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--allsharp-space-3); }
@@ -1103,17 +1120,34 @@ html:not([data-lnb-pill="float"]) .app.is-collapsed .lnb-item:is(:hover, :focus-
 .cal-head .sun, .cal-week .day.sun { color: var(--allsharp-status-danger); }
 .cal-head .sat, .cal-week .day.sat { color: var(--allsharp-status-info); }
 .cal-week .day { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 40px; font-size: var(--allsharp-font-body-s-size); line-height: var(--allsharp-font-body-s-line); color: var(--allsharp-text-primary); }
-.cal-week .day.out { color: var(--allsharp-text-disabled); }
+.cal-week .day.out { color: var(--allsharp-text-tertiary); } /* 다른 달 날짜도 누를 수 있는 버튼 → 텍스트 대비 4.5:1 (disabled 2.52:1 → tertiary 5.4:1 · KRDS 달력 "활성화되지 않은 날짜 = 선택할 수 있음" · 2026-12-04) */
+/* 날짜 칸 = 버튼 (누르면 그 날짜 하루의 일정) · 호버 = 옅은 면 · 선택 = 주색 테두리 원 · 오늘 = 채운 원 그대로(오늘을 선택하면 바깥에 테두리 원) · 포커스 = 숫자 원 둘레 */
+.cal-cell[aria-selected="true"] > .day.today > span { box-shadow: 0 0 0 2px var(--allsharp-bg-surface), 0 0 0 3.5px var(--allsharp-action-primary); }
+.cal-cell { display: grid; }
+.cal-week .day { width: 100%; padding: 0; }
+.cal-week .day:not(.today):hover > span { background: var(--allsharp-bg-hover); }
+.cal-cell[aria-selected="true"] > .day:not(.today) > span { box-shadow: inset 0 0 0 1.5px var(--allsharp-action-primary); font-weight: var(--allsharp-font-body-s-strong-weight); }
+.cal-week .day:focus-visible { outline: none; }
+.cal-week .day:focus-visible > span { outline: 2px solid var(--allsharp-border-focus); outline-offset: 2px; }
 .cal-week .day > span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--allsharp-radius-pill); }
 .cal-week .today > span { background: var(--allsharp-action-primary); color: var(--allsharp-text-on-primary); font-weight: var(--allsharp-font-body-s-strong-weight); }
-.cal-week .ev::after { content: ""; width: 5px; height: 5px; border-radius: var(--allsharp-radius-pill); }
+/* 일정 점 = 숫자 원 오른쪽 위 (C안 확정 2026-12-04 · 비교 design/02b-concepts/A-krds/cal-day) — 선택 테두리 · 포커스 링(바깥 지름 32)이 닿지 않는 자리, 일정 있는 날도 숫자 높이가 같다 */
+.cal-week .day { position: relative; }
+.cal-week .ev::after { content: ""; position: absolute; top: 3px; left: calc(50% + 14px); width: 7px; height: 7px; border-radius: var(--allsharp-radius-pill); }
 .ev-leave::after { background: var(--allsharp-status-success); } .ev-trip::after { background: var(--allsharp-status-info); } .ev-edu::after { background: var(--allsharp-status-warning); }
+/* 일정 종류 = 색 + 모양 (가안 확정 2026-12-04 · 비교 design/02b-concepts/A-krds/cal-dot-type · KRDS 달력 "색상으로만 구분하지 않는다")
+   ● 휴가 7 · ▲ 출장 7 · ■ 교육 6 — 가운데는 5px 점일 때와 같은 자리 (숫자 원 가운데에서 오른쪽 17.5 · 위 13.5) */
+.cal-week .ev-trip::after { border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.cal-week .ev-edu::after { top: 3.5px; left: calc(50% + 14.5px); width: 6px; height: 6px; border-radius: 1px; }
+.widget-cal .legend .dot-trip { width: 9px; border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.widget-cal .legend .dot-edu { width: 7px; height: 7px; border-radius: 1px; }
 .legend .dot { width: 8px; height: 8px; }
 .dot-leave { background: var(--allsharp-status-success); } .dot-trip { background: var(--allsharp-status-info); } .dot-edu { background: var(--allsharp-status-warning); }
 .upcoming { display: flex; flex-direction: column; gap: var(--allsharp-space-1); padding-top: var(--allsharp-space-2); border-top: 1px solid var(--allsharp-border-default); }
 .upcoming-title { font-size: var(--allsharp-font-caption-size); line-height: var(--allsharp-font-caption-line); font-weight: var(--allsharp-font-body-s-strong-weight); color: var(--allsharp-text-secondary); }
 .upcoming ul { display: flex; flex-direction: column; gap: var(--allsharp-space-1); }
 .upcoming li { display: flex; align-items: center; gap: var(--allsharp-space-3); font-size: var(--allsharp-font-body-s-size); line-height: var(--allsharp-font-body-s-line); }
+.upcoming li.is-empty { color: var(--allsharp-text-secondary); }
 .upcoming li .num { width: 72px; flex: none; font-weight: var(--allsharp-font-body-strong-weight); color: var(--allsharp-text-secondary); }
 .upcoming li > span:nth-child(3) { flex: 1 1 auto; min-width: 0; }
 .upcoming small { font-size: var(--allsharp-font-caption-size); line-height: var(--allsharp-font-caption-line); font-weight: var(--allsharp-font-body-s-strong-weight); }

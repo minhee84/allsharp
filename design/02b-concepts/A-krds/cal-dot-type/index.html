@@ -1,0 +1,150 @@
+<!doctype html>
+<!-- 개인복무 위젯 S · M 달력 — 일정 점이 종류(휴가 · 출장 · 교육)를 색으로만 구분하는 문제의 케이스 비교 (2026-12-04 · 선택 대기). 디자인용 HTML (Figma 디자인을 위한 시안 · 프로토타입 아님). 근거: KRDS 달력(component_04_03) "날짜 및 관련 정보의 의미를 색상으로만 구분하지 않는다" · "부가적인 식별자를 제공하여 명확하게 구분" -->
+<html lang="ko" data-dhx-theme="trust-blue" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S · M 달력 · 일정 점 종류 구분 케이스 비교 · ALL# 2.0 디자인용 HTML (1안 KRDS)</title>
+<link rel="stylesheet" href="../../../../prototype/a-krds/assets/fonts.css">
+<link rel="stylesheet" href="../../../../prototype/a-krds/assets/tokens.css">
+<link rel="stylesheet" href="../../../../prototype/a-krds/assets/svg.css">
+<link rel="stylesheet" href="../../../../prototype/a-krds/assets/components.css">
+<link rel="stylesheet" href="../../../../prototype/a-krds/assets/concept.css">
+<style>
+  /* ---------- 문서 틀 (시안 설명용) ---------- */
+  html, body { height: auto; overflow: auto; }
+  body { margin: 0; background: var(--allsharp-bg-canvas); color: var(--allsharp-text-primary); font-family: var(--allsharp-font-family); font-size: var(--allsharp-font-body-size); line-height: var(--allsharp-font-body-line); }
+  main { padding: 40px 24px 64px; }
+  .doc { max-width: 1164px; margin: 0 auto; }
+  .doc h1 { margin: 0 0 var(--allsharp-space-2); font-size: 24px; line-height: 32px; }
+  .doc h2 { margin: 0; font-size: var(--allsharp-font-h1-size); line-height: var(--allsharp-font-h1-line); font-weight: var(--allsharp-font-h1-weight); }
+  .doc h3 { margin: var(--allsharp-space-4) 0 var(--allsharp-space-2); font-size: var(--allsharp-font-body-s-size); line-height: var(--allsharp-font-body-s-line); font-weight: var(--allsharp-font-body-s-strong-weight); color: var(--allsharp-text-secondary); }
+  .doc p, .doc li { font-size: var(--allsharp-font-body-s-size); line-height: var(--allsharp-font-body-s-line); color: var(--allsharp-text-secondary); }
+  .doc p { margin: 0; max-width: 960px; }
+  .doc ul.points { margin: var(--allsharp-space-2) 0 0; padding-left: 20px; max-width: 960px; list-style: disc; }
+  .doc ul.points b { color: var(--allsharp-text-primary); font-weight: var(--allsharp-font-body-s-strong-weight); }
+  .mode { margin-top: var(--allsharp-space-4); height: 32px; padding: 0 var(--allsharp-space-3); border: 1px solid var(--allsharp-border-strong); border-radius: var(--allsharp-radius-control); background: var(--allsharp-bg-surface); color: inherit; font: inherit; font-size: var(--allsharp-font-body-s-size); cursor: pointer; }
+  .mode:focus-visible { outline: 2px solid var(--allsharp-border-focus); outline-offset: 2px; }
+  .case { margin-top: var(--allsharp-space-5); padding: var(--allsharp-space-5) 48px; background: var(--allsharp-bg-surface); border: 1px solid var(--allsharp-border-default); border-radius: var(--allsharp-radius-card); }
+  .case-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--allsharp-space-2) var(--allsharp-space-3); margin-bottom: var(--allsharp-space-2); }
+  .pill { padding: 0 var(--allsharp-space-2); border-radius: var(--allsharp-radius-xs); background: var(--allsharp-action-primary-subtle); color: var(--allsharp-text-link); font-size: var(--allsharp-font-caption-size); line-height: 22px; font-weight: var(--allsharp-font-body-s-strong-weight); }
+  .pair { display: flex; flex-wrap: wrap; gap: 48px; margin-top: var(--allsharp-space-3); }
+  .pair > div { display: flex; flex-direction: column; gap: var(--allsharp-space-2); }
+  .pair .legend { align-self: flex-end; }
+
+  /* ================= 달력 — 프로토타입 위젯 달력과 같은 클래스 · M 400 × 칸 40, S 360 × 칸 35 ================= */
+  .mc { display: flex; flex-direction: column; }
+  .mc.m { width: 400px; }
+  .mc.s { width: 360px; }
+  .mc.s .cal-week { min-height: 36px; }
+  .mc.s .cal-week .day { height: 35px; }
+  .mc.s .cal-week .ev::after { top: 2px; }
+
+  /* 가안: 모양 — 휴가 ● 원 · 출장 ▲ 삼각형 · 교육 ■ 사각형 (점 5 → 모양 7 : 5px 에서는 삼각형과 사각형이 구분되지 않는다) */
+  .shape .cal-week .ev::after { width: 7px; height: 7px; left: calc(50% + 14px); }
+  .shape .cal-week .ev-trip::after { border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .shape .cal-week .ev-edu::after { border-radius: 1px; width: 6px; height: 6px; }
+  .legend.shape .dot { width: 8px; height: 8px; }
+  .legend.shape .dot-trip { border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); width: 9px; }
+  .legend.shape .dot-edu { border-radius: 1px; width: 7px; height: 7px; }
+
+  /* 나안: 글자 — 점 자리에 종류의 첫 글자 (캡션 S 11px · 굵게 · 태그와 같은 글자색) */
+  .letter .cal-week .ev::after { top: 1px; left: calc(50% + 12px); width: auto; height: auto; border-radius: 0; background: none; font-size: var(--allsharp-font-caption-s-size); line-height: var(--allsharp-font-caption-s-line); font-weight: var(--allsharp-font-body-s-strong-weight); }
+  .letter.s .cal-week .ev::after { top: 0; }
+  .letter .cal-week .ev-leave::after { content: "휴"; color: var(--allsharp-status-success); }
+  .letter .cal-week .ev-trip::after { content: "출"; color: var(--allsharp-status-info); }
+  .letter .cal-week .ev-edu::after { content: "교"; color: var(--allsharp-status-warning); }
+</style>
+</head>
+<body>
+<main>
+<div class="doc">
+  <h1>S · M 달력 · 일정 점의 종류를 색 말고도 구분하기</h1>
+  <p>1안 + KRDS 컨셉 · 개인복무 위젯 S(달력 폭 약 360 · 칸 35) · M(달력 400 · 칸 40). 지금 일정 점은 휴가 · 출장 · 교육을 색으로만 구분합니다. L 은 막대 · 글자로 이미 해결했습니다(나안 확정). S · M 은 칸이 작아 막대를 둘 수 없어, 점 자리 안에서 바꾸는 3안을 비교합니다.</p>
+  <ul class="points">
+    <li><b>같은 조건</b> — 2026년 11월 · 오늘 17일 · 일정 4일(교육 · 출장) · 12일(출장 · 교육 · 휴가) · 20일 휴가 · 26일 출장 · 27일 교육. 여러 건인 날은 지금처럼 첫 일정만 표시합니다.</li>
+    <li><b>세 안 공통</b> — 점 자리는 확정된 C안(숫자 원 오른쪽 위)을 그대로 씁니다. 스크린리더 이름은 이미 종류를 글자로 읽습니다("11월 20일 금요일, 휴가"). 이 비교는 <b>눈으로 보는 사용자</b>를 위한 것입니다.</li>
+    <li><b>왜 문제인가</b> — 세 점 색(success · info · warning)은 서로 명도 차가 1.02~1.06:1 이라 색각 이상 사용자에게는 같은 점으로 보입니다. 범례가 머리글에 있지만 범례도 색 점이라 같은 문제이고, 편집 중 S 와 좁은 편집 화면에서는 범례가 숨겨집니다.</li>
+    <li><b>KRDS 달력(component_04_03)</b> — &quot;날짜 및 관련 정보의 의미를 색상으로만 구분하지 않는다&quot; · 날짜 상태는 &quot;텍스트 굵기, 밑줄, 배경의 형태, 부가적인 식별자를 제공하여 명확하게 구분&quot; · 이벤트는 &quot;텍스트, 식별자, 텍스트와 식별자가 조합된 형태&quot;.</li>
+  </ul>
+  <button type="button" class="mode" id="mode" aria-pressed="false">다크 모드로 보기</button>
+
+  <section class="case" aria-labelledby="c0">
+    <div class="case-head"><h2 id="c0">다안 — 지금 그대로 (색 점)</h2><span class="pill">비교 기준</span></div>
+    <p>바꾸지 않고 범례 · 일정 목록의 글자 태그 · 스크린리더 이름으로 보완합니다.</p>
+    <ul class="points">
+      <li><b>걸리는 점</b> — WCAG 1.4.1 은 범례 · 목록 같은 다른 단서가 있어 다툴 여지가 있지만, KRDS 의 &quot;색상으로만 구분하지 않는다&quot; 와는 어긋납니다. 편집 중 S 에서는 범례도 없습니다.</li>
+    </ul>
+    <div data-case=""></div>
+  </section>
+
+  <section class="case" aria-labelledby="cA">
+    <div class="case-head"><h2 id="cA">가안 — 종류마다 모양 (● 휴가 · ▲ 출장 · ■ 교육)</h2><span class="pill">권장</span></div>
+    <p>색은 그대로 두고 모양을 더합니다. 범례도 같은 모양이라 범례 한 번 보면 색 없이도 읽힙니다. 점 5px → 모양 7px (5px 에서는 삼각형과 사각형이 구분되지 않습니다).</p>
+    <ul class="points">
+      <li><b>KRDS</b> — &quot;부가적인 식별자&quot;로 구분 → 맞습니다. 칸 · 숫자 원 · 선택 테두리 · 포커스 자리는 그대로입니다.</li>
+      <li><b>걸리는 점</b> — 7px 모양은 작아서 빠르게 훑을 때 원과 사각형이 헷갈릴 수 있습니다. 모양의 뜻(▲ = 출장)은 외워야 하므로 범례가 필요합니다 — 편집 중 S 처럼 범례가 숨는 곳에서는 여전히 약합니다.</li>
+    </ul>
+    <div data-case="shape"></div>
+  </section>
+
+  <section class="case" aria-labelledby="cB">
+    <div class="case-head"><h2 id="cB">나안 — 점 대신 종류의 첫 글자 (휴 · 출 · 교)</h2></div>
+    <p>점 자리에 글자 한 자를 둡니다. 범례 없이도 뜻이 읽힙니다. 글자색은 L 막대 · 목록 태그와 같습니다.</p>
+    <ul class="points">
+      <li><b>KRDS</b> — 이벤트를 &quot;텍스트&quot;로 → 가장 직접적으로 맞습니다.</li>
+      <li><b>걸리는 점</b> — 11px 글자가 숫자 옆에 붙어 날짜(예: 12출)처럼 읽힐 수 있고 칸이 붐빕니다. 글자이므로 텍스트 대비 4.5:1 이 필요합니다 — 잰 값: 라이트 휴 5.48 · 출 5.36 · 교 5.18, 다크 9.28 · 9.87 · 7.88 (모두 충족). KRDS 최소 글자 크기와의 관계는 확인하지 못했습니다.</li>
+    </ul>
+    <div data-case="letter"></div>
+  </section>
+</div>
+</main>
+
+<script>
+// 디자인용 HTML — 정적 렌더 (동작 없음). 구조 · 클래스는 prototype/a-krds 의 개인복무 달력과 같다.
+(function () {
+  var WD = ["일", "월", "화", "수", "목", "금", "토"], TODAY = 17;
+  var EV = { 4: ["edu", "trip"], 12: ["trip", "edu", "leave"], 20: ["leave"], 26: ["trip"], 27: ["edu"] };
+  var EVN = { leave: "휴가", trip: "출장", edu: "교육" };
+
+  function cell(date, i, out) {
+    var evs = out ? [] : EV[date] || [], n = evs.length;
+    var cls = "day" + (out ? " out" : i === 0 ? " sun" : i === 6 ? " sat" : "") + (!out && date === TODAY ? " today" : "") + (n ? " ev ev-" + evs[0] : "");
+    var what = n ? ", " + evs.map(function (e) { return EVN[e]; }).join(", ") + (n > 1 ? " " + n + "건" : "") : "";
+    var sr = "일 " + WD[i] + "요일" + (!out && date === TODAY ? ", 오늘" : "") + what;
+    return '<span class="cal-cell" role="gridcell" aria-selected="false"><button type="button" class="' + cls + '" tabindex="-1">' +
+      '<span><b class="sr-only">' + (out ? 12 : 11) + "월 </b>" + date + '<b class="sr-only">' + sr + "</b></span></button></span>";
+  }
+
+  function grid(kase, size, id) {
+    var h = '<div class="cal-head" role="row">' + WD.map(function (d, i) { return '<span class="' + (i === 0 ? "sun" : i === 6 ? "sat" : "") + '" role="columnheader">' + d + "</span>"; }).join("") + "</div>";
+    for (var w = 0; w < 5; w++) {
+      h += '<div class="cal-week" role="row">';
+      for (var i = 0; i < 7; i++) { var d = w * 7 + i + 1; h += d > 30 ? cell(d - 30, i, true) : cell(d, i, false); }
+      h += "</div>";
+    }
+    return '<div class="mc ' + size + " " + kase + ' cal-grid" role="grid" aria-labelledby="' + id + '">' + h + "</div>";
+  }
+
+  function legend(kase) {
+    return '<span class="legend ' + kase + '" aria-hidden="true"><span class="legend-item"><span class="dot dot-leave"></span>휴가</span><span class="legend-item"><span class="dot dot-trip"></span>출장</span><span class="legend-item"><span class="dot dot-edu"></span>교육</span></span>';
+  }
+
+  var n = 0;
+  document.querySelectorAll("div[data-case]").forEach(function (host) {
+    var k = host.dataset.case, a = "g" + (++n), b = "g" + (++n);
+    host.innerHTML = '<div class="pair">' +
+      '<div><h3 id="' + a + '">M — 달력 400 · 칸 40</h3>' + (k === "letter" ? "" : legend(k)) + grid(k, "m", a) + "</div>" +
+      '<div><h3 id="' + b + '">S — 달력 360 · 칸 35</h3>' + (k === "letter" ? "" : legend(k)) + grid(k, "s", b) + "</div></div>";
+  });
+
+  var btn = document.getElementById("mode");
+  btn.addEventListener("click", function () {
+    var dark = document.documentElement.dataset.mode !== "dark";
+    document.documentElement.dataset.mode = dark ? "dark" : "light";
+    btn.setAttribute("aria-pressed", String(dark));
+  });
+})();
+</script>
+</body>
+</html>

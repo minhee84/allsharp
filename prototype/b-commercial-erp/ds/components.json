@@ -479,7 +479,23 @@
       },
       "legacyClass": null,
       "css": "hr-status.css#mdiTabs",
-      "figma": "k8WVQaV1Ue7y1OpjWugkNM 4134:2716"
+      "figma": "k8WVQaV1Ue7y1OpjWugkNM 4134:2716",
+      "position": {
+        "values": [
+          "top",
+          "bottom"
+        ],
+        "default": "top",
+        "since": "2026-12-04",
+        "source": "AS-IS 탭 메뉴 '탭 위치 › 상단 · 하단' (사용자 제공 캡처)",
+        "bottom": "알약 탭 모양 그대로 · 그리드 행 = GNB · 본문 · 탭 36 · 바 위쪽 1px 선이 본문과의 경계",
+        "class": ".shell.is-tabs-bottom",
+        "control": "탭 설정 버튼 → 메뉴(role=menu · menuitemradio) 상단 / 하단",
+        "persist": "sessionStorage (탭 이동해도 유지)",
+        "figmaComponent": "없음 (알약 탭 모양 그대로 · C2 / MDI 탭 바 그대로 사용)",
+        "figmaScreen": "4546:8258",
+        "notYet": "AS-IS 메뉴의 좌측 · 우측 · 탭 스타일 · 닫기 항목 / Figma 의 탭 설정 메뉴"
+      }
     },
     {
       "name": "mdiTab",

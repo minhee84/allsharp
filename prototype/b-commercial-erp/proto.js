@@ -762,6 +762,67 @@
   }
   applyPrefs();
 
+  // 탭 위치 (2026-12-04 · 사용자 요청 · 근거: AS-IS 탭 메뉴 '탭 위치 › 상단 · 하단'): 탭 설정 버튼 → 메뉴에서 상단 / 하단 선택 · 1·2·3안 같은 방식
+  //  - 하단 = 탭 바를 화면 본문 아래로 옮긴다 (.shell.is-tabs-bottom). 초점 순서가 보이는 순서와 같도록 DOM 에서도 본문 뒤로 옮긴다 (CSS order 안 씀)
+  //  - 탭(화면)을 옮겨도 유지: 고른 위치를 저장해 두고 새 화면에서 바로 적용한다 · 메뉴는 하단일 때 버튼 위로 연다
+  //  - AS-IS 메뉴의 좌측 · 우측 · 탭 스타일 · 닫기 항목은 이번 범위가 아니라 넣지 않았다
+  (function () {
+    var btn = $(".mdi-settings"), bar = $(".mdi"), app = $("#shell"), body = $("#main"); if (!btn || !bar || !app || !body) return;
+    var store = { // 탭 이동 사이에만 유지 — sessionStorage (전체화면과 같음)
+      get: function (k, d) { try { var v = sessionStorage.getItem("b-erp:" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+      set: function (k, v) { try { sessionStorage.setItem("b-erp:" + k, JSON.stringify(v)); } catch (e) { /* 저장 못 해도 화면은 동작 */ } }
+    };
+    var menu = document.createElement("div");
+    menu.className = "tab-menu"; menu.id = "tabPosMenu"; menu.hidden = true;
+    menu.setAttribute("role", "menu"); menu.setAttribute("aria-label", "탭 설정");
+    menu.innerHTML = '<div class="tab-menu-group" role="group" aria-labelledby="tabPosTitle"><div class="tab-menu-title" id="tabPosTitle">탭 위치</div>' +
+      [["top", "상단"], ["bottom", "하단"]].map(function (p) {
+        return '<button type="button" class="tab-menu-item" role="menuitemradio" tabindex="-1" aria-checked="false" data-pos="' + p[0] + '"><span>' + p[1] + '</span><i class="icon i-check" aria-hidden="true"></i></button>';
+      }).join("") + "</div>";
+    document.body.appendChild(menu);
+    btn.setAttribute("aria-haspopup", "menu"); btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "tabPosMenu");
+    var items = $$("[data-pos]", menu);
+    function apply(pos) {
+      var bottom = pos === "bottom", had = bar.contains(document.activeElement) ? document.activeElement : null;
+      $$(".mdi-tab.is-entering", bar).forEach(function (t) { t.classList.remove("is-entering"); }); // 옮길 때 선택 모션이 다시 돌지 않게
+      app.classList.toggle("is-tabs-bottom", bottom);
+      if (bottom ? body.nextElementSibling !== bar : body.previousElementSibling !== bar) body.parentNode.insertBefore(bar, bottom ? body.nextSibling : body);
+      items.forEach(function (it) { it.setAttribute("aria-checked", it.getAttribute("data-pos") === pos ? "true" : "false"); });
+      if (had) had.focus();
+    }
+    function place() {
+      var r = btn.getBoundingClientRect(), z = parseFloat(getComputedStyle(document.body).zoom) || 1;
+      menu.style.left = "auto"; menu.style.right = (window.innerWidth - r.right) / z + "px";
+      if (app.classList.contains("is-tabs-bottom")) { menu.style.top = "auto"; menu.style.bottom = ((window.innerHeight - r.top) / z + 4) + "px"; }
+      else { menu.style.bottom = "auto"; menu.style.top = (r.bottom / z + 4) + "px"; }
+    }
+    function open() {
+      place(); menu.hidden = false; btn.setAttribute("aria-expanded", "true");
+      (items.filter(function (it) { return it.getAttribute("aria-checked") === "true"; })[0] || items[0]).focus();
+    }
+    function close(restore) {
+      if (menu.hidden) return;
+      menu.hidden = true; btn.setAttribute("aria-expanded", "false");
+      if (restore !== false) btn.focus();
+    }
+    btn.addEventListener("click", function () { if (menu.hidden) open(); else close(); });
+    menu.addEventListener("click", function (e) {
+      var it = e.target.closest("[data-pos]"); if (!it) return;
+      var pos = it.getAttribute("data-pos");
+      close(false); apply(pos); store.set("tabPos", pos); btn.focus();
+    });
+    menu.addEventListener("keydown", function (e) {
+      var i = items.indexOf(document.activeElement), n = items.length;
+      if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); }
+      else if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); items[(i + (e.key === "ArrowDown" ? 1 : n - 1)) % n].focus(); }
+      else if (e.key === "Home" || e.key === "End") { e.preventDefault(); items[e.key === "Home" ? 0 : n - 1].focus(); }
+      else if (e.key === "Tab") close(); // 메뉴를 닫고 버튼에서 다음 요소로 넘어간다
+    });
+    document.addEventListener("mousedown", function (e) { if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) close(false); });
+    window.addEventListener("resize", function () { close(false); });
+    apply(store.get("tabPos", "top") === "bottom" ? "bottom" : "top");
+  })();
+
   // 전체화면 (2026-12-02): GNB·LNB 를 숨기고 탭 + 화면 본문이 창 전체를 쓴다 (.shell.is-fullscreen) · 1·2·3안 같은 방식
   //  - 브라우저 전체화면(Fullscreen API)은 쓰지 않는다 (2026-12-02 사용자 결정 · 탭 이동 때마다 브라우저가 풀어 버림)
   //  - 탭(화면)을 옮겨도 유지: 켜짐 상태를 store("fullscreen") 에 두고 새 화면에서 바로 GNB·LNB 를 숨긴다

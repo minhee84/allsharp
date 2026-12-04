@@ -36,7 +36,7 @@
 .ix-roll-col.d6 { transform: translateY(-60%); } .ix-roll-col.d7 { transform: translateY(-70%); } .ix-roll-col.d8 { transform: translateY(-80%); }
 .ix-roll-col.d9 { transform: translateY(-90%); }
 
-/* 막대 차오름 (11-C '왼쪽부터 차오름' 응용) — 처음 표시 때 1회 (오늘 근태 초과근무 · 연차 막대) */
+/* 막대 차오름 (11-C '왼쪽부터 차오름' 응용) — 처음 표시 때 1회 (오늘 근태 연차 막대) */
 .ix-enter .progress > i { transform-origin: left center; animation: ix-fill 800ms var(--allsharp-motion-ease-standard) both; }
 @keyframes ix-fill { from { transform: scaleX(0); } }
 

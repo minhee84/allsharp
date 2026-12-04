@@ -634,6 +634,63 @@
     }, true);
   })();
 
+  // 탭 위치 (2026-12-04 · 사용자 요청 · 근거: AS-IS 탭 메뉴 '탭 위치 › 상단 · 하단'): 탭 설정 버튼 → 메뉴에서 상단 / 하단 선택 · 1·2·3안 같은 방식
+  //  - 하단 = 탭 바를 화면 본문 아래로 옮긴다 (.app.is-tabs-bottom). 초점 순서가 보이는 순서와 같도록 DOM 에서도 본문 뒤로 옮긴다 (CSS order 안 씀)
+  //  - 탭(화면)을 옮겨도 유지: 고른 위치를 저장해 두고 새 화면에서 바로 적용한다 · 메뉴는 하단일 때 버튼 위로 연다
+  //  - AS-IS 메뉴의 좌측 · 우측 · 탭 스타일 · 닫기 항목은 이번 범위가 아니라 넣지 않았다
+  (function () {
+    var btn = $(".mdi-settings"), bar = $(".mdi"), app = $("#app"), body = $("#page"); if (!btn || !bar || !app || !body) return;
+    var menu = document.createElement("div");
+    menu.className = "menu-pop tabpos-menu"; menu.id = "tabPosMenu"; menu.hidden = true;
+    menu.setAttribute("role", "menu"); menu.setAttribute("aria-label", "탭 설정");
+    menu.innerHTML = '<div class="tabpos-group" role="group" aria-labelledby="tabPosTitle"><div class="menu-title" id="tabPosTitle">탭 위치</div>' +
+      [["top", "상단"], ["bottom", "하단"]].map(function (p) {
+        return '<button type="button" class="menu-item" role="menuitemradio" tabindex="-1" aria-checked="false" data-pos="' + p[0] + '"><span>' + p[1] + '</span><i class="icon i-check menu-check" aria-hidden="true"></i></button>';
+      }).join("") + "</div>";
+    document.body.appendChild(menu);
+    btn.setAttribute("aria-haspopup", "menu"); btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "tabPosMenu");
+    var items = $$("[data-pos]", menu);
+    function apply(pos) {
+      var bottom = pos === "bottom", had = bar.contains(document.activeElement) ? document.activeElement : null;
+      $$(".mdi-tab.is-entering", bar).forEach(function (t) { t.classList.remove("is-entering"); }); // 옮길 때 선택 모션이 다시 돌지 않게
+      app.classList.toggle("is-tabs-bottom", bottom);
+      if (bottom ? body.nextElementSibling !== bar : body.previousElementSibling !== bar) body.parentNode.insertBefore(bar, bottom ? body.nextSibling : body);
+      items.forEach(function (it) { it.setAttribute("aria-checked", it.getAttribute("data-pos") === pos ? "true" : "false"); });
+      if (had) had.focus();
+    }
+    function place() {
+      var r = btn.getBoundingClientRect(), z = parseFloat(getComputedStyle(document.body).zoom) || 1;
+      menu.style.left = "auto"; menu.style.right = (window.innerWidth - r.right) / z + "px";
+      if (app.classList.contains("is-tabs-bottom")) { menu.style.top = "auto"; menu.style.bottom = ((window.innerHeight - r.top) / z + 4) + "px"; }
+      else { menu.style.bottom = "auto"; menu.style.top = (r.bottom / z + 4) + "px"; }
+    }
+    function open() {
+      place(); menu.hidden = false; btn.setAttribute("aria-expanded", "true");
+      (items.filter(function (it) { return it.getAttribute("aria-checked") === "true"; })[0] || items[0]).focus();
+    }
+    function close(restore) {
+      if (menu.hidden) return;
+      menu.hidden = true; btn.setAttribute("aria-expanded", "false");
+      if (restore !== false) btn.focus();
+    }
+    btn.addEventListener("click", function () { if (menu.hidden) open(); else close(); });
+    menu.addEventListener("click", function (e) {
+      var it = e.target.closest("[data-pos]"); if (!it) return;
+      var pos = it.getAttribute("data-pos");
+      close(false); apply(pos); store.set("tabPos", pos); btn.focus();
+    });
+    menu.addEventListener("keydown", function (e) {
+      var i = items.indexOf(document.activeElement), n = items.length;
+      if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); }
+      else if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); items[(i + (e.key === "ArrowDown" ? 1 : n - 1)) % n].focus(); }
+      else if (e.key === "Home" || e.key === "End") { e.preventDefault(); items[e.key === "Home" ? 0 : n - 1].focus(); }
+      else if (e.key === "Tab") close(); // 메뉴를 닫고 버튼에서 다음 요소로 넘어간다
+    });
+    document.addEventListener("mousedown", function (e) { if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) close(false); });
+    window.addEventListener("resize", function () { close(false); });
+    apply(store.get("tabPos", "top") === "bottom" ? "bottom" : "top");
+  })();
+
   // 전체화면 (2026-12-02): GNB·LNB 를 숨기고 탭 + 화면 본문이 창 전체를 쓴다 (.app.is-fullscreen) · 1·2·3안 같은 방식
   //  - 브라우저 전체화면(Fullscreen API)은 쓰지 않는다 (2026-12-02 사용자 결정 · 탭 이동 때마다 브라우저가 풀어 버림)
   //  - 탭(화면)을 옮겨도 유지: 켜짐 상태를 store("fullscreen") 에 두고 새 화면에서 바로 GNB·LNB 를 숨긴다
@@ -1247,7 +1304,9 @@
     render();
 
     // 개인복무 캘린더
-    var cur = new Date(2026, 10, 1), TODAY = "2026-11-17";
+    // 처음 = 오늘부터 '다가오는 일정'. 날짜를 누르면 그 날짜 하루의 일정만 보여 주고 제목도 "11.20 (금) 일정" 으로 바뀐다. [오늘] = 처음으로. 날짜 칸은 버튼 · 방향키로 이동(Tab 정지는 한 칸)
+    var cur = new Date(2026, 10, 1), TODAY = "2026-11-17", sel = null, EVN = { leave: "휴가", trip: "출장", edu: "교육" };
+    var calGrid = $("#calGrid"), upList = $(".upcoming ul", calGrid.closest(".cal-body")), upTitle = $(".upcoming-title", calGrid.closest(".cal-body"));
     function renderCal() {
       var y = cur.getFullYear(), m = cur.getMonth(), first = new Date(y, m, 1).getDay(), last = new Date(y, m + 1, 0).getDate();
       $("#calTitle").textContent = y + "년 " + (m + 1) + "월";
@@ -1257,15 +1316,57 @@
       for (var i = 0; i < cells; i++) {
         if (i % 7 === 0) h += (i ? "</div>" : "") + '<div class="cal-week" role="row">';
         var day = i - first + 1, dt = new Date(y, m, day), key = dt.getFullYear() + "-" + pad(dt.getMonth() + 1) + "-" + pad(dt.getDate());
-        var ev = (D.events || {})[key], dw = dt.getDay(), inMonth = day >= 1 && day <= last;
-        h += '<span class="day' + (dw === 0 ? " sun" : dw === 6 ? " sat" : "") + (inMonth ? "" : " out") + (key === TODAY ? " today" : "") + (ev && inMonth ? " ev ev-" + ev : "") + '" role="gridcell"' + (key === TODAY ? ' aria-current="date"' : "") + "><span>" + dt.getDate() + "</span></span>";
+        var evs = [].concat((D.events || {})[key] || []), ev = evs[0], dw = dt.getDay(), inMonth = day >= 1 && day <= last; // 하루 여러 건 = 배열 · 첫 일정이 점/막대
+        // 버튼 이름 = "11월 20일 금요일, 휴가" — 보이는 숫자 앞뒤에 숨김 글자를 붙인다 (일정 점은 색뿐이라 구분을 글자로도)
+        var pre = '<b class="sr-only">' + (dt.getMonth() + 1) + "월 </b>", post = '<b class="sr-only">일 ' + WD[dw] + "요일" + (key === TODAY ? ", 오늘" : "") + (ev && inMonth ? ", " + evs.map(function (e) { return EVN[e]; }).join(", ") + (evs.length > 1 ? " " + evs.length + "건" : "") : "") + "</b>"; // 여러 건 = "휴가, 교육 2건"
+        // L(큰 칸) 전용: 날짜 옆 나머지 일정 종류 '+교육 · 휴가' (나안 확정 2026-12-04) 와 첫 일정 막대 — S · M 에서는 CSS 로 숨기고 점만 보인다 (이름은 위 숨김 글자가 읽어 준다)
+        var big = ev && inMonth ? (evs.length > 1 ? '<small class="more" aria-hidden="true"><span class="more-kind">+' + evs.slice(1).map(function (e) { return EVN[e]; }).join(" · ") + '</span><span class="more-n">+' + (evs.length - 1) + "</span></small>" : "") /* 좁은 L(위젯 폭 1300 미만 · 화면 1280)은 종류 글자가 안 들어가 '+N' 로 */ + '<small class="tag tag-' + ev + '" aria-hidden="true">' + EVN[ev] + "</small>" : "";
+        h += '<span class="cal-cell" role="gridcell"><button type="button" class="day' + (dw === 0 ? " sun" : dw === 6 ? " sat" : "") + (inMonth ? "" : " out") + (key === TODAY ? " today" : "") + (ev && inMonth ? " ev ev-" + ev : "") + '" data-date="' + key + '" tabindex="-1"' + (key === TODAY ? ' aria-current="date"' : "") + ">" + pre + "<span>" + dt.getDate() + "</span>" + post + big + "</button></span>";
       }
-      $("#calGrid").innerHTML = h + "</div>";
+      calGrid.innerHTML = h + "</div>";
+      markSel();
     }
+    // 선택 표시(aria-selected) + Tab 으로 들어오는 칸 하나(선택한 날 → 오늘 → 그 달 1일)
+    function markSel() {
+      var days = $$(".day", calGrid), tab = null;
+      days.forEach(function (b) {
+        var on = b.dataset.date === sel; b.parentNode.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex = -1;
+        if (on) tab = b;
+      });
+      tab = tab || days.filter(function (b) { return b.dataset.date === TODAY; })[0] || days.filter(function (b) { return !b.classList.contains("out"); })[0];
+      if (tab) tab.tabIndex = 0;
+    }
+    function renderUpcoming() {
+      if (!upList) return;
+      var keys = Object.keys(D.events || {}).filter(function (k) { return sel ? k === sel : k >= TODAY; }).sort();
+      if (upTitle) { var s = sel && sel.split("-"); upTitle.textContent = sel ? s[1] + "." + s[2] + " (" + WD[new Date(+s[0], +s[1] - 1, +s[2]).getDay()] + ") 일정" : "다가오는 일정"; }
+      // 줄 = 날짜 · 구분 · 내용. 날짜를 고른 상태(.is-day)는 제목이 날짜라 M · L 에서 줄의 날짜를 숨긴다. S 는 한 줄만 보이고 같은 날 나머지는 '+N' (달력 큰 칸과 같은 표기 · 스크린리더에는 '외 N건')
+      var dateOf = function (k) { var p = k.split("-"); return p[1] + "." + p[2] + " (" + WD[new Date(+p[0], +p[1] - 1, +p[2]).getDay()] + ")"; }, rows = [];
+      upList.parentNode.classList.toggle("is-day", !!sel);
+      keys.forEach(function (k) {
+        var evs = [].concat(D.events[k]), notes = [].concat((D.eventNotes || {})[k] || []);
+        evs.forEach(function (ev, i) {
+          rows.push('<li><span class="num">' + dateOf(k) + '</span><span class="tag tag-' + ev + '">' + EVN[ev] + "</span><span>" + (notes[i] || "") + "</span>" + (i === 0 && evs.length > 1 ? '<small class="more"><span aria-hidden="true">+' + (evs.length - 1) + '</span><b class="sr-only">외 ' + (evs.length - 1) + "건</b></small>" : "") + "</li>");
+        });
+      });
+      upList.innerHTML = rows.length ? rows.join("") : '<li class="is-empty"><span class="num">' + dateOf(sel || TODAY) + "</span><span>일정이 없습니다</span></li>";
+    }
+    function pick(key) { sel = key; markSel(); renderUpcoming(); }
+    calGrid.addEventListener("click", function (e) { var b = e.target.closest(".day"); if (b) pick(b.dataset.date); });
+    calGrid.addEventListener("keydown", function (e) {
+      var b = e.target.closest(".day"); if (!b) return;
+      var days = $$(".day", calGrid), i = days.indexOf(b), col = i % 7;
+      var to = { ArrowLeft: i - 1, ArrowRight: i + 1, ArrowUp: i - 7, ArrowDown: i + 7, Home: i - col, End: i - col + 6 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      if (!days[to]) return;
+      days.forEach(function (d) { d.tabIndex = -1; }); days[to].tabIndex = 0; days[to].focus();
+    });
     $("#calPrev").addEventListener("click", function () { cur.setMonth(cur.getMonth() - 1); renderCal(); });
     $("#calNext").addEventListener("click", function () { cur.setMonth(cur.getMonth() + 1); renderCal(); });
-    $("#calToday").addEventListener("click", function () { cur = new Date(2026, 10, 1); renderCal(); });
-    renderCal();
+    $("#calToday").addEventListener("click", function () { cur = new Date(2026, 10, 1); sel = null; renderCal(); renderUpcoming(); });
+    renderCal(); renderUpcoming();
+    if (upList) upList.setAttribute("aria-live", "polite"); // 날짜를 바꾸면 바뀐 일정을 읽어 준다 (첫 표시는 읽지 않음)
 
     /* ---------- 위젯 그리드 · 화면 편집 (Figma 632:21090 · 기준 사내 대시보드 샘플 dashboard_sample.html) ----------
      *  GridStack 14.1.1 · 12열 · 행 94 (S 2행 = 164 · M 4행 = 352) · 간격 24 · 크기 S=3 / M=6 / L=12열, 크기는 S/M/L 버튼으로만
@@ -1281,8 +1382,8 @@
       reject: { name: "반려함", cat: "결재", icon: "file-text", desc: "반려된 문서", sizes: ["S", "M"], def: "S", h: { S: 2, M: 2 } },
       notice: { name: "공지사항", cat: "공통", icon: "newspaper", desc: "최근 공지 5건", sizes: ["M", "L"], def: "M", h: { M: 4, L: 4 } },
       fav: { name: "내 즐겨찾기", cat: "공통", icon: "star", desc: "자주 쓰는 메뉴 바로가기", sizes: ["S", "M"], def: "S", h: { S: 2, M: 4 } },
-      att: { name: "오늘 근태", cat: "근태", icon: "clock", desc: "오늘 출퇴근 · 주간 근무시간", sizes: ["S", "M"], def: "M", h: { S: 4, M: 4 } }, // S = 초과근무 · 잔여 연차 숨김 → 4행 (2026-12-02)
-      cal: { name: "개인복무", cat: "근태", icon: "clock", desc: "월 달력 + 일정", sizes: ["M", "L"], def: "M", h: { M: 4, L: 4 } },
+      att: { name: "오늘 근태", cat: "근태", icon: "clock", desc: "오늘 출퇴근 · 주간 근무시간", sizes: ["S", "M"], def: "M", h: { S: 4, M: 4 } }, // S = 잔여 연차 숨김 → 4행 (2026-12-02)
+      cal: { name: "개인복무", cat: "근태", icon: "clock", desc: "월 달력 + 일정", sizes: ["S", "M", "L"], def: "M", h: { S: 4, M: 4, L: 6 } }, // S = 달력 + 아래 한 줄 · L = 6행 큰 칸 달력 (2026-12-04)
       apply: { name: "개인 신청현황", cat: "근태", icon: "clock", desc: "휴가 · 증명서 · 교육 신청 상태", sizes: ["S", "M"], def: "S", h: { S: 2, M: 2 } },
       month: { name: "월별 지출현황", cat: "재정", icon: "calculator", desc: "예산 대비 월별 지출", sizes: ["M", "L"], def: "M", h: { M: 4, L: 4 } },
       cash: { name: "세입세출외 현금 누계", cat: "재정", icon: "wallet", desc: "1~11월 수입·지출 누적 추이", sizes: ["M", "L"], def: "M", h: { M: 4, L: 4 } }
@@ -1365,7 +1466,7 @@
       if (state.editing) renderCatalog();
       setTimeout(repaintCharts, reduce ? 0 : 320);
     }
-    // 오늘 근태 S = 내용 높이에 맞춘 행 수 (초과근무 · 잔여 연차를 숨긴 만큼 빈 공간 없이 줄이고,
+    // 오늘 근태 S = 내용 높이에 맞춘 행 수 (잔여 연차를 숨긴 만큼 빈 공간 없이 줄이고,
     // 좁은 화면에서 기록 버튼이 3줄이 되면 늘림 · 2026-12-02). 위젯 높이 = 행 × 94 − 24
     var attFitQueued = false;
     function fitAttS() {

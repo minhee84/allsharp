@@ -34,6 +34,12 @@ npm run check:parity     # 판정. 불일치 · 기대값이 낡음(코드가 �
 | 둥글기 | border-radius | 모서리 반경 | 0 |
 | 자식 간격 | 첫 두 자식 사이 거리 | itemSpacing | ±0.5 |
 | 글자 | font-size · line-height | 첫 텍스트의 크기 · 줄 높이 | 0 · ±0.5 |
+| 글자 굵기 (`weight`) | font-weight | 첫 텍스트의 글꼴 스타일 (Regular 400 · Medium 500 · SemiBold 600 · Bold 700) | 0 |
+| 일정 점 (`dot`) | 절대 위치 `::after` 의 크기 · 요소 가운데에서의 거리 | 이름이 `Event` 로 시작하는 원 · 삼각형 · 사각형(종류별 모양 · 2026-12-04)의 크기 · 노드 가운데에서의 거리 | 크기 0 · 위치 ±0.5 |
+| 선택 테두리 (`ring`) | 안쪽 `box-shadow` 의 퍼짐 값 | stroke weight · `strokeAlign=INSIDE` | 0 |
+| 포커스 표시 (`focus`) | `outline` 두께 · `outline-offset` | 그림자 2겹: 안쪽 퍼짐 = 간격, 바깥 퍼짐 − 안쪽 퍼짐 = 두께 (안쪽 겹 = `bg/surface`, 바깥 겹 = `border/focus`) | 0 |
+
+- 항목에 `viewport` 를 적으면 그 화면 폭에서 잰다 (예: 최소 1280 에서만 나오는 좁은 M 배치). `setup: "cal-focus:날짜"` 는 그 날짜를 고른 뒤 키보드 포커스를 준 상태다.
 
 - **안쪽 여백 = 코드 padding + border.** Figma 는 `strokesIncludedInLayout=false` (figma-layout-safety.md §2)라 테두리를 여백 안쪽에 그린다. 코드는 테두리가 여백 바깥에 붙는다. 그래서 테두리 1px 인 요소의 Figma 여백은 코드보다 1 크다 (예: Kbd 좌우 9 = space/2 8 + 1). 이 값은 토큰이 없으므로 숫자로 넣고 컴포넌트 설명에 이유를 적는다.
 - **투명 테두리는 그리지 않고 여백에만 넣는다.** 코드의 `border: 1px solid transparent`(예: Button Primary · Ghost)는 자리만 차지한다. Figma 는 페인트 투명도를 쓰지 않으므로(figma-layout-safety.md §5) 테두리 없이 여백을 코드 padding + 1 로 둔다 (예: Button 좌우 13 = space/3 12 + 1). 대조는 테두리 0 · 여백 13 으로 본다.

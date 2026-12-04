@@ -113,7 +113,7 @@
 .hr-field-row { display: flex; align-items: center; gap: 8px; }
 .hr-input {
   position: relative; display: flex; align-items: center; height: 42px; background: var(--allsharp-color-surface-default);
-  border: 1px solid var(--allsharp-color-border-button); border-radius: var(--allsharp-radius-field);
+  border: 1px solid var(--allsharp-color-border-strong); border-radius: var(--allsharp-radius-field); /* 입력란 테두리 비텍스트 대비 3:1 · 2026-12-04 */
 }
 .hr-input:focus-within { border-color: var(--allsharp-color-primary); box-shadow: 0 0 0 1px var(--allsharp-color-primary); }
 .hr-input input, .hr-input select {

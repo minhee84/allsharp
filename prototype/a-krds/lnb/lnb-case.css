@@ -49,7 +49,17 @@ html[data-lnb-style="dark"][data-mode="light"] .alli-btn:hover { background: var
 html[data-lnb-collapsed="icon"] .app.is-collapsed .lnb-menu .lnb-item:is(:hover, :focus-visible)::before { content: none; }
 
 /* ---------- 접힘 공통 (약어 계열) ---------- */
-html[data-lnb-pill="float"] .app.is-collapsed .lnb-menu { margin: 0 -12px; padding: 0 4px 0 12px; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--allsharp-nav-border) transparent; }
+html[data-lnb-pill="float"] .app.is-collapsed .lnb-menu { margin: 0 -12px; padding: 0 4px 0 12px; overflow-x: hidden; overflow-y: auto; }
+/* 얇은 스크롤바 — 손잡이 색은 LNB 배경에서 비텍스트 대비 3:1 을 넘는 border-strong (밝은 모드 4.96:1 · 어두운 모드 3.09:1).
+   이전 nav-border 는 1.12:1 · 1.42:1 이라 기준 미달이었다.
+   scrollbar-width · scrollbar-color 는 Chrome 121 부터라 지원 기준(Chromium 120)에서 무시된다.
+   Chromium 계열(필수 지원)은 ::-webkit-scrollbar 로 그리고, Firefox(권장 지원)는 @supports 안의 표준 속성으로 그린다. */
+html[data-lnb-pill="float"] .app.is-collapsed .lnb-menu::-webkit-scrollbar { width: 6px; }
+html[data-lnb-pill="float"] .app.is-collapsed .lnb-menu::-webkit-scrollbar-track { background: transparent; }
+html[data-lnb-pill="float"] .app.is-collapsed .lnb-menu::-webkit-scrollbar-thumb { background: var(--allsharp-border-strong); border-radius: var(--allsharp-radius-xs); }
+@supports not selector(::-webkit-scrollbar) {
+  html[data-lnb-pill="float"] .app.is-collapsed .lnb-menu { scrollbar-width: thin; scrollbar-color: var(--allsharp-border-strong) transparent; }
+}
 html[data-lnb-pill="float"] .app.is-collapsed .lnb-item,
 html[data-lnb-pill="float"] .app.is-collapsed .lnb-item:hover,
 html[data-lnb-pill="float"] .app.is-collapsed .lnb-item:focus-visible { flex: none; width: 40px; padding: 0; justify-content: center; box-shadow: none; font-size: inherit; }

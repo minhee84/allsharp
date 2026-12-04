@@ -123,7 +123,8 @@ fieldset { border: 0; min-width: 0; }
 }
 .input::placeholder { color: var(--allsharp-text-tertiary); }
 .input:focus, .select:focus { outline: none; border-color: var(--allsharp-border-focus); box-shadow: 0 0 0 1px var(--allsharp-border-focus); }
-.input[readonly] { background: var(--allsharp-bg-surface-subtle); border-color: var(--allsharp-border-default); color: var(--allsharp-text-secondary); text-overflow: ellipsis; }
+/* 읽기 전용은 면 색으로 구분한다. 테두리는 입력란과 같은 border-strong (비텍스트 대비 3:1 · 2026-12-04) */
+.input[readonly] { background: var(--allsharp-bg-surface-subtle); color: var(--allsharp-text-secondary); text-overflow: ellipsis; }
 .input-lg { height: 40px; font-size: var(--allsharp-font-body-size); }
 .input-wrap, .select-wrap, .control { position: relative; display: inline-flex; align-items: center; }
 .input-wrap .input, .select-wrap .select { padding-right: 36px; }
@@ -203,7 +204,8 @@ fieldset { border: 0; min-width: 0; }
 /* Figma Checkbox 5:121 — 16 상자, 테두리 1.5 border/strong, radius/xs. 켬·부분 = action/primary 바탕 + 흰 표시 */
 .checkbox { appearance: none; -webkit-appearance: none; display: inline-grid; place-items: center; width: 16px; height: 16px; margin: 0; border: 1.5px solid var(--allsharp-border-strong); border-radius: var(--allsharp-radius-xs); background: var(--allsharp-bg-surface); cursor: pointer; vertical-align: middle; flex: none; }
 .checkbox::after { content: ""; width: 8px; height: 4px; border: solid var(--allsharp-text-on-primary); border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg); opacity: 0; }
-.checkbox:checked, .checkbox:indeterminate { background: var(--allsharp-action-primary); border-color: var(--allsharp-action-primary); }
+/* 켠 상자의 테두리는 text-link — 밝은 모드에서는 action-primary 와 같은 값이고, 어두운 모드에서는 더 밝아서 선택된 행 위에서도 비텍스트 대비 3:1 을 넘는다 (2026-12-04) */
+.checkbox:checked, .checkbox:indeterminate { background: var(--allsharp-action-primary); border-color: var(--allsharp-text-link); }
 .checkbox:checked::after { opacity: 1; }
 .checkbox:indeterminate::after { width: 8px; height: 2px; border: 0; background: var(--allsharp-text-on-primary); transform: none; opacity: 1; }
 .checkbox:focus-visible { outline: 2px solid var(--allsharp-border-focus); outline-offset: 2px; }
@@ -679,8 +681,9 @@ body > .cat-item.ui-draggable-dragging { width: 254px; box-shadow: var(--allshar
 
 /* @ds globalSearch ---------------------------------------------------- */
 /* 확정 A안 · GNB 인라인 콤보박스 — 검색창 자체가 입력창 (input role=combobox) */
-.gnb-search { position: relative; display: inline-flex; align-items: center; gap: var(--allsharp-space-2); height: var(--allsharp-size-control-lg); padding: 0 var(--allsharp-space-2) 0 var(--allsharp-space-3); border: 1px solid var(--allsharp-border-gnb-box); border-radius: var(--allsharp-radius-control); background: var(--allsharp-bg-surface-subtle); color: var(--allsharp-text-tertiary); font-size: var(--allsharp-font-body-s-size); line-height: var(--allsharp-font-body-s-line); }
-.gnb-search:hover { border-color: var(--allsharp-border-strong); }
+.gnb-search { position: relative; display: inline-flex; align-items: center; gap: var(--allsharp-space-2); height: var(--allsharp-size-control-lg); padding: 0 var(--allsharp-space-2) 0 var(--allsharp-space-3); border: 1px solid var(--allsharp-border-strong); border-radius: var(--allsharp-radius-control); background: var(--allsharp-bg-surface-subtle); color: var(--allsharp-text-tertiary); font-size: var(--allsharp-font-body-s-size); line-height: var(--allsharp-font-body-s-line); }
+/* 검색창은 입력 요소라 평상시 테두리가 border-strong (비텍스트 대비 3:1 · 2026-12-04). 호버는 면 색으로 알린다 */
+.gnb-search:hover { background: var(--allsharp-bg-surface); }
 .gnb-search:focus-within { border-color: var(--allsharp-border-focus); box-shadow: 0 0 0 1px var(--allsharp-border-focus); background: var(--allsharp-bg-surface); }
 .gnb-search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; color: var(--allsharp-text-primary); font: inherit; text-overflow: ellipsis; }
 .gnb-search input::placeholder { color: var(--allsharp-text-tertiary); opacity: 1; }
